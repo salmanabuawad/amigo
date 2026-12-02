@@ -46,6 +46,7 @@ class Hit:
     collection: str
     open_conflicts: list[int] = field(default_factory=list)
     pending: bool = False
+    category: str | None = None   # the document's category (knowledge graph: which service answered)
 
 
 def _collections(db: Session, keys: list[str] | None) -> list[int]:
@@ -163,7 +164,7 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
                         authority=AUTHORITY_LEVELS.get(src.authority_level, ""), jurisdiction=src.jurisdiction,
                         effective_date=str(d.effective_date) if d.effective_date else None, score=round(score, 4),
                         collection=coll_keys.get(c.collection_id, ""), open_conflicts=open_.get(d.id, []),
-                        pending=not c.active))
+                        pending=not c.active, category=d.category))
         if len(hits) >= k:
             break
     return hits

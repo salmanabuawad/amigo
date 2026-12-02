@@ -314,7 +314,7 @@ def test_resident_chat_reads_only_public_approved_knowledge(client, admin, llm):
     r = client.post("/api/public/chat", json={"question": "zzqx unknown topic", "language": "he"}).json()
     assert r["status"] == "no_knowledge"
     assert client.get("/api/admin/gaps", headers=admin).json()[0]["reported_by"] == "resident-web"
-    assert client.get("/").status_code == 200 and "chat.js" in client.get("/").text
+    assert client.get("/").status_code == 200 and 'id="root"' in client.get("/").text   # the React resident app (chat.html)
     assert "app.js" in client.get("/admin").text
 
 

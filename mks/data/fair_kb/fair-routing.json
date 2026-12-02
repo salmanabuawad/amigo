@@ -1,0 +1,302 @@
+{
+  "event_date": "2026-12-09",
+  "valid_only_on_event_date": true,
+  "venue": "אצטדיון מרים, נתניה",
+  "hours": "10:00–14:00",
+  "source": "https://www.gov.il/he/pages/news-rights-fair-netanyah",
+  "providers": [
+    {
+      "id": "01",
+      "label": "משרד העלייה והקליטה",
+      "topics": [
+        "aliyah",
+        "basket",
+        "ulpan",
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-001",
+        "FAIR-002",
+        "FAIR-003",
+        "FAIR-004",
+        "FAIR-005",
+        "FAIR-006",
+        "FAIR-007",
+        "FAIR-008",
+        "FAIR-009",
+        "FAIR-010",
+        "FAIR-099",
+        "FAIR-125",
+        "FAIR-126",
+        "FAIR-164",
+        "FAIR-165"
+      ]
+    },
+    {
+      "id": "02",
+      "label": "מינהלת הרופאים",
+      "topics": [
+        "medical"
+      ],
+      "record_ids": [
+        "FAIR-011",
+        "FAIR-012",
+        "FAIR-013",
+        "FAIR-014",
+        "FAIR-015",
+        "FAIR-016",
+        "FAIR-101",
+        "FAIR-135",
+        "FAIR-136",
+        "FAIR-137",
+        "FAIR-138"
+      ]
+    },
+    {
+      "id": "03",
+      "label": "ביזנס IL",
+      "topics": [
+        "business"
+      ],
+      "record_ids": [
+        "FAIR-017",
+        "FAIR-018",
+        "FAIR-019",
+        "FAIR-020",
+        "FAIR-091",
+        "FAIR-119"
+      ]
+    },
+    {
+      "id": "04",
+      "label": "מינהל הסטודנטים",
+      "topics": [
+        "education"
+      ],
+      "record_ids": [
+        "FAIR-021",
+        "FAIR-022",
+        "FAIR-023",
+        "FAIR-024",
+        "FAIR-025",
+        "FAIR-026",
+        "FAIR-027"
+      ]
+    },
+    {
+      "id": "05",
+      "label": "אגף קליטה עירוני",
+      "topics": [
+        "aliyah",
+        "arnona",
+        "education",
+        "ulpan"
+      ],
+      "record_ids": [
+        "FAIR-028",
+        "FAIR-029",
+        "FAIR-030",
+        "FAIR-031",
+        "FAIR-032",
+        "FAIR-033",
+        "FAIR-034",
+        "FAIR-035",
+        "FAIR-073",
+        "FAIR-074",
+        "FAIR-075",
+        "FAIR-076",
+        "FAIR-077",
+        "FAIR-078",
+        "FAIR-079",
+        "FAIR-097",
+        "FAIR-098",
+        "FAIR-112"
+      ]
+    },
+    {
+      "id": "06",
+      "label": "מינהל רווחה עירוני",
+      "topics": [
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-036",
+        "FAIR-037",
+        "FAIR-080",
+        "FAIR-081",
+        "FAIR-103",
+        "FAIR-128",
+        "FAIR-129",
+        "FAIR-130"
+      ]
+    },
+    {
+      "id": "07",
+      "label": "רשות המסים",
+      "topics": [
+        "tax"
+      ],
+      "record_ids": [
+        "FAIR-038",
+        "FAIR-039",
+        "FAIR-040",
+        "FAIR-041",
+        "FAIR-042",
+        "FAIR-043",
+        "FAIR-092",
+        "FAIR-093",
+        "FAIR-094",
+        "FAIR-095",
+        "FAIR-121",
+        "FAIR-122",
+        "FAIR-123",
+        "FAIR-124"
+      ]
+    },
+    {
+      "id": "08",
+      "label": "רשות האוכלוסין וההגירה",
+      "topics": [
+        "population"
+      ],
+      "record_ids": [
+        "FAIR-044",
+        "FAIR-045",
+        "FAIR-046",
+        "FAIR-047",
+        "FAIR-096",
+        "FAIR-127"
+      ]
+    },
+    {
+      "id": "09",
+      "label": "ביטוח לאומי",
+      "topics": [
+        "employment",
+        "health",
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-048",
+        "FAIR-049",
+        "FAIR-050",
+        "FAIR-051",
+        "FAIR-052",
+        "FAIR-053",
+        "FAIR-082",
+        "FAIR-083",
+        "FAIR-084",
+        "FAIR-085",
+        "FAIR-086",
+        "FAIR-087",
+        "FAIR-088",
+        "FAIR-089",
+        "FAIR-090",
+        "FAIR-104",
+        "FAIR-105",
+        "FAIR-106",
+        "FAIR-107",
+        "FAIR-108",
+        "FAIR-109",
+        "FAIR-113",
+        "FAIR-114",
+        "FAIR-115",
+        "FAIR-116",
+        "FAIR-117",
+        "FAIR-118",
+        "FAIR-131",
+        "FAIR-132",
+        "FAIR-133",
+        "FAIR-134",
+        "FAIR-143",
+        "FAIR-144",
+        "FAIR-149",
+        "FAIR-150",
+        "FAIR-157",
+        "FAIR-158",
+        "FAIR-159",
+        "FAIR-160",
+        "FAIR-161",
+        "FAIR-162",
+        "FAIR-163"
+      ]
+    },
+    {
+      "id": "10",
+      "label": "שירות התעסוקה",
+      "topics": [
+        "employment"
+      ],
+      "record_ids": [
+        "FAIR-054",
+        "FAIR-055",
+        "FAIR-056",
+        "FAIR-057",
+        "FAIR-100",
+        "FAIR-120"
+      ]
+    },
+    {
+      "id": "11",
+      "label": "משרד התחבורה",
+      "topics": [
+        "transport"
+      ],
+      "record_ids": [
+        "FAIR-058",
+        "FAIR-059",
+        "FAIR-102",
+        "FAIR-110",
+        "FAIR-111",
+        "FAIR-139",
+        "FAIR-140",
+        "FAIR-141",
+        "FAIR-142"
+      ]
+    },
+    {
+      "id": "12",
+      "label": "מעוף לדיור",
+      "topics": [
+        "housing"
+      ],
+      "record_ids": [
+        "FAIR-060",
+        "FAIR-061",
+        "FAIR-062",
+        "FAIR-063",
+        "FAIR-064",
+        "FAIR-065",
+        "FAIR-066",
+        "FAIR-067",
+        "FAIR-068",
+        "FAIR-069"
+      ]
+    },
+    {
+      "id": "13",
+      "label": "קליטה מיטיבה",
+      "topics": [
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-070",
+        "FAIR-071",
+        "FAIR-072"
+      ]
+    }
+  ],
+  "note": "Routing labels from event flyer; no booth numbers or exact locations verified. Do not present as confirmed eligibility.",
+  "unassigned_provider_ids": [
+    "FAIR-145",
+    "FAIR-146",
+    "FAIR-147",
+    "FAIR-148",
+    "FAIR-151",
+    "FAIR-152",
+    "FAIR-153",
+    "FAIR-154",
+    "FAIR-155",
+    "FAIR-156"
+  ]
+}

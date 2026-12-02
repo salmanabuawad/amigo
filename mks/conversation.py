@@ -243,7 +243,9 @@ def _sources(hits) -> list[dict]:
     for i, h in enumerate(hits):
         out.append({"n": i + 1, "title": h.title, "url": h.url, "authority": h.authority,
                     "authority_level": h.authority_level, "effective_date": h.effective_date,
-                    "excerpt": h.text[:400], "under_review": bool(h.open_conflicts)})
+                    "excerpt": h.text[:400], "under_review": bool(h.open_conflicts),
+                    # additive (the resident app's knowledge graph maps a source to its organization and service)
+                    "source_id": h.source_id, "document_id": h.document_id, "category": getattr(h, "category", None)})
     return out
 
 

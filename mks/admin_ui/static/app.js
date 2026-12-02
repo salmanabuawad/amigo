@@ -523,6 +523,7 @@ const NAV = [
   { id: 'assistant/models', label: 'AI models', perm: 'dashboard.read' },
   { id: 'assistant/avatar', label: 'Avatar', perm: 'dashboard.read' },
   { id: 'assistant/welcome', label: "Mayor's welcome", perm: 'dashboard.read' },
+  { id: 'assistant/graph', label: 'Knowledge graph', perm: 'dashboard.read' },
   { section: 'Operations' },
   { id: 'monitoring', label: 'Monitoring', perm: 'sources.read', badge: (c) => c.open_errors },
   { id: 'test', label: 'Test lab', perm: 'test.answer' },
@@ -606,6 +607,7 @@ const ROUTES = [
   { re: /^\/assistant\/models$/, nav: 'assistant/models', perm: 'dashboard.read', render: (r) => screenModels(r) },
   { re: /^\/assistant\/avatar$/, nav: 'assistant/avatar', perm: 'dashboard.read', render: (r) => screenAvatar(r) },
   { re: /^\/assistant\/welcome$/, nav: 'assistant/welcome', perm: 'dashboard.read', render: (r) => screenWelcome(r) },
+  { re: /^\/assistant\/graph$/, nav: 'assistant/graph', perm: 'dashboard.read', render: (r) => screenKnowledgeGraph(r) },
   { re: /^\/audit$/, nav: 'audit', perm: 'audit.read', render: (r, m, q) => screenAudit(r, q) },
   { re: /^\/settings$/, nav: 'settings', anyPerm: ['users.manage', 'collections.manage', 'clients.manage'], render: (r, m, q) => screenSettings(r, q) },
 ];
@@ -2934,6 +2936,73 @@ async function screenAvatar(root) {
         field('Avatar', mode, ready ? 'The realistic avatar plays the clip of what Amigo is doing: talking while she speaks, listening while the microphone is open.' : 'Upload the idle and talking clips to enable the realistic avatar.'),
         editable && h('div', { class: 'row end' }, saveMode))),
     genCard, h('div', { class: 'grid' }, clipCards), guide);
+}
+
+/* =========================================================================================== knowledge graph */
+/* The municipal knowledge graph the resident app draws while Amigo answers: organizations, the services each one has
+   knowledge for, and links between organizations covering the same service. Built from the knowledge base; labels and
+   icons can be edited here (six languages), or the whole graph as JSON. */
+const KG_LANGS = ['he', 'en', 'fr', 'es', 'ru', 'am'];
+const KG_ICONS = ['plane', 'stethoscope', 'briefcase', 'graduation', 'building', 'hands', 'coins', 'idcard', 'shield', 'bus', 'home',
+  'users', 'book', 'basket', 'heart', 'car', 'doc', 'family', 'clock', 'spark'];
+async function screenKnowledgeGraph(root) {
+  const editable = can('collections.manage');
+  const st = await api.get('/api/admin/settings/knowledge_graph');
+  const g = JSON.parse(JSON.stringify(st.value || {}));
+  g.departments = g.departments || []; g.services = g.services || []; g.links = g.links || [];
+  const render = () => { root.replaceChildren(); screenKnowledgeGraph(root); };
+  const save = (ev, value) => withBusy(ev.currentTarget, async () => {
+    await api.put('/api/admin/settings/knowledge_graph', value || g); toast('Knowledge graph saved.'); render(); });
+  const labelInputs = (obj, key, max) => h('div', { class: 'grid' }, KG_LANGS.map((l) => {
+    const inp = h('input', { type: 'text', dir: l === 'he' ? 'rtl' : 'auto', lang: l, maxlength: String(max), value: (obj[key] || {})[l] || '' });
+    inp.addEventListener('input', () => { obj[key] = { ...(obj[key] || {}), [l]: inp.value }; });
+    return field(`${key === 'short' ? 'Short' : 'Label'} (${l})`, inp);
+  }));
+  const iconSel = (obj) => { const s = select(KG_ICONS.map((i) => [i, i]), obj.icon); s.addEventListener('change', () => { obj.icon = s.value; }); return s; };
+  const deptName = (id) => ((g.departments.find((d) => d.id === id) || {}).labels || {}).he || id;
+  const svcName = (id) => { const s = g.services.find((x) => x.id === id); return s ? `${deptName(s.department)} · ${(s.labels || {}).he || s.category}` : id; };
+
+  const deptCards = g.departments.map((d) => h('details', { class: 'card' },
+    h('summary', null, h('strong', { dir: 'auto' }, (d.labels || {}).he || d.id), ` · ${d.id} · ${d.kind || ''} · ${d.records || 0} records · `,
+      `${g.services.filter((s) => s.department === d.id).length} services`),
+    h('fieldset', { class: 'bare', disabled: !editable },
+      field('Icon (line icon)', iconSel(d)), labelInputs(d, 'labels', 120), labelInputs(d, 'short', 40),
+      h('h3', null, 'Services'),
+      ...g.services.filter((s) => s.department === d.id).map((s) => h('div', { class: 'card' },
+        h('div', { class: 'row' }, h('strong', null, s.id), chip(`${s.records || 0} records`, 'outline'), iconSel(s),
+          editable && btn('Remove', { small: true, variant: 'danger', onClick: () => { g.services = g.services.filter((x) => x !== s);
+            g.links = g.links.filter((l) => l.source !== s.id && l.target !== s.id); save({ currentTarget: document.activeElement }); } })),
+        labelInputs(s, 'labels', 120))))));
+
+  const linkRows = g.links.map((l) => h('li', null, h('span', { dir: 'auto' }, `${svcName(l.source)}  ⟷  ${svcName(l.target)}`), ' ',
+    chip(l.category || l.kind || 'shared', 'outline'), ' ',
+    editable && btn('Remove', { small: true, onClick: (ev) => { g.links = g.links.filter((x) => x !== l); save(ev); } })));
+  const svcOpts = g.services.map((s) => [s.id, svcName(s.id)]);
+  const la = select(svcOpts, svcOpts[0]?.[0]), lb = select(svcOpts, svcOpts[1]?.[0]);
+  const addLink = editable && h('div', { class: 'row' }, la, lb, btn('Add relationship', { onClick: (ev) => {
+    if (la.value === lb.value) { toast('Choose two different services.', 'warn'); return; }
+    g.links.push({ source: la.value, target: lb.value, kind: 'shared', category: '' }); save(ev); } }));
+
+  const json = h('textarea', { rows: '18', dir: 'ltr', spellcheck: 'false', class: 'mono' }, JSON.stringify(st.value, null, 1));
+  const stats = (st.value && st.value.stats) || {};
+  root.append(pageHead('Knowledge graph', 'The map of organizations and services the resident app lights up while Amigo answers. Built only from the approved knowledge base; booth numbers are never shown.',
+    editable && [btn('Regenerate from knowledge base', { onClick: (ev) => withBusy(ev.currentTarget, async () => {
+      const ok = await confirmDialog({ title: 'Regenerate the graph?', message: 'Rebuilds organizations, services, relationships and the source lookup from the knowledge base. Label and icon edits made here are replaced.', confirmLabel: 'Regenerate' });
+      if (!ok) return;
+      const r = await api.post('/api/admin/knowledge-graph/regenerate');
+      toast(`Rebuilt: ${r.departments} organizations, ${r.services} services, ${r.links} relationships.`); render(); }) }),
+    btn('Save', { variant: 'primary', onClick: (ev) => save(ev) })]),
+    card({ title: 'Coverage' }, h('p', { class: 'small' },
+      stats.records ? `${stats.mapped_records}/${stats.records} knowledge records mapped to an organization · ${stats.records_with_unique_url_mapping} by an unambiguous URL · ${stats.urls} distinct URLs · ${Object.keys((st.value.lookup || {}).bySource || {}).length} knowledge sources mapped by name` : 'No statistics (edited by hand).'),
+      h('p', { class: 'small muted' }, `Updated by ${st.updated_by || 'the generator (default)'}${st.updated_at ? ' · ' + new Date(st.updated_at).toLocaleString() : ''}`)),
+    card({ title: `Organizations (${g.departments.length})` }, ...deptCards),
+    card({ title: `Relationships (${g.links.length})` }, h('p', { class: 'small muted' }, 'Organizations that cover the same service are linked in the drawing.'),
+      h('ul', null, linkRows), addLink),
+    card({ title: 'JSON editor' }, h('p', { class: 'small muted' }, 'The whole graph, including the source lookup (by title, URL, host/path and knowledge source).'),
+      h('fieldset', { class: 'bare', disabled: !editable }, json,
+        h('div', { class: 'row end' }, btn('Save JSON', { onClick: (ev) => {
+          let v; try { v = JSON.parse(json.value); } catch (e) { toast('Invalid JSON: ' + e.message, 'error'); return; }
+          save(ev, v); } })))));
 }
 
 /* =========================================================================================== start */

@@ -5,7 +5,11 @@
 import { useSyncExternalStore } from 'react';
 import { T, isLang, type AmigoState, type Lang, type Strings } from './i18n';
 import * as api from './api';
-import type { AvatarConfig, PublicConfig, VoiceInfo, WelcomeConfig, WelcomeMessage, Source } from './api';
+import type { AvatarConfig, KnowledgeGraph, PublicConfig, VoiceInfo, WelcomeConfig, WelcomeMessage, Source } from './api';
+
+/** idle: nothing asked yet · searching: question sent, no sources yet · lit: sources retrieved (verified = the cited ones)
+ *  · none: no verified knowledge (no_knowledge / error) */
+export interface GraphRun { id: number; phase: 'idle' | 'searching' | 'lit' | 'none'; sources: Source[]; verified: boolean }
 import { audioFmt, diag, isApple } from './audio/platform';
 import { createLips } from './audio/lips';
 import { Player, type Spoken } from './audio/player';
@@ -39,6 +43,9 @@ export interface UiState {
   lastAnswer: string;
   /** the question was sent and the knowledge base search (sources) has not answered yet — for the avatar */
   searching: boolean;
+  /** the knowledge graph's current answer path: the question's phase and the sources actually retrieved */
+  graph: GraphRun;
+  knowledge: KnowledgeGraph | null;
   /** a failed request or recording just happened — for the avatar's error look (cleared on the next try) */
   fault: boolean;
   toast: { id: number; text: string } | null;
@@ -54,7 +61,7 @@ export interface UiState {
 
 let ui: UiState = {
   screen: 'boot', lang: 'he', amigo: 'welcoming', caption: { text: '', muted: false }, note: '',
-  recording: false, speaking: false, busy: false, lastAnswer: '', searching: false, fault: false, toast: null,
+  recording: false, speaking: false, busy: false, lastAnswer: '', searching: false, graph: { id: 0, phase: 'idle', sources: [], verified: false }, knowledge: null, fault: false, toast: null,
   avatar: { mode: 'orb' }, voice: null, config: { categories: [] }, welcome: null,
   welcomeMsg: null, welcomeAutoplay: false, welcomeKey: 0,
 };
@@ -236,7 +243,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   const history = c.messages.slice(-12).map(({ role, content }) => ({ role, content: String(content || '').slice(0, 1500) }));
   c.messages.push({ role: 'user', content: text, via });
   caption(`🎤 ${text}`, true);
-  set({ searching: true, fault: false });
+  set({ searching: true, fault: false, graph: { id: ui.graph.id + 1, phase: 'searching', sources: [], verified: false } });
   setAmigo('thinking'); paintTalk();
   let started = false;
   const waitTimer = !usedWaiting ? setTimeout(() => {
@@ -251,6 +258,9 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
       (ev) => {
         if (ev.type === 'sources') {
           if (ui.searching) set({ searching: false });
+          // the first event: what retrieval found; the second (after the evidence check): the sources the answer cites
+          const verified = ui.graph.phase === 'lit';
+          set({ graph: { id: ui.graph.id, phase: 'lit', verified, sources: (ev.sources || []).map((x) => ({ ...x, under_review: x.under_review || !!ev.under_review })) } });
           result.sources = ev.sources || []; result.under_review = !!ev.under_review;
           if (!langLocked && !history.length && ev.language && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
         } else if (ev.type === 'delta') {
@@ -265,11 +275,15 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   if (ui.searching) set({ searching: false });
   clearTimeout(waitTimer);
   started = true;
+  // the graph keeps the verified path of an answer (also a partial answer or a clarifying question, which cite sources);
+  // nothing stays lit without verified knowledge (no_knowledge, errors)
+  const cited = result.status === 'answered' || result.status === 'partial' || result.status === 'clarify';
+  if (!cited) set({ graph: { ...ui.graph, phase: result.status === 'smalltalk' ? 'idle' : 'none', sources: [], verified: false } });
   lastClarify = result.status === 'answered' && endsWithQuestion(result.content);
   if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
   if (result.status === 'answered' || result.status === 'smalltalk') { speaker.flush(); lastAnswer = result.content; }
   else if (result.status === 'no_knowledge') { speakText(tt.none); lastAnswer = tt.none; }
-  else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; set({ fault: true }); }
+  else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; if (!cited) set({ fault: true }); }
   c.messages.push(result);
   saveConv();
   busy = false; paintTalk();
@@ -318,7 +332,7 @@ export function talkClick() {
 }
 export function replayClick() { player.unlock(); player.stop(); speakText(lastAnswer); paintTalk(); }
 export function newChatClick() {
-  player.stop(); mic.finish(); newConversation(); lastAnswer = ''; caption(''); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
+  player.stop(); mic.finish(); newConversation(); lastAnswer = ''; caption(''); set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false } }); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
 }
 /** a flag on the talking screen: that language from now on, and the tap that turns the microphone on */
 export function voiceLangPick(code: Lang) {
@@ -370,6 +384,7 @@ export async function boot() {
   const currentId = store.get<string | null>('amigo.current', null);
   conv = conversations().find((c) => c.id === currentId) || null;
   applyLang(lang);
+  void api.getKnowledgeGraph().then((g) => { if (g) set({ knowledge: g }); });   // the knowledge graph (kept in memory: works offline once loaded)
   const [c, v, av] = await Promise.all([api.getConfig(), api.getVoiceInfo(), api.getAvatar()]);
   set({ avatar: av || ui.avatar, config: c || ui.config, voice: v });
   handsFree = settings.keep !== false && canListen();   // a voice conversation: listen again after each answer

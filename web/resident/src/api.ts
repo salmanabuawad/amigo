@@ -15,7 +15,24 @@ export interface WelcomeMessage {
   language: string; spoken?: string; title: string; text?: string; kind?: string; ai_translated?: boolean;
   video?: string; audio: { ogg: string; mp3: string }; cues?: Cue[]; env?: string; fps?: number; duration_s?: number;
 }
-export interface Source { title?: string; url?: string; authority?: string; effective_date?: string; excerpt?: string }
+export interface Source {
+  title?: string; url?: string; authority?: string; effective_date?: string; excerpt?: string;
+  n?: number; under_review?: boolean; source_id?: number; document_id?: number; category?: string | null;
+}
+/** the municipal knowledge graph (GET /api/public/knowledge-graph; built from the knowledge base) */
+export type Labels = Partial<Record<string, string>>;
+export interface KgDepartment { id: string; kind: string; labels: Labels; short?: Labels; icon: string; records: number }
+export interface KgService { id: string; department: string; category: string; labels: Labels; icon: string; records: number }
+export interface KgLink { source: string; target: string; kind: string; category?: string }
+export interface KnowledgeGraph {
+  version: number; center: { id: string; labels: Labels };
+  departments: KgDepartment[]; services: KgService[]; links: KgLink[];
+  lookup: {
+    byTitle?: Record<string, string>; byUrl?: Record<string, string[]>; byRecord?: Record<string, string>;
+    hosts?: { host: string; path: string; department: string; service: string | null }[];
+    bySource?: Record<string, string>; titleContact?: Record<string, number>; contacts?: string[];
+  };
+}
 export interface HistoryTurn { role: string; content: string }
 export type StreamEvent =
   | { type: 'sources'; sources?: Source[]; under_review?: boolean; language?: string }
@@ -28,6 +45,7 @@ const getJson = <T>(url: string): Promise<T | null> =>
 export const getConfig = () => getJson<PublicConfig>('/api/public/config');
 export const getVoiceInfo = () => getJson<VoiceInfo>('/api/public/voice/info');
 export const getAvatar = () => getJson<AvatarConfig>('/api/public/avatar');
+export const getKnowledgeGraph = () => getJson<KnowledgeGraph>('/api/public/knowledge-graph');
 export const getWelcome = () => getJson<WelcomeConfig>('/api/public/welcome');
 export const getWelcomeMessage = (lang: Lang) => getJson<WelcomeMessage>(`/api/public/welcome/${lang}`);
 
