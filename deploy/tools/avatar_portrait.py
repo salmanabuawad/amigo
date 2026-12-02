@@ -3,13 +3,16 @@
 Full pipeline (2026-12-02), with the talking-avatar environment (~/.local/share/amigo-kms/talking/venv):
   1. python deploy/tools/avatar_portrait.py OUT_DIR ~/.local/share/amigo-kms/talking/models/realistic-vision-5.1 11
   2. SadTalker (GPU; unload the LLM first if VRAM is short, then reload it and check it is fully on the GPU):
-     inference.py --driven_audio X.wav --source_image OUT_DIR/cand_11.png --preprocess full --size 256
-     --pose_style P --expression_scale E --enhancer gfpgan        (no --still: the head moves, which looks alive)
-       talking:   ~8 s of Amigo's Hebrew TTS,       P=22, E=1.2
-       idle:      10 s of very quiet pink noise,    P=5,  E=1.0
-       listening: 7 s of very quiet pink noise,     P=22, E=1.0
-  3. Admin > Avatar: upload the idle/listening/talking clips and choose the realistic avatar. Do NOT add a viseme
-     sheet (deploy/tools/avatar_visemes.py) with moving-head clips: it pastes mouths at a fixed position.
+     inference.py --driven_audio X.wav --source_image OUT_DIR/cand_11.png --still --preprocess full --size 256
+     --enhancer gfpgan       (talking.wav: ~8 s of Amigo's Hebrew TTS; idle/listening.wav: 7 s of quiet pink noise)
+     Keep --still: without it SadTalker moves the head over a still body and the neck shows a seam.
+  3. Life without a seam: move the whole frame (sway, tilt, breathing), one full cycle per clip so it loops:
+     ffmpeg -i X.mp4 -vf "rotate=a='A*sin(2*PI*t/D)':fillcolor=0x4f5150,crop=w=iw*0.9:h=ih*0.9:
+       x='(iw-ow)/2+iw*S*sin(2*PI*t/D+1.3)':y='(ih-oh)/2+ih*S*0.6*sin(4*PI*t/D)',scale=1024:1280"
+       -c:v libx264 -crf 20 -an -movflags +faststart life-X.mp4
+     D = clip seconds; talking A=0.016 S=0.035, listening A=0.012 S=0.03, idle A=0.010 S=0.025.
+  4. Admin > Avatar: upload the three clips and choose the realistic avatar. No viseme sheet
+     (deploy/tools/avatar_visemes.py): it pastes mouths at a fixed position and the frame moves.
 """
 import sys, time, torch
 from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler
