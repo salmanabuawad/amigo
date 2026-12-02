@@ -1,0 +1,7 @@
+# ביזנס IL (provider_id 03): 6 existing records - do NOT duplicate these questions/services
+FAIR-017	business	אני רוצה לפתוח עסק, מי יכול לעזור?	https://www.gov.il/he/service/business-centers-new-immigrants-and-returning-residents
+FAIR-018	business	האם ייעוץ עסקי עולה כסף?	https://www.gov.il/he/service/business-centers-new-immigrants-and-returning-residents
+FAIR-019	business	האם יש סיוע ליזמים טכנולוגיים?	https://www.gov.il/he/departments/topics/loans/govil-landing-page
+FAIR-020	business	איך מקבלים ייעוץ בנושא מיסוי ועסקים?	https://www.gov.il/he/service/apply_for_consultation_tax_benefits_and_entrepreneurship
+FAIR-091	business	עד מתי אני יכול לקבל סיוע להקמת סטארט-אפ כעולה או תושב חוזר?	https://www.gov.il/he/service/establishing-startup-new-immigrants-returning-residents
+FAIR-119	business	אני עולה מאתיופיה לפני 12 שנים ורוצה לפתח עסק קיים. האם עדיין אפשר לקבל ייעוץ?	https://www.gov.il/he/service/business-centers-new-immigrants-and-returning-residents

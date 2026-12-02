@@ -21,3 +21,7 @@ web/resident/node_modules/
 
 # knowledge-base record files are content, not test output: keep them in git
 !knowledge/**/*.jsonl
+
+# fair KB research: downloaded official PDFs go into the release ZIP, not git; translations are committed when complete
+knowledge/fair-2026-complete/sources/docs/
+knowledge/fair-2026-complete/out/multilingual/

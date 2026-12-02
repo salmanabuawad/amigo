@@ -1,0 +1,81 @@
+{
+ "v12": 172,
+ "new": 203,
+ "corrected": 3,
+ "rejected": 0,
+ "total": 375,
+ "public": 375,
+ "unverified": 0,
+ "by_organization": {
+  "ביטוח לאומי": {
+   "partial": 7,
+   "total": 63,
+   "verified_official": 56
+  },
+  "רשות המסים": {
+   "partial": 17,
+   "total": 37,
+   "verified_official": 20
+  },
+  "משרד העלייה והקליטה": {
+   "partial": 18,
+   "total": 34,
+   "verified_official": 16
+  },
+  "מעוף לדיור": {
+   "partial": 10,
+   "total": 31,
+   "verified_official": 21
+  },
+  "אגף קליטה עירוני": {
+   "partial": 15,
+   "total": 30,
+   "verified_official": 15
+  },
+  "שירות התעסוקה": {
+   "partial": 8,
+   "total": 28,
+   "verified_official": 20
+  },
+  "מינהלת הרופאים": {
+   "partial": 10,
+   "total": 26,
+   "verified_official": 16
+  },
+  "מינהל הסטודנטים": {
+   "partial": 4,
+   "total": 26,
+   "verified_official": 22
+  },
+  "מינהל רווחה עירוני": {
+   "partial": 5,
+   "total": 25,
+   "verified_official": 20
+  },
+  "רשות האוכלוסין וההגירה": {
+   "partial": 5,
+   "total": 22,
+   "verified_official": 17
+  },
+  "משרד התחבורה": {
+   "partial": 5,
+   "total": 19,
+   "verified_official": 14
+  },
+  "ביזנס IL": {
+   "partial": 7,
+   "total": 17,
+   "verified_official": 10
+  },
+  "קליטה מיטיבה": {
+   "partial": 4,
+   "total": 13,
+   "verified_official": 9
+  },
+  "עיריית נתניה – רישוי עסקים": {
+   "verified_official": 4,
+   "total": 4
+  }
+ },
+ "rejected_reasons": []
+}

@@ -1,0 +1,7 @@
+# ביטוח לאומי (provider_id ??): 6 existing records - do NOT duplicate these questions/services
+FAIR-151	welfare	איך מגישים תביעה לקצבת ילד נכה?	https://www.btl.gov.il/benefits/Disabled_Child/Pages/%D7%90%D7%95%D7%A4%D7%9F%20%D7%94%D7%92%D7%A9%D7%AA%20%D7%94%D7%AA%D7%91%D7%99%D7%A2%D7%94.aspx
+FAIR-152	welfare	האם אפשר לקבל קצבת ילד נכה עבור חודשים לפני הגשת התביעה?	https://www.btl.gov.il/benefits/Disabled_Child/Pages/tashlum.aspx
+FAIR-153	welfare	האם קצבת ילד נכה ממשיכה בזמן ביקור בחו״ל?	https://www.btl.gov.il/benefits/Disabled_Child/Pages/tashlum.aspx
+FAIR-154	welfare	דחו את תביעת ילד נכה בוועדה רפואית. איך מערערים?	https://www.btl.gov.il/benefits/Disabled_Child/pages/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8%20%D7%A2%D7%9C%20%D7%94%D7%97%D7%9C%D7%98%D7%AA%20%D7%94%D7%9E%D7%95%D7%A1%D7%93.aspx
+FAIR-155	welfare	אילו מסמכים צריך כדי להגיש תביעת סיעוד?	https://www.btl.gov.il/benefits/Long_Term_Care/Pages/%D7%90%D7%95%D7%A4%D7%9F%20%D7%94%D7%92%D7%A9%D7%AA%20%D7%94%D7%AA%D7%91%D7%99%D7%A2%D7%94.aspx
+FAIR-156	welfare	אני לא מדבר עברית. איך מקבלים עזרה בתביעת סיעוד?	https://www.btl.gov.il/benefits/Long_Term_Care/Pages/%D7%90%D7%95%D7%A4%D7%9F%20%D7%94%D7%92%D7%A9%D7%AA%20%D7%94%D7%AA%D7%91%D7%99%D7%A2%D7%94.aspx

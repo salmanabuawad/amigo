@@ -1,0 +1,43 @@
+# ביטוח לאומי (provider_id 09): 42 existing records - do NOT duplicate these questions/services
+FAIR-048	health	איך נרשמים לקופת חולים כעולה חדש?	https://www.btl.gov.il/Insurance/Health_Insurance/RishumKupot/Pages/olim.aspx
+FAIR-049	health	האם עולה חדש משלם דמי ביטוח לאומי ובריאות?	https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx
+FAIR-050	health	חזרתי מחו״ל ונדרשתי לתקופת המתנה לקופת חולים, מה עושים?	https://www.btl.gov.il/Insurance/Living_abroad/Pages/pidyonTkufatHamtana.aspx
+FAIR-051	health	האם ילדים של עולה זכאים לקצבת ילדים?	https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx
+FAIR-052	health	אני עולה מבוגר בלי פנסיה ישראלית, האם יש קצבה?	https://www.btl.gov.il/benefits/old_age/pages/%D7%92%D7%9E%D7%9C%D7%AA%20%D7%96%D7%A7%D7%A0%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA.aspx
+FAIR-053	employment	מה התנאי הבסיסי לדמי אבטלה?	https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx
+FAIR-082	welfare	האם תושב חוזר יכול לבדוק זכאות להבטחת הכנסה?	https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/havtachtHacnasa.aspx
+FAIR-083	health	איך מסדירים תושבות בביטוח לאומי עוד לפני החזרה לארץ?	https://www.btl.gov.il/Audience/toshavChozer/Pages/kviattoshavut.aspx
+FAIR-084	health	חזרתי לישראל בלי להסדיר תושבות. איזה מסלול ומסמכים נדרשים?	https://www.btl.gov.il/Audience/toshavChozer/Pages/kviattoshavut.aspx
+FAIR-085	health	חזרתי עם ילדים שנולדו בחו״ל. איך מבקשים קצבת ילדים?	https://www.btl.gov.il/Audience/toshavChozer/Pages/kitsbaotYeladim.aspx
+FAIR-086	health	האם נכות כללית אפשרית לעולה בגיל העבודה?	https://www.btl.gov.il/benefits/Disability/Pages/%D7%94%D7%96%D7%9B%D7%90%D7%99%D7%9D%20%D7%9C%D7%A7%D7%A6%D7%91%D7%AA%20%D7%A0%D7%9B%D7%95%D7%AA%20%D7%97%D7%95%D7%93%D7%A9%D7%99%D7%AA.aspx
+FAIR-087	health	האם אפשר לבקש נכות כללית אם מצבי הרפואי החמיר אחרי שחזרתי מחו״ל?	https://www.btl.gov.il/Audience/toshavChozer/Pages/%D7%A7%D7%A6%D7%91%D7%AA%D7%A0%D7%9B%D7%95%D7%AA%D7%9B%D7%9C%D7%9C%D7%99%D7%AA.aspx
+FAIR-088	health	עליתי אחרי גיל הפרישה וזקוק לעזרה בבית. האם יש גמלת סיעוד?	https://www.btl.gov.il/benefits/Long_Term_Care/Pages/zakaut.aspx
+FAIR-089	health	ילד עם מוגבלות עלה לישראל בלי הוריו. האם יש אפשרות לקצבה?	https://www.btl.gov.il/benefits/Disabled_Child/Pages/%D7%AA%D7%A0%D7%90%D7%99%20%D7%96%D7%9B%D7%90%D7%95%D7%AA.aspx
+FAIR-090	health	חזרתי לישראל בגיל מבוגר. האם אפשר לקבל קצבת אזרח ותיק רגילה?	https://www.btl.gov.il/Audience/toshavChozer/zikna/Pages/default.aspx
+FAIR-104	maternity	עליתי בהיריון. האם אפשר לקבל מענק לידה גם בלי שעבדתי בישראל?	https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/TnaeyZacaut.aspx
+FAIR-105	maternity	עבדתי רק כמה חודשים מאז העלייה. לכמה שבועות דמי לידה אפשר להיות זכאית?	https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%20%D7%94%D7%96%D7%9B%D7%90%D7%95%D7%AA%20%D7%94%D7%9E%D7%A8%D7%91%D7%99%D7%AA.aspx
+FAIR-106	maternity	אני עצמאית חדשה. האם מותר לי לתחזק את העסק בזמן דמי הלידה?	https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%D7%AA%D7%A0%D7%90%D7%99%20%D7%94%D7%96%D7%9B%D7%90%D7%95%D7%AA.aspx
+FAIR-107	maternity	האם אב יכול לקבל דמי לידה במקום האם?	https://www.btl.gov.il/benefits/maternity/dmeledalaav/Pages/default.aspx
+FAIR-108	maternity	מי משלם לבית החולים על אשפוז בעקבות לידה?	https://www.btl.gov.il/benefits/Pages/%D7%9E%D7%A2%D7%A0%D7%A7%20%D7%90%D7%A9%D7%A4%D7%95%D7%96.aspx
+FAIR-109	maternity	האם ביטוח לאומי משלם על אמבולנס ללידה?	https://www.btl.gov.il/benefits/Pages/%D7%9E%D7%A2%D7%A0%D7%A7%20%D7%90%D7%A9%D7%A4%D7%95%D7%96.aspx
+FAIR-113	national_insurance	התחלתי לעבוד מיד לאחר העלייה ונפצעתי. האם אני מבוטח גם בלי ותק בישראל?	https://www.btl.gov.il/benefits/Work_Injury/Pages/%D7%9E%D7%99%20%D7%9E%D7%91%D7%95%D7%98%D7%97.aspx
+FAIR-114	national_insurance	פתחתי עסק כעולה ונפצעתי בעבודה. האם אני מבוטח כעצמאי?	https://www.btl.gov.il/benefits/Work_Injury/Pages/%D7%9E%D7%99%20%D7%9E%D7%91%D7%95%D7%98%D7%97.aspx
+FAIR-115	national_insurance	נפצעתי בדרך לעבודה. האם זו תאונת עבודה?	https://www.btl.gov.il/benefits/Work_Injury/pages/%D7%9E%D7%94%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94%20%D7%91%D7%A2%D7%91%D7%95%D7%93%D7%94.aspx
+FAIR-116	national_insurance	מה התנאים לקבלת דמי פגיעה אחרי תאונת עבודה?	https://www.btl.gov.il/benefits/Work_Injury/%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94/Pages/%D7%AA%D7%A0%D7%90%D7%99%20%D7%94%D7%96%D7%9B%D7%90%D7%95%D7%AA%20%D7%9C%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94.aspx
+FAIR-117	national_insurance	איך מגישים תביעה לדמי פגיעה ומה המועד האחרון?	https://www.btl.gov.il/benefits/Work_Injury/%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94/Pages/%D7%90%D7%95%D7%A4%D7%9F%20%D7%94%D7%92%D7%A9%D7%AA%20%D7%AA%D7%91%D7%99%D7%A2%D7%94%20%D7%9C%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94.aspx
+FAIR-118	national_insurance	כמה דמי פגיעה אפשר לקבל בשנת 2026?	https://www.btl.gov.il/benefits/Work_Injury/%D7%93%D7%9E%D7%99%20%D7%A4%D7%92%D7%99%D7%A2%D7%94/Pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%93%D7%9E%D7%99%20%D7%94%D7%A4%D7%92%D7%99%D7%A2%D7%94%20%D7%9C%D7%99%D7%95%D7%9D.aspx
+FAIR-131	health	איך מחשבים את משך ההמתנה לביטוח בריאות לאחר חזרה לישראל?	https://www.btl.gov.il/Insurance/Living_abroad/Pages/chishuvTkufatHamtana.aspx
+FAIR-132	health	מי פטור מתקופת המתנה לשירותי בריאות לאחר חזרה או עלייה?	https://www.btl.gov.il/Insurance/Living_abroad/Pages/chishuvTkufatHamtana.aspx
+FAIR-133	health	האם נסיעה לחו״ל בזמן ההמתנה לביטוח בריאות מפסיקה את הספירה?	https://www.btl.gov.il/Insurance/Living_abroad/Pages/chishuvTkufatHamtana.aspx
+FAIR-134	health	האם אפשר לשלם את פדיון תקופת ההמתנה לפני החזרה לישראל או בתשלומים?	https://www.btl.gov.il/Insurance/Living_abroad/Pages/pidyonTkufatHamtana.aspx
+FAIR-143	welfare	אני מקבל הבטחת הכנסה ויש לי ארבעה ילדים. האם יש הנחת חשמל?	https://www.btl.gov.il/AllRights/Pages/mosdot.aspx?n_id=30
+FAIR-144	welfare	אני מקבל הבטחת הכנסה ולילד שלי נדרש טיפול במכון להתפתחות הילד. האם יש פטור?	https://www.btl.gov.il/AllRights/Pages/mosdot.aspx?n_id=30
+FAIR-149	unemployment	חסרים לי תלושי שכר. האם לחכות עם תביעת האבטלה?	https://www.btl.gov.il/benefits/unemployment/pages/submit.aspx
+FAIR-150	unemployment	עבדתי אצל שני מעסיקים לפני האבטלה. איזה מסמכי שכר נדרשים?	https://www.btl.gov.il/benefits/unemployment/pages/submit.aspx
+FAIR-157	welfare	אני עולה עם מוגבלות קשה, מתי אפשר לקבל שירותים מיוחדים בשנה הראשונה?	https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%D7%92%D7%9E%D7%9C%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA%20%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D%20%D7%A0%D7%9B%D7%99%D7%9D%20%D7%A7%D7%A9%D7%99%D7%9D.aspx
+FAIR-158	welfare	כמה משולמת קצבת שירותים מיוחדים לעולה עם מוגבלות קשה בשנת 2026?	https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%D7%92%D7%9E%D7%9C%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA%20%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D%20%D7%A0%D7%9B%D7%99%D7%9D%20%D7%A7%D7%A9%D7%99%D7%9D.aspx
+FAIR-159	welfare	האם עולה הזכאי לשירותים מיוחדים יכול לקבל גם קצבת נכות מיוחדת?	https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%D7%92%D7%9E%D7%9C%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA%20%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D%20%D7%A0%D7%9B%D7%99%D7%9D%20%D7%A7%D7%A9%D7%99%D7%9D.aspx
+FAIR-160	welfare	האם בגיל 70 עדיין בודקים הכנסה לגמלת אזרח ותיק מיוחדת?	https://www.btl.gov.il/benefits/old_age/Pages/%D7%92%D7%9E%D7%9C%D7%AA%20%D7%96%D7%A7%D7%A0%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA.aspx
+FAIR-161	welfare	האם סל קליטה נספר כהכנסה לגמלת אזרח ותיק מיוחדת?	https://www.btl.gov.il/benefits/old_age/Pages/%D7%92%D7%9E%D7%9C%D7%AA%20%D7%96%D7%A7%D7%A0%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA.aspx
+FAIR-162	welfare	מתי מתחילים לשלם גמלת אזרח ותיק מיוחדת ואיך מגישים?	https://www.btl.gov.il/benefits/old_age/Pages/%D7%92%D7%9E%D7%9C%D7%AA%20%D7%96%D7%A7%D7%A0%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA.aspx
+FAIR-163	welfare	אני מקבל גמלת אזרח ותיק מיוחדת ונוסע לחו״ל, האם לדווח?	https://www.btl.gov.il/benefits/old_age/Pages/%D7%92%D7%9E%D7%9C%D7%AA%20%D7%96%D7%A7%D7%A0%D7%94%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA.aspx

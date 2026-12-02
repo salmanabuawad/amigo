@@ -1,0 +1,2 @@
+# רשות האוכלוסין (provider_id 08): 1 existing records - do NOT duplicate these questions/services
+FAIR-127	population	אני תושב קבע ולא אזרח. איך מבקשים אשרת כניסת חוזר?	https://www.gov.il/he/service/application_for_entry_visa_to_israel

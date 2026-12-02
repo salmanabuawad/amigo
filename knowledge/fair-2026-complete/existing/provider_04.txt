@@ -1,0 +1,11 @@
+# מינהל הסטודנטים (provider_id 04): 10 existing records - do NOT duplicate these questions/services
+FAIR-021	education	האם יש מלגה ללימודים אקדמיים?	https://www.gov.il/he/pages/informationforstudents
+FAIR-022	education	איך מגישים בקשת מלגה לשנת תשפ״ז?	https://www.gov.il/he/service/apply-online-for-a-scholarship-from-the-student-authority
+FAIR-023	education	מה תאריך הגשת מלגה לשנת תשפ״ז?	https://www.gov.il/he/service/apply-online-for-a-scholarship-from-the-student-authority
+FAIR-024	education	אפשר לקבל מלגה כשאני לומד מרחוק מחו״ל?	https://www.gov.il/he/service/apply-online-for-a-scholarship-from-the-student-authority
+FAIR-025	education	איך משלימים מסמכים לבקשת מלגה?	https://www.gov.il/he/service/submit-documents-to-the-student-authority
+FAIR-026	education	האם יש מכינה ואולפן לפני האוניברסיטה?	https://www.gov.il/he/pages/informationforstudents
+FAIR-027	education	אפשר לקבל ייעוץ לימודים לפני עלייה?	https://www.gov.il/he/service/info-for-student-olim-before-aliya
+FAIR-166	education	איך נרשמים להתנדבות שח״ק כסטודנט עולה באקדמית נתניה?	https://www.gov.il/he/service/shachak_registration
+FAIR-167	education	האם הורה או סטודנטית בהיריון חייבים בהתנדבות שח״ק?	https://www.gov.il/he/service/shachak_registration
+FAIR-168	education	מה קורה למלגה אם לא משלימים את חובת שח״ק?	https://www.gov.il/he/service/shachak_registration
