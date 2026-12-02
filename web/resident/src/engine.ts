@@ -37,6 +37,10 @@ export interface UiState {
   speaking: boolean;
   busy: boolean;
   lastAnswer: string;
+  /** the question was sent and the knowledge base search (sources) has not answered yet — for the avatar */
+  searching: boolean;
+  /** a failed request or recording just happened — for the avatar's error look (cleared on the next try) */
+  fault: boolean;
   toast: { id: number; text: string } | null;
   avatar: AvatarConfig;
   voice: VoiceInfo | null;
@@ -50,7 +54,7 @@ export interface UiState {
 
 let ui: UiState = {
   screen: 'boot', lang: 'he', amigo: 'welcoming', caption: { text: '', muted: false }, note: '',
-  recording: false, speaking: false, busy: false, lastAnswer: '', toast: null,
+  recording: false, speaking: false, busy: false, lastAnswer: '', searching: false, fault: false, toast: null,
   avatar: { mode: 'orb' }, voice: null, config: { categories: [] }, welcome: null,
   welcomeMsg: null, welcomeAutoplay: false, welcomeKey: 0,
 };
@@ -184,8 +188,9 @@ if (KEEP_MIC) {
 async function listen() {
   if (busy || mic.recording) return;
   player.stop(); unwatch();
-  try { await mic.open(); } catch { setStatus(t().micDenied); setHands(false); toast(t().micDenied); return; }
+  try { await mic.open(); } catch { setStatus(t().micDenied); setHands(false); toast(t().micDenied); set({ fault: true }); return; }
   if (tab !== 'voice') openVoice();
+  set({ fault: false });
   setStatus(t().listening); setAmigo('listening');
   const recording = mic.record({
     maxSeconds: Math.min(ui.voice?.max_seconds || 45, 60),
@@ -214,7 +219,7 @@ async function listen() {
     if (!langLocked && language && isLang(language) && language !== lang) switchTo(language);
     if (text && text.trim()) void ask(text.trim(), { via: 'voice' });
     else { setStatus(t().noSpeech); setAmigo('welcoming'); paintTalk(); if (handsFree) setHands(false); }   // not left on "thinking"
-  } catch { setStatus(t().voiceErr); if (handsFree) setHands(false); }
+  } catch { setStatus(t().voiceErr); set({ fault: true }); setAmigo('welcoming'); if (handsFree) setHands(false); }
 }
 
 // ------------------------------------------------------------------ asking
@@ -231,6 +236,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   const history = c.messages.slice(-12).map(({ role, content }) => ({ role, content: String(content || '').slice(0, 1500) }));
   c.messages.push({ role: 'user', content: text, via });
   caption(`🎤 ${text}`, true);
+  set({ searching: true, fault: false });
   setAmigo('thinking'); paintTalk();
   let started = false;
   const waitTimer = !usedWaiting ? setTimeout(() => {
@@ -244,6 +250,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
       { question: text, language: via === 'voice' || history.length ? lang : null, history, mode: 'voice' },
       (ev) => {
         if (ev.type === 'sources') {
+          if (ui.searching) set({ searching: false });
           result.sources = ev.sources || []; result.under_review = !!ev.under_review;
           if (!langLocked && !history.length && ev.language && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
         } else if (ev.type === 'delta') {
@@ -253,15 +260,16 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
           result.status = ev.status; if (ev.answer) result.content = ev.answer; result.followups = ev.followups || [];
         }
       });
-    if (!r.ok) result.content = r.status === 429 ? tt.slow : r.status === 503 ? tt.down : tt.error;
-  } catch { result.content = tt.down; }
+    if (!r.ok) { result.content = r.status === 429 ? tt.slow : r.status === 503 ? tt.down : tt.error; set({ fault: true }); }
+  } catch { result.content = tt.down; set({ fault: true }); }
+  if (ui.searching) set({ searching: false });
   clearTimeout(waitTimer);
   started = true;
   lastClarify = result.status === 'answered' && endsWithQuestion(result.content);
   if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
   if (result.status === 'answered' || result.status === 'smalltalk') { speaker.flush(); lastAnswer = result.content; }
   else if (result.status === 'no_knowledge') { speakText(tt.none); lastAnswer = tt.none; }
-  else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; }
+  else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; set({ fault: true }); }
   c.messages.push(result);
   saveConv();
   busy = false; paintTalk();
@@ -302,7 +310,7 @@ export function applyLang(code: string) {
 
 // ------------------------------------------------------------------ voice screen actions
 export function talkClick() {
-  player.unlock();
+  player.unlock(); if (ui.fault) set({ fault: false });
   if (player.busy) { player.stop(); setAmigo(lastClarify ? 'clarify' : 'completed'); paintTalk(); return; }
   if (mic.recording) { paused = true; mic.finish(); if (!KEEP_MIC) mic.close(); setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return; }
   paused = false; idleCycles = 0;

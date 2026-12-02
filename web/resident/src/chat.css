@@ -792,19 +792,24 @@ body.typing-mode .tabbar { display: none; }
 @media (max-width: 480px) { .amigo-orb.avatar-big { width: min(56vw, 220px); } }
 @media (max-height: 640px) { .amigo-orb.avatar-big { width: 160px; } }
 
-/* =================================================================== Amigo's intelligent sphere
-   Replaces the orb / video / illustrated avatar. A dark navy disc of the old orb's size, so the sphere's glass and glow
-   read well on the light pages; the rest of the page is unchanged. */
-.amigo-sphere { position: relative; aspect-ratio: 1; height: auto; border-radius: 50%; overflow: hidden; isolation: isolate; flex: none;
-  background: radial-gradient(circle at 50% 42%, #143e7a 0%, #0a2350 50%, #061533 100%); filter: none;
-  box-shadow: 0 18px 40px rgb(15 44 76 / .22), 0 0 0 10px rgb(255 255 255 / .7), 0 0 0 11px var(--pro-line, #DCE4EC); }
-.amigo-sphere.avatar-big { width: min(62vw, 270px); filter: none; }
-@media (max-width: 480px) { .amigo-sphere.avatar-big { width: min(56vw, 220px); } }
-@media (max-height: 640px) { .amigo-sphere.avatar-big { width: 160px; } }
-.amigo-sphere.wl-mascot { width: 64px; box-shadow: 0 6px 12px rgb(0 0 0 / .25); }
-.amigo-sphere.wl-mascot-big { width: 80%; box-shadow: none; }
-.amigo-sphere .sphere { position: absolute; inset: 0; pointer-events: none; }
-.amigo-sphere .sphere canvas, .amigo-sphere .sphere-gl-wrap, .amigo-sphere .sphere-2d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.amigo-sphere .sphere-gl-wrap { opacity: 0; transition: opacity .8s ease; }
-.amigo-sphere .sphere-gl-wrap.ready { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .amigo-sphere .sphere-gl-wrap { transition: none; } }
+/* =================================================================== AmigoIntelligenceCore (Amigo's avatar)
+   A dark navy disc with the living core; the beam, arcs, halo and pedestal reach beyond the box without taking layout
+   space. The rest of the page is unchanged. */
+.ai-core { position: relative; width: min(64vw, 290px); aspect-ratio: 1 / 1.1; height: auto; flex: none; container-type: inline-size;
+  filter: none; pointer-events: none; }
+.ai-core.avatar-big { width: min(64vw, 290px); filter: none; }
+@media (max-width: 480px) { .ai-core.avatar-big { width: min(64vw, 250px); } }
+@media (max-height: 640px) { .ai-core.avatar-big { width: 170px; } }
+.ai-core.wl-mascot { width: 72px; }
+.ai-core.wl-mascot-big { width: 80%; }
+.ai-core-canvas { position: absolute; }
+.ai-core-canvas canvas, .ai-core-gl, .core-2d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ai-core-gl { opacity: 0; transition: opacity .8s ease; }
+.ai-core-gl.ready { opacity: 1; }
+.ai-core-label { position: absolute; left: 0; right: 0; top: 47cqw; transform: translateY(-50%); text-align: center; direction: ltr;
+  color: #fff; font: 800 15cqw/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .02em;
+  text-shadow: 0 0 6px rgb(120 220 255 / .9), 0 0 18px rgb(60 160 255 / .8), 0 0 36px rgb(110 90 255 / .5); }
+.ai-core[data-state="error"] .ai-core-label { text-shadow: 0 0 6px rgb(255 200 120 / .9), 0 0 18px rgb(255 160 60 / .6); }
+@media (prefers-reduced-motion: reduce) { .ai-core-gl { transition: none; } }
+/* the mic button: a glowing cyan ring (styling only) */
+.talk-btn:not(.on) { box-shadow: 0 0 0 5px #fff, 0 0 0 8px rgb(80 205 255 / .75), 0 0 28px 12px rgb(70 160 255 / .35); }
