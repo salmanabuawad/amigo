@@ -1,10 +1,10 @@
-// Amigo's picture: AmigoIntelligenceCore, whatever /api/public/avatar says (the orb, the illustrated robot and the
+// Amigo's picture: AmigoWavePill (the glowing wave in a pill; AmigoIntelligenceCore is kept, unused), whatever /api/public/avatar says (the orb, the illustrated robot and the
 // video avatar are no longer shown). The engine's state picks the core's state; "searching" (question sent, sources not
 // back yet) and "fault" (a failed request or recording) come from two small engine flags.
 import type { AmigoState } from '../i18n';
 import type { AvatarConfig } from '../api';
 import { useUi } from '../engine';
-import { AmigoIntelligenceCore } from './AmigoIntelligenceCore';
+import { AmigoWavePill } from './AmigoWavePill';
 import type { CoreState } from '../core/driver';
 
 // ?debug&corestate=<state> shows one state (screenshots and tuning only)
@@ -21,5 +21,5 @@ export function Avatar({ cls, state }: { cls: string; state: AmigoState; cfg?: A
   else if (state === 'completed') st = 'idle';
   else st = cls === 'avatar-big' ? 'waiting' : 'idle';   // ready on the voice screen, mic not active
   if (FORCE) st = FORCE;
-  return <AmigoIntelligenceCore className={cls} state={st} />;
+  return <AmigoWavePill className={cls} state={st} />;
 }

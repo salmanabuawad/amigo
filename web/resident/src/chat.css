@@ -813,3 +813,11 @@ body.typing-mode .tabbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ai-core-gl { transition: none; } }
 /* the mic button: a glowing cyan ring (styling only) */
 .talk-btn:not(.on) { box-shadow: 0 0 0 5px #fff, 0 0 0 8px rgb(80 205 255 / .75), 0 0 28px 12px rgb(70 160 255 / .35); }
+
+/* =================================================================== AmigoWavePill (Amigo's avatar) */
+.ai-pill { position: relative; width: min(72vw, 335px); height: auto !important; aspect-ratio: auto !important; flex: none; pointer-events: none; }
+@media (max-width: 480px) { .ai-pill.avatar-big { width: min(72vw, 290px); } }
+@media (max-height: 640px) { .ai-pill.avatar-big { width: 170px; } }
+.ai-pill.wl-mascot { width: 72px; } .ai-pill.wl-mascot-big { width: 80%; }
+.ai-pill canvas { position: static; width: 100%; height: auto; aspect-ratio: 1; display: block;
+  filter: drop-shadow(0 14px 30px rgb(30 90 160 / .14)); }
