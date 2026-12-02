@@ -97,6 +97,7 @@ def main() -> None:
     ap.add_argument("--langs", default=",".join(LANGS))
     ap.add_argument("--ids", default="")
     ap.add_argument("--out", default=str(HERE / "results"))
+    ap.add_argument("--resume", default="", help="an interrupted run's .jsonl: skip its answers and append to it")
     a = ap.parse_args()
     rows = load()
     translate(rows, a.llm, a.model)
@@ -106,14 +107,21 @@ def main() -> None:
     langs = a.langs.split(",")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    stamp = time.strftime("%Y%m%d-%H%M")
-    jl = (out / f"eval-{stamp}.jsonl").open("w", encoding="utf-8")
-    c = httpx.Client(base_url=a.url, timeout=120)
     results = []
+    if a.resume:
+        prev = Path(a.resume)
+        stamp = prev.stem.removeprefix("eval-")
+        results = [json.loads(line) for line in prev.open(encoding="utf-8") if line.strip()]
+        jl = prev.open("a", encoding="utf-8")
+    else:
+        stamp = time.strftime("%Y%m%d-%H%M")
+        jl = (out / f"eval-{stamp}.jsonl").open("w", encoding="utf-8")
+    done = {(r["id"], r["lang"]) for r in results}
+    c = httpx.Client(base_url=a.url, timeout=120)
     for row in rows:
         for lang in langs:
             q = row.get(lang) or ""
-            if not q:
+            if not q or (int(row["id"]), lang) in done:
                 continue
             d = ask(c, q, lang)
             ans = d.get("answer") or ""

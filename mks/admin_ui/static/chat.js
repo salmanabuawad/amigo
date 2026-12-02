@@ -1,3 +1,4 @@
+import { createOrb } from './orb.js';
 // AMIGO Netanya — resident app: rights-discovery companion for new immigrants, with local voice.
 // Views: home (hero, languages, category cards), chat, history, my rights, saved, settings — all functional.
 // Data stays in this browser (localStorage) except the questions sent to Amigo. Server text is rendered as text only.
@@ -859,14 +860,15 @@ function setAmigo(state) {
   for (const el of document.querySelectorAll('.amigo')) el.setAttribute('data-state', state);
   for (const el of document.querySelectorAll('.amigo-video')) { el.setAttribute('data-state', state); paintVideoAvatar(el); }
   for (const el of document.querySelectorAll('.wave')) el.setAttribute('data-state', state);
+  for (const el of document.querySelectorAll('.amigo-orb')) el.orb?.setState(ORB_STATE[state] || null);
   for (const el of document.querySelectorAll('.amigo-status')) el.textContent = t().states[state] || '';
   const stop = $('stop-speaking'); if (stop) stop.hidden = state !== 'speaking';
   if (state === 'completed') settleTimer = setTimeout(() => setAmigo('welcoming'), 5000);
 }
 function waveEl() { return h('div', { class: 'wave', 'data-state': amigoState, 'aria-hidden': 'true' }, [0, 1, 2, 3, 4, 5, 6].map(() => h('span'))); }
-function setLevel(l) { for (const w of document.querySelectorAll('.wave')) w.style.setProperty('--lvl', String(Math.min(1, l * 9))); }
+function setLevel(l) { for (const w of document.querySelectorAll('.wave')) w.style.setProperty('--lvl', String(Math.min(1, l * 9))); for (const o of document.querySelectorAll('.amigo-orb')) o.orb?.setInput(l); }
 // the realistic avatar (ElevenLabs video clips, set in the admin portal): one muted looping video per state
-let avatarCfg = { mode: 'illustrated' };
+let avatarCfg = { mode: 'orb' };
 const clipFor = (state) => {
   const c = avatarCfg.clips || {};
   return state === 'speaking' ? 'talking' : (state === 'listening' || state === 'thinking') && c[state] ? state : 'idle';
@@ -948,8 +950,13 @@ function videoAvatar(cls) {
   paintVideoAvatar(box);
   return box;
 }
+const ORB_STATE = { listening: 'listening', thinking: 'thinking', speaking: 'talking' };
 function mascotEl(cls) {
   if (avatarCfg.mode === 'video' && avatarCfg.clips?.idle) return videoAvatar(cls);
+  if (avatarCfg.mode === 'orb' && cls === 'avatar-big') {
+    const o = createOrb({ colors: ['#0F3A66', '#6FA8DC'], cls: `amigo-orb ${cls}` });
+    if (o) { o.orb.setState(ORB_STATE[amigoState] || null); return o; }
+  }
   const m = svgFrom(MASCOT); m.setAttribute('class', `amigo ${cls}`); m.setAttribute('data-state', amigoState); return m;
 }
 const endsWithQuestion = (txt) => /[?？]\s*$/.test((txt || '').trim().split('\n').filter((x) => x.trim()).pop() || '');

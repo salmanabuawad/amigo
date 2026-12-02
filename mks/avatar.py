@@ -160,7 +160,7 @@ def public_state(db: Session, setting: dict) -> dict:
     sheet = clips.pop("visemes", None)
     ready = all(s in clips for s in REQUIRED)
     if setting.get("mode") != "video" or not ready:
-        return {"mode": "illustrated"}
+        return {"mode": "illustrated" if setting.get("mode") == "illustrated" else "orb"}
     idle = clips["idle"]
     out = {"mode": "video", "aspect": round(idle.width / idle.height, 4) if idle.height else 1,
            "clips": {s: f"/api/public/avatar/{s}.{'webm' if c.mime == 'video/webm' else 'mp4'}"

@@ -80,8 +80,8 @@ WELCOME_ENGINES = ("local", "elevenlabs", "elevenlabs_clone")
 
 DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "ai.models": DEFAULT_AI,
             "voice.elevenlabs": DEFAULT_ELEVEN, "welcome": DEFAULT_WELCOME,
-            # Amigo's look: the illustrated character, or the realistic avatar video clips (see mks/avatar.py)
-            "avatar": {"mode": "illustrated"}}
+            # Amigo's look: the animated orb (ElevenLabs UI style), the illustrated character, or the realistic avatar video clips (see mks/avatar.py)
+            "avatar": {"mode": "orb"}}
 SECRET_FIELDS = {"voice.elevenlabs": ("api_key_enc",)}
 
 
@@ -179,9 +179,9 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
         v["llm_model_by_language"] = {k: str(m).strip() for k, m in by.items() if k in LANGUAGES and str(m or "").strip()}
         return v
     if key == "avatar":
-        mode = value.get("mode", "illustrated")
-        if mode not in ("illustrated", "video"):
-            raise ValueError("mode must be 'illustrated' or 'video'")
+        mode = value.get("mode", "orb")
+        if mode not in ("orb", "illustrated", "video"):
+            raise ValueError("mode must be 'orb', 'illustrated' or 'video'")
         return {"mode": mode}
     if key == "welcome":
         v = {**DEFAULT_WELCOME, **(previous or {}), **{k: value[k] for k in DEFAULT_WELCOME if k in value}}

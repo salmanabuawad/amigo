@@ -2874,9 +2874,9 @@ async function screenAvatar(root) {
   const st = await api.get('/api/admin/avatar');
   const clips = st.clips || {};
   const ready = (st.required || []).every((s) => clips[s]);
-  const mode = select([['illustrated', 'Illustrated character (built in)'], ['video', 'Realistic avatar (ElevenLabs video clips)']], st.setting?.mode || 'illustrated');
+  const mode = select([['orb', 'Animated orb (ElevenLabs UI style, built in)'], ['illustrated', 'Illustrated character (built in)'], ['video', 'Realistic avatar (ElevenLabs video clips)']], st.setting?.mode || 'orb');
   const saveMode = btn('Save', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
-    await api.put('/api/admin/avatar', { mode: mode.value }); toast(mode.value === 'video' ? 'Residents now see the realistic avatar.' : 'Residents now see the illustrated character.'); render(); }) });
+    await api.put('/api/admin/avatar', { mode: mode.value }); toast(mode.value === 'video' ? 'Residents now see the realistic avatar.' : mode.value === 'orb' ? 'Residents now see the animated orb.' : 'Residents now see the illustrated character.'); render(); }) });
 
   const clipCards = Object.entries(AV_STATES).map(([state, [title, help]]) => {
     const c = clips[state];
