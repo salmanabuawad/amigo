@@ -34,7 +34,7 @@ export const QUALITY = [
 
 /** wave ribbons crossing the equator (amplitude in disc radii, k = spatial frequency) */
 export const WAVES = [
-  { amp: 0.3, k: 3.0, speed: 1.0, phase: 0.0 },
-  { amp: 0.22, k: 4.2, speed: -1.35, phase: 2.1 },
-  { amp: 0.15, k: 5.5, speed: 1.7, phase: 4.0 },
+  { amp: 0.62, k: 3.0, speed: 1.0, phase: 0.0 },
+  { amp: 0.46, k: 4.2, speed: -1.35, phase: 2.1 },
+  { amp: 0.3, k: 5.5, speed: 1.7, phase: 4.0 },
 ];

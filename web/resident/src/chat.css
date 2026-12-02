@@ -795,10 +795,10 @@ body.typing-mode .tabbar { display: none; }
 /* =================================================================== AmigoIntelligenceCore (Amigo's avatar)
    A dark navy disc with the living core; the beam, arcs, halo and pedestal reach beyond the box without taking layout
    space. The rest of the page is unchanged. */
-.ai-core { position: relative; width: min(64vw, 290px); aspect-ratio: 1 / 1.1; height: auto; flex: none; container-type: inline-size;
+.ai-core { position: relative; width: min(72vw, 335px); aspect-ratio: 1 / 1.1; height: auto; flex: none; container-type: inline-size;
   filter: none; pointer-events: none; }
-.ai-core.avatar-big { width: min(64vw, 290px); filter: none; }
-@media (max-width: 480px) { .ai-core.avatar-big { width: min(64vw, 250px); } }
+.ai-core.avatar-big { width: min(72vw, 335px); filter: none; }
+@media (max-width: 480px) { .ai-core.avatar-big { width: min(72vw, 290px); } }
 @media (max-height: 640px) { .ai-core.avatar-big { width: 170px; } }
 .ai-core.wl-mascot { width: 72px; }
 .ai-core.wl-mascot-big { width: 80%; }

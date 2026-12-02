@@ -1,4 +1,4 @@
-import{j as b,r as v}from"./react-CBBv5lmN.js";import{C as U,u as X,O as J,S as $,a as T,b as Y,c as Z,V as O,d as ee,B as z,e as C,f as E}from"./orb3d-_NGUJuvj.js";import{Q as D,L as u,W as G,C as x}from"./index-DQK50MuJ.js";const y=e=>new O(parseInt(e.slice(1,3),16)/255,parseInt(e.slice(3,5),16)/255,parseInt(e.slice(5,7),16)/255),q=`
+import{j as b,r as v}from"./react-CBBv5lmN.js";import{C as U,u as X,O as J,S as $,a as T,b as Y,c as Z,V as O,d as ee,B as z,e as C,f as E}from"./orb3d-_NGUJuvj.js";import{Q as D,L as u,W as G,C as x}from"./index-cNbhtJ8H.js";const y=e=>new O(parseInt(e.slice(1,3),16)/255,parseInt(e.slice(3,5),16)/255,parseInt(e.slice(5,7),16)/255),q=`
 uniform vec3 cDiscIn, cDiscOut, cRing, cHalo, cCyan, cIce, cBlue, cViolet, cMagenta, cPed, cAmber;
 uniform float uAlert;
 vec4 over(vec4 s, vec4 d){ return s + d*(1.0-s.a); }
@@ -72,8 +72,8 @@ void main(){
   // ribbon waves across the equator
   float env=1.0-smoothstep(0.5,1.12,abs(p.x));
   float A=uWaveAmp;
-  if(abs(p.y-y0)<0.32*A+0.16){
-    float w=max(fwidth(p.y),0.001)*0.9;
+  if(abs(p.y-y0)<0.62*A+0.2){
+    float w=max(fwidth(p.y),0.001)*1.5;
     float sum=0.0;
     for(int b=0;b<3;b++){
       for(int j=0;j<8;j++){
@@ -82,12 +82,12 @@ void main(){
         float ph=uW[b].z*uWavePh+uWPh[b]+fj*0.8;
         float y=y0+uW[b].x*A*env*sin(uW[b].y*uWaveFreq*p.x+ph)+fj*0.07*env*(0.5+A*0.6);
         float d=abs(p.y-y);
-        sum+=(1.0-smoothstep(0.0,w,d))*(1.0-abs(fj)*0.7)+exp(-pow(d/0.03,2.0))*0.12;
+        sum+=(1.0-smoothstep(0.0,w,d))*(1.0-abs(fj)*0.6)+exp(-pow(d/0.045,2.0))*0.28;
       }
     }
     vec3 col=mix(cCyan,mix(cViolet,cMagenta,0.45),smoothstep(-0.75+uCyanBias*0.7,0.85+uCyanBias*0.7,p.x));
-    float I=clamp(sum*env*0.7,0.0,1.6)*(0.8+0.2*step(0.5,fract(p.x*80.0)));
-    acc=over(vec4(tint(col)*I,clamp(I*0.5,0.0,1.0)),acc);
+    float I=clamp(sum*env*1.15,0.0,2.2)*(0.85+0.15*step(0.5,fract(p.x*80.0)));
+    acc=over(vec4(tint(col)*I,clamp(I*0.65,0.0,1.0)),acc);
   }
   // the vertical beam: from above the disc down through the centre to the pedestal
   float bx=abs(p.x);

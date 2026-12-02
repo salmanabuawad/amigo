@@ -31,10 +31,10 @@ const BASE: Params = {
 const TARGETS: Record<CoreState, Partial<Params>> = {
   idle: {},
   waiting: { pulse: 1, waveAmp: 0.75, beam: 0.4, core: 0.45 },
-  listening: { mic: 1, cyanBias: 0.85, waveAmp: 0.55, waveSpeed: 0.55, beam: 0.5, arcGlow: 0.7, pedestal: 0.7, ripple: 1, breath: 0.01 },
+  listening: { mic: 1, cyanBias: 0.85, waveAmp: 0.85, waveSpeed: 0.55, beam: 0.5, arcGlow: 0.7, pedestal: 0.7, ripple: 1, breath: 0.01 },
   searching: { stream: 1, globeRot: 0.3, inner: 0.9, beam: 0.75, beamPulse: 0.8, ringSpeed: 0.18, core: 0.85, waveAmp: 0.4, waveSpeed: 0.6, dots: 0.95 },
-  thinking: { globeRot: 0.45, inner: 1.6, beam: 1, beamPulse: 1, ringSpeed: 0.55, arcGlow: 0.9, core: 0.8, waveAmp: 0.45, waveSpeed: 0.9, stream: 0.25, dots: 1 },
-  speaking: { voice: 1, waveAmp: 0.5, waveSpeed: 0.7, beam: 0.6, core: 0.6, arcGlow: 0.7, cyanBias: 0.45, pedestal: 0.7 },
+  thinking: { globeRot: 0.45, inner: 1.6, beam: 1, beamPulse: 1, ringSpeed: 0.55, arcGlow: 0.9, core: 0.8, waveAmp: 0.8, waveSpeed: 0.9, stream: 0.25, dots: 1 },
+  speaking: { voice: 1, waveAmp: 0.8, waveSpeed: 0.7, beam: 0.6, core: 0.6, arcGlow: 0.7, cyanBias: 0.45, pedestal: 0.7 },
   error: { alert: 1, globeRot: 0.06, inner: 0.15, beam: 0.25, beamPulse: 0, waveAmp: 0.3, waveSpeed: 0.2, ringSpeed: 0.02, voice: 0.6 },
 };
 const target = (s: CoreState): Params => ({ ...BASE, ...TARGETS[s] });
