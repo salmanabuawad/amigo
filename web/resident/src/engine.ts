@@ -1,0 +1,372 @@
+// The resident app's behaviour, ported from static/chat.js: the conversation loop (listen → transcribe → ask → speak →
+// listen again), the mayor's welcome hand-over, language handling and local storage. It runs outside React — timing,
+// the audio queue and the microphone are imperative — and publishes a small immutable snapshot (UiState) that the
+// React screens render. Function names follow chat.js so the two can be compared side by side.
+import { useSyncExternalStore } from 'react';
+import { T, isLang, type AmigoState, type Lang, type Strings } from './i18n';
+import * as api from './api';
+import type { AvatarConfig, PublicConfig, VoiceInfo, WelcomeConfig, WelcomeMessage, Source } from './api';
+import { audioFmt, diag, isApple } from './audio/platform';
+import { createLips } from './audio/lips';
+import { Player, type Spoken } from './audio/player';
+import { endsWithQuestion, speakableChunks, StreamSpeaker } from './audio/speech';
+import { MicRecorder } from './mic';
+
+// ------------------------------------------------------------------ local storage (same keys as chat.js)
+export const store = {
+  get<V>(k: string, d: V): V { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode / full */ } },
+  del(k: string) { try { localStorage.removeItem(k); } catch { /* */ } },
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+interface Message { role: 'user' | 'assistant'; content: string; via?: string; sources?: Source[]; status?: string; under_review?: boolean; followups?: string[] }
+interface Conversation { id: string; title: string; lang: Lang; updated: number; messages: Message[] }
+interface Settings { voice?: boolean; keep?: boolean; large?: boolean }
+
+// ------------------------------------------------------------------ the snapshot React renders
+export type Screen = 'boot' | 'welcome-langs' | 'welcome' | 'voice';
+export interface UiState {
+  screen: Screen;
+  lang: Lang;
+  amigo: AmigoState;
+  caption: { text: string; muted: boolean };
+  note: string;
+  recording: boolean;
+  speaking: boolean;
+  busy: boolean;
+  lastAnswer: string;
+  toast: { id: number; text: string } | null;
+  avatar: AvatarConfig;
+  voice: VoiceInfo | null;
+  config: PublicConfig;
+  welcome: WelcomeConfig | null;
+  welcomeMsg: WelcomeMessage | null;
+  welcomeAutoplay: boolean;
+  /** changes each time the welcome message is (re)opened, so the screen restarts */
+  welcomeKey: number;
+}
+
+let ui: UiState = {
+  screen: 'boot', lang: 'he', amigo: 'welcoming', caption: { text: '', muted: false }, note: '',
+  recording: false, speaking: false, busy: false, lastAnswer: '', toast: null,
+  avatar: { mode: 'orb' }, voice: null, config: { categories: [] }, welcome: null,
+  welcomeMsg: null, welcomeAutoplay: false, welcomeKey: 0,
+};
+const listeners = new Set<() => void>();
+function set(patch: Partial<UiState>) { ui = { ...ui, ...patch }; listeners.forEach((l) => l()); }
+const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+export const getUi = () => ui;
+export const useUi = () => useSyncExternalStore(subscribe, getUi);
+
+// the microphone level (≈16 times a second while listening) goes to the wave and the orb without a React render
+const levelListeners = new Set<(l: number) => void>();
+export function onLevel(fn: (l: number) => void) { levelListeners.add(fn); return () => { levelListeners.delete(fn); }; }
+function setLevel(l: number) { levelListeners.forEach((fn) => fn(l)); }
+
+// ------------------------------------------------------------------ state (module-level, as in chat.js)
+let lang: Lang = 'he';
+let tab: 'home' | 'welcome' | 'voice' = 'home';
+let conv: Conversation | null = null;
+let busy = false;
+let handsFree = false, usedWaiting = false;
+let lastAnswer = '';
+let lastClarify = false;
+let paused = false, idleCycles = 0;   // continuous listening on the avatar screen
+let amigoState: AmigoState = 'welcoming', settleTimer = 0;
+let unwatch: () => void = () => {};
+const settings: Settings = store.get<Settings>('amigo.settings', {});
+const t = (): Strings => T[lang];
+
+export const lips = createLips(() => ui.avatar);
+export const mic = new MicRecorder();
+export const player = new Player(lips, {
+  caption: (text) => caption(text),
+  speaking: () => { setAmigo('speaking'); paintTalk(); },
+  idle: () => onPlayerIdle(),
+  blocked: () => onPlayerBlocked(),
+});
+
+export const canSpeak = () => !!ui.voice?.tts?.[lang];
+export const canListen = () => !!ui.voice?.stt?.[lang] && MicRecorder.supported();
+
+function conversations(): Conversation[] { return store.get<Conversation[]>('amigo.conversations', []); }
+function saveConv() {
+  if (!conv || !conv.messages.length) return;
+  conv.updated = Date.now();
+  const all = conversations().filter((c) => c.id !== conv!.id);
+  all.unshift(JSON.parse(JSON.stringify(conv)));
+  store.set('amigo.conversations', all.slice(0, 50));
+  store.set('amigo.current', conv.id);
+}
+
+// ------------------------------------------------------------------ small UI pieces
+let toastTimer = 0;
+function toast(text: string) {
+  clearTimeout(toastTimer);
+  set({ toast: { id: Date.now(), text } });
+  toastTimer = window.setTimeout(() => set({ toast: null }), 1800);
+}
+function caption(text: string, muted = false) {
+  const c = ui.caption;
+  if (c.text !== (text || '')) set({ caption: { text: text || '', muted: !!muted } });
+}
+function setStatus(s: string) {
+  if (s && s === t().tapToTalk) s = '';      // no "tap and start talking" line: the big talk button says it
+  set({ note: s || '' });
+}
+function paintTalk() {
+  set({ recording: !!mic.recording, speaking: player.busy, busy, lastAnswer });
+}
+function setAmigo(state: AmigoState) {
+  amigoState = state;
+  clearTimeout(settleTimer);
+  set({ amigo: state });
+  if (state === 'completed') settleTimer = window.setTimeout(() => setAmigo('welcoming'), 5000);
+}
+
+// ------------------------------------------------------------------ speaking
+async function ttsUrl(text: string): Promise<Spoken> {
+  // the server synthesizes the sentence and answers with a real HTTPS address for it: iPhone browsers refuse to play
+  // blob: addresses
+  const r = await api.speak(text, lang, audioFmt);
+  if (!r.ok) { diag('speak-http', r.status); return null; }
+  const { url, env, fps } = await r.json();
+  diag('speak-url', url && String(url).slice(-8));
+  return url ? { url, env: env || '', fps: fps || 25 } : null;
+}
+function speakText(text: string) {
+  for (const c of speakableChunks(text, lang)) player.enqueue(() => (canSpeak() ? ttsUrl(c) : Promise.resolve(null)), c);
+}
+
+function onPlayerIdle() {
+  if (amigoState === 'speaking') setAmigo(busy ? 'thinking' : (lastClarify ? 'clarify' : 'completed'));
+  paintTalk();
+  if (busy) return;
+  unwatch();
+  if (handsFree && !paused && tab === 'voice') {
+    setTimeout(() => { if (handsFree && !paused && tab === 'voice' && !busy && !player.busy) void listen(); }, 350);
+  }
+}
+// the browser refused to play without a recent tap: no button for it, the next tap anywhere plays the answer
+function onPlayerBlocked() {
+  const resume = () => { removeEventListener('pointerdown', resume, true); player.resume(); };
+  removeEventListener('pointerdown', resume, true);
+  addEventListener('pointerdown', resume, { capture: true, once: true });
+}
+function watchBargeIn() {
+  if (!handsFree || !mic.stream || isApple) return;
+  unwatch();
+  unwatch = mic.watch(() => { player.stop(); void listen(); });
+}
+function setHands(on: boolean) {
+  handsFree = !!on && canListen();
+  if (handsFree) { if (!busy && !player.busy) void listen(); } else { unwatch(); mic.finish(); mic.close(); }
+}
+
+// ------------------------------------------------------------------ listening
+let langLocked = (() => { try { return sessionStorage.getItem('amigo.langLocked') === '1'; } catch { return false; } })();
+// a flag tapped by the resident = the answer language from now on (this visit); speech detection no longer switches it
+export function lockLang() { langLocked = true; try { sessionStorage.setItem('amigo.langLocked', '1'); } catch { /* */ } }
+
+async function listen() {
+  if (busy || mic.recording) return;
+  player.stop(); unwatch();
+  try { await mic.open(); } catch { setStatus(t().micDenied); setHands(false); toast(t().micDenied); return; }
+  if (tab !== 'voice') openVoice();
+  setStatus(t().listening); setAmigo('listening');
+  const recording = mic.record({
+    maxSeconds: Math.min(ui.voice?.max_seconds || 45, 60),
+    onLevel: (l) => { setLevel(l); if (!ui.recording && mic.recording) paintTalk(); },
+  });
+  paintTalk();   // after record() started, so the talk button shows "stop"
+  const blob = await recording;
+  const continuing = handsFree && !paused && tab === 'voice';
+  if (blob) { if (isApple || !handsFree) mic.close(); idleCycles = 0; }
+  if (!blob) {
+    if (continuing && ++idleCycles < 15) {      // nobody spoke yet: keep listening (about 2 minutes), no button needed
+      setStatus(''); paintTalk();
+      setTimeout(() => { if (handsFree && !paused && tab === 'voice' && !busy && !player.busy) void listen(); }, 150);
+      return;
+    }
+    mic.close(); idleCycles = 0;
+    setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return;
+  }
+  setStatus(t().transcribing); setAmigo('thinking'); paintTalk();
+  try {
+    // the first question of a conversation is detected (Amigo answers in the language the person spoke); after that the
+    // conversation's language is kept - or the one the resident chose with a flag - so Whisper listens once, not twice
+    const detectNow = !langLocked && !(conv && conv.messages && conv.messages.length);
+    const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
+    setStatus('');
+    if (!langLocked && language && isLang(language) && language !== lang) switchTo(language);
+    if (text && text.trim()) void ask(text.trim(), { via: 'voice' });
+    else { setStatus(t().noSpeech); if (handsFree) setHands(false); }
+  } catch { setStatus(t().voiceErr); if (handsFree) setHands(false); }
+}
+
+// ------------------------------------------------------------------ asking
+export async function ask(text: string, { via, label }: { via?: string; label?: string } = {}) {
+  text = (text || '').trim();
+  if (!text || busy) return;
+  const tt = t();
+  if (!conv) newConversation();
+  if (tab !== 'voice') openVoice();
+  busy = true;
+  player.stop(); unwatch();
+  const c = conv!;
+  if (!c.title) c.title = (label || text).slice(0, 80);
+  const history = c.messages.slice(-12).map(({ role, content }) => ({ role, content: String(content || '').slice(0, 1500) }));
+  c.messages.push({ role: 'user', content: text, via });
+  caption(`🎤 ${text}`, true);
+  setAmigo('thinking'); paintTalk();
+  let started = false;
+  const waitTimer = !usedWaiting ? setTimeout(() => {
+    if (!started) { usedWaiting = true; player.enqueue(async () => api.waitingUrl(lang, audioFmt)); }
+  }, 900) : 0;
+  const result: Message & { status: string; content: string } = { role: 'assistant', content: '', sources: [], status: 'error', under_review: false, followups: [] };
+  const speaker = new StreamSpeaker(speakText);
+  watchBargeIn();
+  try {
+    const r = await api.streamChat(
+      { question: text, language: via === 'voice' || history.length ? lang : null, history, mode: 'voice' },
+      (ev) => {
+        if (ev.type === 'sources') {
+          result.sources = ev.sources || []; result.under_review = !!ev.under_review;
+          if (!langLocked && !history.length && ev.language && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
+        } else if (ev.type === 'delta') {
+          started = true;
+          result.content += ev.text; speaker.push(ev.text);
+        } else if (ev.type === 'done') {
+          result.status = ev.status; if (ev.answer) result.content = ev.answer; result.followups = ev.followups || [];
+        }
+      });
+    if (!r.ok) result.content = r.status === 429 ? tt.slow : r.status === 503 ? tt.down : tt.error;
+  } catch { result.content = tt.down; }
+  clearTimeout(waitTimer);
+  started = true;
+  lastClarify = result.status === 'answered' && endsWithQuestion(result.content);
+  if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
+  if (result.status === 'answered' || result.status === 'smalltalk') { speaker.flush(); lastAnswer = result.content; }
+  else if (result.status === 'no_knowledge') { speakText(tt.none); lastAnswer = tt.none; }
+  else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; }
+  c.messages.push(result);
+  saveConv();
+  busy = false; paintTalk();
+  if (!player.busy && handsFree) onPlayerIdle();
+}
+
+// ------------------------------------------------------------------ conversation and screens
+function newConversation() {
+  player.stop(); usedWaiting = false; lastAnswer = ''; lastClarify = false;
+  conv = { id: uid(), title: '', lang, updated: Date.now(), messages: [] };
+  store.set('amigo.current', conv.id);
+}
+/** what chat.js's renderVoice() reset: an empty caption line and the "speak in any language" note on a new conversation */
+function renderVoice() {
+  set({ screen: 'voice', caption: { text: '', muted: false }, note: conv && conv.messages.length ? '' : t().anyLang });
+  paintTalk();
+}
+function openVoice() {
+  if (!conv) newConversation();
+  tab = 'voice'; renderVoice();
+  paused = false;
+  if (handsFree && canListen()) setTimeout(() => { if (tab === 'voice' && !busy && !player.busy && !mic.recording) void listen(); }, 300);
+}
+
+function switchTo(code: Lang) {
+  applyLang(code);
+  if (conv) conv.lang = code;
+  toast(`🌐 ${T[code].name}`);
+}
+export function applyLang(code: string) {
+  lang = isLang(code) ? code : 'he';
+  const tt = t();
+  document.documentElement.lang = lang; document.documentElement.dir = tt.dir;
+  store.set('amigo.lang', lang);
+  if (!canListen() && handsFree) setHands(false);
+  set({ lang });
+}
+
+// ------------------------------------------------------------------ voice screen actions
+export function talkClick() {
+  player.unlock();
+  if (player.busy) { player.stop(); setAmigo(lastClarify ? 'clarify' : 'completed'); paintTalk(); return; }
+  if (mic.recording) { paused = true; mic.finish(); mic.close(); setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return; }
+  paused = false; idleCycles = 0;
+  if (!busy) void listen();
+}
+export function replayClick() { player.unlock(); player.stop(); speakText(lastAnswer); paintTalk(); }
+export function newChatClick() {
+  player.stop(); mic.finish(); newConversation(); lastAnswer = ''; caption(''); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
+}
+/** a flag on the talking screen: that language from now on, and the tap that turns the microphone on */
+export function voiceLangPick(code: Lang) {
+  lockLang();
+  player.unlock(); player.stop(); try { mic.finish(); } catch { /* */ }
+  if (code !== lang) { switchTo(code); renderVoice(); }
+  paused = false; idleCycles = 0; handsFree = canListen();
+  setAmigo('welcoming'); setStatus('');
+  const go = () => { if (tab !== 'voice' || busy || player.busy) return; if (mic.recording) { setTimeout(go, 80); return; } void listen(); };
+  go();
+}
+/** without a microphone (or speech recognition for the language), the topics from /api/public/config can be asked */
+export function askCategory(prompt: string, label: string) { player.unlock(); newConversation(); openVoice(); void ask(prompt, { label }); }
+
+// ------------------------------------------------------------------ the mayor's welcome
+export function showWelcomeLangs() {
+  tab = 'welcome';
+  set({ screen: 'welcome-langs' });
+}
+export async function showWelcomeMessage({ autoplay = true }: { autoplay?: boolean } = {}) {
+  player.stop();
+  tab = 'welcome';
+  const avail = ui.welcome?.languages || [];
+  if (avail.length && !avail.includes(lang)) applyLang(avail.includes('he') ? 'he' : avail[0]);
+  const msg = await api.getWelcomeMessage(lang);
+  if (!msg) { finishWelcome(); return; }
+  set({ screen: 'welcome', welcomeMsg: msg, welcomeAutoplay: autoplay, welcomeKey: ui.welcomeKey + 1 });
+}
+export const welcomeHas = (code: string) => (ui.welcome?.languages || []).includes(code);
+export const isWelcomeTab = () => tab === 'welcome';
+export function finishWelcome() {
+  store.set('amigo.welcomed', 1);
+  applyLang(lang);
+  // chat.js opened its home page when the browser cannot record; this app has only the voice screen, which then
+  // offers the topics instead of the talk button
+  if (canListen()) player.unlock();
+  newConversation(); openVoice();
+}
+
+// ------------------------------------------------------------------ boot
+export async function boot() {
+  diag('boot', `ogg=${new Audio().canPlayType('audio/ogg; codecs="opus"')} mp4=${new Audio().canPlayType('audio/mp4')} fmt=${audioFmt}`);
+  if (settings.large) document.documentElement.dataset.size = 'large';
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('lang');
+  const browserLang = (navigator.language || '').slice(0, 2);
+  const saved = store.get<string | null>('amigo.lang', null);
+  lang = isLang(urlLang) ? urlLang : (isLang(saved) ? saved : (isLang(browserLang) ? browserLang : 'he'));
+  const currentId = store.get<string | null>('amigo.current', null);
+  conv = conversations().find((c) => c.id === currentId) || null;
+  applyLang(lang);
+  const [c, v, av] = await Promise.all([api.getConfig(), api.getVoiceInfo(), api.getAvatar()]);
+  set({ avatar: av || ui.avatar, config: c || ui.config, voice: v });
+  if (av?.mode === 'video') lips.preload();
+  handsFree = settings.keep !== false && canListen();   // a voice conversation: listen again after each answer
+  applyLang(lang);
+  const welcome = await api.getWelcome();
+  set({ welcome });
+  const forced = params.has('welcome');
+  // the landing page is the mayor's welcome (every visit); ?home (chat.js's home page, not ported) opens the voice screen
+  if (welcome?.enabled && !params.has('home')) {
+    if (forced && !saved) showWelcomeLangs(); else await showWelcomeMessage({ autoplay: false });
+  } else {
+    openVoice();
+  }
+}
+
+// ------------------------------------------------------------------ development hook (not in production builds)
+if (import.meta.env.DEV) {
+  (window as unknown as { amigo: unknown }).amigo = { ask, getUi, player, finishWelcome };
+}

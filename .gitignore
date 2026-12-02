@@ -15,3 +15,6 @@ storage/
 pgdata/
 .DS_Store
 tests/eval/results/
+
+# resident app (web/resident): dependencies only; its build output in mks/admin_ui/static/resident is committed
+web/resident/node_modules/

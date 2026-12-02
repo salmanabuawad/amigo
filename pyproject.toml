@@ -46,7 +46,7 @@ build-backend = "setuptools.build_meta"
 include = ["mks*"]
 
 [tool.setuptools.package-data]
-mks = ["admin_ui/static/*"]
+mks = ["admin_ui/static/*", "admin_ui/static/resident/assets/*"]  # resident/: the React build (web/resident)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
