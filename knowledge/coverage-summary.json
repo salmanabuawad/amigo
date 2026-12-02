@@ -1,0 +1,11 @@
+{
+  "records": 39,
+  "questions": 100,
+  "languages": 6,
+  "candidate_coverage": {
+    "candidate_answer": 55,
+    "partial": 37,
+    "gap": 8
+  },
+  "live_accuracy_tested": false
+}
