@@ -18,3 +18,6 @@ tests/eval/results/
 
 # resident app (web/resident): dependencies only; its build output in mks/admin_ui/static/resident is committed
 web/resident/node_modules/
+
+# knowledge-base record files are content, not test output: keep them in git
+!knowledge/**/*.jsonl
