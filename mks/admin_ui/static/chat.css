@@ -737,3 +737,50 @@ body.typing-mode .tabbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .wl-party .cf, .wl-party .bl, .wl-msg[data-playing="true"] .wl-portrait { animation: none; } .wl-party .cf { display: none; } }
 /* the mayor's photo stays still (no bounce, no breathing) */
 .wl-msg[data-playing="true"] .wl-portrait, .wl-msg[data-playing="true"] .wl-portrait img { animation: none !important; transform: none !important; }
+
+/* =================================================================== professional municipal theme
+   Same flow (mayor's welcome, then the voice conversation), same avatar; a calm navy-and-white look instead of
+   confetti and rainbow gradients. Remove this block to go back to the colourful theme. */
+:root { --navy: #0F2C4C; --navy-2: #1B4A78; --accent: #C9A227; --pro-bg: #F4F7FA; --pro-line: #DCE4EC; }
+
+/* the mayor's welcome */
+.wl-msg, .welcome { background: linear-gradient(180deg, #0F2C4C 0%, #163A61 60%, #1B4A78 100%); }
+.wl-party, .wl-hellos { display: none !important; }
+.wl-msg .wl-portrait img { border: 4px solid #fff; background: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / .25), 0 18px 40px rgb(0 0 0 / .30); }
+.wl-ring { border-color: var(--accent); border-width: 2px; }
+.wl-msg[data-playing="true"] .wl-ring.r2 { border-color: rgb(255 255 255 / .55); }
+.wl-msg .wl-title { text-shadow: none; font-weight: 700; letter-spacing: .01em; }
+.wl-msg .wl-line { color: #fff; text-shadow: none; font-weight: 500; font-size: 1.1rem; }
+.wl-label { background: rgb(255 255 255 / .10); opacity: .75; }
+.wl-bar { background: rgb(255 255 255 / .18); height: 4px; }
+.wl-msg .wl-bar i, .wl-bar i { background: var(--accent); }
+.wl-lang, .wl-ctl, .wl-msg .wl-ctls .wl-ctl:last-child { background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .25); backdrop-filter: none; }
+.wl-ctl[aria-pressed="true"] { background: rgb(255 255 255 / .28); }
+.wl-msg .wl-langbar { background: linear-gradient(to top, rgb(15 44 76 / .96) 60%, rgb(15 44 76 / 0)); }
+.wl-lang-ico[aria-pressed="true"] b, .voice-langbar .wl-lang-ico[aria-pressed="true"] b { border: 2px solid var(--accent); box-shadow: none; }
+.wl-go { background: #fff; color: var(--navy); box-shadow: 0 8px 20px rgb(0 0 0 / .2); }
+.wl-msg.done .wl-go { animation: none; }
+
+/* the voice conversation */
+.view:has(> .voice-head) { background: var(--pro-bg); }
+.view:has(> .voice-head) .stage { background: radial-gradient(ellipse at 50% 32%, #fff 0%, rgb(255 255 255 / 0) 60%); }
+.view:has(> .voice-head) .stage::before, .view:has(> .voice-head) .stage::after { display: none; }
+.voice-head { background: #fff; border-bottom: 1px solid var(--pro-line); }
+.voice-head h2 { color: var(--navy); font-weight: 700; letter-spacing: .04em; }
+.avatar-big { filter: drop-shadow(0 10px 18px rgb(15 44 76 / .14)); }
+.stage-state { color: #5B6B7C; font-weight: 600; }
+.caption { color: var(--navy); font-weight: 600; }
+.vnote { color: #8A5A00; font-weight: 500; }
+.talk-btn { background: var(--navy); box-shadow: 0 10px 24px rgb(15 44 76 / .28), 0 0 0 8px rgb(15 44 76 / .08); }
+.talk-btn .ring { border-color: rgb(15 44 76 / .22); }
+.talk-btn.on { background: #B42318; box-shadow: 0 10px 24px rgb(180 35 24 / .30), 0 0 0 8px rgb(180 35 24 / .10); }
+.talk-btn.on .ring { border-color: rgb(180 35 24 / .35); }
+.talk-btn.speaking { background: var(--navy-2); box-shadow: 0 10px 24px rgb(27 74 120 / .30), 0 0 0 8px rgb(27 74 120 / .10); }
+.replay { color: var(--navy); border-color: var(--pro-line); }
+.view:has(> .voice-head) .voice-langbar { background: #fff; border-top: 1px solid var(--pro-line); width: 100%; max-width: none; }
+.voice-langbar .wl-lang-ico b { border-color: var(--pro-line); box-shadow: none; }
+.voice-langbar .wl-lang-ico[aria-pressed="true"] b { background: #fff; border-color: var(--navy); }
+.voice-langbar .wl-lang-ico[aria-pressed="true"] span { color: var(--navy); font-weight: 700; }
+.hbtn { border-color: var(--pro-line); color: var(--navy); }
+:focus-visible { outline-color: var(--navy-2); }
+.wl-msg:not([data-playing="true"]):not(.done) .wl-ctls .wl-ctl:first-child { background: #fff; color: var(--navy); border-color: #fff; animation: none; }
