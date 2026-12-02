@@ -201,7 +201,7 @@ def process_item(db: Session, src: KnowledgeSource, item: Item, run: SyncRun, ac
     latest = db.scalar(select(DocumentVersion).where(DocumentVersion.document_id == doc.id)
                        .order_by(DocumentVersion.version_no.desc()).limit(1)) if doc else None
     if latest and latest.content_hash == h:
-        latest.meta = {**(latest.meta or {}), "last_checked_at": utcnow().isoformat()}
+        latest.meta = {**(latest.meta or {}), **item.meta, "last_checked_at": utcnow().isoformat()}
         if doc.status == DocStatus.archived and current and current.content_hash == h:
             activate_version(db, current, actor)  # came back
             return "updated"

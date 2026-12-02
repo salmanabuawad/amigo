@@ -24,6 +24,7 @@ def main():
             for line in path.read_text(encoding='utf-8').splitlines():
                 r=json.loads(line)
                 assert r['id'] not in ids and r['review_status']=='pending' and r['text'] and r['url'].startswith('https://')
+                assert r.get('verification_status') in ('verified_official', 'partial'), r['id']
                 ids.add(r['id'])
         print(f'Validated {len(ids)} unique local records; no network operations.')
         return
@@ -43,6 +44,8 @@ def main():
         for kind, jurisdiction in [('municipal','municipal:netanya'),('national','national')]:
             path = KB/f'amigo-{kind}.jsonl'
             rows = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+            if any(r.get('verification_status') not in ('verified_official', 'partial') for r in rows):
+                raise RuntimeError('Corpus contains unverified records; run --dry-run first')
             categories = sorted({r['category'] for r in rows})
             common = dict(collection='public', jurisdiction=jurisdiction, categories=categories, languages=['he'], approval_policy='all')
             sid = upsert(dict(**common,name=f'AMIGO fair 2026 clean corpus summaries — {kind}',type='files',authority_level=6,

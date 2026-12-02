@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import logging
 import re
+from time import perf_counter
 from collections import OrderedDict
 from collections.abc import Iterator
 from dataclasses import replace
@@ -15,8 +16,10 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from . import appsettings
+from .config import get_settings
+from .evidence_budget import select_evidence
 from .ai.glossary import hebrew_terms
-from .ai.language import detect
+from .ai.language import detect, resolve_language, answer_language_ok
 from .ai.local import LLMUnavailable, get_llm
 from .ai.rights import card_text
 from .models import LANGUAGES, Chunk, EligibilityRule, RuleStatus
@@ -214,6 +217,15 @@ _REPLY = {
 }
 
 
+_PARTIAL_NOTICE = {
+    "he": "המידע חלקי; עדיין לא ניתן לקבוע זכאות סופית.",
+    "en": "This information is incomplete; final eligibility has not been established.",
+    "fr": "Ces informations sont partielles ; votre éligibilité reste à confirmer.",
+    "es": "La información es parcial; aún no se ha confirmado su elegibilidad.",
+    "ru": "Информация неполная; окончательное право на льготу не подтверждено.",
+    "am": "መረጃው ሙሉ አይደለም፤ ብቁነትዎ ገና አልተረጋገጠም።",
+}
+
 def _with_cards(db: Session, hits: list) -> list:
     """Approved rights cards of the retrieved pages go first: the same structured facts in every language."""
     if not hits:
@@ -243,7 +255,7 @@ def _sources(hits) -> list[dict]:
     for i, h in enumerate(hits):
         out.append({"n": i + 1, "title": h.title, "url": h.url, "authority": h.authority,
                     "authority_level": h.authority_level, "effective_date": h.effective_date,
-                    "excerpt": h.text[:400], "under_review": bool(h.open_conflicts),
+                    "excerpt": h.text[:400], "under_review": bool(h.open_conflicts) or getattr(h, "verification_status", None) == "partial",
                     # additive (the resident app's knowledge graph maps a source to its organization and service)
                     "source_id": h.source_id, "document_id": h.document_id, "category": getattr(h, "category", None)})
     return out
@@ -298,10 +310,11 @@ def standalone_question(question: str, history: list[dict]) -> str:
 
 
 def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
-                collections: list[str], caller: str, mode: str = "chat") -> Iterator[dict]:
+                collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
     """Events: {"type": "sources", ...} → {"type": "delta", "text"}* → {"type": "done", "status", "answer"}."""
-    language = language if language in LANGUAGES else (detect(question) or "he")
+    language = resolve_language(question, language, locked=language_locked)
     hist = _clean_history(history)
+    yield {"type": "language", "language": language}
     for kind, pat in _SMALLTALK.items():
         if pat.match(question):
             text = _REPLY[kind].get(language, _REPLY[kind]["en"])
@@ -309,17 +322,43 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
             yield {"type": "done", "status": "smalltalk", "answer": text, "language": language}
             return
 
+    # Direct FAQs are deliberately limited to fresh, approved, exact first-turn matches.
+    # The regular evidence pipeline remains the fallback for all other questions.
+    from . import smart_faq
+    faq_started = perf_counter()
+    try:
+        entry = smart_faq.match(question, language, history=history, collections=collections,
+                                approvals=smart_faq.read_approvals(get_settings().smart_faq_approvals))
+        source = smart_faq.approved_source(db, entry) if entry else None
+    except Exception:
+        log.exception("FAQ gate unavailable; falling back to retrieval")
+        db.rollback()
+        source = None
+    if source:
+        log.info("resident faq_ms=%.1f lang=%s faq_id=%s", (perf_counter()-faq_started)*1000, language, entry["id"])
+        yield from smart_faq.events(entry, source, question)
+        return
+
     import json
     from .evidence import PROMPT, VERIFY, apply_audit, parse_answer
     ai_cfg = appsettings.get("ai.models")
+    started = perf_counter()
     query = standalone_question(question, hist)
+    rewrite_ms = (perf_counter() - started) * 1000
     search = f"{query} {hebrew_terms(query)}".strip()
-    k = max(6, min(12, int(ai_cfg.get("retrieval_k") or 8)))
+    k = max(2, min(10, int(ai_cfg.get("retrieval_k") or 5)))
+    retrieval_started = perf_counter()
     hits = retrieve(db, search, collections=collections, k=k, language=language, strict_freshness=True)
     # Use approved original passages; extracted cards are not independent evidence.
     from .retrieval import _link_list
     has_conflict = any(h.open_conflicts for h in hits)
-    hits = [h for h in hits if not h.pending and not h.open_conflicts and not _link_list(h.text, h.url or "")]
+    # A conflict among the leading evidence is material; an unrelated low-ranked conflict
+    # must not erase a valid answer. Never use a disputed passage as evidence.
+    material_conflict = any(h.open_conflicts for h in hits[:2])
+    hits = [h for h in hits if not h.pending and not h.open_conflicts and (h.curated_record or not _link_list(h.text, h.url or ""))]
+    hits = select_evidence(hits, get_settings().resident_evidence_chars)
+    log.info("resident stages lang=%s rewrite_ms=%.1f retrieval_ms=%.1f evidence=%d chars=%d",
+             language, rewrite_ms, (perf_counter()-retrieval_started)*1000, len(hits), sum(len(h.text) for h in hits))
     lang_name = LANGUAGES.get(language, "Hebrew")
     model = (ai_cfg.get("llm_model_by_language") or {}).get(language)
     def gap(reason):
@@ -330,8 +369,8 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
         gap(reason)
         return {"type": "done", "status": "no_knowledge", "answer": None, "language": language,
                 "outcome": "missing_information"}
-    yield {"type": "sources", "sources": _sources(hits), "under_review": has_conflict, "query": query, "language": language}
-    if has_conflict:
+    yield {"type": "sources", "verified": False, "sources": _sources(hits), "under_review": has_conflict, "query": query, "language": language}
+    if material_conflict:
         yield missing("unresolved_source_conflict")
         return
     if not hits:
@@ -343,6 +382,7 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     payload = f"{build_context(hits)}\n\nQuestion: {question}\nStandalone question: {query}"
     llm = get_llm()
     try:
+        generation_started = perf_counter()
         raw = llm.chat([{"role": "system", "content": PROMPT.format(language=lang_name)},
                         {"role": "user", "content": payload}], max_tokens=900, temperature=0,
                        json_mode=True, interactive=True, model=model)
@@ -353,14 +393,35 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
         if checked["status"] == "missing":
             yield missing("insufficient_evidence")
             return
+        # Clarification-only answers have no factual claims to audit.
+        if checked["status"] == "clarify":
+            if not answer_language_ok(checked["question"], language):
+                yield missing("clarification_language_mismatch")
+                return
+            yield {"type": "delta", "text": checked["question"]}
+            yield {"type": "done", "status": "clarify", "answer": checked["question"], "language": language,
+                   "outcome": "missing_information", "followups": []}
+            return
+        # Retry in the requested language before auditing; never publish a wrong-language claim.
+        if any(not answer_language_ok(c["text"], language) for c in checked["claims"]) or (checked["question"] and not answer_language_ok(checked["question"], language)):
+            raw = llm.chat([{"role": "system", "content": PROMPT.format(language=lang_name)},
+                            {"role": "user", "content": payload + "\nIMPORTANT: All claim text and the clarification must be in " + lang_name + ". Quotes must stay in the original source language."}],
+                           max_tokens=900, temperature=0, json_mode=True, interactive=True, model=model)
+            checked = parse_answer(raw, hits, _grounded)
+            if not checked or not checked["claims"] or any(not answer_language_ok(c["text"], language) for c in checked["claims"]) or (checked["question"] and not answer_language_ok(checked["question"], language)):
+                yield missing("answer_language_mismatch")
+                return
+        log.info("resident generation_ms=%.1f lang=%s", (perf_counter()-generation_started)*1000, language)
+        audit_started = perf_counter()
         audit = llm.chat([{"role": "system", "content": VERIFY}, {"role": "user", "content":
             json.dumps({"question": query, "language": lang_name,
-                        "claims": [{"n": i, "claim": c["text"], "quote": c["quote"]}
+                        "claims": [{"n": i, "claim": c["text"], "source": c["source"], "quote": c["quote"]}
                                    for i, c in enumerate(checked["claims"], 1)],
                         "sources": [{"n": i+1, "title": h.title, "jurisdiction": h.jurisdiction,
                                       "text": h.text} for i,h in enumerate(hits) if i+1 in
                                       {c["source"] for c in checked["claims"]}]}, ensure_ascii=False)}],
             max_tokens=150, temperature=0, json_mode=True, interactive=True, model=model)
+        log.info("resident audit_ms=%.1f lang=%s", (perf_counter()-audit_started)*1000, language)
         audited = apply_audit(checked, audit)
         if audited is None:
             yield missing("evidence_audit_rejected")
@@ -377,16 +438,21 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     refs = [r for r in _sources(hits) if r["n"] in used]
     for r in refs:
         r["excerpt"] = " … ".join(c["quote"] for c in checked["claims"] if c["source"] == r["n"])
-    yield {"type": "sources", "sources": refs, "under_review": False, "query": query, "language": language}
+    yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs), "query": query, "language": language}
     paragraphs = [f'{c["text"]} [{c["source"]}]' for c in checked["claims"]]
     if checked["question"]:
         paragraphs.append(checked["question"])
     answer = "\n\n".join(paragraphs)
     status = checked["status"]
+    if status == "answered" and any(getattr(hits[c["source"]-1], "verification_status", None) == "partial" for c in checked["claims"]):
+        status = "partial"
+    if status == "partial" and answer:
+        answer += "\n\n" + _PARTIAL_NOTICE[language]
     if status in ("partial", "clarify"):
         gap(status)
     if answer:
         yield {"type": "delta", "text": answer}
+    log.info("resident answer_ms=%.1f lang=%s status=%s", (perf_counter()-started)*1000, language, status)
     yield {"type": "done", "status": status, "answer": answer or None, "language": language,
            "followups": [], "outcome": "answered" if status == "answered" else "missing_information"}
 
@@ -500,11 +566,14 @@ def chat_once(db: Session, question: str, **kw) -> dict:
     out: dict = {"sources": [], "under_review": False}
     for ev in chat_events(db, question, **kw):
         if ev["type"] == "sources":
-            out.update(sources=ev["sources"], under_review=ev["under_review"],
-                       live_lookup=bool(ev.get("live_lookup")))
+            # Only audited evidence is returned as citations, never initial retrieval candidates.
+            if ev.get("verified"):
+                out.update(sources=ev["sources"], under_review=ev["under_review"],
+                           live_lookup=bool(ev.get("live_lookup")))
         elif ev["type"] == "done":
             out.update(status=ev["status"], answer=ev["answer"], language=ev["language"],
-                       followups=ev.get("followups", []), outcome=ev.get("outcome", "answered"))
+                       followups=ev.get("followups", []), outcome=ev.get("outcome", "answered"),
+                       answer_path=ev.get("answer_path", "standard"))
     return out
 
 

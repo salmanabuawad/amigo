@@ -1,0 +1,15 @@
+{
+  "records": 375,
+  "verification_labels": {
+    "partial": 115,
+    "verified_official": 260
+  },
+  "priority_counts": {
+    "0": 2,
+    "1": 113,
+    "2": 260
+  },
+  "cases": 600,
+  "language_detect_matches": 600,
+  "factually_approved_cases": 0
+}

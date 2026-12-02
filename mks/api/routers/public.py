@@ -18,6 +18,7 @@ from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from ...config import get_settings
 from ...conversation import chat_events, chat_once
 from ...db import SessionLocal, get_db
 
@@ -51,25 +52,26 @@ class Turn(BaseModel):
 class ChatIn(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
     language: str | None = None
+    language_locked: bool = False
     history: list[Turn] = Field(default_factory=list, max_length=20)
     mode: str = Field("chat", pattern="^(chat|voice)$")  # voice and chat share the validated answer contract
 
 
 def _kw(body: ChatIn) -> dict:
     return {"language": body.language, "history": [t.model_dump() for t in body.history],
-            "collections": PUBLIC_COLLECTIONS, "caller": "resident-web", "mode": body.mode}
+            "collections": PUBLIC_COLLECTIONS, "caller": "resident-web", "mode": body.mode, "language_locked": body.language_locked}
 
 
 @router.post("/chat")
 def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
-    _limit(request, "chat", 30)
+    _limit(request, "chat", get_settings().public_chat_limit)
     return chat_once(db, body.question.strip(), **_kw(body))
 
 
 @router.post("/chat/stream")
 def chat_stream(body: ChatIn, request: Request):
     """Server-sent events: `sources`, then `delta` text pieces as the local model writes, then `done`."""
-    _limit(request, "chat", 30)
+    _limit(request, "chat", get_settings().public_chat_limit)
     question, kw = body.question.strip(), _kw(body)
 
     def events():

@@ -51,7 +51,7 @@ DEPARTMENTS = {
            _l("ביטוח לאומי", "National Insurance", "Bituah Leumi", "Seguro Nacional", "Битуах Леуми", "ብሔራዊ ኢንሹራንስ"), "shield"),
     "10": (_l("שירות התעסוקה", "Israeli Employment Service", "Service de l’emploi", "Servicio de Empleo", "Служба занятости", "የሥራ ስምሪት አገልግሎት"),
            _l("שירות התעסוקה", "Employment Service", "Emploi", "Empleo", "Служба занятости", "ሥራ ስምሪት"), "briefcase"),
-    "11": (_l("משרד התחבורה", "Ministry of Transport", "Ministère des Transports", "Ministerio de Transporte", "Министерство транспорта", "የትራንስፖርት ሚኒስቴር"),
+    "11": (_l("משרד התחבורה והבטיחות בדרכים", "Ministry of Transport and Road Safety", "Ministère des Transports et de la Sécurité routière", "Ministerio de Transporte y Seguridad Vial", "Министерство транспорта и безопасности дорожного движения", "የትራንስፖርትና የመንገድ ደህንነት ሚኒስቴር"),
            _l("משרד התחבורה", "Transport", "Transports", "Transporte", "Минтранс", "ትራንስፖርት"), "bus"),
     "12": (_l("מעוף לדיור", "Maof Housing", "Maof Logement", "Maof Vivienda", "Маоф (жильё)", "ማኦፍ መኖሪያ ቤት"),
            _l("מעוף לדיור", "Maof Housing", "Maof", "Maof", "Маоф", "ማኦፍ"), "home"),
@@ -131,6 +131,11 @@ def _dept_of(rec: dict) -> str | None:
 
 def load_inputs(root: Path) -> tuple[list[dict], dict]:
     """(records, routing) from a repository checkout (or the packaged snapshot: records.jsonl + fair-routing.json)."""
+    active = root / "knowledge/fair-2026"
+    files = [active / f"amigo-{kind}.jsonl" for kind in ("municipal", "national")]
+    if all(p.exists() for p in files) and (active / "fair-routing.json").exists():
+        records = [json.loads(line) for p in files for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+        return records, json.loads((active / "fair-routing.json").read_text(encoding="utf-8"))
     cands = [(root / "knowledge/fair-2026-complete/out/all-records.jsonl", root / "knowledge/fair-2026/fair-routing.json"),
              (root / "all-records.jsonl", root / "fair-routing.json")]
     for rec_p, route_p in cands:
@@ -199,7 +204,7 @@ def build(records: list[dict], routing: dict, sources: list[dict] | None = None)
         for d, (full, short, _) in DEPARTMENTS.items():
             if d == GENERIC:
                 continue
-            if full["he"] in name or (d == MUNICIPALITY and "עיריית נתניה" in name):
+            if full["he"] in name or (d == "11" and "משרד התחבורה" in name) or (d == MUNICIPALITY and "עיריית נתניה" in name):
                 by_source[str(s["id"])] = d
                 break
 

@@ -310,7 +310,8 @@ def test_resident_chat_reads_only_public_approved_knowledge(client, admin, llm):
     assert any("Answer in English" in c[0]["content"] for c in llm.calls)
     llm.down = True
     r = client.post("/api/public/chat", json={"question": "residential parking permits issued", "language": "he"}).json()
-    assert r["status"] == "ai_offline" and r["sources"]
+    # only audited sources are returned (Smart FAQ release): with the model offline nothing is audited
+    assert r["status"] == "ai_offline" and r["sources"] == []
     r = client.post("/api/public/chat", json={"question": "zzqx unknown topic", "language": "he"}).json()
     assert r["status"] == "no_knowledge"
     assert client.get("/api/admin/gaps", headers=admin).json()[0]["reported_by"] == "resident-web"
@@ -359,7 +360,8 @@ def test_resident_conversation_follow_up_smalltalk_and_stream(client, admin, llm
     with client.stream("POST", "/api/public/chat/stream", json={"question": "parking permit", "language": "en"}) as resp:
         events = [__import__("json").loads(l[5:]) for l in resp.iter_lines() if l.startswith("data:")]
     kinds = [e["type"] for e in events]
-    assert kinds[0] == "sources" and kinds[-1] == "done" and "delta" in kinds
+    # the stream opens with the detected language, then the retrieved sources
+    assert kinds[0] == "language" and kinds[1] == "sources" and kinds[-1] == "done" and "delta" in kinds
     assert "".join(e["text"] for e in events if e["type"] == "delta") == events[-1]["answer"]
 
 

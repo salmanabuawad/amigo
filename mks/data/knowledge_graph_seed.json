@@ -241,12 +241,12 @@
    "id": "11",
    "kind": "fair",
    "labels": {
-    "he": "משרד התחבורה",
-    "en": "Ministry of Transport",
-    "fr": "Ministère des Transports",
-    "es": "Ministerio de Transporte",
-    "ru": "Министерство транспорта",
-    "am": "የትራንስፖርት ሚኒስቴር"
+    "he": "משרד התחבורה והבטיחות בדרכים",
+    "en": "Ministry of Transport and Road Safety",
+    "fr": "Ministère des Transports et de la Sécurité routière",
+    "es": "Ministerio de Transporte y Seguridad Vial",
+    "ru": "Министерство транспорта и безопасности дорожного движения",
+    "am": "የትራንስፖርትና የመንገድ ደህንነት ሚኒስቴር"
    },
    "short": {
     "he": "משרד התחבורה",
@@ -1569,6 +1569,69 @@
  ],
  "lookup": {
   "byTitle": {
+   "איפה מקבלים עזרה בהתנהלות מול הרשויות בנתניה?": "05:aliyah",
+   "איפה האולפן הבינלאומי בנתניה?": "05:ulpan",
+   "יש פעילויות לעולים מבוגרים?": "05:aliyah",
+   "מה העזרה לילדים עולים בחטיבה ובתיכון?": "05:education",
+   "כמה הנחת ארנונה מגיעה לעולה חדש בנתניה ולכמה זמן?": "05:arnona",
+   "מה המסמכים להנחת ארנונה לעולה?": "05:arnona",
+   "גרתי במרכז קליטה או בעיר אחרת. האם איבדתי את ההנחה?": "05:arnona",
+   "האם יש הנחת ארנונה טובה יותר בגלל הכנסה נמוכה?": "05:arnona",
+   "במה עוזר מינהל הרווחה העירוני?": "06:welfare",
+   "איך נקבעת הנחת ארנונה לפי הכנסה בנתניה בשנת 2026?": "05:arnona",
+   "הארנונה עדיין על שם בעל הבית, איך משנים?": "05:arnona",
+   "איך רושמים ילד לבית ספר יסודי כשמגיעים לנתניה?": "05:education",
+   "איך מבקשים העברה לבית ספר על יסודי?": "05:education",
+   "האם להורה עצמאי יש הנחת ארנונה בנתניה?": "05:arnona",
+   "האם מקבל קצבת נכות יכול לקבל הנחה בארנונה?": "05:arnona",
+   "האם יש הנחה בארנונה במקרה של הוצאות רפואיות חריגות?": "05:arnona",
+   "עלינו לנתניה עם ילד בגיל גן. מה נדרש לרישום חריג?": "05:education",
+   "אני אזרח ותיק בנתניה שמקבל קצבת אזרח ותיק עם השלמת הכנסה. איזו הנחת ארנונה קיימת?": "05:arnona",
+   "האם תושב נתניה עם תו דיגיטלי משלם בחניון האוניברסיטה בקריית השרון?": "05:parking",
+   "איפה בנתניה אפשר לקבל עזרה במילוי טפסים ובמכתבים בשפה שלי?": "06:welfare",
+   "האם מרכז עוצמה בנתניה יכול לעזור לי בניהול תקציב משפחתי ובתעסוקה?": "06:welfare",
+   "מי יכול לקבל ליווי ממחלקת מוגבלויות ושיקום בנתניה?": "06:welfare",
+   "לפני שכירת חנות בנתניה, איך בודקים אם מותר להפעיל בה עסק?": "nt:business",
+   "אני קונה עסק קיים בנתניה. האם צריך להגיש בקשת רישוי חדשה?": "nt:business",
+   "איך משלמים אגרת רישיון עסק בנתניה?": "nt:business",
+   "הודיעו לי שרישיון העסק מוכן. איך מקבלים אותו?": "nt:business",
+   "איפה נמצא אגף הקליטה של עיריית נתניה, איך יוצרים קשר ובאילו שפות מקבלים מענה?": "05:aliyah",
+   "אני דובר רוסית ומתקשה מול העירייה. יש בנתניה מרכז מידע וסיוע ברוסית?": "05:community",
+   "יש בנתניה מוקד עירוני לעולים דוברי צרפתית?": "05:community",
+   "מה זה \"בית הידידות\" בנתניה ואילו שירותים יש שם ליוצאי אתיופיה?": "05:community",
+   "באילו מסלולים ושעות לומדים באולפן הבינלאומי בנתניה, ויש כיתה לפנסיונרים?": "05:ulpan",
+   "יש באולפן בנתניה קורס עברית לרופאים, לפסיכולוגים או עברית תעסוקתית?": "05:ulpan",
+   "הילד שלי עולה חדש בבית ספר יסודי בנתניה. יש תוכנית תגבור אחרי הלימודים (יע\"ל) או חוגים לילדים עולים?": "05:education",
+   "הבן שלי עולה צעיר לפני גיוס / חייל בודד בנתניה. האם אגף הקליטה העירוני עוזר?": "05:aliyah",
+   "אילו אירועי תרבות ומקהלות יש בנתניה לעולים בשפות שלהם?": "05:community",
+   "יש בנתניה הצגות ואירועים לילדים עולים ולמשפחות?": "05:family",
+   "איך מצטרפים לקבוצת ה-WhatsApp של אגף הקליטה בנתניה בצרפתית או ברוסית?": "05:community",
+   "אני עולה אזרח ותיק / וטרן מלחמת העולם השנייה בנתניה. במה אגף הקליטה יכול לעזור לי?": "05:elderly",
+   "איפה נמצא סניף הביטוח הלאומי בנתניה, מתי יש קבלת קהל ואיך מזמינים תור?": "09:community",
+   "לאיזה צוות רווחה בנתניה אני שייך לפי השכונה, ואיפה הוא נמצא?": "06:welfare",
+   "אני עולה מצרפת או מברית המועצות לשעבר וגר בנתניה. האם יש ברווחה יחידה מיוחדת שמסייעת לעולים בשפה שלי?": "06:aliyah",
+   "אני אזרח ותיק בנתניה שמתקיים מקצבה עם השלמת הכנסה. האם העירייה יכולה לעזור במימון טיפולי שיניים, משקפיים או אביזרים?": "06:elderly",
+   "אילו שירותים יש בנתניה לניצולי שואה דרך מינהל הרווחה?": "06:elderly",
+   "אני חושש שהורה מבוגר שלי סובל מהזנחה או התעללות. למי פונים בנתניה?": "06:elderly",
+   "האם יש בנתניה מרכז שמטפל בנשים, גברים וילדים שחווים אלימות במשפחה, גם בשפה שלי?": "06:family",
+   "אנחנו זוג במשבר (או בהליך גירושין). האם יש בנתניה טיפול זוגי או משפחתי במחיר מסובסד?": "06:family",
+   "אני מגדל/ת את הילדים לבד. האם יש בנתניה מרכז שמציע תמיכה ופעילויות להורים יחידים?": "06:family",
+   "אחרי פרידה אין לי קשר עם הילדים שלי. האם יש בנתניה מקום מפוקח למפגשים בין הורה לילדים?": "06:family",
+   "לילד שלי (גיל 5-12) יש קשיים רגשיים והתנהגותיים ואנחנו מתקשים כהורים. האם יש בנתניה מרכז טיפולי למשפחה?": "06:family",
+   "עברתי פגיעה מינית בעבר. האם יש בנתניה טיפול לנפגעות ונפגעי תקיפה מינית ללא עלות?": "06:health",
+   "אני חושש/ת שילד בסביבה שלי בנתניה חווה הזנחה או אלימות. איך מדווחים?": "06:family",
+   "מכיר/ה אדם שחי ברחוב בנתניה. למי אפשר לפנות כדי שיקבל עזרה וקורת גג?": "06:welfare",
+   "המשפחה שלנו בחובות ובקושי כלכלי מתמשך. האם יש בנתניה תוכנית ליווי ארוכה שתעזור לנו לצאת מהמצב?": "06:welfare",
+   "אני מחפש עבודה בנתניה ולא יודע מאיפה להתחיל. האם יש מרכז עירוני חינמי להכוונה תעסוקתית, גם לעולים?": "06:employment",
+   "אמא שלי מבוגרת וגרה לבד בנתניה. האם יש שירות של שיחות תמיכה או לחצן מצוקה ומעקב?": "06:elderly",
+   "אנחנו משפחה עולה מאתיופיה בנתניה. האם יש ברווחה ליווי בשפה האמהרית?": "06:aliyah",
+   "איפה נמצא סניף מעוף לדיור בנתניה ומה שעות הקבלה?": "12:housing",
+   "איפה נמצאת לשכת התעסוקה בנתניה ומה שעות הקבלה?": "10:employment",
+   "איפה בנתניה נמצא משרד הרישוי ואיפה אפשר להצטלם ולעשות בדיקת ראייה לרישיון נהיגה?": "11:transport",
+   "איפה נמצאת לשכת רשות האוכלוסין בנתניה ואיך קובעים תור?": "08:population",
+   "האם יש מרכז עסקי לעולים שמשרת את נתניה, ומה מקבלים בו?": "03:business",
+   "איך מגישים בקשה לרישיון עסק בעיריית נתניה, ומה צריך לצרף?": "03:business",
+   "האם העסק שלי בנתניה בכלל צריך רישיון עסק, ויש מסלולים מהירים?": "03:business",
    "איך יודעים אם אני זכאי לסיוע כעולה או תושב חוזר?": "01:aliyah",
    "כמה כסף אקבל בסל קליטה?": "01:basket",
    "איך מקבלים את התשלום הראשון של סל הקליטה?": "01:basket",
@@ -1596,17 +1659,8 @@
    "איך משלימים מסמכים לבקשת מלגה?": "04:education",
    "האם יש מכינה ואולפן לפני האוניברסיטה?": "04:education",
    "אפשר לקבל ייעוץ לימודים לפני עלייה?": "04:education",
-   "איפה מקבלים עזרה בהתנהלות מול הרשויות בנתניה?": "05:aliyah",
-   "איפה האולפן הבינלאומי בנתניה?": "05:ulpan",
-   "יש פעילויות לעולים מבוגרים?": "05:aliyah",
-   "מה העזרה לילדים עולים בחטיבה ובתיכון?": "05:education",
-   "כמה הנחת ארנונה מגיעה לעולה חדש בנתניה ולכמה זמן?": "05:arnona",
-   "מה המסמכים להנחת ארנונה לעולה?": "05:arnona",
-   "גרתי במרכז קליטה או בעיר אחרת. האם איבדתי את ההנחה?": "05:arnona",
-   "האם יש הנחת ארנונה טובה יותר בגלל הכנסה נמוכה?": "05:arnona",
-   "במה עוזר מינהל הרווחה העירוני?": "06:welfare",
    "איך פונים לעובד סוציאלי?": "06:welfare",
-   "עליתי ב-2026, האם יש הקלות מס מיוחדות?": "07:tax",
+   "עליתי לאחרונה, האם יש הקלות מס מיוחדות לפי הוראת השעה?": "07:tax",
    "האם הרפורמה החדשה מחליפה את כל ההטבות הישנות?": "07:tax",
    "האם הכנסות שהיו לי בחו״ל פטורות ממס?": "07:tax",
    "האם יש הטבה במס רכישה על דירה?": "07:tax",
@@ -1641,13 +1695,6 @@
    "מהי תוכנית קליטה מיטיבה?": "13:welfare",
    "יש מצוקה כלכלית זמנית, האם אפשר לבקש עזרה?": "13:welfare",
    "האם קיים סיוע נפשי בשפות לעולים?": "13:welfare",
-   "איך נקבעת הנחת ארנונה לפי הכנסה בנתניה בשנת 2026?": "05:arnona",
-   "הארנונה עדיין על שם בעל הבית, איך משנים?": "05:arnona",
-   "איך רושמים ילד לבית ספר יסודי כשמגיעים לנתניה?": "05:education",
-   "איך מבקשים העברה לבית ספר על יסודי?": "05:education",
-   "האם להורה עצמאי יש הנחת ארנונה בנתניה?": "05:arnona",
-   "האם מקבל קצבת נכות יכול לקבל הנחה בארנונה?": "05:arnona",
-   "האם יש הנחה בארנונה במקרה של הוצאות רפואיות חריגות?": "05:arnona",
    "איך מקבלים עזרה דחופה בנושאי רווחה?": "06:welfare",
    "אני חושש מאלימות בבית, למי אפשר לפנות?": "06:welfare",
    "האם תושב חוזר יכול לבדוק זכאות להבטחת הכנסה?": "09:welfare",
@@ -1665,8 +1712,6 @@
    "האם יש אפשרות לבחור שנת הסתגלות לאחר עלייה?": "07:tax",
    "שהיתי מחוץ לישראל מעל חצי שנה. האם אפשר להאריך זכאות מכס כעולה?": "07:tax",
    "איך רושמים בישראל ילד שנולד בחו״ל להורה ישראלי?": "08:population",
-   "עלינו לנתניה עם ילד בגיל גן. מה נדרש לרישום חריג?": "05:education",
-   "אני אזרח ותיק בנתניה שמקבל קצבת אזרח ותיק עם השלמת הכנסה. איזו הנחת ארנונה קיימת?": "05:arnona",
    "אני מדען עולה או תושב חוזר. איך מקבלים הכרה לצורך השתלבות במחקר ופיתוח?": "01:employment",
    "אני עובד בחלקיות משרה או לא במקצוע שלי. האם מרכזי התעסוקה לעולים יכולים לעזור?": "10:employment",
    "אני בוגר לימודי רפואה בחו״ל. איך מגישים מסמכים לבחינת הרישוי?": "02:medical",
@@ -1680,7 +1725,6 @@
    "האם ביטוח לאומי משלם על אמבולנס ללידה?": "09:maternity",
    "איך מבקשים תג חניה לנכה או מעדכנים רכב בתג קיים?": "11:parking",
    "קיבלתי רישיון ישראלי ואני נוסע לחו״ל. איך מוציאים רישיון בינלאומי?": "11:driving",
-   "האם תושב נתניה עם תו דיגיטלי משלם בחניון האוניברסיטה בקריית השרון?": "05:parking",
    "התחלתי לעבוד מיד לאחר העלייה ונפצעתי. האם אני מבוטח גם בלי ותק בישראל?": "09:national_insurance",
    "פתחתי עסק כעולה ונפצעתי בעבודה. האם אני מבוטח כעצמאי?": "09:national_insurance",
    "נפצעתי בדרך לעבודה. האם זו תאונת עבודה?": "09:national_insurance",
@@ -1696,9 +1740,6 @@
    "מתי אפשר להירשם לפני החזרה לישראל?": "01:aliyah",
    "אני חוזר לישראל עם הילדים בלי בן הזוג. איזה מסמך צריך?": "01:aliyah",
    "אני תושב קבע ולא אזרח. איך מבקשים אשרת כניסת חוזר?": "08:population",
-   "איפה בנתניה אפשר לקבל עזרה במילוי טפסים ובמכתבים בשפה שלי?": "06:welfare",
-   "האם מרכז עוצמה בנתניה יכול לעזור לי בניהול תקציב משפחתי ובתעסוקה?": "06:welfare",
-   "מי יכול לקבל ליווי ממחלקת מוגבלויות ושיקום בנתניה?": "06:welfare",
    "איך מחשבים את משך ההמתנה לביטוח בריאות לאחר חזרה לישראל?": "09:health",
    "מי פטור מתקופת המתנה לשירותי בריאות לאחר חזרה או עלייה?": "09:health",
    "האם נסיעה לחו״ל בזמן ההמתנה לביטוח בריאות מפסיקה את הספירה?": "09:health",
@@ -1707,16 +1748,12 @@
    "אני פיזיותרפיסט עם תואר מחו״ל. האם נדרשת בחינה בישראל?": "02:medical",
    "למדתי מקצוע בריאות בחו״ל ללא תואר אקדמי. האם ניתן להכיר בלימודים?": "02:medical",
    "אני רוקח מחו״ל. מה דרישת הסטאז׳ לפני בחינת הרישוי?": "02:medical",
-   "אני עולה בן 67. האם נסיעה בתחבורה הציבורית בחינם?": "11:transport",
+   "האם אזרחים ותיקים זכאים לנסיעה חינם או להנחה בתחבורה הציבורית?": "11:transport",
    "אני עולה בת 64. האם יש לי הנחה בתחבורה הציבורית?": "11:transport",
    "הפסקתי לקבל קצבת נכות בגלל שכר. האם הנחת התחבורה נשמרת?": "11:transport",
    "אני מקבל הבטחת הכנסה. האם יש הנחה באוטובוס?": "11:transport",
    "אני מקבל הבטחת הכנסה ויש לי ארבעה ילדים. האם יש הנחת חשמל?": "09:welfare",
    "אני מקבל הבטחת הכנסה ולילד שלי נדרש טיפול במכון להתפתחות הילד. האם יש פטור?": "09:welfare",
-   "לפני שכירת חנות בנתניה, איך בודקים אם מותר להפעיל בה עסק?": "nt:business",
-   "אני קונה עסק קיים בנתניה. האם צריך להגיש בקשת רישוי חדשה?": "nt:business",
-   "איך משלמים אגרת רישיון עסק בנתניה?": "nt:business",
-   "הודיעו לי שרישיון העסק מוכן. איך מקבלים אותו?": "nt:business",
    "חסרים לי תלושי שכר. האם לחכות עם תביעת האבטלה?": "09:unemployment",
    "עבדתי אצל שני מעסיקים לפני האבטלה. איזה מסמכי שכר נדרשים?": "09:unemployment",
    "איך מגישים תביעה לקצבת ילד נכה?": "09:welfare",
@@ -1770,18 +1807,6 @@
    "האם בקליטה מיטיבה יש מלווים שמדברים רוסית, צרפתית, אנגלית, אמהרית או ספרדית?": "13:welfare",
    "אני מטופל במחלקת הרווחה של העירייה. האם קליטה מיטיבה מחליפה אותה?": "13:welfare",
    "אני עובד/ת סוציאלי/ת או רכז/ת קליטה. איך מפנים עולה לקליטה מיטיבה או משתפים פעולה בסדנה?": "13:welfare",
-   "איפה נמצא אגף הקליטה של עיריית נתניה, איך יוצרים קשר ובאילו שפות מקבלים מענה?": "05:aliyah",
-   "אני דובר רוסית ומתקשה מול העירייה. יש בנתניה מרכז מידע וסיוע ברוסית?": "05:community",
-   "יש בנתניה מוקד עירוני לעולים דוברי צרפתית?": "05:community",
-   "מה זה \"בית הידידות\" בנתניה ואילו שירותים יש שם ליוצאי אתיופיה?": "05:community",
-   "באילו מסלולים ושעות לומדים באולפן הבינלאומי בנתניה, ויש כיתה לפנסיונרים?": "05:ulpan",
-   "יש באולפן בנתניה קורס עברית לרופאים, לפסיכולוגים או עברית תעסוקתית?": "05:ulpan",
-   "הילד שלי עולה חדש בבית ספר יסודי בנתניה. יש תוכנית תגבור אחרי הלימודים (יע\"ל) או חוגים לילדים עולים?": "05:education",
-   "הבן שלי עולה צעיר לפני גיוס / חייל בודד בנתניה. האם אגף הקליטה העירוני עוזר?": "05:aliyah",
-   "אילו אירועי תרבות ומקהלות יש בנתניה לעולים בשפות שלהם?": "05:community",
-   "יש בנתניה הצגות ואירועים לילדים עולים ולמשפחות?": "05:family",
-   "איך מצטרפים לקבוצת ה-WhatsApp של אגף הקליטה בנתניה בצרפתית או ברוסית?": "05:community",
-   "אני עולה אזרח ותיק / וטרן מלחמת העולם השנייה בנתניה. במה אגף הקליטה יכול לעזור לי?": "05:elderly",
    "בעלי עלה לישראל אחרי גיל 60 ונפטר, ולא היה מבוטח בביטוח שאירים. האם אני והילדים יכולים לקבל קצבה?": "09:aliyah",
    "מה זו תכנית החיסכון לכל ילד, כמה מפקידים ואיך בוחרים בנק או קופת גמל?": "09:family",
    "אני עולה חדש עם קושי בהליכה בגלל ליקוי ברגליים. איך מתחילים תהליך לקבלת הטבות ניידות?": "09:disability",
@@ -1791,29 +1816,11 @@
    "איך מגישים תביעה לקצבת נכות כללית ומה גובה הקצבה בשנת 2026?": "09:disability",
    "אני מקבל קצבת אזרח ותיק נמוכה ואין לי הכנסות נוספות. האם אפשר לקבל תוספת השלמת הכנסה?": "09:elderly",
    "הביטוח הלאומי דחה את התביעה שלי. איך מערערים ועד מתי?": "09:welfare",
-   "איפה נמצא סניף הביטוח הלאומי בנתניה, מתי יש קבלת קהל ואיך מזמינים תור?": "09:community",
    "תקופת הפטור שלי כעולה הסתיימה ואני עדיין לא עובד. כמה דמי ביטוח לאומי ובריאות צריך לשלם ואיך מדווחים?": "09:tax",
    "יש לי פסק דין למזונות אבל האב לא משלם. האם הביטוח הלאומי יכול לשלם לי את המזונות?": "09:family",
    "כמה קצבת ילדים משלם הביטוח הלאומי בשנת 2026 לכל ילד?": "09:family",
    "אני הורה יחידנית (או משפחה גדולה שמקבלת קצבה). האם מגיע לנו מענק לימודים לקראת שנת הלימודים?": "09:education",
    "אני עולה מבוגר ולא מכיר את הזכויות שלי. האם יש בביטוח הלאומי בנתניה מישהו שיכול לייעץ ולתמוך בי ובמשפחה?": "09:elderly",
-   "לאיזה צוות רווחה בנתניה אני שייך לפי השכונה, ואיפה הוא נמצא?": "06:welfare",
-   "אני עולה מצרפת או מברית המועצות לשעבר וגר בנתניה. האם יש ברווחה יחידה מיוחדת שמסייעת לעולים בשפה שלי?": "06:aliyah",
-   "אני אזרח ותיק בנתניה שמתקיים מקצבה עם השלמת הכנסה. האם העירייה יכולה לעזור במימון טיפולי שיניים, משקפיים או אביזרים?": "06:elderly",
-   "אילו שירותים יש בנתניה לניצולי שואה דרך מינהל הרווחה?": "06:elderly",
-   "אני חושש שהורה מבוגר שלי סובל מהזנחה או התעללות. למי פונים בנתניה?": "06:elderly",
-   "האם יש בנתניה מרכז שמטפל בנשים, גברים וילדים שחווים אלימות במשפחה, גם בשפה שלי?": "06:family",
-   "אנחנו זוג במשבר (או בהליך גירושין). האם יש בנתניה טיפול זוגי או משפחתי במחיר מסובסד?": "06:family",
-   "אני מגדל/ת את הילדים לבד. האם יש בנתניה מרכז שמציע תמיכה ופעילויות להורים יחידים?": "06:family",
-   "אחרי פרידה אין לי קשר עם הילדים שלי. האם יש בנתניה מקום מפוקח למפגשים בין הורה לילדים?": "06:family",
-   "לילד שלי (גיל 5-12) יש קשיים רגשיים והתנהגותיים ואנחנו מתקשים כהורים. האם יש בנתניה מרכז טיפולי למשפחה?": "06:family",
-   "עברתי פגיעה מינית בעבר. האם יש בנתניה טיפול לנפגעות ונפגעי תקיפה מינית ללא עלות?": "06:health",
-   "אני חושש/ת שילד בסביבה שלי בנתניה חווה הזנחה או אלימות. איך מדווחים?": "06:family",
-   "מכיר/ה אדם שחי ברחוב בנתניה. למי אפשר לפנות כדי שיקבל עזרה וקורת גג?": "06:welfare",
-   "המשפחה שלנו בחובות ובקושי כלכלי מתמשך. האם יש בנתניה תוכנית ליווי ארוכה שתעזור לנו לצאת מהמצב?": "06:welfare",
-   "אני מחפש עבודה בנתניה ולא יודע מאיפה להתחיל. האם יש מרכז עירוני חינמי להכוונה תעסוקתית, גם לעולים?": "06:employment",
-   "אמא שלי מבוגרת וגרה לבד בנתניה. האם יש שירות של שיחות תמיכה או לחצן מצוקה ומעקב?": "06:elderly",
-   "אנחנו משפחה עולה מאתיופיה בנתניה. האם יש ברווחה ליווי בשפה האמהרית?": "06:aliyah",
    "כמה סיוע בשכר דירה מקבל עולה שקיבל מעמד עולה מ-1.3.2024 ואילך?": "12:housing",
    "כמה סיוע בשכר דירה מקבל עולה שקיבל מעמד עולה עד 29.2.2024?": "12:housing",
    "אני עולה ומשרת בצה\"ל או בשירות לאומי. האם יש סיוע מיוחד בשכר דירה?": "12:housing",
@@ -1822,7 +1829,6 @@
    "התחתנתי, התגרשתי או התאלמנתי. מה קורה לסיוע בשכר דירה כעולה?": "12:housing",
    "האם נסיעה לחו\"ל פוגעת בסיוע בשכר דירה לעולים?": "12:housing",
    "האם יש תוספת לסיוע בשכר דירה לעולים ותיקי מלחמת העולם השנייה, נכי מלחמה בנאצים או מנטרלי הכור בצ׳רנוביל?": "12:housing",
-   "איפה נמצא סניף מעוף לדיור בנתניה ומה שעות הקבלה?": "12:housing",
    "מי מהעולים יכול לקבל זכאות לדיור ציבורי ממשרד העלייה והקליטה?": "12:housing",
    "אני הורה עצמאי (חד-הורי) עולה. מה הכללים שלי בדיור ציבורי?": "12:family",
    "איך עובד התור לדיור ציבורי לעולים, ומה קורה אם אני מסרב להצעה?": "12:housing",
@@ -1831,7 +1837,6 @@
    "מה זה מסלול \"שכירות יציבה\" לעולים הזכאים לדיור ציבורי?": "12:housing",
    "בקשתי לדיור ציבורי כעולה נדחתה או שאני לא עומד בכל התנאים. האם יש ועדת חריגים?": "12:housing",
    "איך עולה חסר דירה מקבל משכנתא מסובסדת ממשרד הבינוי והשיכון?": "12:housing",
-   "איפה נמצאת לשכת התעסוקה בנתניה ומה שעות הקבלה?": "10:employment",
    "מה צריך להביא בפעם הראשונה שמגיעים ללשכת התעסוקה?": "10:employment",
    "עולה חדש בלי תעודת זהות ישראלית עדיין – איך נרשם לשירות התעסוקה?": "10:employment",
    "מה זה \"הטופס האחוד\" לרישום לשירות התעסוקה ולתביעת דמי אבטלה?": "10:employment",
@@ -1889,7 +1894,6 @@
    "אני תושב חוזר עם רישיון נהיגה מחו\"ל. איך ממירים אותו לרישיון ישראלי?": "11:transport",
    "יש לי רישיון משאית או אוטובוס מחו\"ל. האם אפשר להמיר אותו לרישיון ישראלי?": "11:transport",
    "כמה עולות האגרות של רישיון נהיגה ומבחני נהיגה בישראל?": "11:transport",
-   "איפה בנתניה נמצא משרד הרישוי ואיפה אפשר להצטלם ולעשות בדיקת ראייה לרישיון נהיגה?": "11:transport",
    "אני סטודנט עולה. איך מקבלים הנחת סטודנט בתחבורה הציבורית ומה המחיר של מנוי סטודנט?": "11:students",
    "איך מוציאים כרטיס רב-קו אישי עם פרופיל הנחה, ומה ההבדל בין סוגי הכרטיסים?": "11:transport",
    "אני בן 74 ויש לי רישיון נהיגה. מה צריך לעשות בגיל 75 כדי להמשיך לנהוג?": "11:elderly",
@@ -1903,7 +1907,6 @@
    "אני עולה חדש. מתי אוכל לקבל דרכון ישראלי, ומה זו תעודת מעבר (תמבד\"ל)?": "08:aliyah",
    "עליתי לפני פחות משלושה חודשים. אפשר לצאת ולחזור לישראל עם הדרכון הזר שלי?": "08:aliyah",
    "נולד לנו תינוק בבית חולים בישראל ולא רשמנו שם. איך רושמים את שם התינוק ומקבלים ספח מעודכן?": "08:family",
-   "איפה נמצאת לשכת רשות האוכלוסין בנתניה ואיך קובעים תור?": "08:population",
    "אני בן משפחה של יהודי שנכנס לארץ לפני 1970 ויש לי רק תושבות קבע. איך מבקשים אזרחות לפי סעיף 4א לחוק השבות?": "08:population",
    "התחתנתי עם זכאי עלייה פחות משנה לפני שעלינו. איך אני מקבל מעמד בישראל?": "08:family",
    "הנכד שלי עלה ויש לו ילד קטין (נין של יהודי). האם הילד יכול לקבל מעמד בישראל?": "08:family",
@@ -1940,12 +1943,183 @@
    "אני צריך עזרה בהכנת בקשה להלוואה לעסק. האם יש ליווי מסובסד?": "03:business",
    "חושב לפתוח עסק ואין לי ניסיון. יש קורס של המדינה ליזמים מתחילים?": "03:business",
    "איך פותחים תיק עוסק מורשה במע\"מ, ומה צריך להביא?": "03:business",
-   "אני עולה ויש לי שאלות על פתיחת עסק ומיסים. יש קו מידע עסקי בשפה שלי?": "03:business",
-   "האם יש מרכז עסקי לעולים שמשרת את נתניה, ומה מקבלים בו?": "03:business",
-   "איך מגישים בקשה לרישיון עסק בעיריית נתניה, ומה צריך לצרף?": "03:business",
-   "האם העסק שלי בנתניה בכלל צריך רישיון עסק, ויש מסלולים מהירים?": "03:business"
+   "אני עולה ויש לי שאלות על פתיחת עסק ומיסים. יש קו מידע עסקי בשפה שלי?": "03:business"
   },
   "byUrl": {
+   "www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PrimaryConsultation.aspx": [
+    "05:aliyah"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/default.aspx": [
+    "05:ulpan"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/Absorption.aspx": [
+    "05:aliyah"
+   ],
+   "www.netanya.muni.il/Residents/Education/SecondaryEducation/MER/Pages/Maatefet.aspx": [
+    "05:education"
+   ],
+   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx": [
+    "05:arnona"
+   ],
+   "www.netanya.muni.il/welfare": [
+    "06:welfare"
+   ],
+   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/ByIncome.aspx": [
+    "05:arnona"
+   ],
+   "www.netanya.muni.il/Residents/Arnona/CustomerService/Pages/default.aspx": [
+    "05:arnona"
+   ],
+   "www.netanya.muni.il/Residents/Education/PrimaryEducation/SRGP/Pages/default.aspx": [
+    "05:education"
+   ],
+   "www.netanya.muni.il/Residents/Education/SecondaryEducation/Registration/Pages/RegistrationProcedures.aspx": [
+    "05:education"
+   ],
+   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/BenefitCause.aspx": [
+    "05:arnona"
+   ],
+   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/NeedyDiscounts.aspx": [
+    "05:arnona"
+   ],
+   "www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/OnsiteRegistration.aspx": [
+    "05:education"
+   ],
+   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/SeniorCitizensDiscounts.aspx": [
+    "05:arnona"
+   ],
+   "www.netanya.muni.il/News/Pages/article7669.aspx": [
+    "05:parking"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/pages/casc.aspx": [
+    "06:welfare"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/OtzmaCenter.aspx": [
+    "06:welfare"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/PDU.aspx": [
+    "06:welfare"
+   ],
+   "www.netanya.muni.il/Business/BLTS/PrimaryInfo/Pages/RequestInfo.aspx": [
+    "nt:business"
+   ],
+   "www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/default.aspx?Source=/Business/BLTS/licensingProcess/Pages/": [
+    "nt:business"
+   ],
+   "www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/licenseIssuance.aspx": [
+    "nt:business"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/default.aspx": [
+    "05:aliyah"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/dovreirosit.aspx": [
+    "05:community"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/FIC.aspx": [
+    "05:community"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/BeitHayedidut.aspx": [
+    "05:community"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/hebrewLevelA.aspx": [
+    "05:ulpan"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/Courses.aspx": [
+    "05:ulpan"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/EAIYC.aspx": [
+    "05:education"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/MilitaryService.aspx": [
+    "05:aliyah"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/ACI/Pages/EventsShows.aspx": [
+    "05:community"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/ACI/Pages/KidsEvents.aspx": [
+    "05:family"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/Whatsupklita.aspx": [
+    "05:community"
+   ],
+   "www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/SeniorCitizens.aspx": [
+    "05:elderly"
+   ],
+   "www.btl.gov.il/snifim/Pages/Netanya.aspx": [
+    "09:community"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/CenterTeam.aspx": [
+    "06:welfare"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/NewImmigrants/Pages/IFFFSU.aspx": [
+    "06:aliyah"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Pages/FinancialAid.aspx": [
+    "06:elderly"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Pages/HolocaustSurvivors.aspx": [
+    "06:elderly"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/PVNCC.aspx": [
+    "06:elderly"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/DVPC.aspx": [
+    "06:family"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/PFTS.aspx": [
+    "06:family"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/CenterforIndependentParenting.aspx": [
+    "06:family"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/Contactcenter.aspx": [
+    "06:family"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/ChildrenParentCenter.aspx": [
+    "06:family"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/TSTV.aspx": [
+    "06:health"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/Magen.aspx": [
+    "06:family"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Pages/Homeless.aspx": [
+    "06:welfare"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/Noshmim.aspx": [
+    "06:welfare"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/EmploymentOC.aspx": [
+    "06:employment"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Activities/Pages/Keshev.aspx": [
+    "06:elderly"
+   ],
+   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/NewPath.aspx": [
+    "06:aliyah"
+   ],
+   "www.gov.il/apps/moch/viewlist/list/chavarot-harshama-siyua": [
+    "12:housing"
+   ],
+   "www.taasuka.gov.il/about/employmentoffices/netanya": [
+    "10:employment"
+   ],
+   "www.gov.il/he/government-service-branches/licence-bureau-netanya": [
+    "11:transport"
+   ],
+   "www.gov.il/he/government-service-branches/netania_piba": [
+    "08:population"
+   ],
+   "www.gov.il/he/pages/business_assistance_to_entrepreneurs?chapterIndex=4": [
+    "03:business"
+   ],
+   "www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/default.aspx": [
+    "03:business"
+   ],
+   "www.netanya.muni.il/Business/BLTS/PrimaryInfo/Pages/default.aspx": [
+    "03:business"
+   ],
    "www.gov.il/he/departments/topics/entitlement_calculator/govil-landing-page": [
     "01:aliyah"
    ],
@@ -2009,24 +2183,6 @@
    ],
    "www.gov.il/he/service/info-for-student-olim-before-aliya": [
     "04:education"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PrimaryConsultation.aspx": [
-    "05:aliyah"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/default.aspx": [
-    "05:ulpan"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/Absorption.aspx": [
-    "05:aliyah"
-   ],
-   "www.netanya.muni.il/Residents/Education/SecondaryEducation/MER/Pages/Maatefet.aspx": [
-    "05:education"
-   ],
-   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx": [
-    "05:arnona"
-   ],
-   "www.netanya.muni.il/welfare": [
-    "06:welfare"
    ],
    "www.gov.il/he/service/apply-for-help-from-the-department-of-social-services": [
     "06:welfare"
@@ -2128,24 +2284,6 @@
    "www.gov.il/he/departments/units/social_services_maya": [
     "13:welfare"
    ],
-   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/ByIncome.aspx": [
-    "05:arnona"
-   ],
-   "www.netanya.muni.il/Residents/Arnona/CustomerService/Pages/default.aspx": [
-    "05:arnona"
-   ],
-   "www.netanya.muni.il/Residents/Education/PrimaryEducation/SRGP/Pages/default.aspx": [
-    "05:education"
-   ],
-   "www.netanya.muni.il/Residents/Education/SecondaryEducation/Registration/Pages/RegistrationProcedures.aspx": [
-    "05:education"
-   ],
-   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/BenefitCause.aspx": [
-    "05:arnona"
-   ],
-   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/NeedyDiscounts.aspx": [
-    "05:arnona"
-   ],
    "www.gov.il/he/pages/molsa-118": [
     "06:welfare"
    ],
@@ -2195,12 +2333,6 @@
     "08:population",
     "08:family"
    ],
-   "www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/OnsiteRegistration.aspx": [
-    "05:education"
-   ],
-   "www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/SeniorCitizensDiscounts.aspx": [
-    "05:arnona"
-   ],
    "www.gov.il/he/service/application_for_recognition_as_a_scientist": [
     "01:employment"
    ],
@@ -2231,9 +2363,6 @@
    ],
    "www.gov.il/he/service/license-international": [
     "11:driving"
-   ],
-   "www.netanya.muni.il/News/Pages/article7669.aspx": [
-    "05:parking"
    ],
    "www.btl.gov.il/benefits/Work_Injury/Pages/%D7%9E%D7%99%20%D7%9E%D7%91%D7%95%D7%98%D7%97.aspx": [
     "09:national_insurance"
@@ -2268,15 +2397,6 @@
    "www.gov.il/he/service/application_for_entry_visa_to_israel": [
     "08:population"
    ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/pages/casc.aspx": [
-    "06:welfare"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/OtzmaCenter.aspx": [
-    "06:welfare"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/PDU.aspx": [
-    "06:welfare"
-   ],
    "www.btl.gov.il/Insurance/Living_abroad/Pages/chishuvTkufatHamtana.aspx": [
     "09:health"
    ],
@@ -2295,15 +2415,6 @@
    "www.btl.gov.il/AllRights/Pages/mosdot.aspx?n_id=30": [
     "11:transport",
     "09:welfare"
-   ],
-   "www.netanya.muni.il/Business/BLTS/PrimaryInfo/Pages/RequestInfo.aspx": [
-    "nt:business"
-   ],
-   "www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/default.aspx?Source=/Business/BLTS/licensingProcess/Pages/": [
-    "nt:business"
-   ],
-   "www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/licenseIssuance.aspx": [
-    "nt:business"
    ],
    "www.btl.gov.il/benefits/unemployment/pages/submit.aspx": [
     "09:unemployment"
@@ -2399,42 +2510,6 @@
    "www.gov.il/he/pages/klitametiva-partners": [
     "13:welfare"
    ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/default.aspx": [
-    "05:aliyah"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/dovreirosit.aspx": [
-    "05:community"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/FIC.aspx": [
-    "05:community"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/BeitHayedidut.aspx": [
-    "05:community"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/hebrewLevelA.aspx": [
-    "05:ulpan"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/Courses.aspx": [
-    "05:ulpan"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/EAIYC.aspx": [
-    "05:education"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/MilitaryService.aspx": [
-    "05:aliyah"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/ACI/Pages/EventsShows.aspx": [
-    "05:community"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/ACI/Pages/KidsEvents.aspx": [
-    "05:family"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/Pages/Whatsupklita.aspx": [
-    "05:community"
-   ],
-   "www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/SeniorCitizens.aspx": [
-    "05:elderly"
-   ],
    "www.btl.gov.il/benefits/Survivors_%20Insurance/Pages/%D7%A7%D7%A6%D7%91%D7%AA%20%D7%A9%D7%90%D7%99%D7%A8%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA.aspx": [
     "09:aliyah"
    ],
@@ -2462,9 +2537,6 @@
    "www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/vadatviot.aspx": [
     "09:welfare"
    ],
-   "www.btl.gov.il/snifim/Pages/Netanya.aspx": [
-    "09:community"
-   ],
    "www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/ScomNotWorking.aspx": [
     "09:tax"
    ],
@@ -2480,57 +2552,6 @@
    "www.btl.gov.il/benefits/Counseling_for_the_Elderly/Pages/default.aspx": [
     "09:elderly"
    ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/CenterTeam.aspx": [
-    "06:welfare"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/NewImmigrants/Pages/IFFFSU.aspx": [
-    "06:aliyah"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Pages/FinancialAid.aspx": [
-    "06:elderly"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Pages/HolocaustSurvivors.aspx": [
-    "06:elderly"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/PVNCC.aspx": [
-    "06:elderly"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/DVPC.aspx": [
-    "06:family"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/PFTS.aspx": [
-    "06:family"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/CenterforIndependentParenting.aspx": [
-    "06:family"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/Contactcenter.aspx": [
-    "06:family"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/ChildrenParentCenter.aspx": [
-    "06:family"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/TSTV.aspx": [
-    "06:health"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/Magen.aspx": [
-    "06:family"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Pages/Homeless.aspx": [
-    "06:welfare"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/Noshmim.aspx": [
-    "06:welfare"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/EmploymentOC.aspx": [
-    "06:employment"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Activities/Pages/Keshev.aspx": [
-    "06:elderly"
-   ],
-   "www.netanya.muni.il/Residents/Welfare/Administration/Pages/NewPath.aspx": [
-    "06:aliyah"
-   ],
    "www.gov.il/he/pages/olim-rental-assistance?chapterIndex=2": [
     "12:housing"
    ],
@@ -2543,18 +2564,12 @@
    "www.gov.il/he/pages/olim-rental-assistance?chapterIndex=6": [
     "12:housing"
    ],
-   "www.gov.il/apps/moch/viewlist/list/chavarot-harshama-siyua": [
-    "12:housing"
-   ],
    "www.gov.il/BlobFolder/policy/housing_procedures/he/5.084.pdf": [
     "12:housing",
     "12:family"
    ],
    "www.gov.il/he/pages/mortgage_guide?chapterIndex=3": [
     "12:housing"
-   ],
-   "www.taasuka.gov.il/about/employmentoffices/netanya": [
-    "10:employment"
    ],
    "www.taasuka.gov.il/infoandpublications/faq?subject=%D7%A8%D7%99%D7%A9%D7%95%D7%9D%20%D7%9C%D7%9C%D7%A9%D7%9B%D7%94": [
     "10:employment"
@@ -2676,9 +2691,6 @@
    "www.gov.il/he/pages/drivers-car-license-fee-boards?chapterIndex=4": [
     "11:transport"
    ],
-   "www.gov.il/he/government-service-branches/licence-bureau-netanya": [
-    "11:transport"
-   ],
    "www.gov.il/he/pages/student_information": [
     "11:students"
    ],
@@ -2706,9 +2718,6 @@
    ],
    "www.gov.il/he/service/naming_baby": [
     "08:family"
-   ],
-   "www.gov.il/he/government-service-branches/netania_piba": [
-    "08:population"
    ],
    "www.gov.il/he/service/declaration_of_intent_to_receive_rights_according_to_the_law_of_return": [
     "08:population"
@@ -2797,18 +2806,72 @@
    ],
    "www.gov.il/he/service/new-immigrants-returning-residents-business-info-center": [
     "03:business"
-   ],
-   "www.gov.il/he/pages/business_assistance_to_entrepreneurs?chapterIndex=4": [
-    "03:business"
-   ],
-   "www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/default.aspx": [
-    "03:business"
-   ],
-   "www.netanya.muni.il/Business/BLTS/PrimaryInfo/Pages/default.aspx": [
-    "03:business"
    ]
   },
   "byRecord": {
+   "FAIR-028": "05:aliyah",
+   "FAIR-029": "05:ulpan",
+   "FAIR-030": "05:aliyah",
+   "FAIR-031": "05:education",
+   "FAIR-032": "05:arnona",
+   "FAIR-033": "05:arnona",
+   "FAIR-034": "05:arnona",
+   "FAIR-035": "05:arnona",
+   "FAIR-036": "06:welfare",
+   "FAIR-073": "05:arnona",
+   "FAIR-074": "05:arnona",
+   "FAIR-075": "05:education",
+   "FAIR-076": "05:education",
+   "FAIR-077": "05:arnona",
+   "FAIR-078": "05:arnona",
+   "FAIR-079": "05:arnona",
+   "FAIR-097": "05:education",
+   "FAIR-098": "05:arnona",
+   "FAIR-112": "05:parking",
+   "FAIR-128": "06:welfare",
+   "FAIR-129": "06:welfare",
+   "FAIR-130": "06:welfare",
+   "FAIR-145": "nt:business",
+   "FAIR-146": "nt:business",
+   "FAIR-147": "nt:business",
+   "FAIR-148": "nt:business",
+   "FAIR-202": "05:aliyah",
+   "FAIR-203": "05:community",
+   "FAIR-204": "05:community",
+   "FAIR-205": "05:community",
+   "FAIR-206": "05:ulpan",
+   "FAIR-207": "05:ulpan",
+   "FAIR-208": "05:education",
+   "FAIR-209": "05:aliyah",
+   "FAIR-210": "05:community",
+   "FAIR-211": "05:family",
+   "FAIR-212": "05:community",
+   "FAIR-213": "05:elderly",
+   "FAIR-223": "09:community",
+   "FAIR-229": "06:welfare",
+   "FAIR-230": "06:aliyah",
+   "FAIR-231": "06:elderly",
+   "FAIR-232": "06:elderly",
+   "FAIR-233": "06:elderly",
+   "FAIR-234": "06:family",
+   "FAIR-235": "06:family",
+   "FAIR-236": "06:family",
+   "FAIR-237": "06:family",
+   "FAIR-238": "06:family",
+   "FAIR-239": "06:health",
+   "FAIR-240": "06:family",
+   "FAIR-241": "06:welfare",
+   "FAIR-242": "06:welfare",
+   "FAIR-243": "06:employment",
+   "FAIR-244": "06:elderly",
+   "FAIR-245": "06:aliyah",
+   "FAIR-254": "12:housing",
+   "FAIR-263": "10:employment",
+   "FAIR-321": "11:transport",
+   "FAIR-335": "08:population",
+   "FAIR-373": "03:business",
+   "FAIR-374": "03:business",
+   "FAIR-375": "03:business",
    "FAIR-001": "01:aliyah",
    "FAIR-002": "01:basket",
    "FAIR-003": "01:basket",
@@ -2836,15 +2899,6 @@
    "FAIR-025": "04:education",
    "FAIR-026": "04:education",
    "FAIR-027": "04:education",
-   "FAIR-028": "05:aliyah",
-   "FAIR-029": "05:ulpan",
-   "FAIR-030": "05:aliyah",
-   "FAIR-031": "05:education",
-   "FAIR-032": "05:arnona",
-   "FAIR-033": "05:arnona",
-   "FAIR-034": "05:arnona",
-   "FAIR-035": "05:arnona",
-   "FAIR-036": "06:welfare",
    "FAIR-037": "06:welfare",
    "FAIR-038": "07:tax",
    "FAIR-039": "07:tax",
@@ -2881,13 +2935,6 @@
    "FAIR-070": "13:welfare",
    "FAIR-071": "13:welfare",
    "FAIR-072": "13:welfare",
-   "FAIR-073": "05:arnona",
-   "FAIR-074": "05:arnona",
-   "FAIR-075": "05:education",
-   "FAIR-076": "05:education",
-   "FAIR-077": "05:arnona",
-   "FAIR-078": "05:arnona",
-   "FAIR-079": "05:arnona",
    "FAIR-080": "06:welfare",
    "FAIR-081": "06:welfare",
    "FAIR-082": "09:welfare",
@@ -2905,8 +2952,6 @@
    "FAIR-094": "07:tax",
    "FAIR-095": "07:tax",
    "FAIR-096": "08:population",
-   "FAIR-097": "05:education",
-   "FAIR-098": "05:arnona",
    "FAIR-099": "01:employment",
    "FAIR-100": "10:employment",
    "FAIR-101": "02:medical",
@@ -2920,7 +2965,6 @@
    "FAIR-109": "09:maternity",
    "FAIR-110": "11:parking",
    "FAIR-111": "11:driving",
-   "FAIR-112": "05:parking",
    "FAIR-113": "09:national_insurance",
    "FAIR-114": "09:national_insurance",
    "FAIR-115": "09:national_insurance",
@@ -2936,9 +2980,6 @@
    "FAIR-125": "01:aliyah",
    "FAIR-126": "01:aliyah",
    "FAIR-127": "08:population",
-   "FAIR-128": "06:welfare",
-   "FAIR-129": "06:welfare",
-   "FAIR-130": "06:welfare",
    "FAIR-131": "09:health",
    "FAIR-132": "09:health",
    "FAIR-133": "09:health",
@@ -2953,10 +2994,6 @@
    "FAIR-142": "11:transport",
    "FAIR-143": "09:welfare",
    "FAIR-144": "09:welfare",
-   "FAIR-145": "nt:business",
-   "FAIR-146": "nt:business",
-   "FAIR-147": "nt:business",
-   "FAIR-148": "nt:business",
    "FAIR-149": "09:unemployment",
    "FAIR-150": "09:unemployment",
    "FAIR-151": "09:welfare",
@@ -3010,18 +3047,6 @@
    "FAIR-199": "13:welfare",
    "FAIR-200": "13:welfare",
    "FAIR-201": "13:welfare",
-   "FAIR-202": "05:aliyah",
-   "FAIR-203": "05:community",
-   "FAIR-204": "05:community",
-   "FAIR-205": "05:community",
-   "FAIR-206": "05:ulpan",
-   "FAIR-207": "05:ulpan",
-   "FAIR-208": "05:education",
-   "FAIR-209": "05:aliyah",
-   "FAIR-210": "05:community",
-   "FAIR-211": "05:family",
-   "FAIR-212": "05:community",
-   "FAIR-213": "05:elderly",
    "FAIR-214": "09:aliyah",
    "FAIR-215": "09:family",
    "FAIR-216": "09:disability",
@@ -3031,29 +3056,11 @@
    "FAIR-220": "09:disability",
    "FAIR-221": "09:elderly",
    "FAIR-222": "09:welfare",
-   "FAIR-223": "09:community",
    "FAIR-224": "09:tax",
    "FAIR-225": "09:family",
    "FAIR-226": "09:family",
    "FAIR-227": "09:education",
    "FAIR-228": "09:elderly",
-   "FAIR-229": "06:welfare",
-   "FAIR-230": "06:aliyah",
-   "FAIR-231": "06:elderly",
-   "FAIR-232": "06:elderly",
-   "FAIR-233": "06:elderly",
-   "FAIR-234": "06:family",
-   "FAIR-235": "06:family",
-   "FAIR-236": "06:family",
-   "FAIR-237": "06:family",
-   "FAIR-238": "06:family",
-   "FAIR-239": "06:health",
-   "FAIR-240": "06:family",
-   "FAIR-241": "06:welfare",
-   "FAIR-242": "06:welfare",
-   "FAIR-243": "06:employment",
-   "FAIR-244": "06:elderly",
-   "FAIR-245": "06:aliyah",
    "FAIR-246": "12:housing",
    "FAIR-247": "12:housing",
    "FAIR-248": "12:housing",
@@ -3062,7 +3069,6 @@
    "FAIR-251": "12:housing",
    "FAIR-252": "12:housing",
    "FAIR-253": "12:housing",
-   "FAIR-254": "12:housing",
    "FAIR-255": "12:housing",
    "FAIR-256": "12:family",
    "FAIR-257": "12:housing",
@@ -3071,7 +3077,6 @@
    "FAIR-260": "12:housing",
    "FAIR-261": "12:housing",
    "FAIR-262": "12:housing",
-   "FAIR-263": "10:employment",
    "FAIR-264": "10:employment",
    "FAIR-265": "10:employment",
    "FAIR-266": "10:employment",
@@ -3129,7 +3134,6 @@
    "FAIR-318": "11:transport",
    "FAIR-319": "11:transport",
    "FAIR-320": "11:transport",
-   "FAIR-321": "11:transport",
    "FAIR-322": "11:students",
    "FAIR-323": "11:transport",
    "FAIR-324": "11:elderly",
@@ -3143,7 +3147,6 @@
    "FAIR-332": "08:aliyah",
    "FAIR-333": "08:aliyah",
    "FAIR-334": "08:family",
-   "FAIR-335": "08:population",
    "FAIR-336": "08:population",
    "FAIR-337": "08:family",
    "FAIR-338": "08:family",
@@ -3180,10 +3183,7 @@
    "FAIR-369": "03:business",
    "FAIR-370": "03:business",
    "FAIR-371": "03:business",
-   "FAIR-372": "03:business",
-   "FAIR-373": "03:business",
-   "FAIR-374": "03:business",
-   "FAIR-375": "03:business"
+   "FAIR-372": "03:business"
   },
   "hosts": [
    {
@@ -3259,213 +3259,235 @@
     "service": null
    }
   ],
-  "bySource": {
-   "25": "09",
-   "14": "09",
-   "13": "01",
-   "18": "nt",
-   "22": "nt",
-   "19": "nt",
-   "17": "nt",
-   "20": "nt",
-   "21": "nt",
-   "23": "nt",
-   "16": "nt"
-  },
+  "bySource": {},
   "titleContact": {
-   "מתי מתחיל ולכמה זמן ניתן סיוע בשכירות לעולה?": 0,
-   "כמה סיוע בשכר דירה מקבל עולה חדש אחרי סל הקליטה, והאם צריך להגיש בקשה?": 1,
-   "אני עולה, אם חד הורית / עם נכות. האם אני יכולה לקבל דירה בדיור ציבורי ואיך מגישים?": 2,
-   "אני עולה אזרח ותיק. האם אפשר לקבל דיור מוגן / בית גיל זהב ומה הסיוע בזמן ההמתנה?": 3,
-   "אני עולה ורוצה ללמוד קורס הכשרה מקצועית. האם משרד העלייה והקליטה משתתף בעלות (ואוצ'ר)?": 4,
-   "מעסיק רוצה לקבל אותי לעבודה. האם משרד העלייה והקליטה יכול להשתתף בשכר שלי?": 5,
-   "אני עולה ורוצה לפתוח עסק בנתניה. איזה ליווי עסקי נותן משרד העלייה והקליטה?": 6,
-   "האם יש בנתניה מרכז תעסוקה של משרד העלייה והקליטה לאקדמאים ובעלי מקצוע?": 7,
-   "סיימתי אולפן א'. האם יש קורס עברית תעסוקתית או עברית מקצועית לעולים?": 8,
-   "אני עולה עם מקצוע שדורש רישיון בישראל (רופא, רוקח, אחות, וטרינר, עורך דין). האם המשרד מממן קורס הכנה לבחינת הרישוי?": 9,
-   "האם המשרד מחזיר לי כסף על אגרת בחינת רישוי ועל תרגום נוטריוני של התעודות?": 10,
-   "חזרתי לישראל כתושב חוזר ואני עדיין לא עובד. האם אפשר לקבל הבטחת הכנסה ממשרד העלייה והקליטה?": 11,
-   "אני עולה חדשה והורה יחידנית. כמה הבטחת הכנסה אפשר לקבל אחרי סל הקליטה?": 12,
-   "עזבתי את ישראל עם ההורים כילד וחזרתי בגיל 17 ומעלה. האם אני \"קטין חוזר\" ומה זה נותן?": 13,
-   "נולדתי בחו\"ל להורה ישראלי ואני אזרח ישראלי. האם אני זכאי לסיוע כמו עולה (\"אזרח עולה\")?": 14,
-   "אני עולה צעיר ורוצה ללמוד לתואר. האם המינהל לסטודנטים עולים ממן את שכר הלימוד ועד איזה גיל?": 15,
-   "אני חייל בודד עולה. איזה מענק חודשי ממשרד העלייה והקליטה מגיע לי ואיך מבקשים?": 16,
-   "איפה הסניף של משרד העלייה והקליטה בנתניה, מה שעות הקבלה ואיך קובעים תור?": 17,
-   "עליתי בגיל 60 (או בגיל קרוב לפנסיה) ואני לא יכול לעבוד. האם יש סיוע אחרי סל הקליטה?": 18,
-   "אני יוצא לחו\"ל לכמה חודשים. מה קורה לסל הקליטה ולשאר הסיועים מהמשרד?": 12,
-   "מי זכאי להשתתף בתוכנית קליטה מיטיבה ועד כמה שנים אחרי העלייה?": 19,
-   "איך מצטרפים לקליטה מיטיבה, ויש לה מוקד בנתניה?": 20,
-   "מה כולל הליווי הקצר של קליטה מיטיבה (סיוע רווחתי ממוקד) וכמה זמן הוא נמשך?": 21,
-   "המשפחה שלנו במשבר ויש חובות. האם קליטה מיטיבה נותנת ליווי ארוך עם מלווה משפחה?": 21,
-   "עולה שנקלע למצב חירום (פציעה, מחלה, אובדן, מלחמה) – האם קליטה מיטיבה עוזרת גם אם הוא לא בתוכנית?": 22,
-   "האם קליטה מיטיבה יכולה לממן תרופות, אבחון, תרגום מסמכים או טיפול נפשי בשפה שלי?": 23,
-   "אילו סדנאות קליטה מיטיבה מציעה לעולים, ובאיזה שפות?": 24,
-   "האם בקליטה מיטיבה יש מלווים שמדברים רוסית, צרפתית, אנגלית, אמהרית או ספרדית?": 25,
-   "אני מטופל במחלקת הרווחה של העירייה. האם קליטה מיטיבה מחליפה אותה?": 26,
-   "אני עובד/ת סוציאלי/ת או רכז/ת קליטה. איך מפנים עולה לקליטה מיטיבה או משתפים פעולה בסדנה?": 27,
-   "איפה נמצא אגף הקליטה של עיריית נתניה, איך יוצרים קשר ובאילו שפות מקבלים מענה?": 28,
-   "אני דובר רוסית ומתקשה מול העירייה. יש בנתניה מרכז מידע וסיוע ברוסית?": 29,
-   "יש בנתניה מוקד עירוני לעולים דוברי צרפתית?": 30,
-   "מה זה \"בית הידידות\" בנתניה ואילו שירותים יש שם ליוצאי אתיופיה?": 31,
-   "באילו מסלולים ושעות לומדים באולפן הבינלאומי בנתניה, ויש כיתה לפנסיונרים?": 32,
-   "יש באולפן בנתניה קורס עברית לרופאים, לפסיכולוגים או עברית תעסוקתית?": 33,
-   "הילד שלי עולה חדש בבית ספר יסודי בנתניה. יש תוכנית תגבור אחרי הלימודים (יע\"ל) או חוגים לילדים עולים?": 34,
-   "הבן שלי עולה צעיר לפני גיוס / חייל בודד בנתניה. האם אגף הקליטה העירוני עוזר?": 35,
-   "אילו אירועי תרבות ומקהלות יש בנתניה לעולים בשפות שלהם?": 36,
-   "יש בנתניה הצגות ואירועים לילדים עולים ולמשפחות?": 37,
-   "איך מצטרפים לקבוצת ה-WhatsApp של אגף הקליטה בנתניה בצרפתית או ברוסית?": 35,
-   "אני עולה אזרח ותיק / וטרן מלחמת העולם השנייה בנתניה. במה אגף הקליטה יכול לעזור לי?": 38,
-   "בעלי עלה לישראל אחרי גיל 60 ונפטר, ולא היה מבוטח בביטוח שאירים. האם אני והילדים יכולים לקבל קצבה?": 39,
-   "מה זו תכנית החיסכון לכל ילד, כמה מפקידים ואיך בוחרים בנק או קופת גמל?": 40,
-   "אני עולה חדש עם קושי בהליכה בגלל ליקוי ברגליים. איך מתחילים תהליך לקבלת הטבות ניידות?": 41,
-   "כמה משלמת קצבת הבטחת הכנסה בשנת 2026 ואיך מגישים תביעה כעולה חדש?": 42,
-   "הוריי המבוגרים מקבלים גמלת סיעוד. האם אפשר לקבל אותה בכסף במקום שעות מטפלת, ובכמה?": 43,
-   "לכמה ימים ובאיזה סכום אפשר לקבל דמי אבטלה בשנת 2026?": 44,
-   "איך מגישים תביעה לקצבת נכות כללית ומה גובה הקצבה בשנת 2026?": 45,
-   "אני מקבל קצבת אזרח ותיק נמוכה ואין לי הכנסות נוספות. האם אפשר לקבל תוספת השלמת הכנסה?": 46,
-   "הביטוח הלאומי דחה את התביעה שלי. איך מערערים ועד מתי?": 47,
-   "איפה נמצא סניף הביטוח הלאומי בנתניה, מתי יש קבלת קהל ואיך מזמינים תור?": 48,
-   "תקופת הפטור שלי כעולה הסתיימה ואני עדיין לא עובד. כמה דמי ביטוח לאומי ובריאות צריך לשלם ואיך מדווחים?": 49,
-   "יש לי פסק דין למזונות אבל האב לא משלם. האם הביטוח הלאומי יכול לשלם לי את המזונות?": 50,
-   "כמה קצבת ילדים משלם הביטוח הלאומי בשנת 2026 לכל ילד?": 51,
-   "אני הורה יחידנית (או משפחה גדולה שמקבלת קצבה). האם מגיע לנו מענק לימודים לקראת שנת הלימודים?": 52,
-   "אני עולה מבוגר ולא מכיר את הזכויות שלי. האם יש בביטוח הלאומי בנתניה מישהו שיכול לייעץ ולתמוך בי ובמשפחה?": 53,
-   "לאיזה צוות רווחה בנתניה אני שייך לפי השכונה, ואיפה הוא נמצא?": 54,
-   "אני עולה מצרפת או מברית המועצות לשעבר וגר בנתניה. האם יש ברווחה יחידה מיוחדת שמסייעת לעולים בשפה שלי?": 55,
-   "אני אזרח ותיק בנתניה שמתקיים מקצבה עם השלמת הכנסה. האם העירייה יכולה לעזור במימון טיפולי שיניים, משקפיים או אביזרים?": 56,
-   "אילו שירותים יש בנתניה לניצולי שואה דרך מינהל הרווחה?": 57,
-   "אני חושש שהורה מבוגר שלי סובל מהזנחה או התעללות. למי פונים בנתניה?": 58,
-   "האם יש בנתניה מרכז שמטפל בנשים, גברים וילדים שחווים אלימות במשפחה, גם בשפה שלי?": 59,
-   "אנחנו זוג במשבר (או בהליך גירושין). האם יש בנתניה טיפול זוגי או משפחתי במחיר מסובסד?": 60,
-   "אני מגדל/ת את הילדים לבד. האם יש בנתניה מרכז שמציע תמיכה ופעילויות להורים יחידים?": 61,
-   "אחרי פרידה אין לי קשר עם הילדים שלי. האם יש בנתניה מקום מפוקח למפגשים בין הורה לילדים?": 62,
-   "לילד שלי (גיל 5-12) יש קשיים רגשיים והתנהגותיים ואנחנו מתקשים כהורים. האם יש בנתניה מרכז טיפולי למשפחה?": 63,
-   "עברתי פגיעה מינית בעבר. האם יש בנתניה טיפול לנפגעות ונפגעי תקיפה מינית ללא עלות?": 64,
-   "אני חושש/ת שילד בסביבה שלי בנתניה חווה הזנחה או אלימות. איך מדווחים?": 65,
-   "מכיר/ה אדם שחי ברחוב בנתניה. למי אפשר לפנות כדי שיקבל עזרה וקורת גג?": 66,
-   "המשפחה שלנו בחובות ובקושי כלכלי מתמשך. האם יש בנתניה תוכנית ליווי ארוכה שתעזור לנו לצאת מהמצב?": 67,
-   "אני מחפש עבודה בנתניה ולא יודע מאיפה להתחיל. האם יש מרכז עירוני חינמי להכוונה תעסוקתית, גם לעולים?": 68,
-   "אמא שלי מבוגרת וגרה לבד בנתניה. האם יש שירות של שיחות תמיכה או לחצן מצוקה ומעקב?": 69,
-   "אנחנו משפחה עולה מאתיופיה בנתניה. האם יש ברווחה ליווי בשפה האמהרית?": 70,
-   "כמה סיוע בשכר דירה מקבל עולה שקיבל מעמד עולה מ-1.3.2024 ואילך?": 0,
-   "כמה סיוע בשכר דירה מקבל עולה שקיבל מעמד עולה עד 29.2.2024?": 0,
-   "אני עולה ומשרת בצה\"ל או בשירות לאומי. האם יש סיוע מיוחד בשכר דירה?": 0,
-   "אני עולה שמקבל הבטחת הכנסה או קצבת נכות. האם אפשר לקבל סיוע גבוה יותר בשכר דירה?": 0,
-   "אני עולה אזרח ותיק. איזה מסלול סיוע בשכר דירה מתאים לי?": 0,
-   "התחתנתי, התגרשתי או התאלמנתי. מה קורה לסיוע בשכר דירה כעולה?": 0,
-   "האם נסיעה לחו\"ל פוגעת בסיוע בשכר דירה לעולים?": 0,
-   "האם יש תוספת לסיוע בשכר דירה לעולים ותיקי מלחמת העולם השנייה, נכי מלחמה בנאצים או מנטרלי הכור בצ׳רנוביל?": 0,
-   "איפה נמצא סניף מעוף לדיור בנתניה ומה שעות הקבלה?": 71,
-   "מי מהעולים יכול לקבל זכאות לדיור ציבורי ממשרד העלייה והקליטה?": 72,
-   "אני הורה עצמאי (חד-הורי) עולה. מה הכללים שלי בדיור ציבורי?": 72,
-   "איך עובד התור לדיור ציבורי לעולים, ומה קורה אם אני מסרב להצעה?": 72,
-   "אילו מסמכים צריך להגיש לבקשת דיור ציבורי כעולה?": 72,
-   "לכמה זמן תקף אישור זכאות לדיור ציבורי לעולים, ומה קורה אם אני נוסע לחו\"ל?": 72,
-   "מה זה מסלול \"שכירות יציבה\" לעולים הזכאים לדיור ציבורי?": 72,
-   "בקשתי לדיור ציבורי כעולה נדחתה או שאני לא עומד בכל התנאים. האם יש ועדת חריגים?": 72,
-   "איך עולה חסר דירה מקבל משכנתא מסובסדת ממשרד הבינוי והשיכון?": 73,
-   "איפה נמצאת לשכת התעסוקה בנתניה ומה שעות הקבלה?": 74,
-   "מה צריך להביא בפעם הראשונה שמגיעים ללשכת התעסוקה?": 75,
-   "עולה חדש בלי תעודת זהות ישראלית עדיין – איך נרשם לשירות התעסוקה?": 75,
-   "מה זה \"הטופס האחוד\" לרישום לשירות התעסוקה ולתביעת דמי אבטלה?": 76,
-   "למה חשוב להירשם לשירות התעסוקה מיד כשמפסיקים לעבוד, ומה הקשר לדמי אבטלה?": 75,
-   "התפטרתי מהעבודה. האם מגיעים לי דמי אבטלה?": 75,
-   "כמה פעמים צריך להתייצב בלשכת התעסוקה כשמקבלים דמי אבטלה, ומה קורה אם מחסירים?": 77,
-   "הייתי חולה, באבל, במילואים או בחו\"ל ולא התייצבתי בלשכת התעסוקה. מה עושים?": 77,
-   "מקבלי הבטחת הכנסה – מה החובות שלהם מול שירות התעסוקה?": 77,
-   "מה זו תוכנית \"מעגלי תעסוקה\" והאם היא חובה?": 78,
-   "מה נחשב \"עבודה מתאימה\" לתובע דמי אבטלה?": 77,
-   "מה קורה אם אני מסרב להצעת עבודה מלשכת התעסוקה?": 77,
-   "איך מגישים ערר על החלטה של לשכת התעסוקה, למשל על רישום סירוב?": 77,
-   "יש לי מגבלה רפואית או מוגבלות. איך שירות התעסוקה מתחשב בזה כשמפנים אותי לעבודה?": 77,
-   "מי זכאי לשובר להכשרה מקצועית דרך שירות התעסוקה ואיך מקבלים את הכסף?": 77,
-   "מצאתי עבודה חלקית בזמן שאני מקבל דמי אבטלה. מה עושים?": 77,
-   "האם אפשר לחפש עבודה דרך שירות התעסוקה בלי להגיע ללשכה (מסלול דיגיטלי)?": 77,
-   "בני נוער שרוצים לעבוד (למשל בחופש הגדול) – מה הכללים ומה שעות הקבלה בלשכה?": 79,
-   "אני בן/בת 50 ומעלה ומחפש/ת עבודה. האם יש תוכנית מיוחדת?": 80,
-   "אני אדם עם מוגבלות ומחפש עבודה. איזה ליווי יש?": 81,
-   "יש לי חובות בהוצאה לפועל שמקשים עליי לעבוד. האם שירות התעסוקה יכול לעזור?": 77,
-   "אני לא בטוח באיזה תחום לעבוד או מה ללמוד. האם שירות התעסוקה נותן ייעוץ תעסוקתי?": 77,
-   "אני רופא עולה עם יותר מ-10 שנות ותק בחו\"ל. האם אני פטור מבחינת הרישוי?": 82,
-   "מתי מתקיימת בחינת הרישוי ברפואה, ובאיזו שפה אפשר להיבחן?": 83,
-   "סיימתי סטאז'. איך מקבלים את הרישיון הקבוע לעסוק ברפואה?": 84,
-   "אני רופא שיניים שלמד בחו\"ל. מה התהליך ומתי הבחינה הקרובה?": 85,
-   "אני אחות עולה. מה התנאים להכרה מקצועית ואילו מסמכים צריך?": 86,
-   "מתי בחינת הרישוי לאחיות עולות, ויש קורס הכנה ממומן?": 87,
-   "אחות עולה שנבחנה ברוסית או באנגלית - איך מוכיחים עברית ומה עם היתר זמני?": 88,
-   "האם משרד העלייה והקליטה מממן קורס הכנה לבחינת הרישוי ברפואה, ויש הקלות בבחינה לעולים?": 89,
-   "אני רופא מומחה מחו\"ל. איך מכירים בהתמחות שלי בישראל?": 90,
-   "איזה אולפן עברית רפואית יש לרופאים ולאנשי מקצועות הבריאות העולים?": 91,
-   "האם יש סיוע בתשלום לנוטריון לתרגום ואימות מסמכי הרישוי?": 92,
-   "למדתי רפואה בבית ספר לא מוכר ועברתי את מבחן הרישוי. יש קורס הכנה להתמחות?": 93,
-   "האם יש קורס הכנה מסובסד לפסיכומטרי, יע\"ל או אמיר\"ם לעולים?": 94,
-   "אילו מסמכים מצרפים לבקשת המלגה למינהל לסטודנטים עולים, ומה קורה אחרי ההגשה?": 95,
-   "לא בטוח מה ללמוד. האם המינהל מציע אבחון וייעוץ לבחירת מסלול לימודים?": 96,
-   "איך יוצרים קשר עם המינהל לסטודנטים עולים, ואיפה המשרד הקרוב לאזור המרכז?": 97,
-   "אני עולה חדש עם רישיון נהיגה זר. האם אצטרך לעשות טסט או מבחן תאוריה כדי להמיר אותו?": 98,
-   "כמה זמן מותר לי לנהוג בישראל עם רישיון הנהיגה הזר שלי?": 99,
-   "אני תושב חוזר עם רישיון נהיגה מחו\"ל. איך ממירים אותו לרישיון ישראלי?": 100,
-   "יש לי רישיון משאית או אוטובוס מחו\"ל. האם אפשר להמיר אותו לרישיון ישראלי?": 101,
-   "כמה עולות האגרות של רישיון נהיגה ומבחני נהיגה בישראל?": 102,
-   "איפה בנתניה נמצא משרד הרישוי ואיפה אפשר להצטלם ולעשות בדיקת ראייה לרישיון נהיגה?": 103,
-   "אני סטודנט עולה. איך מקבלים הנחת סטודנט בתחבורה הציבורית ומה המחיר של מנוי סטודנט?": 104,
-   "איך מוציאים כרטיס רב-קו אישי עם פרופיל הנחה, ומה ההבדל בין סוגי הכרטיסים?": 105,
-   "אני בן 74 ויש לי רישיון נהיגה. מה צריך לעשות בגיל 75 כדי להמשיך לנהוג?": 106,
-   "אני רוצה לעבוד כנהג אוטובוס או משאית בישראל. מה התהליך להוצאת רישיון נהיגה מקצועי?": 107,
-   "הגעתי לישראל כתייר ואני זכאי חוק השבות. אפשר לשנות מעמד לעולה בלי לצאת מהארץ?": 108,
-   "אילו אימותים ותרגומים צריך למסמכים מחו\"ל (תעודת לידה, נישואין) שמגישים לרשות האוכלוסין?": 109,
-   "אני זכאי חוק השבות אבל עוד לא בטוח שאני רוצה לעלות. אפשר לקבל אשרת תושב ארעי (א/1) כדי לבחון השתקעות?": 110,
-   "קיבלתי תעודת זהות זמנית בנתב\"ג כעולה חדש. איך מקבלים תעודת זהות ביומטרית קבועה?": 111,
-   "עברתי דירה לנתניה. איך מעדכנים כתובת בתעודת הזהות ומה צריך להביא אם אני שוכר?": 112,
-   "התחתנתי (או התגרשתי) בחו\"ל. איך מעדכנים את המצב האישי במרשם האוכלוסין בישראל?": 110,
-   "אני עולה חדש. מתי אוכל לקבל דרכון ישראלי, ומה זו תעודת מעבר (תמבד\"ל)?": 109,
-   "עליתי לפני פחות משלושה חודשים. אפשר לצאת ולחזור לישראל עם הדרכון הזר שלי?": 113,
-   "נולד לנו תינוק בבית חולים בישראל ולא רשמנו שם. איך רושמים את שם התינוק ומקבלים ספח מעודכן?": 110,
-   "איפה נמצאת לשכת רשות האוכלוסין בנתניה ואיך קובעים תור?": 114,
-   "אני בן משפחה של יהודי שנכנס לארץ לפני 1970 ויש לי רק תושבות קבע. איך מבקשים אזרחות לפי סעיף 4א לחוק השבות?": 110,
-   "התחתנתי עם זכאי עלייה פחות משנה לפני שעלינו. איך אני מקבל מעמד בישראל?": 110,
-   "הנכד שלי עלה ויש לו ילד קטין (נין של יהודי). האם הילד יכול לקבל מעמד בישראל?": 109,
-   "אני תושב חוזר ויש לי ילד שנולד בחו\"ל. איך רושמים אותו במרשם האוכלוסין ובספח?": 110,
-   "כמה עולה דרכון ישראלי או תעודת מעבר, ואיך משלמים פחות?": 113,
-   "אני עולה ורוצה לשנות את שם המשפחה שלי לשם עברי. איך עושים זאת ומה העלות?": 109,
-   "כמה נקודות זיכוי נוספות מקבל עולה חדש, ולכמה זמן?": 115,
-   "יצאתי מהארץ לתקופה אחרי העלייה, או שאני בשירות צבאי או בלימודים. האם תקופת נקודות הזיכוי נעצרת?": 115,
-   "לא קיבלתי את נקודות הזיכוי כעולה בתלוש או שאני עצמאי. איך מקבלים את ההטבה בדיעבד?": 115,
-   "מה גובה הפטור ממס על משכורת או עסק בישראל לפי חוק עידוד העלייה 2026, בכל שנה?": 115,
-   "איך מקבלים כבר במהלך השנה את הפטור ממס לעולים 2026 – מה זה טופס 116ע ומה מצרפים?": 116,
-   "ביקרתי בישראל הרבה בשנים שלפני העלייה. האם אוכל לקבל את הפטור לעולים 2026 בתיאום מס?": 115,
-   "אם אקבל את הפטור לעולים 2026 ואחר כך אעזוב את הארץ, האם אצטרך להחזיר את המס?": 115,
-   "עליתי ב-2026. האם אני חייב לדווח לרשות המסים על הכנסות ונכסים בחו\"ל?": 115,
-   "אני תושב חוזר אחרי 6 שנים בחו\"ל (לא ותיק). האם ההכנסות שלי מחו\"ל פטורות ממס?": 115,
-   "הבאתי כסף מחו\"ל והפקדתי בפיקדון מט\"ח בבנק בישראל. האם הריבית פטורה ממס?": 115,
-   "קניתי מניות של חברה ישראלית לפני העלייה. האם הרווח במכירתן פטור ממס?": 115,
-   "כמה מס רכישה ישלם עולה חדש על דירה יחידה או על רכישת עסק בשנת 2026?": 117,
-   "אילו חפצי בית ומוצרי חשמל עולה יכול להביא בפטור ממסי יבוא, ובאיזו כמות?": 118,
-   "כמה משלוחים עולה יכול להביא בפטור ממכס, ומה מותר להביא במזוודות ביום העלייה?": 119,
-   "עד מתי אפשר לממש את הזכאות במכס כעולה, והאם צבא או לימודים מאריכים אותה?": 119,
-   "אני עולה ורוצה לייבא או לקנות רכב בהנחה. כמה מס אשלם ומה התנאים?": 120,
-   "אני עולה ורוצה להקים עסק. האם אפשר לייבא כלי עבודה ומכונות לעסק בפטור ממכס?": 119,
-   "בן הזוג שלי עלה לפניי או אחריי. איך מתחלקות זכויות המכס בינינו?": 119,
-   "איך נפתח לי תיק זכאות במכס כעולה, ומה עושים אם הוא לא נפתח?": 121,
-   "אני מגיע לארץ עם כסף מזומן. האם צריך לדווח במכס?": 122,
-   "אני עובד אצל שני מעסיקים או מגיעה לי הקלה כעולה. איך עושים תיאום מס באינטרנט?": 116,
-   "מי חייב להגיש דוח שנתי למס הכנסה, ועד מתי צריך להגיש את הדוח לשנת 2025?": 117,
-   "למי פונים ברשות המסים עם שאלות על הטבות עולים, מכס או תיאום מס?": 123,
-   "אני עצמאי או בעל עסק קטן. איך מקבלים ייעוץ עסקי מסובסד מהמדינה (מעוף), וכמה זה עולה?": 124,
-   "איך מקבלים הלוואה לעסק בערבות מדינה, ומה הסכום?": 125,
-   "איך פותחים תיק עוסק מורשה במע\"מ, ומה צריך להביא?": 126,
-   "אני עולה ויש לי שאלות על פתיחת עסק ומיסים. יש קו מידע עסקי בשפה שלי?": 127,
-   "האם יש מרכז עסקי לעולים שמשרת את נתניה, ומה מקבלים בו?": 6,
-   "איך מגישים בקשה לרישיון עסק בעיריית נתניה, ומה צריך לצרף?": 128
+   "איפה נמצא אגף הקליטה של עיריית נתניה, איך יוצרים קשר ובאילו שפות מקבלים מענה?": 0,
+   "אני דובר רוסית ומתקשה מול העירייה. יש בנתניה מרכז מידע וסיוע ברוסית?": 1,
+   "יש בנתניה מוקד עירוני לעולים דוברי צרפתית?": 2,
+   "מה זה \"בית הידידות\" בנתניה ואילו שירותים יש שם ליוצאי אתיופיה?": 3,
+   "באילו מסלולים ושעות לומדים באולפן הבינלאומי בנתניה, ויש כיתה לפנסיונרים?": 4,
+   "יש באולפן בנתניה קורס עברית לרופאים, לפסיכולוגים או עברית תעסוקתית?": 5,
+   "הילד שלי עולה חדש בבית ספר יסודי בנתניה. יש תוכנית תגבור אחרי הלימודים (יע\"ל) או חוגים לילדים עולים?": 6,
+   "הבן שלי עולה צעיר לפני גיוס / חייל בודד בנתניה. האם אגף הקליטה העירוני עוזר?": 7,
+   "אילו אירועי תרבות ומקהלות יש בנתניה לעולים בשפות שלהם?": 8,
+   "יש בנתניה הצגות ואירועים לילדים עולים ולמשפחות?": 9,
+   "איך מצטרפים לקבוצת ה-WhatsApp של אגף הקליטה בנתניה בצרפתית או ברוסית?": 7,
+   "אני עולה אזרח ותיק / וטרן מלחמת העולם השנייה בנתניה. במה אגף הקליטה יכול לעזור לי?": 10,
+   "איפה נמצא סניף הביטוח הלאומי בנתניה, מתי יש קבלת קהל ואיך מזמינים תור?": 11,
+   "לאיזה צוות רווחה בנתניה אני שייך לפי השכונה, ואיפה הוא נמצא?": 12,
+   "אני עולה מצרפת או מברית המועצות לשעבר וגר בנתניה. האם יש ברווחה יחידה מיוחדת שמסייעת לעולים בשפה שלי?": 13,
+   "אני אזרח ותיק בנתניה שמתקיים מקצבה עם השלמת הכנסה. האם העירייה יכולה לעזור במימון טיפולי שיניים, משקפיים או אביזרים?": 14,
+   "אילו שירותים יש בנתניה לניצולי שואה דרך מינהל הרווחה?": 15,
+   "אני חושש שהורה מבוגר שלי סובל מהזנחה או התעללות. למי פונים בנתניה?": 16,
+   "האם יש בנתניה מרכז שמטפל בנשים, גברים וילדים שחווים אלימות במשפחה, גם בשפה שלי?": 17,
+   "אנחנו זוג במשבר (או בהליך גירושין). האם יש בנתניה טיפול זוגי או משפחתי במחיר מסובסד?": 18,
+   "אני מגדל/ת את הילדים לבד. האם יש בנתניה מרכז שמציע תמיכה ופעילויות להורים יחידים?": 19,
+   "אחרי פרידה אין לי קשר עם הילדים שלי. האם יש בנתניה מקום מפוקח למפגשים בין הורה לילדים?": 20,
+   "לילד שלי (גיל 5-12) יש קשיים רגשיים והתנהגותיים ואנחנו מתקשים כהורים. האם יש בנתניה מרכז טיפולי למשפחה?": 21,
+   "עברתי פגיעה מינית בעבר. האם יש בנתניה טיפול לנפגעות ונפגעי תקיפה מינית ללא עלות?": 22,
+   "אני חושש/ת שילד בסביבה שלי בנתניה חווה הזנחה או אלימות. איך מדווחים?": 23,
+   "מכיר/ה אדם שחי ברחוב בנתניה. למי אפשר לפנות כדי שיקבל עזרה וקורת גג?": 24,
+   "המשפחה שלנו בחובות ובקושי כלכלי מתמשך. האם יש בנתניה תוכנית ליווי ארוכה שתעזור לנו לצאת מהמצב?": 25,
+   "אני מחפש עבודה בנתניה ולא יודע מאיפה להתחיל. האם יש מרכז עירוני חינמי להכוונה תעסוקתית, גם לעולים?": 26,
+   "אמא שלי מבוגרת וגרה לבד בנתניה. האם יש שירות של שיחות תמיכה או לחצן מצוקה ומעקב?": 27,
+   "אנחנו משפחה עולה מאתיופיה בנתניה. האם יש ברווחה ליווי בשפה האמהרית?": 28,
+   "איפה נמצא סניף מעוף לדיור בנתניה ומה שעות הקבלה?": 29,
+   "איפה נמצאת לשכת התעסוקה בנתניה ומה שעות הקבלה?": 30,
+   "איפה בנתניה נמצא משרד הרישוי ואיפה אפשר להצטלם ולעשות בדיקת ראייה לרישיון נהיגה?": 31,
+   "איפה נמצאת לשכת רשות האוכלוסין בנתניה ואיך קובעים תור?": 32,
+   "האם יש מרכז עסקי לעולים שמשרת את נתניה, ומה מקבלים בו?": 33,
+   "איך מגישים בקשה לרישיון עסק בעיריית נתניה, ומה צריך לצרף?": 34,
+   "מתי מתחיל ולכמה זמן ניתן סיוע בשכירות לעולה?": 35,
+   "כמה סיוע בשכר דירה מקבל עולה חדש אחרי סל הקליטה, והאם צריך להגיש בקשה?": 36,
+   "אני עולה, אם חד הורית / עם נכות. האם אני יכולה לקבל דירה בדיור ציבורי ואיך מגישים?": 37,
+   "אני עולה אזרח ותיק. האם אפשר לקבל דיור מוגן / בית גיל זהב ומה הסיוע בזמן ההמתנה?": 38,
+   "אני עולה ורוצה ללמוד קורס הכשרה מקצועית. האם משרד העלייה והקליטה משתתף בעלות (ואוצ'ר)?": 39,
+   "מעסיק רוצה לקבל אותי לעבודה. האם משרד העלייה והקליטה יכול להשתתף בשכר שלי?": 40,
+   "אני עולה ורוצה לפתוח עסק בנתניה. איזה ליווי עסקי נותן משרד העלייה והקליטה?": 33,
+   "האם יש בנתניה מרכז תעסוקה של משרד העלייה והקליטה לאקדמאים ובעלי מקצוע?": 41,
+   "סיימתי אולפן א'. האם יש קורס עברית תעסוקתית או עברית מקצועית לעולים?": 42,
+   "אני עולה עם מקצוע שדורש רישיון בישראל (רופא, רוקח, אחות, וטרינר, עורך דין). האם המשרד מממן קורס הכנה לבחינת הרישוי?": 43,
+   "האם המשרד מחזיר לי כסף על אגרת בחינת רישוי ועל תרגום נוטריוני של התעודות?": 44,
+   "חזרתי לישראל כתושב חוזר ואני עדיין לא עובד. האם אפשר לקבל הבטחת הכנסה ממשרד העלייה והקליטה?": 45,
+   "אני עולה חדשה והורה יחידנית. כמה הבטחת הכנסה אפשר לקבל אחרי סל הקליטה?": 46,
+   "עזבתי את ישראל עם ההורים כילד וחזרתי בגיל 17 ומעלה. האם אני \"קטין חוזר\" ומה זה נותן?": 47,
+   "נולדתי בחו\"ל להורה ישראלי ואני אזרח ישראלי. האם אני זכאי לסיוע כמו עולה (\"אזרח עולה\")?": 48,
+   "אני עולה צעיר ורוצה ללמוד לתואר. האם המינהל לסטודנטים עולים ממן את שכר הלימוד ועד איזה גיל?": 49,
+   "אני חייל בודד עולה. איזה מענק חודשי ממשרד העלייה והקליטה מגיע לי ואיך מבקשים?": 50,
+   "איפה הסניף של משרד העלייה והקליטה בנתניה, מה שעות הקבלה ואיך קובעים תור?": 51,
+   "עליתי בגיל 60 (או בגיל קרוב לפנסיה) ואני לא יכול לעבוד. האם יש סיוע אחרי סל הקליטה?": 52,
+   "אני יוצא לחו\"ל לכמה חודשים. מה קורה לסל הקליטה ולשאר הסיועים מהמשרד?": 46,
+   "מי זכאי להשתתף בתוכנית קליטה מיטיבה ועד כמה שנים אחרי העלייה?": 53,
+   "איך מצטרפים לקליטה מיטיבה, ויש לה מוקד בנתניה?": 54,
+   "מה כולל הליווי הקצר של קליטה מיטיבה (סיוע רווחתי ממוקד) וכמה זמן הוא נמשך?": 55,
+   "המשפחה שלנו במשבר ויש חובות. האם קליטה מיטיבה נותנת ליווי ארוך עם מלווה משפחה?": 55,
+   "עולה שנקלע למצב חירום (פציעה, מחלה, אובדן, מלחמה) – האם קליטה מיטיבה עוזרת גם אם הוא לא בתוכנית?": 56,
+   "האם קליטה מיטיבה יכולה לממן תרופות, אבחון, תרגום מסמכים או טיפול נפשי בשפה שלי?": 57,
+   "אילו סדנאות קליטה מיטיבה מציעה לעולים, ובאיזה שפות?": 58,
+   "האם בקליטה מיטיבה יש מלווים שמדברים רוסית, צרפתית, אנגלית, אמהרית או ספרדית?": 59,
+   "אני מטופל במחלקת הרווחה של העירייה. האם קליטה מיטיבה מחליפה אותה?": 60,
+   "אני עובד/ת סוציאלי/ת או רכז/ת קליטה. איך מפנים עולה לקליטה מיטיבה או משתפים פעולה בסדנה?": 61,
+   "בעלי עלה לישראל אחרי גיל 60 ונפטר, ולא היה מבוטח בביטוח שאירים. האם אני והילדים יכולים לקבל קצבה?": 62,
+   "מה זו תכנית החיסכון לכל ילד, כמה מפקידים ואיך בוחרים בנק או קופת גמל?": 63,
+   "אני עולה חדש עם קושי בהליכה בגלל ליקוי ברגליים. איך מתחילים תהליך לקבלת הטבות ניידות?": 64,
+   "כמה משלמת קצבת הבטחת הכנסה בשנת 2026 ואיך מגישים תביעה כעולה חדש?": 65,
+   "הוריי המבוגרים מקבלים גמלת סיעוד. האם אפשר לקבל אותה בכסף במקום שעות מטפלת, ובכמה?": 66,
+   "לכמה ימים ובאיזה סכום אפשר לקבל דמי אבטלה בשנת 2026?": 67,
+   "איך מגישים תביעה לקצבת נכות כללית ומה גובה הקצבה בשנת 2026?": 68,
+   "אני מקבל קצבת אזרח ותיק נמוכה ואין לי הכנסות נוספות. האם אפשר לקבל תוספת השלמת הכנסה?": 69,
+   "הביטוח הלאומי דחה את התביעה שלי. איך מערערים ועד מתי?": 70,
+   "תקופת הפטור שלי כעולה הסתיימה ואני עדיין לא עובד. כמה דמי ביטוח לאומי ובריאות צריך לשלם ואיך מדווחים?": 71,
+   "יש לי פסק דין למזונות אבל האב לא משלם. האם הביטוח הלאומי יכול לשלם לי את המזונות?": 72,
+   "כמה קצבת ילדים משלם הביטוח הלאומי בשנת 2026 לכל ילד?": 73,
+   "אני הורה יחידנית (או משפחה גדולה שמקבלת קצבה). האם מגיע לנו מענק לימודים לקראת שנת הלימודים?": 74,
+   "אני עולה מבוגר ולא מכיר את הזכויות שלי. האם יש בביטוח הלאומי בנתניה מישהו שיכול לייעץ ולתמוך בי ובמשפחה?": 75,
+   "כמה סיוע בשכר דירה מקבל עולה שקיבל מעמד עולה מ-1.3.2024 ואילך?": 35,
+   "כמה סיוע בשכר דירה מקבל עולה שקיבל מעמד עולה עד 29.2.2024?": 35,
+   "אני עולה ומשרת בצה\"ל או בשירות לאומי. האם יש סיוע מיוחד בשכר דירה?": 35,
+   "אני עולה שמקבל הבטחת הכנסה או קצבת נכות. האם אפשר לקבל סיוע גבוה יותר בשכר דירה?": 35,
+   "אני עולה אזרח ותיק. איזה מסלול סיוע בשכר דירה מתאים לי?": 35,
+   "התחתנתי, התגרשתי או התאלמנתי. מה קורה לסיוע בשכר דירה כעולה?": 35,
+   "האם נסיעה לחו\"ל פוגעת בסיוע בשכר דירה לעולים?": 35,
+   "האם יש תוספת לסיוע בשכר דירה לעולים ותיקי מלחמת העולם השנייה, נכי מלחמה בנאצים או מנטרלי הכור בצ׳רנוביל?": 35,
+   "מי מהעולים יכול לקבל זכאות לדיור ציבורי ממשרד העלייה והקליטה?": 76,
+   "אני הורה עצמאי (חד-הורי) עולה. מה הכללים שלי בדיור ציבורי?": 76,
+   "איך עובד התור לדיור ציבורי לעולים, ומה קורה אם אני מסרב להצעה?": 76,
+   "אילו מסמכים צריך להגיש לבקשת דיור ציבורי כעולה?": 76,
+   "לכמה זמן תקף אישור זכאות לדיור ציבורי לעולים, ומה קורה אם אני נוסע לחו\"ל?": 76,
+   "מה זה מסלול \"שכירות יציבה\" לעולים הזכאים לדיור ציבורי?": 76,
+   "בקשתי לדיור ציבורי כעולה נדחתה או שאני לא עומד בכל התנאים. האם יש ועדת חריגים?": 76,
+   "איך עולה חסר דירה מקבל משכנתא מסובסדת ממשרד הבינוי והשיכון?": 77,
+   "מה צריך להביא בפעם הראשונה שמגיעים ללשכת התעסוקה?": 78,
+   "עולה חדש בלי תעודת זהות ישראלית עדיין – איך נרשם לשירות התעסוקה?": 78,
+   "מה זה \"הטופס האחוד\" לרישום לשירות התעסוקה ולתביעת דמי אבטלה?": 79,
+   "למה חשוב להירשם לשירות התעסוקה מיד כשמפסיקים לעבוד, ומה הקשר לדמי אבטלה?": 78,
+   "התפטרתי מהעבודה. האם מגיעים לי דמי אבטלה?": 78,
+   "כמה פעמים צריך להתייצב בלשכת התעסוקה כשמקבלים דמי אבטלה, ומה קורה אם מחסירים?": 80,
+   "הייתי חולה, באבל, במילואים או בחו\"ל ולא התייצבתי בלשכת התעסוקה. מה עושים?": 80,
+   "מקבלי הבטחת הכנסה – מה החובות שלהם מול שירות התעסוקה?": 80,
+   "מה זו תוכנית \"מעגלי תעסוקה\" והאם היא חובה?": 81,
+   "מה נחשב \"עבודה מתאימה\" לתובע דמי אבטלה?": 80,
+   "מה קורה אם אני מסרב להצעת עבודה מלשכת התעסוקה?": 80,
+   "איך מגישים ערר על החלטה של לשכת התעסוקה, למשל על רישום סירוב?": 80,
+   "יש לי מגבלה רפואית או מוגבלות. איך שירות התעסוקה מתחשב בזה כשמפנים אותי לעבודה?": 80,
+   "מי זכאי לשובר להכשרה מקצועית דרך שירות התעסוקה ואיך מקבלים את הכסף?": 80,
+   "מצאתי עבודה חלקית בזמן שאני מקבל דמי אבטלה. מה עושים?": 80,
+   "האם אפשר לחפש עבודה דרך שירות התעסוקה בלי להגיע ללשכה (מסלול דיגיטלי)?": 80,
+   "בני נוער שרוצים לעבוד (למשל בחופש הגדול) – מה הכללים ומה שעות הקבלה בלשכה?": 82,
+   "אני בן/בת 50 ומעלה ומחפש/ת עבודה. האם יש תוכנית מיוחדת?": 83,
+   "אני אדם עם מוגבלות ומחפש עבודה. איזה ליווי יש?": 84,
+   "יש לי חובות בהוצאה לפועל שמקשים עליי לעבוד. האם שירות התעסוקה יכול לעזור?": 80,
+   "אני לא בטוח באיזה תחום לעבוד או מה ללמוד. האם שירות התעסוקה נותן ייעוץ תעסוקתי?": 80,
+   "אני רופא עולה עם יותר מ-10 שנות ותק בחו\"ל. האם אני פטור מבחינת הרישוי?": 85,
+   "מתי מתקיימת בחינת הרישוי ברפואה, ובאיזו שפה אפשר להיבחן?": 86,
+   "סיימתי סטאז'. איך מקבלים את הרישיון הקבוע לעסוק ברפואה?": 87,
+   "אני רופא שיניים שלמד בחו\"ל. מה התהליך ומתי הבחינה הקרובה?": 88,
+   "אני אחות עולה. מה התנאים להכרה מקצועית ואילו מסמכים צריך?": 89,
+   "מתי בחינת הרישוי לאחיות עולות, ויש קורס הכנה ממומן?": 90,
+   "אחות עולה שנבחנה ברוסית או באנגלית - איך מוכיחים עברית ומה עם היתר זמני?": 91,
+   "האם משרד העלייה והקליטה מממן קורס הכנה לבחינת הרישוי ברפואה, ויש הקלות בבחינה לעולים?": 92,
+   "אני רופא מומחה מחו\"ל. איך מכירים בהתמחות שלי בישראל?": 93,
+   "איזה אולפן עברית רפואית יש לרופאים ולאנשי מקצועות הבריאות העולים?": 94,
+   "האם יש סיוע בתשלום לנוטריון לתרגום ואימות מסמכי הרישוי?": 95,
+   "למדתי רפואה בבית ספר לא מוכר ועברתי את מבחן הרישוי. יש קורס הכנה להתמחות?": 96,
+   "האם יש קורס הכנה מסובסד לפסיכומטרי, יע\"ל או אמיר\"ם לעולים?": 97,
+   "אילו מסמכים מצרפים לבקשת המלגה למינהל לסטודנטים עולים, ומה קורה אחרי ההגשה?": 98,
+   "לא בטוח מה ללמוד. האם המינהל מציע אבחון וייעוץ לבחירת מסלול לימודים?": 99,
+   "איך יוצרים קשר עם המינהל לסטודנטים עולים, ואיפה המשרד הקרוב לאזור המרכז?": 100,
+   "אני עולה חדש עם רישיון נהיגה זר. האם אצטרך לעשות טסט או מבחן תאוריה כדי להמיר אותו?": 101,
+   "כמה זמן מותר לי לנהוג בישראל עם רישיון הנהיגה הזר שלי?": 102,
+   "אני תושב חוזר עם רישיון נהיגה מחו\"ל. איך ממירים אותו לרישיון ישראלי?": 103,
+   "יש לי רישיון משאית או אוטובוס מחו\"ל. האם אפשר להמיר אותו לרישיון ישראלי?": 104,
+   "כמה עולות האגרות של רישיון נהיגה ומבחני נהיגה בישראל?": 105,
+   "אני סטודנט עולה. איך מקבלים הנחת סטודנט בתחבורה הציבורית ומה המחיר של מנוי סטודנט?": 106,
+   "איך מוציאים כרטיס רב-קו אישי עם פרופיל הנחה, ומה ההבדל בין סוגי הכרטיסים?": 107,
+   "אני בן 74 ויש לי רישיון נהיגה. מה צריך לעשות בגיל 75 כדי להמשיך לנהוג?": 108,
+   "אני רוצה לעבוד כנהג אוטובוס או משאית בישראל. מה התהליך להוצאת רישיון נהיגה מקצועי?": 109,
+   "הגעתי לישראל כתייר ואני זכאי חוק השבות. אפשר לשנות מעמד לעולה בלי לצאת מהארץ?": 110,
+   "אילו אימותים ותרגומים צריך למסמכים מחו\"ל (תעודת לידה, נישואין) שמגישים לרשות האוכלוסין?": 111,
+   "אני זכאי חוק השבות אבל עוד לא בטוח שאני רוצה לעלות. אפשר לקבל אשרת תושב ארעי (א/1) כדי לבחון השתקעות?": 112,
+   "קיבלתי תעודת זהות זמנית בנתב\"ג כעולה חדש. איך מקבלים תעודת זהות ביומטרית קבועה?": 113,
+   "עברתי דירה לנתניה. איך מעדכנים כתובת בתעודת הזהות ומה צריך להביא אם אני שוכר?": 114,
+   "התחתנתי (או התגרשתי) בחו\"ל. איך מעדכנים את המצב האישי במרשם האוכלוסין בישראל?": 112,
+   "אני עולה חדש. מתי אוכל לקבל דרכון ישראלי, ומה זו תעודת מעבר (תמבד\"ל)?": 111,
+   "עליתי לפני פחות משלושה חודשים. אפשר לצאת ולחזור לישראל עם הדרכון הזר שלי?": 115,
+   "נולד לנו תינוק בבית חולים בישראל ולא רשמנו שם. איך רושמים את שם התינוק ומקבלים ספח מעודכן?": 112,
+   "אני בן משפחה של יהודי שנכנס לארץ לפני 1970 ויש לי רק תושבות קבע. איך מבקשים אזרחות לפי סעיף 4א לחוק השבות?": 112,
+   "התחתנתי עם זכאי עלייה פחות משנה לפני שעלינו. איך אני מקבל מעמד בישראל?": 112,
+   "הנכד שלי עלה ויש לו ילד קטין (נין של יהודי). האם הילד יכול לקבל מעמד בישראל?": 111,
+   "אני תושב חוזר ויש לי ילד שנולד בחו\"ל. איך רושמים אותו במרשם האוכלוסין ובספח?": 112,
+   "כמה עולה דרכון ישראלי או תעודת מעבר, ואיך משלמים פחות?": 115,
+   "אני עולה ורוצה לשנות את שם המשפחה שלי לשם עברי. איך עושים זאת ומה העלות?": 111,
+   "כמה נקודות זיכוי נוספות מקבל עולה חדש, ולכמה זמן?": 116,
+   "יצאתי מהארץ לתקופה אחרי העלייה, או שאני בשירות צבאי או בלימודים. האם תקופת נקודות הזיכוי נעצרת?": 116,
+   "לא קיבלתי את נקודות הזיכוי כעולה בתלוש או שאני עצמאי. איך מקבלים את ההטבה בדיעבד?": 116,
+   "מה גובה הפטור ממס על משכורת או עסק בישראל לפי חוק עידוד העלייה 2026, בכל שנה?": 116,
+   "איך מקבלים כבר במהלך השנה את הפטור ממס לעולים 2026 – מה זה טופס 116ע ומה מצרפים?": 117,
+   "ביקרתי בישראל הרבה בשנים שלפני העלייה. האם אוכל לקבל את הפטור לעולים 2026 בתיאום מס?": 116,
+   "אם אקבל את הפטור לעולים 2026 ואחר כך אעזוב את הארץ, האם אצטרך להחזיר את המס?": 116,
+   "עליתי ב-2026. האם אני חייב לדווח לרשות המסים על הכנסות ונכסים בחו\"ל?": 116,
+   "אני תושב חוזר אחרי 6 שנים בחו\"ל (לא ותיק). האם ההכנסות שלי מחו\"ל פטורות ממס?": 116,
+   "הבאתי כסף מחו\"ל והפקדתי בפיקדון מט\"ח בבנק בישראל. האם הריבית פטורה ממס?": 116,
+   "קניתי מניות של חברה ישראלית לפני העלייה. האם הרווח במכירתן פטור ממס?": 116,
+   "כמה מס רכישה ישלם עולה חדש על דירה יחידה או על רכישת עסק בשנת 2026?": 118,
+   "אילו חפצי בית ומוצרי חשמל עולה יכול להביא בפטור ממסי יבוא, ובאיזו כמות?": 119,
+   "כמה משלוחים עולה יכול להביא בפטור ממכס, ומה מותר להביא במזוודות ביום העלייה?": 120,
+   "עד מתי אפשר לממש את הזכאות במכס כעולה, והאם צבא או לימודים מאריכים אותה?": 120,
+   "אני עולה ורוצה לייבא או לקנות רכב בהנחה. כמה מס אשלם ומה התנאים?": 121,
+   "אני עולה ורוצה להקים עסק. האם אפשר לייבא כלי עבודה ומכונות לעסק בפטור ממכס?": 120,
+   "בן הזוג שלי עלה לפניי או אחריי. איך מתחלקות זכויות המכס בינינו?": 120,
+   "איך נפתח לי תיק זכאות במכס כעולה, ומה עושים אם הוא לא נפתח?": 122,
+   "אני מגיע לארץ עם כסף מזומן. האם צריך לדווח במכס?": 123,
+   "אני עובד אצל שני מעסיקים או מגיעה לי הקלה כעולה. איך עושים תיאום מס באינטרנט?": 117,
+   "מי חייב להגיש דוח שנתי למס הכנסה, ועד מתי צריך להגיש את הדוח לשנת 2025?": 118,
+   "למי פונים ברשות המסים עם שאלות על הטבות עולים, מכס או תיאום מס?": 124,
+   "אני עצמאי או בעל עסק קטן. איך מקבלים ייעוץ עסקי מסובסד מהמדינה (מעוף), וכמה זה עולה?": 125,
+   "איך מקבלים הלוואה לעסק בערבות מדינה, ומה הסכום?": 126,
+   "איך פותחים תיק עוסק מורשה במע\"מ, ומה צריך להביא?": 127,
+   "אני עולה ויש לי שאלות על פתיחת עסק ומיסים. יש קו מידע עסקי בשפה שלי?": 128
   },
   "contacts": [
+   "אגף הקליטה, יואל סולומון 4, קומה 1, נתניה; 09-9678142; א'-ה' בתיאום מראש.",
+   "מרכז מידע שירות וסיוע לדוברי רוסית: 09-9678139.",
+   "מוקד לעולים בצרפתית: 09-8341110.",
+   "אגף הקליטה 09-9678142, יואל סולומון 4, קומה 1 (פרטי הקשר המוצגים בעמוד).",
+   "האולפן הבינלאומי נתניה, הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל); קבלת קהל ימים ג', ה' 9:00-10:00 ו-10:30-12:30.",
+   "האולפן הבינלאומי נתניה, הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל); קבלת קהל ג', ה' 9:00-10:00, 10:30-12:30.",
+   "בית הספר; אגף הקליטה 09-9678142.",
+   "אגף הקליטה 09-9678142.",
+   "צרפתית 054-4275691; רוסית 050-7899238; אגף הקליטה 09-9678142.",
+   "צרפתית 054-4275691; רוסית 050-7899238.",
+   "אגף הקליטה, יואל סולומון 4, קומה 1; 09-9678142.",
+   "סניף נתניה, רחוב הרצל 68, מיקוד 4239226; טלפון *6050 או 04-8812345 (א'-ה' 8:00-17:00). פקסים לפי מחלקה: אבטלה 09-8602748; אזרח ותיק ושאירים 09-8602807; אמהות וילדים 09-8602875; הבטחת הכנסה 09-8892654; נכות כללית וילד נכה 09-8602789; סיעוד 09-8602759; ניידות 098602767; נפגעי עבודה 09-8602737; שיקום 09-8602712; גבייה ממי שאינו שכיר 09-8602773. שירות ייעוץ לאזרח הוותיק ומשפחתו: 02-6709857 (א'-ה' 8:00-12:30). נגישות: 02-6709073.",
+   "צוות מרכז: תל חי 8 (א'-ה' 7:30-15:30); צוות צפון: מקדונלד 5 (א'-ה' 8:30-15:30); צוות דרום: מקדונלד 5 (א'-ה' 8:30-15:30); צוות מזרח: שד' ויצמן 22 (א'-ה' 8:15-15:00); צוות נאות שקד: החפץ חיים 6 (א'-ה' 8:00-16:00). מוקד עירוני 106.",
+   "היחידה לטיפול בעולי צרפת וברית המועצות לשעבר, הרצל 32, נתניה; ימים א'-ה' 8:00-15:00; מוקד עירוני 106.",
+   "האגף לטיפול באזרחים ותיקים, עיריית נתניה, רח' תל חי 8; מזכירות האגף 09-8603386 / 09-8603356.",
+   "האגף לטיפול באזרחים ותיקים, תל חי 8, נתניה; מזכירות 09-8603386 / 09-8603356.",
+   "היחידה למניעת התעללות והזנחה באזרחים ותיקים, תל חי 8, נתניה; ימים א'-ה' 8:00-15:30; מוקד עירוני 106.",
+   "המרכז האזורי למניעת אלימות במשפחה, יהודה הנשיא 21, נתניה (במתחם המרכז לשלום המשפחה); א'-ד' 8:00-19:00, ה' 8:00-17:30; מוקד עירוני 106.",
+   "התחנה לטיפול אישי, זוגי ומשפחתי, יהודה הנשיא 21, נתניה. מענה טלפוני: א' 8:00-19:00, ב' 8:00-18:00, ג'-ד' 8:00-15:30, ה' 8:00-16:30.",
+   "המרכז להורות עצמאית, יהודה הנשיא 21, נתניה; ימי הפעילות משתנים; מוקד עירוני 106.",
+   "מרכז קשר, יונה בוגולה 3, נתניה; ימים א', ג' 15:00-19:00.",
+   "מרכז הורים-ילדים, גדעון 11, נתניה; ימים א'-ה' בתיאום מראש.",
+   "מרכז הילה לטיפול בטראומה מינית, דובנוב 4, נתניה; פעילות: יום ה' 8:00-16:00 (לפי דף המרכז).",
+   "מוקד מגן, מינהל הרווחה נתניה, תל חי 8; ימים א'-ה' 8:30-15:00; מוקד עירוני 106.",
+   "היחידה לדרי רחוב, מינהל הרווחה נתניה, תל חי 8; ימים א'-ה' 8:00-15:30; מוקד עירוני 106.",
+   "תוכנית 'נושמים לרווחה', שטמפפר 9, נתניה; ימים א'-ה' 8:00-20:00 בתיאום מראש.",
+   "מרכז הזדמנות בתעסוקה, פינסקר 18, נתניה; א', ג' 8:00-18:00; ב', ד', ה' 8:00-16:00.",
+   "האגף לאזרחים ותיקים, עיריית נתניה, תל חי 8; טלפון 09-8603386 / 09-8603356.",
+   "תוכנית 'הדרך החדשה', יונה בוגולה 2, נתניה; מוקד עירוני 106.",
+   "מעוף – מוקד 9344* (ראשון, שני, רביעי וחמישי 8:30–16:00; שלישי 08:30–20:00). קבלת קהל בסניף נתניה: יום א׳ 08:30–14:00; יום ב׳ 08:30–14:00 ו-16:00–17:30; יום ג׳ אין קבלת קהל; יום ד׳ 08:30–14:00 ו-16:00–17:30; יום ה׳ 08:30–14:00.",
+   "טלפון 077-2718800 (מענה א׳–ה׳ 8:00–16:00); מוקד 9687*; מתאם מעסיקים בלשכה: 09-8600328. פנייה מקוונת ללשכה דרך האתר.",
+   "משרד הרישוי נתניה, שדרות בן צבי 18 קומה 11; אופטיקל סנטר, מתחם סיטי פולג, גיבורי ישראל 5, 09-8932999 (א'-ה' 10:00-18:00, ו' וערבי חג 09:30-12:00); מוקד *4515.",
+   "*3450; Mirsham-Natania@piba.gov.il; Ashrot-Natania@piba.gov.il",
+   "*2994; infobiz@014.net.il",
+   "אגף רישוי עסקים, מכרזים ושילוט, עיריית נתניה (פרטי קשר לא נשלפו מהדף)",
    "מוקד השירות לעולים של משרד הבינוי והשיכון: 8583* (שלוחה 3), א׳–ה׳ 8:30–16:00; דוא\"ל ksd@moch.gov.il; פקס 077-6036790",
    "מוקד משרד הבינוי והשיכון *8583, שלוחה 4 למידע עבור עולים.",
    "יועץ תחום דיור בסניף משרד העלייה והקליטה באזור המגורים; מרכז שירות ומידע *2994.",
    "סניף משרד העלייה והקליטה באזור המגורים; *2994.",
    "יועץ הקליטה; האזור האישי לעולים ולתושבים חוזרים; *2994.",
    "יועץ תעסוקה מחוזי מחוז תל אביב והמרכז: 073-3974214.",
-   "*2994; infobiz@014.net.il",
    "סניף נתניה (כשהמרכז פעיל): פינסקר 18, 09-7883366 / 09-7796501, olim@maof-group.co.il.",
    "יועץ הקליטה; לשאלות על טרמינולוגיה רפואית: med_aliyah@moia.gov.il.",
    "יועץ הקליטה; med_aliyah@moia.gov.il",
@@ -3487,17 +3509,6 @@
    "יועץ הקליטה.",
    "יועץ הקליטה; המחלקה לשירותים חברתיים ברשות המקומית.",
    "רכזת מחוז תל אביב והמרכז: herut.fei@be-atzmi.org.il; מנהלת התוכנית: tzurit.wei@be-atzmi.org.il.",
-   "אגף הקליטה, יואל סולומון 4, קומה 1, נתניה; 09-9678142; א'-ה' בתיאום מראש.",
-   "מרכז מידע שירות וסיוע לדוברי רוסית: 09-9678139.",
-   "מוקד לעולים בצרפתית: 09-8341110.",
-   "אגף הקליטה 09-9678142, יואל סולומון 4, קומה 1 (פרטי הקשר המוצגים בעמוד).",
-   "האולפן הבינלאומי נתניה, הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל); קבלת קהל ימים ג', ה' 9:00-10:00 ו-10:30-12:30.",
-   "האולפן הבינלאומי נתניה, הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל); קבלת קהל ג', ה' 9:00-10:00, 10:30-12:30.",
-   "בית הספר; אגף הקליטה 09-9678142.",
-   "אגף הקליטה 09-9678142.",
-   "צרפתית 054-4275691; רוסית 050-7899238; אגף הקליטה 09-9678142.",
-   "צרפתית 054-4275691; רוסית 050-7899238.",
-   "אגף הקליטה, יואל סולומון 4, קומה 1; 09-9678142.",
    "סניף הביטוח הלאומי הקרוב; מוקד טלפוני ארצי *6050 או 04-8812345",
    "שאלות על הסכום שנצבר ומועדי משיכה - לבנק או לקופת הגמל המנהלים את החיסכון; מוקד הביטוח הלאומי *6050",
    "לשכת הבריאות המחוזית באזור המגורים (טבלת הלשכות מופיעה בטופס בל/8220); מוקד הביטוח הלאומי *6050",
@@ -3507,33 +3518,13 @@
    "נציג תביעות בטלפון *3928; מוקד *6050; מרכז יד מכוונת (ייעוץ חינם לוועדות)",
    "מרכז תמיכה לאזרחים ותיקים *9696 או 02-6709857, 9696@nioi.gov.il; רוסית 02-6463402, אמהרית 02-6463403, אנגלית 02-6463404 (א'-ה' 9:00-13:30)",
    "מרכז המידע של בתי המשפט 077-270-3333 או *3852; סיוע משפטי: מוקד *6405 (תיק קיים), 073-3927788 (פתיחת תיק), א'-ה' 8:00-16:00; מחוז תל אביב: רחוב השלושה 2, תל אביב (בניין מוסקוביץ).",
-   "סניף נתניה, רחוב הרצל 68, מיקוד 4239226; טלפון *6050 או 04-8812345 (א'-ה' 8:00-17:00). פקסים לפי מחלקה: אבטלה 09-8602748; אזרח ותיק ושאירים 09-8602807; אמהות וילדים 09-8602875; הבטחת הכנסה 09-8892654; נכות כללית וילד נכה 09-8602789; סיעוד 09-8602759; ניידות 098602767; נפגעי עבודה 09-8602737; שיקום 09-8602712; גבייה ממי שאינו שכיר 09-8602773. שירות ייעוץ לאזרח הוותיק ומשפחתו: 02-6709857 (א'-ה' 8:00-12:30). נגישות: 02-6709073.",
    "מחלקת גבייה ממי שאינו שכיר בסניף; בנתניה: הרצל 68, *6050",
    "סניף הביטוח הלאומי לפי מקום המגורים (נתניה: פקס מחלקת מזונות 09-8602875); מוקד *6050",
    "מוקד *6050; סניף נתניה - פקס מחלקת ילדים 09-8602875",
    "מוקד *6050",
    "מחלקת הייעוץ לאזרח הוותיק - סניף נתניה, הרצל 68: טלפון 09-8892575, פקס 09-8602794. מרכז תמיכה ומידע ארצי *9696 או 02-6709857 (א'-ה' 9:00-13:30). קווים בשפות: רוסית 02-6463402, אמהרית 02-6463403, אנגלית 02-6463404.",
-   "צוות מרכז: תל חי 8 (א'-ה' 7:30-15:30); צוות צפון: מקדונלד 5 (א'-ה' 8:30-15:30); צוות דרום: מקדונלד 5 (א'-ה' 8:30-15:30); צוות מזרח: שד' ויצמן 22 (א'-ה' 8:15-15:00); צוות נאות שקד: החפץ חיים 6 (א'-ה' 8:00-16:00). מוקד עירוני 106.",
-   "היחידה לטיפול בעולי צרפת וברית המועצות לשעבר, הרצל 32, נתניה; ימים א'-ה' 8:00-15:00; מוקד עירוני 106.",
-   "האגף לטיפול באזרחים ותיקים, עיריית נתניה, רח' תל חי 8; מזכירות האגף 09-8603386 / 09-8603356.",
-   "האגף לטיפול באזרחים ותיקים, תל חי 8, נתניה; מזכירות 09-8603386 / 09-8603356.",
-   "היחידה למניעת התעללות והזנחה באזרחים ותיקים, תל חי 8, נתניה; ימים א'-ה' 8:00-15:30; מוקד עירוני 106.",
-   "המרכז האזורי למניעת אלימות במשפחה, יהודה הנשיא 21, נתניה (במתחם המרכז לשלום המשפחה); א'-ד' 8:00-19:00, ה' 8:00-17:30; מוקד עירוני 106.",
-   "התחנה לטיפול אישי, זוגי ומשפחתי, יהודה הנשיא 21, נתניה. מענה טלפוני: א' 8:00-19:00, ב' 8:00-18:00, ג'-ד' 8:00-15:30, ה' 8:00-16:30.",
-   "המרכז להורות עצמאית, יהודה הנשיא 21, נתניה; ימי הפעילות משתנים; מוקד עירוני 106.",
-   "מרכז קשר, יונה בוגולה 3, נתניה; ימים א', ג' 15:00-19:00.",
-   "מרכז הורים-ילדים, גדעון 11, נתניה; ימים א'-ה' בתיאום מראש.",
-   "מרכז הילה לטיפול בטראומה מינית, דובנוב 4, נתניה; פעילות: יום ה' 8:00-16:00 (לפי דף המרכז).",
-   "מוקד מגן, מינהל הרווחה נתניה, תל חי 8; ימים א'-ה' 8:30-15:00; מוקד עירוני 106.",
-   "היחידה לדרי רחוב, מינהל הרווחה נתניה, תל חי 8; ימים א'-ה' 8:00-15:30; מוקד עירוני 106.",
-   "תוכנית 'נושמים לרווחה', שטמפפר 9, נתניה; ימים א'-ה' 8:00-20:00 בתיאום מראש.",
-   "מרכז הזדמנות בתעסוקה, פינסקר 18, נתניה; א', ג' 8:00-18:00; ב', ד', ה' 8:00-16:00.",
-   "האגף לאזרחים ותיקים, עיריית נתניה, תל חי 8; טלפון 09-8603386 / 09-8603356.",
-   "תוכנית 'הדרך החדשה', יונה בוגולה 2, נתניה; מוקד עירוני 106.",
-   "מעוף – מוקד 9344* (ראשון, שני, רביעי וחמישי 8:30–16:00; שלישי 08:30–20:00). קבלת קהל בסניף נתניה: יום א׳ 08:30–14:00; יום ב׳ 08:30–14:00 ו-16:00–17:30; יום ג׳ אין קבלת קהל; יום ד׳ 08:30–14:00 ו-16:00–17:30; יום ה׳ 08:30–14:00.",
    "משרד העלייה והקליטה – מרכז מידע טלפוני 2994*; אישור \"חסר דירה\" מונפק דרך חברות הסיוע בשכר דירה (בנתניה: מעוף, 9344*).",
    "דף \"יצירת קשר בנושא משכנתאות\" של משרד הבינוי והשיכון; סניפי הבנקים למשכנתאות.",
-   "טלפון 077-2718800 (מענה א׳–ה׳ 8:00–16:00); מוקד 9687*; מתאם מעסיקים בלשכה: 09-8600328. פנייה מקוונת ללשכה דרך האתר.",
    "מוקד שירות התעסוקה 9687* או 077-2718800, א׳–ה׳ 08:00–16:00; צ׳אט באתר taasuka.gov.il",
    "תקלות טכניות בטופס: מוקד המענה הממשלתי 1299; רישום לשירות התעסוקה: 9687*; ביטוח לאומי: 6050*.",
    "מוקד שירות התעסוקה 9687* או 077-2718800, א׳–ה׳ 08:00–16:00",
@@ -3562,7 +3553,6 @@
    "מוקד משרד התחבורה *4515; תשלומים *5678",
    "משרד התחבורה *5678 / *4515; www.mot.gov.il",
    "מוקד *4515; מחו\"ל +972-3-9695678",
-   "משרד הרישוי נתניה, שדרות בן צבי 18 קומה 11; אופטיקל סנטר, מתחם סיטי פולג, גיבורי ישראל 5, 09-8932999 (א'-ה' 10:00-18:00, ו' וערבי חג 09:30-12:00); מוקד *4515.",
    "מרכזי השירות על-הקו; אתר רב-קו אונליין; אתר הופ-און.",
    "מרכזי השירות על-הקו; אתרי רב-קו אונליין והופ-און.",
    "מוקד משרד התחבורה *4515 (מחו\"ל +972-3-9695678).",
@@ -3573,7 +3563,6 @@
    "מוקד רשות האוכלוסין *3450, 074-7083450, info@piba.gov.il, א'-ה' 08:00-16:00.",
    "מוקד רשות האוכלוסין *3450, 074-7083450, info@piba.gov.il. מחיקת דיירים לשעבר מכתובת: MAHAN@piba.gov.il.",
    "מוקד רשות האוכלוסין *3450.",
-   "*3450; Mirsham-Natania@piba.gov.il; Ashrot-Natania@piba.gov.il",
    "מוקד מידע רשות המסים *4954",
    "מרכז המידע והשירותים המקוונים *4954 או 02-5656400, א'-ה' 08:15–17:45",
    "מרכז המידע והשירותים המקוונים *4954",
@@ -3586,8 +3575,7 @@
    "פורטל הלקוחות של הסוכנות לעסקים קטנים ובינוניים",
    "אתר הקרן להלוואות בערבות מדינה; הגופים המתאמים",
    "מרכז המידע והשירותים המקוונים של רשות המסים *4954 או 02-5656400",
-   "*2994; +972-3-5117115; פקס 03-9674094; infobiz@014.net.il",
-   "אגף רישוי עסקים, מכרזים ושילוט, עיריית נתניה (פרטי קשר לא נשלפו מהדף)"
+   "*2994; +972-3-5117115; פקס 03-9674094; infobiz@014.net.il"
   ]
  },
  "stats": {

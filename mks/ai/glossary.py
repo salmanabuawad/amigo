@@ -82,8 +82,6 @@ _COMPILED = [(re.compile(p, re.I), he) for p, he in _TERMS]
 
 def hebrew_terms(question: str) -> str:
     """The Hebrew search terms for the olim topics a question mentions ('' when none, or when it is Hebrew already)."""
-    if re.search(r"[֐-׿]{3,}", question):
-        return ""
     out: list[str] = []
     for pat, he in _COMPILED:
         if pat.search(question) and he not in out:

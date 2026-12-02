@@ -21,6 +21,8 @@ export function mapSource(g: KnowledgeGraph, s: Source): Mapped {
   const lk = g.lookup || {};
   const svc = new Set(g.services.map((x) => x.id));
   const dept = (id: string) => id.split(':')[0];
+  const recordService = s.record_id && lk.byRecord?.[s.record_id];
+  if (recordService && svc.has(recordService)) return { department: dept(recordService), service: recordService, via: 'title' };
   const t = normTitle(s.title);
   if (t && lk.byTitle?.[t]) { const id = lk.byTitle[t]; return { department: dept(id), service: id, via: 'title' }; }
   const u = normUrl(s.url);

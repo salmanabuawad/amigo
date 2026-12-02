@@ -1,7 +1,7 @@
 // The path of one answer through the graph: AMIGO → organization → service → the sources actually retrieved. Several
 // organizations can light at once. Built only from the `sources` event of the real answer (mapped by mapSource).
 import type { KnowledgeGraph, Source } from '../../api';
-import { mapSource, normTitle, GENERIC } from '../../graph/mapSource';
+import { mapSource, normTitle } from '../../graph/mapSource';
 import { AnimatedConnection, type Pt } from './AnimatedConnection';
 
 export interface PathSource { key: string; title: string; underReview: boolean; department: string; service: string | null; source: Source }
@@ -11,7 +11,7 @@ export function buildPath(g: KnowledgeGraph, sources: Source[], max: number): Co
   const out: ConversationPathData = { departments: new Set(), services: new Set(), sources: [] };
   const seen = new Set<string>();
   for (const s of sources) {
-    const key = s.document_id != null ? `d${s.document_id}` : normTitle(s.title) || String(s.url || '');
+    const key = s.document_id != null ? `d${s.document_id}` : [normTitle(s.title), String(s.url || ''), String(s.source_id || '')].join('|');
     if (!key || seen.has(key)) continue;
     seen.add(key);
     const m = mapSource(g, s);
@@ -19,7 +19,6 @@ export function buildPath(g: KnowledgeGraph, sources: Source[], max: number): Co
     if (m.service) out.services.add(m.service);
     if (out.sources.length < max) out.sources.push({ key, title: normTitle(s.title) || String(s.url || ''), underReview: !!s.under_review, department: m.department, service: m.service, source: s });
   }
-  if (out.departments.size > 1) out.departments.delete(GENERIC);   // a generic source only shows when nothing else does
   return out;
 }
 

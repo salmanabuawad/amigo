@@ -904,3 +904,43 @@ body.typing-mode .tabbar { display: none; }
 .akg-sources li { padding: 3px 10px; border-radius: 9px; background: #fff; border: 1px solid #bfe6f6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .akg-sources li.review { border-style: dashed; border-color: #e0a030; }
 .akg-sources em { color: #9a6400; font-style: normal; font-weight: 700; }
+
+/* Resident service tree: real labels, stable hierarchy, no force simulation or tiny orbiting icons. */
+.akg.akg-tree { width:100%; max-width:860px; gap:0; padding:12px 0; min-width:0; }
+.akg-tree-root { display:flex; align-items:center; justify-content:center; gap:9px; direction:ltr; padding:12px 30px; border-radius:12px; background:#123657; color:white; font-weight:800; letter-spacing:.12em; box-shadow:0 5px 18px #12365722; }
+.akg-tree-indicator { width:9px; height:9px; border-radius:50%; background:#67e8f9; box-shadow:0 0 8px #22d3ee; }
+.akg-tree[data-phase="listening"] .akg-tree-indicator,.akg-tree[data-phase="searching"] .akg-tree-indicator,.akg-tree[data-phase="speaking"] .akg-tree-indicator { animation:akgTreePulse 1.2s ease-in-out infinite; }
+.akg-tree-trunk { width:2px; height:18px; margin:0 auto; background:#b9cadd; }
+.akg-tree-trunk.active { background:#0891b2; box-shadow:0 0 6px #22d3ee88; }
+.akg-tree-heading { color:#53677e; font-size:12px; font-weight:700; margin:0 0 9px; text-align:center; }
+.akg-tree-grid { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.akg-tree-tile,.akg-tree-service { display:flex; align-items:center; gap:7px; min-width:0; text-align:start; padding:8px; border:1px solid #d1dfec; border-radius:9px; background:#ffffffd9; color:#234361; font-size:12px; font-weight:650; line-height:1.35; overflow-wrap:anywhere; }
+.akg-tree svg { flex:none; }
+.akg-tree-branches { width:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; align-items:start; }
+.akg-tree-branch { min-width:0; padding:10px; border:1px solid #a4cddb; border-radius:14px; background:#fff; box-shadow:0 3px 12px #1236570b; }
+.akg-tree-dept { display:flex; align-items:center; justify-content:center; gap:9px; background:#123657; color:white; border-radius:9px; padding:12px; font-size:15px; line-height:1.4; overflow-wrap:anywhere; }
+.akg-tree-services { display:grid; gap:6px; }
+.akg-tree-service { border-color:#97dce7; background:#edfafd; color:#124e63; font-size:13px; }
+.akg-tree-details { width:100%; margin-top:9px; font-size:12px; text-align:start; color:#365572; overflow-wrap:anywhere; }
+.akg-tree-details summary { cursor:pointer; padding:8px 4px; font-weight:700; }
+.akg-tree-details ul { margin:4px 0 8px; padding-inline-start:20px; }
+.akg-tree-details a { color:#075985; text-decoration:underline; }
+.akg-tree-details small { color:#915400; }
+.akg-tree-contact { font-size:12px; text-align:start; margin:6px 0 0; overflow-wrap:anywhere; }
+.akg-tree-status { color:#52657d; font-size:13px; margin:3px 0 8px; }
+.akg-tree[data-lit="true"] .akg-tree-branch { animation:akgTreeEnter .35s ease-out both; }
+@keyframes akgTreeEnter { from { opacity:.5; transform:translateY(5px); } to { opacity:1; transform:none; } }
+@keyframes akgTreePulse { 50% { box-shadow:0 0 0 5px #67e8f955; } }
+@media(max-width:560px) { .akg-tree-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .akg.akg-tree { padding:6px 0; } .akg-tree-tile { padding:6px; min-height:38px; } }
+@media(prefers-reduced-motion:reduce) { .akg-tree * { animation:none!important; } }
+
+/* Local participant emblems from supplied flyer; labels remain accessible text. */
+.akg-fair-logo { width:48px; height:36px; object-fit:contain; background:white; border-radius:5px; flex:none; padding:3px; }
+.akg-tree-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.akg-tree-tile { flex-direction:column; justify-content:center; text-align:center; min-height:82px; }
+@media(max-width:560px) { .akg-tree-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .akg-tree-tile { min-height:72px; } }
+
+/* Layout fix (no redesign): the participant tree must never push the status line, caption and mic button off the
+   screen — it gets a bounded area and scrolls inside it. */
+.akg.akg-tree { max-height: min(52vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+@media (max-width: 480px) { .akg.akg-tree { max-height: 40vh; } .akg-tree-tile { padding: 6px; } .akg-fair-logo { max-height: 26px; } }

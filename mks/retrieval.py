@@ -17,11 +17,12 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from .ai.embeddings import get_embedder
-from .ai.language import detect
+from .ai.language import resolve_language
 from .ai.local import LLMUnavailable, get_llm
 from .config import get_settings
 from .conflicts import suppressed_documents
-from .content import chunk_text
+from .content import chunk_text, version_text
+from .search_queries import batch_fts, batch_frequencies
 from .models import (
     AUTHORITY_LEVELS, LANGUAGES, AnswerCache, Chunk, Collection, Document, DocStatus, DocumentVersion, KnowledgeGap,
     KnowledgeSource, VersionStatus,
@@ -47,6 +48,8 @@ class Hit:
     open_conflicts: list[int] = field(default_factory=list)
     pending: bool = False
     category: str | None = None   # the document's category (knowledge graph: which service answered)
+    verification_status: str | None = None
+    curated_record: bool = False
 
 
 def _collections(db: Session, keys: list[str] | None) -> list[int]:
@@ -97,38 +100,35 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
     # distinctive words: those in few passages ("במשכנתא"), not the ones nearly every olim passage has ("עולים").
     # The keyword search uses only them when there are any, so a common word cannot drown the subject.
     rare = _distinctive(db, words)
+    # One SQL round trip rather than one per distinct word. Preserve per-term RRF and top-40 limits.
+    terms = [(_tsq_word(w), min(1.5, math.log(1 / share) / math.log(1 / TITLE_SHARE))
+              if share <= TITLE_SHARE else 1.0) for w, share in rare]
+    if not terms and words:
+        terms = [(" | ".join(words), 1.0)]
     fts_rows: list = []
-    if rare:
-        # one keyword search per distinctive word, weighted by rarity: the one passage with "במשכנתא" counts more than
-        # the many with "לעולים"
-        for w, share in rare:
-            # rarer than TITLE_SHARE: up to 1.5; merely uncommon words weigh like before (1.0)
-            weight = min(1.5, math.log(1 / share) / math.log(1 / TITLE_SHARE)) if share <= TITLE_SHARE else 1.0
-            tsq = func.to_tsquery("simple", _tsq_word(w))
-            rows = db.execute(base.add_columns(func.ts_rank_cd(Chunk.tsv, tsq).label("rank"))
-                              .where(Chunk.tsv.op("@@")(tsq))
-                              .order_by(func.ts_rank_cd(Chunk.tsv, tsq).desc()).limit(40)).all()
-            fts_rows += [(r, weight, rank) for rank, r in enumerate(rows)]
-    elif words:
-        tsq = func.to_tsquery("simple", " | ".join(words))
-        fts_rows = [(r, 1.0, rank) for rank, r in enumerate(db.execute(base.add_columns(func.ts_rank_cd(Chunk.tsv, tsq).label("rank"))
-                                                 .where(Chunk.tsv.op("@@")(tsq))
-                                                 .order_by(func.ts_rank_cd(Chunk.tsv, tsq).desc()).limit(40)).all())]
+    if terms:
+        positions: dict[int, int] = {}
+        for c, d, src, rank, term_id in db.execute(batch_fts(base, Chunk, terms)).all():
+            pos = positions.get(term_id, 0)
+            positions[term_id] = pos + 1
+            fts_rows.append(((c, d, src, rank), terms[term_id][1], pos))
     title_words = [w for w, share in rare if share <= TITLE_SHARE]   # the subject itself: "במשכנתא", not "לעולים"
 
     scored: dict[int, dict] = {}
     for rank, (c, d, src, sim) in enumerate(vec_rows):
-        scored[c.id] = {"c": c, "d": d, "src": src, "sim": float(sim), "rrf": 1 / (60 + rank)}
+        scored[c.id] = {"c": c, "d": d, "src": src, "sim": float(sim) if sim is not None else 0.0, "rrf": 1 / (60 + rank)}
     for (c, d, src, _r), weight, rank in fts_rows:
         e = scored.setdefault(c.id, {"c": c, "d": d, "src": src, "sim": None, "rrf": 0.0})
         e["rrf"] += weight / (60 + rank)
     missing = [cid for cid, e in scored.items() if e["sim"] is None]
     if missing:
         for cid, sim in db.execute(select(Chunk.id, 1 - Chunk.embedding.cosine_distance(qvec)).where(Chunk.id.in_(missing))):
-            scored[cid]["sim"] = float(sim)
+            scored[cid]["sim"] = float(sim) if sim is not None else 0.0
 
     ranked = []
     for e in scored.values():
+        if e["sim"] is None:
+            continue
         if e["sim"] < s.retrieval_min_score and e["rrf"] < 1 / 55:
             continue
         authority_boost = 1 + (6 - e["src"].authority_level) * 0.03
@@ -143,14 +143,23 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         ranked.append((score, e))
     ranked.sort(key=lambda x: -x[0])
 
-    doc_ids = list({e["d"].id for _, e in ranked[: k * 3]})
+    doc_ids = list({e["d"].id for _, e in ranked})
     losers, open_ = suppressed_documents(db, doc_ids)
     coll_keys = {c.id: c.key for c in db.scalars(select(Collection))}
     hits: list[Hit] = []
     per_doc: dict[int, int] = {}
+    version_ids = {e["c"].version_id for _, e in ranked}
+    version_meta = {vid: meta or {} for vid, meta in db.execute(
+        select(DocumentVersion.id, DocumentVersion.meta).where(DocumentVersion.id.in_(version_ids)))} if version_ids else {}
+    complete_versions: dict[int, int] = {}
     for score, e in ranked:
         c, d, src = e["c"], e["d"], e["src"]
-        if d.id in losers or per_doc.get(d.id, 0) >= 2:
+        metadata = version_meta.get(c.version_id, {})
+        verification = metadata.get("verification_status")
+        curated = metadata.get("record_schema_version") == 1 and not src.confidential
+        if verification and verification not in ("verified_official", "partial"):
+            continue
+        if d.id in losers or per_doc.get(d.id, 0) >= (1 if curated else 2):
             continue
         if strict_freshness and d.url:
             tax_year = re.search(r"/TaxOrder/Pages/(20\d{2})/", d.url, re.I)
@@ -164,16 +173,35 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
                         authority=AUTHORITY_LEVELS.get(src.authority_level, ""), jurisdiction=src.jurisdiction,
                         effective_date=str(d.effective_date) if d.effective_date else None, score=round(score, 4),
                         collection=coll_keys.get(c.collection_id, ""), open_conflicts=open_.get(d.id, []),
-                        pending=not c.active, category=d.category))
+                        pending=not c.active, category=d.category, verification_status=verification, curated_record=curated))
+        if curated:
+            complete_versions[len(hits)-1] = c.version_id
         if len(hits) >= k:
             break
+    # Retrieve the whole curated record (answer AND qualifications), not just the matched fragment.
+    # Only selected versions are loaded, in a single batch. Preserve injection controls on the full version.
+    if complete_versions:
+        versions = {v.id: v for v in db.scalars(select(DocumentVersion).where(
+            DocumentVersion.id.in_(set(complete_versions.values()))))}
+        unsafe = set()
+        for idx, vid in complete_versions.items():
+            v = versions.get(vid)
+            if v is None or (v.injection_findings and not hits[idx].pending):
+                unsafe.add(idx)
+                continue
+            full = version_text(v)
+            if not full or len(full) > 4000 or injection.scan(full):
+                unsafe.add(idx)
+                continue
+            hits[idx].text = full
+        hits = [h for i,h in enumerate(hits) if i not in unsafe]
     return hits
 
 
 from .grounding import _link_list
 
 
-_DF_CACHE: dict[str, tuple[float, float]] = {}   # word -> (share of active passages containing it, when computed)
+_DF_CACHE: dict[tuple[int, str], tuple[float, float]] = {}   # word -> (share of active passages containing it, when computed)
 RARE_SHARE = 0.02
 TITLE_SHARE = 0.003
 
@@ -204,29 +232,25 @@ def _distinctive(db: Session, words: list[str]) -> list[tuple[str, float]]:
     and words of fewer than three letters are never distinctive (cached for 10 minutes)."""
     import time as _t
     now = _t.monotonic()
-    total = None
-    out = []
-    for w in words:
-        # Hebrew words only: the sources are Hebrew, and in this corpus every English / Russian word looks rare (it
-        # only matches the municipality's few translated news pages); other languages get their Hebrew terms from the
-        # glossary
-        if len(w) < 3 or w in _STOP or not re.search(r"[\u0590-\u05FF]", w):
-            continue
-        hit = _DF_CACHE.get(w)
-        if not hit or now - hit[1] > 600:
-            if total is None:
-                total = db.scalar(select(func.count()).select_from(Chunk).where(Chunk.active)) or 1
-            n = db.scalar(select(func.count()).select_from(Chunk).where(
-                Chunk.active, Chunk.tsv.op("@@")(func.to_tsquery("simple", _tsq_word(w))))) or 0
-            hit = _DF_CACHE[w] = (n / total, now)
-        if 0 < hit[0] <= RARE_SHARE:
-            out.append((w, hit[0]))
+    candidates = [w for w in words if len(w) >= 3 and w not in _STOP and re.search(r"[\u0590-\u05FF]", w)]
+    # Separate database engines must not share frequencies. Limit cache memory under public traffic.
+    bind = db.get_bind()
+    if len(_DF_CACHE) > 4096:
+        _DF_CACHE.clear()
+    keys = [(id(bind), w) for w in candidates]
+    values = {key: _DF_CACHE.get(key) for key in keys}
+    missing = [(key,w) for key,w in zip(keys,candidates) if not values[key] or now - values[key][1] > 600]
+    if missing:
+        total, *counts = db.execute(batch_frequencies(Chunk, [_tsq_word(w) for _,w in missing])).one()
+        for (key,_), count in zip(missing, counts):
+            values[key] = _DF_CACHE[key] = (count / (total or 1), now)
+    out = [(w,values[key][0]) for key,w in zip(keys,candidates) if 0 < values[key][0] <= RARE_SHARE]
     return sorted(out, key=lambda x: x[1])
 
 
 def build_context(hits: list[Hit]) -> str:
     return "\n\n".join(injection.fence(h.text, f"[{i + 1}] {h.title} (authority {h.authority_level}: {h.authority}"
-                                       f"; jurisdiction {h.jurisdiction}{', effective ' + h.effective_date if h.effective_date else ''})")
+                                       f"; jurisdiction {h.jurisdiction}; verification {getattr(h, 'verification_status', None) or 'approval pipeline'}{', effective ' + h.effective_date if h.effective_date else ''})")
                        for i, h in enumerate(hits))
 
 
@@ -258,7 +282,7 @@ def answer(db: Session, question: str, *, collections: list[str] | None, languag
            k: int = 6, use_cache: bool = True, caller: str = "", exclude_source_ids: list[int] | None = None,
            include_pending_source_id: int | None = None, record_gaps: bool = True) -> dict:
     s = get_settings()
-    language = language or detect(question)
+    language = resolve_language(question, language)
     cacheable = use_cache and not exclude_source_ids and not include_pending_source_id
     key = _cache_key(question, collections, language)
     now = datetime.now(timezone.utc)

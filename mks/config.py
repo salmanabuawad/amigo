@@ -76,6 +76,11 @@ class Settings(BaseSettings):
     rule_support_similarity: float = 0.80  # another source supports a rule whose source went offline
     retrieval_min_score: float = 0.25
     answer_cache_ttl_minutes: int = 24 * 60
+    smart_faq_approvals: str | None = None  # local reviewer-approved content-hash JSON; unset = disabled
+    # questions per visitor per 5 minutes on the public chat. Keep 30 in production; a loopback-only STAGING
+    # instance may raise it for the evaluation (MKS_PUBLIC_CHAT_LIMIT), never the public service.
+    public_chat_limit: int = 30
+    resident_evidence_chars: int = 4800  # conservative budget; never truncate curated evidence
 
     # --- workers ----------------------------------------------------------------------------------------------
     worker_poll_s: float = 2.0

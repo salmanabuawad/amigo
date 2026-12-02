@@ -62,6 +62,7 @@ def create_schema() -> None:
         c.execute(text("CREATE INDEX IF NOT EXISTS ix_chunks_embedding ON chunks "
                        "USING hnsw (embedding vector_cosine_ops)"))
         c.execute(text("CREATE INDEX IF NOT EXISTS ix_chunks_tsv ON chunks USING gin (tsv)"))
+        c.execute(text("CREATE INDEX IF NOT EXISTS ix_documents_external_id ON documents (external_id)"))
         # columns added after the first release (create_all does not alter existing tables)
         c.execute(text("ALTER TABLE welcome_recordings ADD COLUMN IF NOT EXISTS video_enc bytea"))
         c.execute(text("ALTER TABLE welcome_recordings ADD COLUMN IF NOT EXISTS video_engine varchar(80) DEFAULT ''"))

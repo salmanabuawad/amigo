@@ -43,7 +43,7 @@ def main():
     out.write_text(json.dumps(graph, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     snap = ROOT / 'mks/data/fair_kb'
     snap.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / 'knowledge/fair-2026-complete/out/all-records.jsonl', snap / 'all-records.jsonl')
+    (snap / 'all-records.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in records), encoding='utf-8')
     shutil.copyfile(ROOT / 'knowledge/fair-2026/fair-routing.json', snap / 'fair-routing.json')
     st = graph['stats']
     print(f"wrote {out.relative_to(ROOT)}: {len(graph['departments'])} organizations, {st['services']} services, {st['links']} links")

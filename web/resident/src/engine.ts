@@ -218,9 +218,8 @@ async function listen() {
   }
   setStatus(t().transcribing); setAmigo('thinking'); paintTalk();
   try {
-    // the first question of a conversation is detected (Amigo answers in the language the person spoke); after that the
-    // conversation's language is kept - or the one the resident chose with a flag - so Whisper listens once, not twice
-    const detectNow = !langLocked && !(conv && conv.messages && conv.messages.length);
+    // Detect each turn unless the visitor explicitly selected a language.
+    const detectNow = !langLocked;
     const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
     setStatus('');
     if (!langLocked && language && isLang(language) && language !== lang) switchTo(language);
@@ -254,15 +253,17 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   watchBargeIn();
   try {
     const r = await api.streamChat(
-      { question: text, language: via === 'voice' || history.length ? lang : null, history, mode: 'voice' },
+      { question: text, language: lang, language_locked: langLocked, history, mode: 'voice' },
       (ev) => {
-        if (ev.type === 'sources') {
+        if (ev.type === 'language') {
+          if (!langLocked && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
+        } else if (ev.type === 'sources') {
           if (ui.searching) set({ searching: false });
           // the first event: what retrieval found; the second (after the evidence check): the sources the answer cites
-          const verified = ui.graph.phase === 'lit';
+          const verified = ev.verified === true;
           set({ graph: { id: ui.graph.id, phase: 'lit', verified, sources: (ev.sources || []).map((x) => ({ ...x, under_review: x.under_review || !!ev.under_review })) } });
           result.sources = ev.sources || []; result.under_review = !!ev.under_review;
-          if (!langLocked && !history.length && ev.language && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
+          if (!langLocked && ev.language && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
         } else if (ev.type === 'delta') {
           started = true;
           result.content += ev.text; speaker.push(ev.text);
@@ -279,10 +280,10 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   // nothing stays lit without verified knowledge (no_knowledge, errors)
   const cited = result.status === 'answered' || result.status === 'partial' || result.status === 'clarify';
   if (!cited) set({ graph: { ...ui.graph, phase: result.status === 'smalltalk' ? 'idle' : 'none', sources: [], verified: false } });
-  lastClarify = result.status === 'answered' && endsWithQuestion(result.content);
+  lastClarify = result.status === 'clarify' || endsWithQuestion(result.content);
   if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
-  if (result.status === 'answered' || result.status === 'smalltalk') { speaker.flush(); lastAnswer = result.content; }
-  else if (result.status === 'no_knowledge') { speakText(tt.none); lastAnswer = tt.none; }
+  if (result.status === 'answered' || result.status === 'smalltalk' || result.status === 'partial' || result.status === 'clarify') { speaker.flush(); lastAnswer = result.content; }
+  else if (result.status === 'no_knowledge') { speakText(t().none); lastAnswer = t().none; }
   else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; if (!cited) set({ fault: true }); }
   c.messages.push(result);
   saveConv();
@@ -332,7 +333,7 @@ export function talkClick() {
 }
 export function replayClick() { player.unlock(); player.stop(); speakText(lastAnswer); paintTalk(); }
 export function newChatClick() {
-  player.stop(); mic.finish(); newConversation(); lastAnswer = ''; caption(''); set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false } }); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
+  player.stop(); mic.finish(); langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } newConversation(); lastAnswer = ''; caption(''); set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false } }); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
 }
 /** a flag on the talking screen: that language from now on, and the tap that turns the microphone on */
 export function voiceLangPick(code: Lang) {

@@ -17,7 +17,7 @@ export interface WelcomeMessage {
 }
 export interface Source {
   title?: string; url?: string; authority?: string; effective_date?: string; excerpt?: string;
-  n?: number; under_review?: boolean; source_id?: number; document_id?: number; category?: string | null;
+  n?: number; under_review?: boolean; source_id?: number; document_id?: number; category?: string | null; record_id?: string;
 }
 /** the municipal knowledge graph (GET /api/public/knowledge-graph; built from the knowledge base) */
 export type Labels = Partial<Record<string, string>>;
@@ -35,7 +35,8 @@ export interface KnowledgeGraph {
 }
 export interface HistoryTurn { role: string; content: string }
 export type StreamEvent =
-  | { type: 'sources'; sources?: Source[]; under_review?: boolean; language?: string }
+  | { type: 'language'; language: string }
+  | { type: 'sources'; verified?: boolean; sources?: Source[]; under_review?: boolean; language?: string }
   | { type: 'delta'; text: string }
   | { type: 'done'; status: string; answer?: string | null; followups?: string[] };
 
@@ -70,7 +71,7 @@ export const waitingUrl = (lang: Lang, fmt: string) => `/api/public/voice/waitin
 /** POST /api/public/chat/stream and hand each SSE event (`sources`, `delta`, `done`) to onEvent. Resolves with the
  *  HTTP status (0 when there was no readable body). Throws on network failure. */
 export async function streamChat(
-  body: { question: string; language: Lang | null; history: HistoryTurn[]; mode: 'voice' | 'chat' },
+  body: { question: string; language: Lang | null; language_locked?: boolean; history: HistoryTurn[]; mode: 'voice' | 'chat' },
   onEvent: (ev: StreamEvent) => void,
 ): Promise<{ ok: boolean; status: number }> {
   const r = await fetch('/api/public/chat/stream', {

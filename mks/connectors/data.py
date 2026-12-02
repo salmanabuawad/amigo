@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Iterator
-from datetime import date
+from datetime import date, datetime
 
 from ..extract import ExtractionError, Extracted, by_content_type, by_filename, from_json
 from ..security.ssrf import UnsafeURL, safe_get, validate_url
@@ -42,7 +42,10 @@ def _parse_date(v) -> date | None:
     try:
         return date.fromisoformat(str(v)[:10])
     except ValueError:
-        return None
+        try:
+            return datetime.strptime(str(v), "%d/%m/%Y").date()
+        except ValueError:
+            return None
 
 
 class RestApiConnector:
@@ -205,6 +208,7 @@ class FilesConnector:
 
     def _records(self, f, data: bytes) -> Iterator[Item | ItemError]:
         from ..extract import _decode, _norm
+        from ..knowledge_records import normalize_record
 
         raw = _decode(data)
         if f.filename.lower().endswith(".jsonl"):
@@ -225,6 +229,7 @@ class FilesConnector:
         for r in rows:
             if not isinstance(r, dict):
                 continue
+            r = normalize_record(r)
             rid = str(r.get("id") or "").strip()
             text = _norm(str(r.get("text") or r.get("content") or ""))
             title = str(r.get("title") or "").strip()
@@ -242,7 +247,7 @@ class FilesConnector:
                        url=url, language_hint=r.get("language") if isinstance(r.get("language"), str) else None,
                        effective_date=_parse_date(r.get("effective_date") or r.get("updated_at")),
                        category=str(r["category"])[:200] if r.get("category") else None,
-                       meta={"file_id": f.id, "record_id": rid})
+                       meta={"file_id": f.id, "record_id": rid, **{k: r[k] for k in ("verification_status", "review_status", "source_access", "reviewed_at", "provider_id", "conflict_review", "record_schema_version") if k in r}})
 
     def items(self, ctx: SyncContext) -> Iterator[Item | ItemError]:
         latest: dict[str, object] = {}

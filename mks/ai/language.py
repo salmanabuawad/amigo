@@ -1,4 +1,4 @@
-"""Local language detection for Hebrew, Amharic, English, French and Spanish (script + stop-word statistics).
+"""Local language detection for Hebrew, Amharic, English, French, Spanish and Russian (script + stop-word statistics).
 
 No model and no network: Hebrew and Amharic are identified by script (Hebrew block / Ethiopic block); Latin-script text
 is told apart by stop-word and diacritic frequency.
@@ -17,30 +17,61 @@ _STOP = {
 _ACCENTS = {"fr": set("éèêàçùâîôœë"), "es": set("ñáíóúü¿¡")}
 
 
-def detect(text: str) -> str | None:
-    sample = text[:20000]
-    heb = len(re.findall(r"[֐-׿]", sample))
-    eth = len(re.findall(r"[ሀ-፿]", sample))
-    lat = len(re.findall(r"[A-Za-zÀ-ÿ]", sample))
-    cyr = len(re.findall(r"[\u0400-\u04FF]", sample))
-    total = heb + eth + lat + cyr
-    if total < 3:
-        return None
-    if heb / total > 0.3 and heb >= eth:
-        return "he"
-    if eth / total > 0.3:
-        return "am"
-    if cyr / total > 0.3:
-        return "ru"
-    words = re.findall(r"[a-zà-ÿñ]+", sample.lower())
-    if not words:
-        return None
-    scores = {lang: sum(1 for w in words if w in stop) for lang, stop in _STOP.items()}
-    for lang, acc in _ACCENTS.items():
-        scores[lang] += sum(1 for ch in sample.lower() if ch in acc) * 0.3
-    best = max(scores, key=scores.get)
-    return best if scores[best] > 0 else "en"
+# Distinctive short questions and greetings; shared stopwords cannot decide a language.
+_HINTS = {
+    "en": "hello hi thanks please what where when how who can could need help rights discount rent school work benefits housing documents apply eligible yes do does there get returning",
+    "fr": "bonjour salut merci bonsoir où comment combien pourquoi puis pouvez voudrais souhaite besoin droits réduction logement loyer école travail aide démarches éligible oui quels quel quelle peut peux quoi centre sans francophones conseiller nouveaux avantage hypothécaire ont impôt crédit",
+    "es": "hola gracias buenos dónde cómo cuánto cuándo cuál puedo quiero necesito ayuda derechos descuento vivienda alquiler escuela trabajo trámites requisitos elegible sí qué quién puede servicios tiene pasa",
+}
+_HINTS = {k: set(v.split()) for k,v in _HINTS.items()}
+_SHARED = {w for words in _STOP.values() for w in words if sum(w in x for x in _STOP.values()) > 1}
 
+
+def detect(text: str) -> str | None:
+    sample = re.sub(r"https?://\S+|[\w.+-]+@[\w.-]+", " ", text[:20000]).lower()
+    scripts = {"he": r"[\u05d0-\u05ea]", "am": r"[\u1200-\u137f]", "ru": r"[\u0400-\u052f]"}
+    counts = {k: len(re.findall(v, sample)) for k,v in scripts.items()}
+    lat = len(re.findall(r"[a-zà-ÿœ]", sample))
+    total = lat + sum(counts.values())
+    if total < 2:
+        return None
+    best = max(counts, key=counts.get)
+    # A majority script is decisive. For mixed script questions, look for language-specific
+    # function words before treating a foreign service name as the question language.
+    if counts[best] >= 2 and counts[best] > total * .5:
+        return best
+    words = re.findall(r"[a-zà-ÿœ]+", sample)
+    scores = {lang: sum(1 for w in words if w in stop and w not in _SHARED)
+              + sum(3 for w in words if w in _HINTS[lang]) for lang,stop in _STOP.items()}
+    for lang, acc in _ACCENTS.items():
+        scores[lang] += sum(1 for ch in sample if ch in acc)
+    ranked = sorted(scores, key=scores.get, reverse=True)
+    if sum(v > 0 for v in counts.values()) == 1 and counts[best] >= 5:
+        cues = {
+            "ru": r"\b(?:что|как|где|когда|какие|какой|можно|могу|нужно|сколько|почему|есть)\b",
+            "he": r"\b(?:מה|איך|איפה|האם|כמה|מתי|צריך|אפשר|למה|היכן)\b",
+            "am": r"(?:ምን|እንዴት|የት|መቼ|ስንት|እችላለሁ)",
+        }
+        if re.search(cues[best], sample) and scores[ranked[0]] < 3:
+            return best
+        if counts[best] >= 6 and counts[best] >= total * .25 and scores[ranked[0]] < 2:
+            return best
+    if scores[ranked[0]] >= 2 and scores[ranked[0]] - scores[ranked[1]] >= 2:
+        return ranked[0]
+    return None
+
+
+def resolve_language(text: str, hint: str | None = None, *, locked: bool = False) -> str:
+    """A flag explicitly chosen by the resident wins; an automatic hint is not a lock."""
+    if locked and hint in SUPPORTED:
+        return hint
+    return detect(text) or (hint if hint in SUPPORTED else "he")
+
+
+def answer_language_ok(text: str, expected: str) -> bool:
+    """Reject clear language drift, not proper names, loanwords or ambiguous short text."""
+    actual = detect(text)
+    return actual is None or actual == expected
 
 def detect_mixture(text: str) -> dict[str, float]:
     """Share of each language across paragraphs (multilingual publications)."""
