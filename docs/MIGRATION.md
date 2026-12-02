@@ -51,7 +51,9 @@ curl -s 127.0.0.1:8081/v1/models
 ### Speech-to-text on the GPU (a card with ≥ 10 GB)
 
 In `~/.config/amigo-kms/kms.env`: `MKS_WHISPER_DEVICE=cuda`, `MKS_WHISPER_COMPUTE_TYPE=int8_float16`, then
-`systemctl --user restart amigo-kms-api` (≈ 0.5 s per spoken question instead of ≈ 3 s on the CPU).
+`systemctl --user restart amigo-kms-api` (≈ 0.5 s per spoken question instead of ≈ 3 s on the CPU). Leave
+`MKS_WHISPER_GPU_MODELS` empty there; the old 6 GB PC uses `MKS_WHISPER_GPU_MODELS=he` (only the Hebrew model fits
+next to the language model; the other languages run on the CPU).
 
 ### The tunnel to the web server
 

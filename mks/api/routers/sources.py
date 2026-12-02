@@ -118,11 +118,28 @@ def _collection(db: Session, key: str) -> Collection:
     return c
 
 
+# settings every source type has, read by the ingestion pipeline rather than by the connector
+PIPELINE_KEYS = {"rules_extraction": ("llm", "heuristic", "card", "off"), "rules_max_per_document": None}
+
+
 def _validate_config(t: SourceType, config: dict) -> dict:
     try:
-        return get_connector(t).validate_config(dict(config))
+        out = get_connector(t).validate_config(dict(config))
     except (ConfigError, UnsafeURL, ValueError) as e:
         raise HTTPException(422, f"invalid configuration: {e}") from e
+    for key, allowed in PIPELINE_KEYS.items():
+        if key not in config:
+            continue
+        v = config[key]
+        if allowed and v not in allowed:
+            raise HTTPException(422, f"invalid configuration: {key} must be one of {', '.join(allowed)}")
+        if key == "rules_max_per_document":
+            try:
+                v = max(0, min(50, int(v)))
+            except (TypeError, ValueError) as e:
+                raise HTTPException(422, f"invalid configuration: {key} must be a number") from e
+        out[key] = v
+    return out
 
 
 @router.get("")

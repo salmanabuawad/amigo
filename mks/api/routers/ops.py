@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, timezone  # noqa: F401
 from fastapi.responses import Response
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ... import audit, retrieval
@@ -108,6 +108,17 @@ def dashboard(db: Session = Depends(get_db), p: Principal = Depends(require("das
     gaps = db.scalars(select(KnowledgeGap).where(KnowledgeGap.status == "open")
                       .order_by(KnowledgeGap.occurrences.desc(), KnowledgeGap.last_seen.desc()).limit(10)).all()
     open_gaps = db.scalar(select(func.count()).select_from(KnowledgeGap).where(KnowledgeGap.status == "open"))
+    failed_7d = db.scalar(select(func.count()).select_from(KnowledgeGap).where(
+        KnowledgeGap.status == "open", KnowledgeGap.last_seen >= since,
+        or_(KnowledgeGap.category.is_(None), KnowledgeGap.category == "unanswered")))
+    live_7d = db.scalar(select(func.count()).select_from(KnowledgeGap).where(
+        KnowledgeGap.status == "open", KnowledgeGap.last_seen >= since, KnowledgeGap.category.like("live:%")))
+    # outdated: a scheduled source whose last successful sync is older than two intervals (or that never synced)
+    now_ = datetime.now(timezone.utc)
+    outdated = sum(1 for s_ in db.scalars(select(KnowledgeSource).where(live_src, KnowledgeSource.enabled,
+                                                                       KnowledgeSource.sync_interval_minutes.is_not(None)))
+                   if not s_.last_sync_at or s_.last_sync_status == "failed"
+                   or now_ - s_.last_sync_at > timedelta(minutes=2 * s_.sync_interval_minutes))
     errors = db.scalar(select(func.count()).select_from(ProcessingError).where(~ProcessingError.resolved))
     stale_tr = db.scalar(select(func.count()).select_from(Document).where(Document.translation_stale))
     rules = dict(db.execute(select(EligibilityRule.status, func.count()).group_by(EligibilityRule.status)).all())
@@ -131,7 +142,8 @@ def dashboard(db: Session = Depends(get_db), p: Principal = Depends(require("das
         "pending_approvals": {"total": sum(pending.values()), **{k.value: v for k, v in pending.items()}},
         "open_errors": errors, "stale_translations": stale_tr,
         "rules": {k.value: v for k, v in rules.items()},
-        "knowledge_gaps": {"open": open_gaps, "top": [{"id": g.id, "question": g.question, "language": g.language,
+        "outdated_sources": outdated,
+        "knowledge_gaps": {"open": open_gaps, "failed_7_days": failed_7d, "live_lookup_7_days": live_7d, "top": [{"id": g.id, "question": g.question, "language": g.language,
                                                        "occurrences": g.occurrences, "last_seen": g.last_seen}
                                                       for g in gaps]},
     }

@@ -13,6 +13,10 @@ service-scope notes are discovery notes / product requirements, not evidence, an
 | Kol Zchut – olim AMG-016..018 | 5 verified professional organization | supplementary, not a government site |
 | Netanya municipality – aliyah and integration AMG-023..028 | 4 official municipal information | |
 | gov.il pages AMG-001..009, 019..022 | 3 official publications | blocked for automated access (Cloudflare): an administrator saves each page and uploads it |
+| Netanya municipality website, crawled (www.netanya.muni.il) | 4 official municipal information | aliyah, arnona, education, welfare, municipal services, the en/fr/ru sites; synced daily |
+
+2026-12-02: the municipality's own website is crawled again (the zip's 6 Netanya pages missed e.g. the arnona discount
+for olim, Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx).
 """
 from __future__ import annotations
 
@@ -25,6 +29,24 @@ import httpx
 
 WEEK, DAY = 7 * 24 * 60, 24 * 60
 RULES = {"rules_extraction": "heuristic", "rules_max_per_document": 5}
+NETANYA = "https://www.netanya.muni.il"
+CRAWL = {"exclude_patterns": [r"/News/", r"/City/Events/", r"Search\.aspx", r"/Pages/Forms/", r"PrivacyPolicy"],
+         "follow_documents": True, "respect_robots": True}
+
+
+def _netanya(name: str, sections: list[str], *, categories: list[str], depth: int, pages: int, languages=("he",),
+             description: str, cards: bool = False) -> dict:
+    return {"name": name, "type": "website_section", "authority_level": 4, "jurisdiction": "municipal:netanya",
+            "categories": categories, "languages": list(languages), "sync_interval_minutes": DAY,
+            "description": description,
+            "config": {"start_urls": [f"{NETANYA}/{s.strip('/')}/" if "." not in s.rsplit("/", 1)[-1] else f"{NETANYA}/{s}"
+                                      for s in sections],
+                       "path_prefixes": list(dict.fromkeys(
+                           "/" + (s.lower() if s.startswith("Pages/") else
+                                  "/".join(p for p in s.split("/")[:2] if p != "Pages").lower() + "/")
+                           for s in sections)),
+                       "max_depth": depth, "max_pages": pages, **CRAWL, **RULES,
+                       **({"rules_extraction": "card"} if cards else {})}}
 
 GOV_MANUAL = {
     "AMG-001": "https://www.gov.il/he/pages/basic_assistance_rules",
@@ -85,6 +107,32 @@ SOURCES = [
          "https://www.netanya.muni.il/Residents/Education/SecondaryEducation/MER/Pages/Maatefet.aspx",
          "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/EAIYC.aspx",
      ], **RULES}},
+    _netanya("עיריית נתניה – אתר: קליטת עלייה", ["Residents/AliyahandIntegration/Pages/default.aspx"],
+             categories=["עולים", "עיריית נתניה", "קליטת עלייה", "תעסוקה", "דיור"], depth=4, pages=300, cards=True,
+             description="Crawl of the aliyah and integration department: information center, rights, employment, "
+                         "housing, ulpan, youth."),
+    _netanya("עיריית נתניה – אתר: ארנונה", ["Residents/Arnona/CSRC/RPTD/Pages/default.aspx",   # discounts first
+                                           "Residents/Arnona/Pages/default.aspx"],
+             categories=["ארנונה", "הנחות", "עיריית נתניה"], depth=4, pages=300, cards=True,
+             description="Crawl of the arnona (municipal property tax) section: discounts (incl. olim), payment, "
+                         "tax order, forms."),
+    _netanya("עיריית נתניה – אתר: חינוך", ["Residents/Education/Pages/default.aspx"],
+             categories=["חינוך", "גני ילדים", "בתי ספר", "עיריית נתניה"], depth=3, pages=500,
+             description="Crawl of the education section: registration, kindergartens, schools, immigrant pupils."),
+    _netanya("עיריית נתניה – אתר: רווחה", ["Residents/Welfare/Pages/default.aspx"],
+             categories=["רווחה", "סיוע", "עיריית נתניה"], depth=3, pages=300, cards=True,
+             description="Crawl of the welfare and social security section."),
+    _netanya("עיריית נתניה – אתר: שירותים עירוניים",
+             ["Pages/Services.aspx", "CityHall/ServicesInnovation/Pages/default.aspx",
+              "City/garbagedisposal/Pages/default.aspx", "City/ParkingAndTraffic/Pages/default.aspx",
+              "Residents/VeterinaryService/Pages/default.aspx", "City/PublicHealth/Pages/healthcare.aspx"],
+             categories=["שירותים עירוניים", "עיריית נתניה"], depth=2, pages=300,
+             description="Crawl of municipal services: service centers, 106 hotline, payments, garbage, parking, "
+                         "veterinary service, public health."),
+    _netanya("עיריית נתניה – אתר באנגלית, צרפתית ורוסית", ["en/Pages/default.aspx", "fr/Pages/default.aspx",
+                                                         "RU/Pages/default.aspx"],
+             categories=["עיריית נתניה", "עולים"], depth=3, pages=300, languages=("en", "fr", "ru"),
+             description="The municipality's English, French and Russian pages."),
     {"name": "gov.il – דפים להעלאה ידנית", "type": "files", "authority_level": 3,
      "jurisdiction": "national", "categories": ["עולים", "זכויות"], "languages": ["he", "en", "es"],
      "description": "gov.il blocks automated access. Save each page in a browser (PDF or HTML) and upload it here:\n"

@@ -98,6 +98,11 @@ class FasterWhisperSTT(STTProvider):
 
             s = get_settings()
             device, compute = whisper_device()
+            gpu_only = [m.strip() for m in s.whisper_gpu_models.split(",") if m.strip()]
+            if device != "cpu" and gpu_only:
+                allowed = {s.whisper_model_he if m == "he" else m for m in gpu_only}
+                if name not in allowed:
+                    device, compute = "cpu", "int8"
             tries = [(name, device, compute)] + ([(name, "cpu", "int8")] if device != "cpu" else [])
             tries += [(n, "cpu", "int8") for n in _SMALLER if n != name and not name.startswith("ivrit")]
             for n, d, c in tries:

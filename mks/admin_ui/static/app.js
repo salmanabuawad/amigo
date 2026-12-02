@@ -697,6 +697,8 @@ async function screenDashboard(root) {
     tile('Open errors', d.open_errors, null, '#/monitoring', d.open_errors ? 'danger' : null),
     tile('Stale translations', d.stale_translations, null, '#/translations', d.stale_translations ? 'warn' : null),
     tile('Knowledge gaps', d.knowledge_gaps.open, 'unanswered questions', '#/gaps', 'info'),
+    tile('Failed questions (7 days)', d.knowledge_gaps.failed_7_days || 0, `${d.knowledge_gaps.live_lookup_7_days || 0} answered only by a live lookup of an official site`, '#/gaps', d.knowledge_gaps.failed_7_days ? 'danger' : null),
+    tile('Outdated sources', d.outdated_sources || 0, 'not synced within two sync intervals', '#/knowledge-health?state=attention', d.outdated_sources ? 'warn' : null),
     tile('Active rules', rules.active || 0, `${rules.pending_approval || 0} pending · ${rules.needs_revalidation || 0} to revalidate`, '#/rules', rules.needs_revalidation ? 'warn' : null)));
 
   // coverage
@@ -1856,6 +1858,19 @@ async function screenTestLab(root, query) {
 
 /* =========================================================================================== 11. knowledge gaps */
 
+/** A gap's category says what Amigo did: no answer at all, or an answer found only by fetching an official page live
+ * (that page should be added to the indexed knowledge). */
+function gapKind(g) {
+  const c = g.category || '';
+  if (c.startsWith('live:')) {
+    const url = c.slice(5);
+    return h('span', null, h('span', { class: 'chip info' }, 'Answered by live lookup'), ' ',
+      h('a', { href: url, target: '_blank', rel: 'noopener' }, 'page to index'));
+  }
+  if (!c || c === 'unanswered') return h('span', { class: 'chip danger' }, 'Failed: no answer');
+  return c;
+}
+
 async function screenGaps(root, query) {
   let status = query.status || 'open';
   const out = h('div');
@@ -1872,7 +1887,7 @@ async function screenGaps(root, query) {
         { label: 'Question', cls: 'wrap', render: (g) => auto(g.question, 'span', 'cell-title') },
         { label: 'Asked', cls: 'num', render: (g) => `${g.occurrences}×` },
         { label: 'Lang', render: (g) => langChip(g.language) },
-        { label: 'Category', render: (g) => g.category || '—' },
+        { label: 'What happened', cls: 'wrap', render: (g) => gapKind(g) },
         { label: 'Best score', cls: 'num', render: (g) => (g.best_score != null ? Number(g.best_score).toFixed(3) : '—') },
         { label: 'Reported by', render: (g) => g.reported_by || '—' },
         { label: 'Last seen', cls: 'nowrap', render: (g) => h('span', null, timeEl(g.last_seen), h('div', { class: 'small muted' }, 'first ', timeEl(g.first_seen))) },
@@ -1883,7 +1898,7 @@ async function screenGaps(root, query) {
       ], gaps, { empty: `No ${status} gaps` }));
     } catch (e) { out.replaceChildren(errorBox(e)); }
   }
-  root.append(pageHead('Knowledge gaps', 'Questions residents asked that the knowledge base could not answer.'),
+  root.append(pageHead('Knowledge gaps', 'Questions residents asked that the indexed knowledge could not answer: failed questions, and questions answered only by fetching an official page live (index that page).'),
     tabs([{ id: 'open', label: 'Open' }, { id: 'addressed', label: 'Addressed' }, { id: 'dismissed', label: 'Dismissed' }], status, (s) => { status = s; load(); }), out);
   await load();
 }

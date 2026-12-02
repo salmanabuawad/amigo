@@ -25,7 +25,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from . import audit
-from .ai import language, rules as rule_ai
+from .ai import language, rights, rules as rule_ai
 from .ai.embeddings import get_embedder
 from .config import get_settings
 from .conflicts import detect_for_version, figures
@@ -238,8 +238,22 @@ def process_item(db: Session, src: KnowledgeSource, item: Item, run: SyncRun, ac
     dup = exact_dup.id if exact_dup else near_dup
     # 5. eligibility rules (never active without approval)
     rules_cfg = src.config.get("rules_extraction") or "llm"
-    for r in rule_ai.extract_rules(text, ver.title, mode=rules_cfg,
-                                   limit=int(src.config.get("rules_max_per_document") or 25)):
+    if rules_cfg == "card" and rights.CUES.search(f"{ver.title} {text[:3000]}"):
+        # one structured rights card per benefit page (see ai/rights.py), grounded in the page, pending approval
+        card = rights.extract_card(text, ver.title)
+        if card:
+            eff = rights.parse_date(card.get("effective_date", "")) or doc.effective_date
+            card.update(effective_date=eff.isoformat() if eff else "", source_url=doc.url)
+            rule = EligibilityRule(source_id=src.id, document_id=doc.id, version_id=ver.id, depends_on_source_ids=[],
+                                   benefit=card["benefit"][:400], rule_text=card["quote"][:2000], conditions=card,
+                                   language=lang, extraction_method="card", status=RuleStatus.pending_approval,
+                                   status_reason="")
+            db.add(rule)
+            db.flush()
+            request_approval(db, ApprovalKind.eligibility_rule, rule.id, source_id=src.id, document_id=doc.id,
+                             title=f"Rights card: {card['benefit'][:120]}", reasons=[f"rights card from {doc.title}"])
+    for r in ([] if rules_cfg == "card" else rule_ai.extract_rules(
+            text, ver.title, mode=rules_cfg, limit=int(src.config.get("rules_max_per_document") or 25))):
         rule = EligibilityRule(source_id=src.id, document_id=doc.id, version_id=ver.id, benefit=r["benefit"],
                                rule_text=r["rule_text"], conditions=r["conditions"], language=lang,
                                extraction_method=r["method"], status=RuleStatus.pending_approval)

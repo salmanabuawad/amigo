@@ -18,7 +18,9 @@ from . import appsettings
 from .ai.glossary import hebrew_terms
 from .ai.language import detect
 from .ai.local import LLMUnavailable, get_llm
-from .models import LANGUAGES, Chunk
+from .ai.rights import card_text
+from .models import LANGUAGES, Chunk, EligibilityRule, RuleStatus
+from .official_lookup import lookup as official_lookup
 from .retrieval import build_context, record_gap, retrieve
 
 log = logging.getLogger("mks.conversation")
@@ -119,6 +121,9 @@ SYSTEM = (
     "at most two short questions at the end. Never ask for ID numbers, phone numbers, addresses, names or other "
     "identifying details. Refer to people only when needed: rights and benefits of olim → Ministry of Aliyah and "
     "Integration (*2994); National Insurance → Bituach Leumi (*6050); municipal services → the 106 hotline.\n"
+"Missing information is NOT ineligibility: if the sources do not mention a right or a condition, say you do not "
+    "have verified information about it and who can check - never say or suggest that the person is not entitled. Say "
+    "someone is not entitled only when a source explicitly says so, and name the condition it gives.\n"
     "Prefer sources with a lower authority number; if a source is marked as under review, say it is being verified. "
     "The sources are often in Hebrew: always translate what they say into {language}; never answer in the sources' "
     "language when the person asked in another one. "
@@ -160,8 +165,19 @@ VOICE_SYSTEM = (
     "Sound optimistic and "
     "encouraging but stay truthful: never invent amounts, dates, phone numbers, links or eligibility rules; if it "
     "depends on their situation, say they may well be entitled and the absorption advisor will confirm. "
-    "Do not introduce yourself or say your name; start with the answer. No lists, markdown, links, [n] citations or emoji."
+    "Do not introduce yourself or say your name; start with the answer. No lists, markdown, links, [n] citations or emoji.\n"
+    "Missing information is NOT ineligibility: never say or suggest the person is not entitled unless a source says so "
+    "explicitly (then name the condition); if the sources are silent, say you do not have verified details and whom to "
+    "ask. If entitlement depends on a detail the sources make decisive (e.g. date of aliyah, age, family size), end with "
+    "ONE short question about it."
 )
+
+# "Tell me more": the resident asks for the details of the previous answer; spoken, but longer.
+_MORE = re.compile(r"\b(more|details?|tell me more|explain)\b|עוד פרטים|פרטים|פרט(ו|י)? |הרחב|תסביר|הסבר|"
+                   r"plus de d[ée]tails|d[ée]taill|m[áa]s detalles|detall|подробн|расскаж\w* (ещ[её]|больше)|ዝርዝር", re.I)
+VOICE_DETAIL = ("\nThe resident asked for MORE DETAIL: now give the full details the sources state, in up to 6 short "
+                "spoken sentences - who is entitled and the conditions, how much and for how long, the documents "
+                "needed, and the steps to apply (where, how). Still no lists or markdown.")
 _SCRIPT_RULE = {
     "he": "write natural, correctly spelled Hebrew, address the resident in the plural (אתם / תוכלו / פנו) and keep "
           "official terms (סל קליטה, קופת חולים, ביטוח לאומי, אולפן).",
@@ -196,6 +212,42 @@ _REPLY = {
                "am": "ምንም አይደለም! ሌላ ጥያቄ ካለዎት እዚህ ነኝ።",
                "ru": "Пожалуйста! Если будут ещё вопросы, я здесь."},
 }
+
+
+def _with_cards(db: Session, hits: list) -> list:
+    """Approved rights cards of the retrieved pages go first: the same structured facts in every language."""
+    if not hits:
+        return hits
+    doc_ids = list(dict.fromkeys(h.document_id for h in hits))
+    cards = db.execute(select(EligibilityRule).where(EligibilityRule.document_id.in_(doc_ids),
+                                                     EligibilityRule.extraction_method == "card",
+                                                     EligibilityRule.status == RuleStatus.active)).scalars().all()
+    if not cards:
+        return hits
+    by_doc = {h.document_id: h for h in hits}
+    out = []
+    for c in sorted(cards, key=lambda c: doc_ids.index(c.document_id))[:2]:
+        h = by_doc[c.document_id]
+        out.append(replace(h, chunk_id=0, text=card_text(c.conditions, h.title, h.url), score=h.score + 0.01,
+                           effective_date=(c.conditions or {}).get("effective_date") or h.effective_date))
+    return out + hits[:max(1, len(hits) - len(out))]
+
+
+def _sources(hits) -> list[dict]:
+    out, seen = [], set()
+    for i, h in enumerate(hits):
+        if (h.document_id, h.url) in seen:
+            continue
+        seen.add((h.document_id, h.url))
+        out.append({"n": i + 1, "title": h.title, "url": h.url, "authority": h.authority,
+                    "authority_level": h.authority_level, "effective_date": h.effective_date,
+                    "excerpt": h.text[:400], "under_review": bool(h.open_conflicts)})
+    return out
+
+
+def _live_category(hits) -> str:
+    """Knowledge gap answered by the official-source lookup: the page to add to the indexed knowledge."""
+    return ("live:" + (hits[0].url or ""))[:200]
 
 
 def _clean_history(history: list[dict] | None) -> list[dict]:
@@ -268,26 +320,35 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     search = f"{query} {hebrew_terms(query)}".strip()     # Hebrew sources: add the Hebrew terms of the question
     k = int(ai_cfg.get("retrieval_k") or 5)
     hits = retrieve(db, search, collections=collections, k=min(k, VOICE_K) if mode == "voice" else k, language=language)
-    sources, seen = [], set()
-    for i, h in enumerate(hits):
-        if h.document_id in seen:
-            continue
-        seen.add(h.document_id)
-        sources.append({"n": i + 1, "title": h.title, "url": h.url, "authority": h.authority,
-                        "authority_level": h.authority_level, "effective_date": h.effective_date,
-                        "excerpt": h.text[:400], "under_review": bool(h.open_conflicts)})
+    hits = _with_cards(db, hits)
+    sources = _sources(hits)
     under_review = any(h.open_conflicts for h in hits)
     yield {"type": "sources", "sources": sources, "under_review": under_review, "query": query, "language": language}
 
+    live_lookup = False
+    if not hits:                                 # nothing indexed: ask the official websites before giving up
+        hits = official_lookup(db, query, hebrew_terms(query))
+        live_lookup = bool(hits)
+        if hits:
+            sources = _sources(hits)
+            yield {"type": "sources", "sources": sources, "under_review": False, "query": query,
+                   "language": language, "live_lookup": True}
+            record_gap(db, query, language=language, best_score=None, reported_by=caller,
+                       category=_live_category(hits))
+            db.commit()
     if not hits:
-        record_gap(db, query, language=language, best_score=None, reported_by=caller)
+        record_gap(db, query, language=language, best_score=None, reported_by=caller, category="unanswered")
         db.commit()
-        yield {"type": "done", "status": "no_knowledge", "answer": None, "language": language}
+        yield {"type": "done", "status": "no_knowledge", "answer": None, "language": language,
+               "outcome": "missing_information"}
         return
 
     lang_name = LANGUAGES.get(language, "the language of the question")
+    detail = mode == "voice" and bool(hist) and bool(_MORE.search(question))
     if mode == "voice":
         system = VOICE_SYSTEM.format(language=lang_name, script_rule=_SCRIPT_RULE.get(language, _LATIN_RULE))
+        if detail:
+            system += VOICE_DETAIL
         ctx_hits = [replace(h, text=h.text[:VOICE_CHUNK_CHARS]) for h in hits]
     else:
         system, ctx_hits = SYSTEM.format(language=lang_name), hits
@@ -300,11 +361,48 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
         retry = None
         if hits and hits[0].score >= RETRY_MIN_SCORE:
             retry = [*messages[:-1], {**messages[-1], "content": messages[-1]["content"] + "\n" + _NUDGE}]
-        for ev in _voice_answer(messages, hits, ai_cfg, language, retry=retry):
+        refused = None
+        max_s = 6 if detail else MAX_SPOKEN_SENTENCES
+        for ev in _voice_answer(messages, hits, ai_cfg, language, retry=retry, fallback=not live_lookup,
+                                max_sentences=max_s):
+            if ev["type"] == "refusal":
+                refused = ev["text"]
+                continue
             if ev["type"] == "done":
                 final = ev
             yield ev
-        if cache_key and final and final.get("status") == "answered" and final.get("answer"):
+        if refused is not None:                  # the indexed passages did not answer: try the official websites
+            live = official_lookup(db, query, hebrew_terms(query))
+            if live:
+                live_lookup = True
+                sources = _sources(live)
+                yield {"type": "sources", "sources": sources, "under_review": False, "query": query,
+                       "language": language, "live_lookup": True}
+                ctx = [replace(h, text=h.text[:VOICE_CHUNK_CHARS]) for h in live]
+                msgs = [*messages[:-1], {**messages[-1], "content": messages[-1]["content"].replace(
+                    build_context(ctx_hits), build_context(ctx), 1)}]
+                for ev in _voice_answer(msgs, live, ai_cfg, language, retry=None, fallback=False,
+                                        max_sentences=max_s):
+                    if ev["type"] == "done":
+                        final = ev
+                    if ev["type"] != "refusal":
+                        yield ev
+                record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller,
+                           category=_live_category(live))
+            else:
+                yield {"type": "delta", "text": refused}
+                final = {"type": "done", "status": "answered", "answer": refused, "language": language,
+                         "followups": [], "outcome": "missing_information"}
+                yield final
+                record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller,
+                           category="unanswered")
+            db.commit()
+        if final and final.get("answer") and _REFUSAL.search(final["answer"]) and refused is None:
+            record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller,
+                       category="unanswered")
+            db.commit()
+        if (cache_key and final and final.get("status") == "answered" and final.get("answer") and not live_lookup
+                and refused is None):
             _remember(cache_key, {"answer": final["answer"], "sources": sources, "under_review": under_review})
         return
     full, sent = "", 0
@@ -324,6 +422,9 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
             yield {"type": "done", "status": "ai_offline", "answer": None, "language": language}
             return
     answer, followups = split_followups(full)
+    if answer and _REFUSAL.search(answer[:300]):
+        record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller, category="unanswered")
+        db.commit()
     if len(answer) > sent:
         yield {"type": "delta", "text": answer[sent:]}
     if answer and not followups and mode != "voice":  # the answer used its whole budget: ask separately
@@ -365,7 +466,8 @@ def _remember(key: tuple, value: dict) -> None:
         _ANSWERS.popitem(last=False)
 
 
-def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry: list[dict] | None = None) -> Iterator[dict]:
+def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry: list[dict] | None = None,
+                  fallback: bool = False, max_sentences: int = MAX_SPOKEN_SENTENCES) -> Iterator[dict]:
     """The avatar's answer: complete sentences only, at most two, without markdown, and none that states a phone number,
     e-mail or link the sources do not contain. Generation stops as soon as two good sentences are out."""
     context = "\n".join(h.text for h in hits)
@@ -388,17 +490,21 @@ def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry
                     dropped += 1
                     log.warning("voice answer: dropped a sentence with an unsupported number/contact")
                     continue
-                if not spoken and retry is not None and _REFUSAL.search(s):
-                    log.info("voice answer: refusal although the sources match; asking once more")
+                if not spoken and (retry is not None or fallback) and _REFUSAL.search(s):
                     stream.close()
-                    yield from _voice_answer(retry, hits, ai_cfg, language, retry=None)
+                    if retry is not None:
+                        log.info("voice answer: refusal although the sources match; asking once more")
+                        yield from _voice_answer(retry, hits, ai_cfg, language, retry=None, fallback=fallback,
+                                                 max_sentences=max_sentences)
+                    else:
+                        yield {"type": "refusal", "text": s}
                     return
                 spoken.append(s)
                 yield {"type": "delta", "text": s + " "}
-                if len(spoken) >= MAX_SPOKEN_SENTENCES:
+                if len(spoken) >= max_sentences:
                     break
             buf = parts[-1]
-            if len(spoken) >= MAX_SPOKEN_SENTENCES:
+            if len(spoken) >= max_sentences:
                 break
     except LLMUnavailable:
         if not spoken:
@@ -407,18 +513,23 @@ def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry
     finally:
         if stream is not None:
             stream.close()                        # stops generation on the model server
-    if len(spoken) < MAX_SPOKEN_SENTENCES:       # the last sentence of a finished stream has no trailing space
+    if len(spoken) < max_sentences:              # the last sentence of a finished stream has no trailing space
         s = _strip_foreign_script(_clean_spoken(split_followups(buf)[0]), language)
-        if not spoken and s and retry is not None and _REFUSAL.search(s):
-            log.info("voice answer: refusal although the sources match; asking once more")
-            yield from _voice_answer(retry, hits, ai_cfg, language, retry=None)
+        if not spoken and s and (retry is not None or fallback) and _REFUSAL.search(s):
+            if retry is not None:
+                log.info("voice answer: refusal although the sources match; asking once more")
+                yield from _voice_answer(retry, hits, ai_cfg, language, retry=None, fallback=fallback,
+                                         max_sentences=max_sentences)
+            else:
+                yield {"type": "refusal", "text": s}
             return
         if s and _grounded(s, context) and not _wrong_script(s, language) and not _other_latin_language(s, language):
             spoken.append(s)
             yield {"type": "delta", "text": s}
     answer = " ".join(spoken).strip()
+    outcome = "answered" if answer and not _REFUSAL.search(answer) else "missing_information"
     yield {"type": "done", "status": "answered" if answer else "no_knowledge", "answer": answer or None,
-           "language": language, "followups": [], "dropped": dropped}
+           "language": language, "followups": [], "dropped": dropped, "outcome": outcome}
 
 
 def chat_once(db: Session, question: str, **kw) -> dict:
@@ -426,10 +537,11 @@ def chat_once(db: Session, question: str, **kw) -> dict:
     out: dict = {"sources": [], "under_review": False}
     for ev in chat_events(db, question, **kw):
         if ev["type"] == "sources":
-            out.update(sources=ev["sources"], under_review=ev["under_review"])
+            out.update(sources=ev["sources"], under_review=ev["under_review"],
+                       live_lookup=bool(ev.get("live_lookup")))
         elif ev["type"] == "done":
             out.update(status=ev["status"], answer=ev["answer"], language=ev["language"],
-                       followups=ev.get("followups", []))
+                       followups=ev.get("followups", []), outcome=ev.get("outcome", "answered"))
     return out
 
 

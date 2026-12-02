@@ -15,6 +15,7 @@ Anything not decided by these rules is flagged for administrative review (status
 from __future__ import annotations
 
 import re
+from urllib.parse import urlsplit
 from datetime import date
 
 from sqlalchemy import and_, or_, select
@@ -93,6 +94,12 @@ def _confirm_with_llm(a: str, b: str) -> tuple[bool, str]:
         return True, "different figures in similar statements (not confirmed by the local model)"
 
 
+def _same_publisher(url_a: str | None, url_b: str | None) -> bool:
+    if not url_a or not url_b:
+        return False
+    return urlsplit(url_a).netloc.lower() == urlsplit(url_b).netloc.lower()
+
+
 def detect_for_version(db: Session, doc: Document, src: KnowledgeSource, chunks: list[Chunk]) -> list[Conflict]:
     """Compare a new version's chunks with active chunks of *other* documents. Returns created conflicts."""
     s = get_settings()
@@ -124,6 +131,12 @@ def detect_for_version(db: Session, doc: Document, src: KnowledgeSource, chunks:
                 or_(and_(Conflict.document_a_id == doc.id, Conflict.document_b_id == other.document_id),
                     and_(Conflict.document_a_id == other.document_id, Conflict.document_b_id == doc.id))))
             if exists:
+                continue
+            odoc_ = db.get(Document, other.document_id)
+            if _same_publisher(doc.url, odoc_.url):
+                # two pages of one website (e.g. the municipality's discount page and its tax order) are one publisher
+                # saying different things about different cases, not contradicting sources; skipping them also keeps
+                # a site crawl from making hundreds of model calls
                 continue
             contradiction, desc = _confirm_with_llm(ctext, otext)
             if not contradiction:

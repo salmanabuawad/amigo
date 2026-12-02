@@ -14,3 +14,4 @@ dist/
 storage/
 pgdata/
 .DS_Store
+tests/eval/results/

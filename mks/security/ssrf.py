@@ -99,7 +99,7 @@ def validate_url(url: str) -> tuple[str, str]:
 
 
 def safe_get(url: str, *, headers: dict[str, str] | None = None, params: dict | None = None,
-             max_bytes: int | None = None, max_redirects: int = 5) -> FetchResult:
+             max_bytes: int | None = None, max_redirects: int = 5, timeout: float | None = None) -> FetchResult:
     s = get_settings()
     limit = max_bytes or s.max_download_bytes
     hdrs = {"User-Agent": s.user_agent, "Accept": "*/*"}
@@ -111,7 +111,7 @@ def safe_get(url: str, *, headers: dict[str, str] | None = None, params: dict | 
         host = parts.hostname or ""
         # pin the connection to the validated IP; keep the Host header / SNI on the real name
         transport = httpx.HTTPTransport(retries=1)
-        with httpx.Client(transport=transport, timeout=s.fetch_timeout_s, follow_redirects=False) as client:
+        with httpx.Client(transport=transport, timeout=timeout or s.fetch_timeout_s, follow_redirects=False) as client:
             # connect to the validated IP; Host header and TLS SNI / certificate check stay on the real name
             target = httpx.URL(normalized, params=params)
             pinned = target.copy_with(host=ip)

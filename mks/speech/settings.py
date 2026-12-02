@@ -18,6 +18,9 @@ class SpeechSettings(BaseSettings):
     whisper_model_he: str = "ivrit-ai/whisper-large-v3-turbo-ct2"
     whisper_device: str = "auto"         # GPU only when it has room (the language model fills it), else CPU
     whisper_compute_type: str = "auto"
+    # which Whisper models may use the GPU ("" = all; "he" = only the Hebrew model). On a 6 GB card next to the
+    # language model only one fits; the others run on the CPU.
+    whisper_gpu_models: str = ""
     stt_threads: int = 8
     voice_local_only: bool = True        # never a cloud engine (spec: no external AI processing)
     # Hebrew (phonikud "shaul"), Amharic (Meta MMS) and French (SIWIS) voices are licensed for non-commercial use only
