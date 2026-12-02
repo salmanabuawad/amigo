@@ -2,11 +2,14 @@
 
 Full pipeline (2026-12-02), with the talking-avatar environment (~/.local/share/amigo-kms/talking/venv):
   1. python deploy/tools/avatar_portrait.py OUT_DIR ~/.local/share/amigo-kms/talking/models/realistic-vision-5.1 11
-  2. SadTalker (GPU; unload the LLM first if VRAM is short): inference.py --driven_audio {talking,idle,listening}.wav
-     --source_image OUT_DIR/cand_11.png --still --preprocess full --size 256 --enhancer gfpgan
-     (talking.wav: ~8 s of Amigo's Hebrew TTS; idle/listening.wav: 7 s of very quiet pink noise)
-  3. deploy/tools/avatar_visemes.py talking.mp4 visemes.jpg visemes.json
-  4. Admin > Avatar: upload idle/listening/talking clips and the viseme sheet, then choose the realistic avatar.
+  2. SadTalker (GPU; unload the LLM first if VRAM is short, then reload it and check it is fully on the GPU):
+     inference.py --driven_audio X.wav --source_image OUT_DIR/cand_11.png --preprocess full --size 256
+     --pose_style P --expression_scale E --enhancer gfpgan        (no --still: the head moves, which looks alive)
+       talking:   ~8 s of Amigo's Hebrew TTS,       P=22, E=1.2
+       idle:      10 s of very quiet pink noise,    P=5,  E=1.0
+       listening: 7 s of very quiet pink noise,     P=22, E=1.0
+  3. Admin > Avatar: upload the idle/listening/talking clips and choose the realistic avatar. Do NOT add a viseme
+     sheet (deploy/tools/avatar_visemes.py) with moving-head clips: it pastes mouths at a fixed position.
 """
 import sys, time, torch
 from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler
