@@ -123,6 +123,7 @@ nginx at `127.0.0.1:8125`.
 * Speech-to-text (Whisper: ivrit-ai turbo for Hebrew, large-v3-turbo for the other languages and for detecting the
   first question's language) runs on the **CPU** for now (≈ 3 s a question): on the 6 GB card, the language model and
   both Whisper models do not fit together.
+* **Moving to a new PC:** see `docs/MIGRATION.md` (backup: `deploy/pc/backup_pc.sh`).
 * **With a larger GPU (≥ 10 GB):** set `MKS_WHISPER_DEVICE=cuda` and `MKS_WHISPER_COMPUTE_TYPE=int8_float16` in
   `~/.config/amigo-kms/kms.env` and restart `amigo-kms-api`. The CUDA libraries (`nvidia-cublas-cu12`,
   `nvidia-cudnn-cu12`) are installed by `deploy/pc/install_pc.sh` and the API unit sets `LD_LIBRARY_PATH` for them.

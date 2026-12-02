@@ -1,0 +1,20 @@
+[Unit]
+Description=Amigo KMS - local language model (llama.cpp server, Gemma 4 E4B, all layers on the GPU)
+After=network.target
+
+[Service]
+# llama.cpp's server binary (a CUDA build from https://github.com/ggml-org/llama.cpp/releases, or built locally) is
+# expected at ~/.local/share/amigo-kms/llama/llama-server; the model is fetched by deploy/pc/fetch_models.py.
+# The alias must match MKS_LLM_MODEL in kms.env. On this PC's previous setup the shared MuniFlow router served it.
+WorkingDirectory=%h/.local/share/amigo-kms
+Environment=LD_LIBRARY_PATH=%h/.local/share/amigo-kms/llama
+ExecStart=%h/.local/share/amigo-kms/llama/llama-server \
+    --host 127.0.0.1 --port 8081 \
+    --model %h/.local/share/amigo-kms/models/gemma-4-E4B_q4_0-it.gguf --alias gemma-4-e4b \
+    --n-gpu-layers 99 --ctx-size 8192 --parallel 2 --flash-attn on \
+    --cache-type-k q8_0 --cache-type-v q8_0 --jinja --reasoning-budget 0 --metrics
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -2,6 +2,9 @@
 # Install / update the knowledge + AI node on this PC (no root needed; systemd user services, linger on).
 #
 #   bash deploy/pc/install_pc.sh            # from the project folder
+#   RESTORE=~/amigo-backup-<date> bash deploy/pc/install_pc.sh
+#                                           # a NEW PC: same secrets, database and files as the old one
+#                                           # (the backup is made by deploy/pc/backup_pc.sh; see docs/MIGRATION.md)
 #
 # Layout: ~/.local/share/amigo-kms/{app,venv,pgbin,pgdata,run,storage} · ~/.config/amigo-kms/kms.env
 # Services: amigo-kms-db (127.0.0.1:5435) · amigo-kms-api (127.0.0.1:8125) · amigo-kms-worker · amigo-kms-tunnel
@@ -27,7 +30,16 @@ uv pip install -q --python $HOME_DIR/venv/bin/python "$HOME_DIR/app[embeddings,v
 ln -sfn "$($HOME_DIR/venv/bin/python -c 'import pgserver,pathlib;print(pathlib.Path(pgserver.__file__).parent/"pginstall/bin")')" $HOME_DIR/pgbin
 
 echo "== database cluster"
-if [ ! -s $HOME_DIR/pgdata/PG_VERSION ]; then
+RESTORE=${RESTORE:-}
+if [ -n "$RESTORE" ] && [ ! -s $HOME_DIR/pgdata/PG_VERSION ]; then
+  # new PC from a backup: keep the old secrets (the Fernet key decrypts confidential content, the JWT secret keeps
+  # sessions and API keys valid); only the home-directory paths change
+  [ -s "$RESTORE/db.dump" ] && [ -s "$RESTORE/kms.env" ] || { echo "RESTORE=$RESTORE: db.dump / kms.env missing"; exit 1; }
+  $HOME_DIR/pgbin/initdb -D $HOME_DIR/pgdata -U postgres --auth-local=trust --auth-host=scram-sha-256 -E UTF8 >/dev/null
+  OLD_HOME=$(sed -n 's/.* home \(\/[^ ]*\).*/\1/p' "$RESTORE/MANIFEST.txt" | head -1)
+  sed -e "s#${OLD_HOME:-__none__}#$HOME#g" "$RESTORE/kms.env" > $CFG/kms.env; chmod 600 $CFG/kms.env
+  NEW_CLUSTER=$(sed -n 's#^MKS_DATABASE_URL=[^:]*://[^:]*:\([^@]*\)@.*#\1#p' $CFG/kms.env)
+elif [ ! -s $HOME_DIR/pgdata/PG_VERSION ]; then
   PWF=$(mktemp); openssl rand -hex 24 > $PWF
   $HOME_DIR/pgbin/initdb -D $HOME_DIR/pgdata -U postgres --auth-local=trust --auth-host=scram-sha-256 -E UTF8 >/dev/null
   DBPW=$(cat $PWF); rm -f $PWF
@@ -50,6 +62,14 @@ if [ -n "${NEW_CLUSTER:-}" ]; then
   $PSQL -c "CREATE DATABASE amigo_kms OWNER amigo_kms"
 fi
 $PSQL -d amigo_kms -c "CREATE EXTENSION IF NOT EXISTS vector"
+if [ -n "$RESTORE" ] && [ -n "${NEW_CLUSTER:-}" ]; then
+  echo "== restoring the database and files from $RESTORE"
+  LIST=$(mktemp); $HOME_DIR/pgbin/pg_restore -l "$RESTORE/db.dump" | grep -v " EXTENSION " > $LIST
+  $HOME_DIR/pgbin/pg_restore -h $HOME_DIR/run -p 5435 -U postgres -d amigo_kms --no-owner --role=amigo_kms -L $LIST "$RESTORE/db.dump"
+  rm -f $LIST
+  $PSQL -d amigo_kms -c "GRANT ALL ON ALL TABLES IN SCHEMA public TO amigo_kms; GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO amigo_kms"
+  cp -a "$RESTORE/storage/." $HOME_DIR/storage/
+fi
 
 echo "== schema and bootstrap"
 run() { (set -a; . $CFG/kms.env; set +a; cd $HOME_DIR; HF_HUB_OFFLINE=1 $HOME_DIR/venv/bin/python -m mks.cli "$@"); }
@@ -61,6 +81,11 @@ if echo "$OUT" | grep -q "one-time password"; then
 fi
 
 echo "== services"
+# the language model: Amigo's own llama.cpp server when its binary is installed (docs/MIGRATION.md); on the first
+# AI PC the shared MuniFlow router on :8081 served it instead
+if [ -x $HOME_DIR/llama/llama-server ] && [ -s $HOME_DIR/models/gemma-4-E4B_q4_0-it.gguf ]; then
+  systemctl --user enable -q --now amigo-kms-llm
+fi
 systemctl --user enable -q amigo-kms-api amigo-kms-tunnel
 # workers: restarted only if they were running (an administrator may have paused ingestion)
 WORKERS=""
