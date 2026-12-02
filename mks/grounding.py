@@ -37,6 +37,11 @@ def _figures_grounded(sentence: str, context: str) -> bool:
         return True
     known = _figures(context)
     for kind, n in said:
+        if kind == "year" and n.isdigit() and 1900 <= int(n) <= 2100:
+            # a calendar year ("the Law of Return, 1950"), not a period: it only has to appear in the source
+            if n in re.findall(r"\d{4}", context):
+                continue
+            return False
         if (kind, n) in known or any(w in context for w in _EQUIV.get((kind, n), ())):
             continue
         return False

@@ -232,6 +232,10 @@ class FilesConnector:
                 yield ItemError(f"{f.filename} record {rid or '?'}", "extract", "record needs an id and a text")
                 continue
             url = r.get("url") if isinstance(r.get("url"), str) and r["url"].startswith(("http://", "https://")) else None
+            if title and not text.startswith(title):
+                # the title is often the resident's own wording ("סיוע במשכנתא"): searchable, and the first line the
+                # answering model reads
+                text = f"{title}\n{text}"
             yield Item(external_id=f"record:{rid}"[:1000],
                        extracted=Extracted(title=(title or rid)[:500], text=text, meta={"mime": "record",
                                                                                         "file": f.filename}),

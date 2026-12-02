@@ -7,6 +7,7 @@ reported so the consuming app can say the information is under review.
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -92,19 +93,34 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
     vec_rows = db.execute(base.add_columns((1 - dist).label("sim")).order_by(dist).limit(40)).all()
     # OR over the query's words (min. 2 letters); ts_rank_cd rewards chunks that cover more of them
     words = sorted({w for w in re.findall(r"\w+", query.lower()) if len(w) > 1})[:30]
-    fts_rows = []
-    if words:
-        tsq = func.to_tsquery("simple", " | ".join(words))
-        fts_rows = db.execute(base.add_columns(func.ts_rank_cd(Chunk.tsv, tsq).label("rank"))
+    # distinctive words: those in few passages ("במשכנתא"), not the ones nearly every olim passage has ("עולים").
+    # The keyword search uses only them when there are any, so a common word cannot drown the subject.
+    rare = _distinctive(db, words)
+    fts_rows: list = []
+    if rare:
+        # one keyword search per distinctive word, weighted by rarity: the one passage with "במשכנתא" counts more than
+        # the many with "לעולים"
+        for w, share in rare:
+            # rarer than TITLE_SHARE: up to 1.5; merely uncommon words weigh like before (1.0)
+            weight = min(1.5, math.log(1 / share) / math.log(1 / TITLE_SHARE)) if share <= TITLE_SHARE else 1.0
+            tsq = func.to_tsquery("simple", _tsq_word(w))
+            rows = db.execute(base.add_columns(func.ts_rank_cd(Chunk.tsv, tsq).label("rank"))
                               .where(Chunk.tsv.op("@@")(tsq))
                               .order_by(func.ts_rank_cd(Chunk.tsv, tsq).desc()).limit(40)).all()
+            fts_rows += [(r, weight, rank) for rank, r in enumerate(rows)]
+    elif words:
+        tsq = func.to_tsquery("simple", " | ".join(words))
+        fts_rows = [(r, 1.0, rank) for rank, r in enumerate(db.execute(base.add_columns(func.ts_rank_cd(Chunk.tsv, tsq).label("rank"))
+                                                 .where(Chunk.tsv.op("@@")(tsq))
+                                                 .order_by(func.ts_rank_cd(Chunk.tsv, tsq).desc()).limit(40)).all())]
+    title_words = [w for w, share in rare if share <= TITLE_SHARE]   # the subject itself: "במשכנתא", not "לעולים"
 
     scored: dict[int, dict] = {}
     for rank, (c, d, src, sim) in enumerate(vec_rows):
         scored[c.id] = {"c": c, "d": d, "src": src, "sim": float(sim), "rrf": 1 / (60 + rank)}
-    for rank, (c, d, src, _r) in enumerate(fts_rows):
+    for (c, d, src, _r), weight, rank in fts_rows:
         e = scored.setdefault(c.id, {"c": c, "d": d, "src": src, "sim": None, "rrf": 0.0})
-        e["rrf"] += 1 / (60 + rank)
+        e["rrf"] += weight / (60 + rank)
     missing = [cid for cid, e in scored.items() if e["sim"] is None]
     if missing:
         for cid, sim in db.execute(select(Chunk.id, 1 - Chunk.embedding.cosine_distance(qvec)).where(Chunk.id.in_(missing))):
@@ -119,7 +135,10 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         # a page's first passage is usually its summary (who is entitled, how much, for how long): slightly preferred
         lead_boost = 1.05 if e["c"].ordinal == 0 else 1.0
         list_penalty = 0.85 if _link_list(e["c"].text or "", e["d"].url or "") else 1.0
-        score = (0.7 * e["sim"] + 0.3 * e["rrf"] * 30) * authority_boost * lang_boost * lead_boost * list_penalty
+        # the page is about the question's subject: a distinctive word in its title
+        title_boost = 1.2 if any(_he_stem(w) in (e["d"].title or "").lower() for w in title_words) else 1.0
+        score = (0.7 * e["sim"] + 0.3 * e["rrf"] * 30) * authority_boost * lang_boost * lead_boost * list_penalty \
+            * title_boost
         ranked.append((score, e))
     ranked.sort(key=lambda x: -x[0])
 
@@ -151,6 +170,57 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
 
 
 from .grounding import _link_list
+
+
+_DF_CACHE: dict[str, tuple[float, float]] = {}   # word -> (share of active passages containing it, when computed)
+RARE_SHARE = 0.02
+TITLE_SHARE = 0.003
+
+
+_STOP = set("""
+the and for with are can how what where when who does there this that from have has into about your you our
+les des une pour avec est que qui dans sur pas mon votre comment quand les une est
+los las una para con como cuando donde que por del mis sus
+что как для где когда это или ли мне мой есть мою
+""".split())
+
+
+_HE_PREFIX = re.compile(r"^(?:ו?(?:ש|כש|מ|ב|ל|כ|ה)|ו)(?=[\u0590-\u05FF]{4,})")
+
+
+def _he_stem(w: str) -> str:
+    """'בארנונה' -> 'ארנונה', 'לעולים' -> 'עולים', 'במשכנתא' -> 'משכנתא' (one prefix group, stem of 3+ letters)."""
+    return _HE_PREFIX.sub("", w)
+
+
+def _tsq_word(w: str) -> str:
+    stem = _he_stem(w)
+    return f"{w} | {stem}" if stem != w else w
+
+
+def _distinctive(db: Session, words: list[str]) -> list[tuple[str, float]]:
+    """(word, share) for the query words that occur in at most 2% of the active passages, rarest first; function words
+    and words of fewer than three letters are never distinctive (cached for 10 minutes)."""
+    import time as _t
+    now = _t.monotonic()
+    total = None
+    out = []
+    for w in words:
+        # Hebrew words only: the sources are Hebrew, and in this corpus every English / Russian word looks rare (it
+        # only matches the municipality's few translated news pages); other languages get their Hebrew terms from the
+        # glossary
+        if len(w) < 3 or w in _STOP or not re.search(r"[\u0590-\u05FF]", w):
+            continue
+        hit = _DF_CACHE.get(w)
+        if not hit or now - hit[1] > 600:
+            if total is None:
+                total = db.scalar(select(func.count()).select_from(Chunk).where(Chunk.active)) or 1
+            n = db.scalar(select(func.count()).select_from(Chunk).where(
+                Chunk.active, Chunk.tsv.op("@@")(func.to_tsquery("simple", _tsq_word(w))))) or 0
+            hit = _DF_CACHE[w] = (n / total, now)
+        if 0 < hit[0] <= RARE_SHARE:
+            out.append((w, hit[0]))
+    return sorted(out, key=lambda x: x[1])
 
 
 def build_context(hits: list[Hit]) -> str:

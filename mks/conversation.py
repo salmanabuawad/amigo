@@ -235,6 +235,9 @@ def _with_cards(db: Session, hits: list) -> list:
     return out + hits[:max(1, len(hits) - len(out))]
 
 
+_JSON_UNSAFE = re.compile(r'(?<=[\u0590-\u05FF])"(?=[\u0590-\u05FF])')
+
+
 def _sources(hits) -> list[dict]:
     out = []
     for i, h in enumerate(hits):
@@ -332,6 +335,9 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     if not hits:
         yield missing("no_approved_evidence")
         return
+    # Hebrew abbreviations written with an ASCII quote (מ"ר, ש"ח, בי"ס) break the model's JSON when it copies them into a
+    # quote: give it the proper gershayim (״) instead. The quote check ignores punctuation, so it still matches.
+    hits = [replace(h, text=_JSON_UNSAFE.sub("\u05f4", h.text)) for h in hits]
     payload = f"{build_context(hits)}\n\nQuestion: {question}\nStandalone question: {query}"
     llm = get_llm()
     try:

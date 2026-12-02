@@ -48,3 +48,21 @@ def test_audit_keeps_only_supported_claims_and_fails_closed():
     assert [c["text"] for c in kept["claims"]] == ["a"] and kept["status"] == "partial"
     assert apply_audit(checked, '{"claims":[{"n":1,"supported":false}]}') is None
     assert apply_audit(checked, '{"approved":true}') is None
+
+
+def test_hebrew_abbreviation_quotes_are_made_json_safe():
+    from mks.conversation import _JSON_UNSAFE
+    assert _JSON_UNSAFE.sub("״", 'עד 100 מ"ר ו-50 ש"ח, "ציטוט"') == 'עד 100 מ״ר ו-50 ש״ח, "ציטוט"'
+
+
+def test_one_bad_claim_is_dropped_not_the_whole_answer():
+    good = dict(text=P, source=1, quote=P)
+    bad = dict(text='New immigrants receive a 90% discount for 200 square meters.', source=1, quote=P)
+    out = parse_answer(json.dumps(dict(status='answered', claims=[good, bad], question='No further details.')),
+                       [hit()], _grounded)
+    assert out['status'] == 'partial' and len(out['claims']) == 1 and out['question'] == ''
+
+
+def test_calendar_year_is_a_date_not_a_period():
+    assert _grounded("Under the Law of Return of 1950 a new immigrant gets 81%.", "חוק השבות, התש''י-1950 ... 81%")
+    assert not _grounded("Under the law of 1952 a new immigrant gets 81%.", "חוק השבות, התש''י-1950 ... 81%")

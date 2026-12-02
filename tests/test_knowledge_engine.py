@@ -111,3 +111,24 @@ def test_fragments_are_not_spoken_and_glossary_terms():
     assert "קופת חולים" in hebrew_terms("Могу ли я зарегистрироваться в фонде здоровья в аэропорту?")
     assert "סל קליטה" in hebrew_terms("የመቀበያ ቅርጫቱን ለምን ያህል ጊዜ እቀበላለሁ?")
     assert "תושב חוזר" in hebrew_terms("¿Los residentes que regresan reciben una canasta de absorción?")
+
+
+def test_record_title_is_searchable_and_summary_disclaimer_is_dropped():
+    import json
+    from types import SimpleNamespace
+
+    from mks.connectors.data import FilesConnector
+    from mks.extract import strip_boilerplate
+    rec = {"id": "KB-012", "title": "רכישת דירה — סיוע במשכנתא",
+           "text": "תקציר מידע שנערך על בסיס מקור ציבורי; נבדק ב-02.12.2026.\nהלוואת משכנתא בתנאים מועדפים."}
+    f = SimpleNamespace(id=1, filename="kb.jsonl")
+    item = next(FilesConnector()._records(f, (json.dumps(rec, ensure_ascii=False) + "\n").encode()))
+    text = strip_boilerplate(item.extracted.text)
+    assert text.startswith("רכישת דירה — סיוע במשכנתא\n") and "תקציר מידע" not in text
+
+
+def test_hebrew_prefix_stems_for_keyword_search():
+    from mks.retrieval import _he_stem, _tsq_word
+    assert _he_stem("בארנונה") == "ארנונה" and _he_stem("במשכנתא") == "משכנתא" and _he_stem("לעולים") == "עולים"
+    assert _he_stem("הטבה") == "הטבה"          # 'טבה' is not a word: stems keep at least four letters
+    assert _tsq_word("בארנונה") == "בארנונה | ארנונה" and _tsq_word("arnona") == "arnona"
