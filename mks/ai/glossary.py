@@ -35,15 +35,48 @@ _TERMS: list[tuple[str, str]] = [
     (r"netanya|n[ée]tanya|нетани|ናታንያ", "נתניה"),
     (r"immigrant|oleh|olim|aliyah|alyah|ali[áa]|nouvel immigr|inmigrante|репатриант|иммигрант|олим|\bоле\b|алия|алии|"
      r"ስደተኛ|አሊያ|መጤ|ኦሊም|ኦሌ", "עולה חדש עולים"),
-    (r"returning resident|r[ée]sident de retour|residente que regresa|вернувш\w* (жител|резидент)|ቶሻቭ חוזר", "תושב חוזר"),
+    (r"returning resident|r[ée]sidents? de retour|residentes? que regresan?|вернувш\w* (жител|резидент)|ቶሻቭ חוזר|"
+     r"የተመለሱ ነዋሪ|ተመላሽ ነዋሪ", "תושב חוזר"),
     (r"advis[eo]r|consult|conseill|asesor|консульт|советник|አማካሪ", "יועץ קליטה ייעוץ"),
     (r"document|papers|pi[èe]ces|documentos|документ|ሰነድ", "מסמכים"),
     (r"driv(ing|er'?s) licen[cs]e|permis de conduire|licencia de conducir|водительск\w* (прав|удостовер)|መንጃ ፈቃድ", "רישיון נהיגה"),
     (r"bank|banque|banco|банк|ባንክ", "חשבון בנק"),
-    (r"grant|allowance|subsist|allocation|subvention|subsidio|ayuda econ[óo]mica|пособи|выплат|денежн\w* помощ|ድጎማ|ክፍያ",
+    (r"\bgrants?\b|allowance|subsist|allocation|subvention|subsidio|ayuda econ[óo]mica|пособи|выплат|денежн\w* помощ|ድጎማ|ክፍያ",
      "מענק דמי קיום קצבה סיוע כספי"),
     (r"enrichment|after.?school|activit[ée]s?|actividades|кружк|досуг|продленк|እንቅስቃሴ", "חוגים העשרה"),
 ]
+_TERMS += [
+    (r"የመቀበያ ቅርጫ|ቅርጫ", "סל קליטה"),
+    (r"фонд\w* здоровья|fondo de salud|fonds? de sant[ée]|ጤና ፈንድ", "קופת חולים"),
+    (r"медстрахов|страховк|ኢንሹራንስ", "ביטוח"),
+    (r"ብሔራዊ ኢንሹራንስ|national insurance", "ביטוח לאומי"),
+    (r"የግብር ክሬዲት|ክሬዲት ነጥብ|beneficio fiscal|avantage fiscal|налогов\w* льгот|tax benefit", "נקודות זיכוי מס הכנסה"),
+    (r"መንጃ", "רישיון נהיגה"),
+    (r"sheltered housing|assisted living|r[ée]sidence (pour )?(personnes )?[âa]g[ée]|residencia de ancianos|"
+     r"жиль\w* под крыш|дом\w* престарел|መጠለያ ቤት", "דיור מוגן"),
+    (r"elderly|aged|[âa]g[ée]s|ancian|пожил|አረጋውያን", "אזרח ותיק קשישים"),
+    (r"daycare|day care|cr[èe]che|guarder[íi]a|ясл|детск\w* сад|субсиди\w* на детск", "מעון יום סבסוד מעונות"),
+    (r"subsid|субсиди|ድጎማ", "סבסוד השתתפות"),
+    (r"scholarship|bourse|\bbecas?\b|стипенди|ስኮላርሺፕ", "מלגה מלגות"),
+    (r"universit|tuition|universidad|университет|универ|ዩኒቨርሲቲ", "לימודים אקדמיים שכר לימוד סטודנטים"),
+    (r"degree|diploma|dipl[ôo]me|t[íi]tulo profesional|квалификац|диплом|ዲግሪ|recogni[sz]|reconna[iî]|reconoc|призна",
+     "הכרה בתואר הכרה בתעודות מקצוע"),
+    (r"business|entrepreneur|entreprise|negocio|emprend|бизнес|предпринимат|ንግድ", "עסק יזמות עצמאי"),
+    (r"disabilit|handicap|discapacidad|инвалид|አካል ጉዳ", "נכות מוגבלות"),
+    (r"customs|duty.free|import|douane|aduana|таможн|ввез|ጉምሩክ", "מכס פטור ממכס ייבוא"),
+    (r"\bcar\b|voiture|coche|auto(m[óo]vil)?\b|машин|автомобил|መኪና", "רכב"),
+    (r"purchase tax|taxe d.achat|impuesto de compra|налог на покупк", "מס רכישה"),
+    (r"\bdogs?\b|\bchien|\bperros?\b|собак|ውሻ", "כלב רישום כלבים וטרינר"),
+    (r"food|nourriture|alimentaire|comida|aliment|питани|продукт|ምግብ", "סיוע במזון"),
+    (r"summer camp|colonie|camp d.[ée]t[ée]|campamento|лагер|ካምፕ", "קייטנה קייטנות"),
+    (r"social (services|worker)|welfare|services sociaux|servicios sociales|asistente social|социальн\w* (служб|работ)|"
+     r"ማህበራዊ", "רווחה לשכת הרווחה"),
+    (r"appart|louer|location|alquil|аренд|снять", "שכירות דירה"),
+    (r"online|en ligne|en l[íi]nea|онлайн|ኦንላይን", "מקוון אונליין"),
+    (r"нетун|нетули", "נתניה"),
+    (r"\bоль\b|\bолем\b|ololim", "עולה חדש עולים"),
+]
+
 _COMPILED = [(re.compile(p, re.I), he) for p, he in _TERMS]
 
 

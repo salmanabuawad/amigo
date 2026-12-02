@@ -128,3 +128,7 @@ nginx at `127.0.0.1:8125`.
   `~/.config/amigo-kms/kms.env` and restart `amigo-kms-api`. The CUDA libraries (`nvidia-cublas-cu12`,
   `nvidia-cudnn-cu12`) are installed by `deploy/pc/install_pc.sh` and the API unit sets `LD_LIBRARY_PATH` for them.
   Measured on the GPU: 0.46 s per question (vs ≈ 3.3 s on the CPU), language detection 0.41 s.
+
+## Professional resident upgrade
+
+See [Professional upgrade and knowledge-base rollout](docs/PROFESSIONAL-UPGRADE.md) for mandatory source resync, deployment, and validation steps.

@@ -91,7 +91,7 @@ def test_source_config_keeps_pipeline_settings(monkeypatch):
 def test_spoken_figures_must_be_in_the_sources_with_the_same_unit():
     from mks.conversation import _grounded
     ctx = ("זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר, למשך שנה אחת מתוך 24 חודשים. 6 נפשות ומעלה. "
-           "15 ימים מתוך חודש. עד 3,507 ₪ לנפש")
+           "15 ימים מתוך חודש. עד 3,507 ₪ לנפש. מוקד 106")
     for ok in ["Yes - 81% off for up to 100 square meters, for one year out of 24 months.",
                "Скидка 12 месяцев из 24 месяцев.", "81 % de réduction jusqu'à 100 m².", "Call 106 for details.",
                "עד 3,507 ₪ לנפש", "ለ100 ካሬ ሜትር 81% ቅናሽ"]:
@@ -100,3 +100,14 @@ def test_spoken_figures_must_be_in_the_sources_with_the_same_unit():
                 "Olim may get public housing for 15 years.",  # '15 days' is not '15 years'
                 "The discount is 90% for 2 years."]:
         assert not _grounded(bad, ctx), bad
+
+
+def test_fragments_are_not_spoken_and_glossary_terms():
+    from mks.ai.glossary import hebrew_terms
+    from mks.conversation import _speakable
+    assert not _speakable(". .") and not _speakable("olim2netanya.co.il") and not _speakable("106")
+    assert _speakable("פנו למוקד 106.") and _speakable("ለተጨማሪ መረጃ ይጎብኙ።")
+    assert "מענק" not in hebrew_terms("How do I open a bank account as a new immigrant?")   # 'immiGRANT'
+    assert "קופת חולים" in hebrew_terms("Могу ли я зарегистрироваться в фонде здоровья в аэропорту?")
+    assert "סל קליטה" in hebrew_terms("የመቀበያ ቅርጫቱን ለምን ያህል ጊዜ እቀበላለሁ?")
+    assert "תושב חוזר" in hebrew_terms("¿Los residentes que regresan reciben una canasta de absorción?")

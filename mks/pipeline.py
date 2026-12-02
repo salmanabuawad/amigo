@@ -201,6 +201,7 @@ def process_item(db: Session, src: KnowledgeSource, item: Item, run: SyncRun, ac
     latest = db.scalar(select(DocumentVersion).where(DocumentVersion.document_id == doc.id)
                        .order_by(DocumentVersion.version_no.desc()).limit(1)) if doc else None
     if latest and latest.content_hash == h:
+        latest.meta = {**(latest.meta or {}), "last_checked_at": utcnow().isoformat()}
         if doc.status == DocStatus.archived and current and current.content_hash == h:
             activate_version(db, current, actor)  # came back
             return "updated"
@@ -225,7 +226,7 @@ def process_item(db: Session, src: KnowledgeSource, item: Item, run: SyncRun, ac
     findings = injection.scan(text) + list(ex.hidden_findings)
     ver = DocumentVersion(document_id=doc.id, version_no=(latest.version_no + 1) if latest else 1,
                           title=(ex.title or doc.title)[:600], structured={"tables": ex.tables[:50]},
-                          meta={**ex.meta, **item.meta, "languages": mixture, "chars": len(text)},
+                          meta={**ex.meta, **item.meta, "languages": mixture, "chars": len(text), "last_checked_at": utcnow().isoformat()},
                           content_hash=h, language=lang, change_ratio=ratio,
                           change_summary="new document" if is_new else _change_summary(old_text, text),
                           injection_findings=findings, status=VersionStatus.pending, created_by=actor)
