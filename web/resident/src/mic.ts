@@ -41,19 +41,36 @@ export class MicRecorder {
   private rms(an: AnalyserNode) {
     const b = new Float32Array(an.fftSize); an.getFloatTimeDomainData(b); let s = 0; for (const v of b) s += v * v; return Math.sqrt(s / b.length);
   }
-  /** barge-in while an answer plays (hands-free): calls onSpeech once the voice holds above the threshold */
-  watch(onSpeech: () => void, threshold = 0.06, holdMs = 300): () => void {
+  /** barge-in while an answer plays (hands-free): calls onSpeech once the voice holds above the threshold.
+   *  Amigo's own voice must never count as the resident: getUserMedia keeps echoCancellation on, and on top of that
+   *  the microphone must stay clearly above what the loudspeaker could leak into it. `playback()` is the RMS of what
+   *  is playing right now (from the output analyser, or the server envelope); the echo ratio k (mic RMS per unit of
+   *  playback RMS) is learned while the answer plays — it falls quickly to the lowest ratio seen and rises only
+   *  slowly — and the voice must exceed max(threshold, 3·k·(loudest playback of the last 400 ms) + 0.01) for holdMs.
+   *  The first 400 ms are ignored (the start of a sentence, while the echo canceller adapts). */
+  watch(onSpeech: () => void, threshold = 0.06, holdMs = 350, playback?: () => number): () => void {
     if (!this.stream) return () => {};
     const an = this.analyser(); let since = 0, stopped = false;
+    const t0 = performance.now();
+    let k = 0.25;                                     // assume ≤ 25 % residual echo until measured
+    const recent: { t: number; v: number }[] = [];
     const tick = () => {
       if (stopped) return;
-      if (this.rms(an) > threshold) { since = since || performance.now(); if (performance.now() - since > holdMs) { stopped = true; onSpeech(); return; } }
+      const now = performance.now(), lvl = this.rms(an), out = playback ? playback() : 0;
+      recent.push({ t: now, v: out }); while (recent.length && now - recent[0].t > 400) recent.shift();
+      const outMax = recent.reduce((m, r) => Math.max(m, r.v), 0);
+      if (out > 0.02) { const ratio = lvl / out; k = ratio < k ? k * 0.9 + ratio * 0.1 : k * 0.998 + Math.min(ratio, 1) * 0.002; k = Math.min(1, Math.max(0.02, k)); }
+      const need = Math.max(threshold, 3 * k * outMax + 0.01);
+      this.lastGate = { mic: lvl, out, need, k };
+      if (now - t0 > 400 && lvl > need) { since = since || now; if (now - since > holdMs) { stopped = true; onSpeech(); return; } }
       else since = 0;
       this.raf = requestAnimationFrame(tick);
     };
     tick();
     return () => { stopped = true; cancelAnimationFrame(this.raf); };
   }
+  /** the last barge-in gate reading (diagnostics) */
+  lastGate = { mic: 0, out: 0, need: 0, k: 0 };
   async record({ maxSeconds = 45, silenceMs = 1300, threshold = 0.02, onLevel }: RecordOptions = {}): Promise<Blob | null> {
     if (!this.stream || !this.ctx) return null;
     try { if (this.ctx.state !== 'running') await this.ctx.resume(); } catch { /* */ }
