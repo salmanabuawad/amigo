@@ -1,4 +1,5 @@
-// AmigoWavePill — Amigo's avatar: a glowing sine wave inside a glassy pill, on a soft circle with a faint dot grid.
+// AmigoWavePill — Amigo's avatar: a glowing sine wave inside a glassy pill, on a soft circle with a faint dot grid
+// (the circle and dots are CSS; the canvas draws the pill and the moving waves).
 // Minimal and calm (inspired by the "AI thinking wave" style; drawn here from scratch, no external asset).
 //
 // The wave IS the voice: it uses the same state machine and real-audio features as the earlier core (core/driver.ts):
@@ -32,27 +33,20 @@ export function AmigoWavePill({ state, className = '' }: { state: CoreState; cla
     }
     function loop(now: number) {
       if (!visible) return;
+      try { draw(now); } catch (e) { console.warn('wave pill frame', e); }   // one bad frame must not stop the animation
+      raf = requestAnimationFrame(loop);
+    }
+    function draw(now: number) {
       const dt = (now - last) / 1000; last = now;
       const f = driver.step(dt), p = f.p;
       const dpr = size(), W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 2 * dpr;
-      ctx.clearRect(0, 0, W, H);
+      // a fresh, fully repainted canvas every frame: re-setting the size clears the bitmap, resets the state (clip,
+      // shadow, transform) and makes the browser re-upload the whole canvas (partial repaints left only the pill visible)
+      cv.width = W;
       const alert = Math.min(1, p.alert);
       const glowCol = mix(C.cyan, C.amber, alert);
 
-      // the soft circle with a faint dot grid
-      ctx.save();
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      const bg = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
-      bg.addColorStop(0, rgba(mix([236, 246, 253], [255, 246, 232], alert), 1)); bg.addColorStop(1, rgba(mix([206, 228, 246], [255, 232, 205], alert), 1));
-      ctx.fillStyle = bg; ctx.fill();
-      ctx.lineWidth = 2.5 * dpr; ctx.strokeStyle = rgba(glowCol, 0.35 + f.pulse * 0.2 + f.arcGlow * 0.1); ctx.stroke();
-      ctx.clip();
-      const step = R / 6;
-      ctx.fillStyle = C.dot;
-      for (let y = cy - R; y <= cy + R; y += step) for (let x = cx - R; x <= cx + R; x += step) {
-        ctx.beginPath(); ctx.arc(x, y, 2 * dpr, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
+      // the soft circle and its dot grid are CSS (.ai-pill background), so the canvas only draws what moves
 
       // the pill
       const pw = R * 1.5, ph = R * 0.7, px = cx - pw / 2, py = cy - ph / 2, pr = ph / 2;
@@ -98,7 +92,6 @@ export function AmigoWavePill({ state, className = '' }: { state: CoreState; cla
       }
       ctx.restore();
       driver.stats.renderer = 'canvas2d';
-      raf = requestAnimationFrame(loop);
     }
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', onVis); driver.dispose(); };

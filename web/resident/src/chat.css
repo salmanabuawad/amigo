@@ -815,9 +815,15 @@ body.typing-mode .tabbar { display: none; }
 .talk-btn:not(.on) { box-shadow: 0 0 0 5px #fff, 0 0 0 8px rgb(80 205 255 / .75), 0 0 28px 12px rgb(70 160 255 / .35); }
 
 /* =================================================================== AmigoWavePill (Amigo's avatar) */
-.ai-pill { position: relative; width: min(72vw, 335px); height: auto !important; aspect-ratio: auto !important; flex: none; pointer-events: none; }
-@media (max-width: 480px) { .ai-pill.avatar-big { width: min(72vw, 290px); } }
-@media (max-height: 640px) { .ai-pill.avatar-big { width: 170px; } }
+.ai-pill { position: relative; width: min(52vw, 230px); height: auto !important; aspect-ratio: auto !important; flex: none; pointer-events: none; filter: none !important; }
+@media (max-width: 480px) { .ai-pill.avatar-big { width: min(52vw, 200px); } }
+@media (max-height: 640px) { .ai-pill.avatar-big { width: 140px; } }
 .ai-pill.wl-mascot { width: 72px; } .ai-pill.wl-mascot-big { width: 80%; }
-.ai-pill canvas { position: static; width: 100%; height: auto; aspect-ratio: 1; display: block;
-  filter: drop-shadow(0 14px 30px rgb(30 90 160 / .14)); }
+.ai-pill canvas { position: static; width: 100%; height: auto; aspect-ratio: 1; display: block; }
+.ai-pill { border-radius: 50%; box-shadow: 0 14px 34px rgb(30 90 160 / .16), inset 0 0 0 2px rgb(56 189 248 / .4);
+  background: radial-gradient(circle at 50% 50%, rgb(70 120 170 / .38) 1.4px, transparent 1.8px) 50% 50% / 16.6% 16.6%,
+              radial-gradient(circle at 50% 45%, #eef7fd 0%, #cfe4f6 100%); transition: box-shadow .6s, background .6s; }
+.ai-pill[data-state="error"] { box-shadow: 0 14px 34px rgb(160 100 30 / .16), inset 0 0 0 2px rgb(255 174 60 / .55);
+  background: radial-gradient(circle at 50% 50%, rgb(170 120 70 / .35) 1.4px, transparent 1.8px) 50% 50% / 16.6% 16.6%,
+              radial-gradient(circle at 50% 45%, #fff6e8 0%, #ffe8cd 100%); }
+.ai-pill[data-state="listening"], .ai-pill[data-state="speaking"] { box-shadow: 0 14px 34px rgb(30 90 160 / .18), inset 0 0 0 2px rgb(56 189 248 / .6), 0 0 26px rgb(56 189 248 / .25); }
