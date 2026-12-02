@@ -1,0 +1,217 @@
+{
+  "event_date": "2026-12-09",
+  "valid_only_on_event_date": true,
+  "venue": "אצטדיון מרים, נתניה",
+  "hours": "10:00–14:00",
+  "source": "https://www.gov.il/he/pages/news-rights-fair-netanyah",
+  "providers": [
+    {
+      "id": "01",
+      "label": "משרד העלייה והקליטה",
+      "topics": [
+        "aliyah",
+        "basket",
+        "ulpan",
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-001",
+        "FAIR-002",
+        "FAIR-003",
+        "FAIR-004",
+        "FAIR-005",
+        "FAIR-006",
+        "FAIR-007",
+        "FAIR-008",
+        "FAIR-009",
+        "FAIR-010"
+      ]
+    },
+    {
+      "id": "02",
+      "label": "מינהלת הרופאים",
+      "topics": [
+        "medical"
+      ],
+      "record_ids": [
+        "FAIR-011",
+        "FAIR-012",
+        "FAIR-013",
+        "FAIR-014",
+        "FAIR-015",
+        "FAIR-016"
+      ]
+    },
+    {
+      "id": "03",
+      "label": "ביזנס IL",
+      "topics": [
+        "business"
+      ],
+      "record_ids": [
+        "FAIR-017",
+        "FAIR-018",
+        "FAIR-019",
+        "FAIR-020"
+      ]
+    },
+    {
+      "id": "04",
+      "label": "מינהל הסטודנטים",
+      "topics": [
+        "education"
+      ],
+      "record_ids": [
+        "FAIR-021",
+        "FAIR-022",
+        "FAIR-023",
+        "FAIR-024",
+        "FAIR-025",
+        "FAIR-026",
+        "FAIR-027"
+      ]
+    },
+    {
+      "id": "05",
+      "label": "אגף קליטה עירוני",
+      "topics": [
+        "aliyah",
+        "arnona",
+        "education",
+        "ulpan"
+      ],
+      "record_ids": [
+        "FAIR-028",
+        "FAIR-029",
+        "FAIR-030",
+        "FAIR-031",
+        "FAIR-032",
+        "FAIR-033",
+        "FAIR-034",
+        "FAIR-035",
+        "FAIR-073",
+        "FAIR-074",
+        "FAIR-075",
+        "FAIR-076",
+        "FAIR-077",
+        "FAIR-078",
+        "FAIR-079"
+      ]
+    },
+    {
+      "id": "06",
+      "label": "מינהל רווחה עירוני",
+      "topics": [
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-036",
+        "FAIR-037",
+        "FAIR-080",
+        "FAIR-081"
+      ]
+    },
+    {
+      "id": "07",
+      "label": "רשות המסים",
+      "topics": [
+        "tax"
+      ],
+      "record_ids": [
+        "FAIR-038",
+        "FAIR-039",
+        "FAIR-040",
+        "FAIR-041",
+        "FAIR-042",
+        "FAIR-043"
+      ]
+    },
+    {
+      "id": "08",
+      "label": "רשות האוכלוסין וההגירה",
+      "topics": [
+        "population"
+      ],
+      "record_ids": [
+        "FAIR-044",
+        "FAIR-045",
+        "FAIR-046",
+        "FAIR-047"
+      ]
+    },
+    {
+      "id": "09",
+      "label": "ביטוח לאומי",
+      "topics": [
+        "employment",
+        "health",
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-048",
+        "FAIR-049",
+        "FAIR-050",
+        "FAIR-051",
+        "FAIR-052",
+        "FAIR-053",
+        "FAIR-082"
+      ]
+    },
+    {
+      "id": "10",
+      "label": "שירות התעסוקה",
+      "topics": [
+        "employment"
+      ],
+      "record_ids": [
+        "FAIR-054",
+        "FAIR-055",
+        "FAIR-056",
+        "FAIR-057"
+      ]
+    },
+    {
+      "id": "11",
+      "label": "משרד התחבורה",
+      "topics": [
+        "transport"
+      ],
+      "record_ids": [
+        "FAIR-058",
+        "FAIR-059"
+      ]
+    },
+    {
+      "id": "12",
+      "label": "מעוף לדיור",
+      "topics": [
+        "housing"
+      ],
+      "record_ids": [
+        "FAIR-060",
+        "FAIR-061",
+        "FAIR-062",
+        "FAIR-063",
+        "FAIR-064",
+        "FAIR-065",
+        "FAIR-066",
+        "FAIR-067",
+        "FAIR-068",
+        "FAIR-069"
+      ]
+    },
+    {
+      "id": "13",
+      "label": "קליטה מיטיבה",
+      "topics": [
+        "welfare"
+      ],
+      "record_ids": [
+        "FAIR-070",
+        "FAIR-071",
+        "FAIR-072"
+      ]
+    }
+  ],
+  "note": "Routing labels from event flyer; no booth numbers or exact locations verified. Do not present as confirmed eligibility."
+}
