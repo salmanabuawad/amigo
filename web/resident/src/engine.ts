@@ -171,6 +171,16 @@ let langLocked = (() => { try { return sessionStorage.getItem('amigo.langLocked'
 // a flag tapped by the resident = the answer language from now on (this visit); speech detection no longer switches it
 export function lockLang() { langLocked = true; try { sessionStorage.setItem('amigo.langLocked', '1'); } catch { /* */ } }
 
+// iPhone: Safari shows its "Microphone access allowed" bar every time the page opens the microphone, so on Apple
+// devices the microphone stays open for the whole visit (released when the page is hidden or closed) instead of per
+// question. ?micrelease=1 restores per-question release (if answers turn out too quiet on a device).
+const KEEP_MIC = isApple && !new URLSearchParams(location.search).has('micrelease');
+if (KEEP_MIC) {
+  const release = () => { try { mic.finish(); mic.close(); } catch { /* */ } };
+  addEventListener('pagehide', release);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') release(); });
+}
+
 async function listen() {
   if (busy || mic.recording) return;
   player.stop(); unwatch();
@@ -184,7 +194,7 @@ async function listen() {
   paintTalk();   // after record() started, so the talk button shows "stop"
   const blob = await recording;
   const continuing = handsFree && !paused && tab === 'voice';
-  if (blob) { if (isApple || !handsFree) mic.close(); idleCycles = 0; }
+  if (blob) { if (!KEEP_MIC && (isApple || !handsFree)) mic.close(); idleCycles = 0; }
   if (!blob) {
     if (continuing && ++idleCycles < 15) {      // nobody spoke yet: keep listening (about 2 minutes), no button needed
       setStatus(''); paintTalk();
@@ -294,7 +304,7 @@ export function applyLang(code: string) {
 export function talkClick() {
   player.unlock();
   if (player.busy) { player.stop(); setAmigo(lastClarify ? 'clarify' : 'completed'); paintTalk(); return; }
-  if (mic.recording) { paused = true; mic.finish(); mic.close(); setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return; }
+  if (mic.recording) { paused = true; mic.finish(); if (!KEEP_MIC) mic.close(); setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return; }
   paused = false; idleCycles = 0;
   if (!busy) void listen();
 }
