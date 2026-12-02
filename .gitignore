@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+# runtime configuration and data never belong in the repository
+*.env
+!deploy/pc/kms.env.template
+*.jsonl
+storage/
+pgdata/
+.DS_Store

@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Install / update the knowledge + AI node on this PC (no root needed; systemd user services, linger on).
+#
+#   bash deploy/pc/install_pc.sh            # from the project folder
+#
+# Layout: ~/.local/share/amigo-kms/{app,venv,pgbin,pgdata,run,storage} · ~/.config/amigo-kms/kms.env
+# Services: amigo-kms-db (127.0.0.1:5435) · amigo-kms-api (127.0.0.1:8125) · amigo-kms-worker · amigo-kms-tunnel
+set -euo pipefail
+
+SRC=$(cd "$(dirname "$0")/../.." && pwd)
+HOME_DIR=$HOME/.local/share/amigo-kms
+CFG=$HOME/.config/amigo-kms
+UNITS=$HOME/.config/systemd/user
+PY=${PY:-python3.12}
+
+echo "== application -> $HOME_DIR/app"
+mkdir -p $HOME_DIR/{run,storage} $CFG $UNITS
+chmod 700 $HOME_DIR $CFG
+rm -rf $HOME_DIR/app.new && mkdir -p $HOME_DIR/app.new
+tar -C "$SRC" --exclude=__pycache__ --exclude=.git -cf - pyproject.toml README.md mks deploy | tar -C $HOME_DIR/app.new -xf -
+rm -rf $HOME_DIR/app.old; [ -d $HOME_DIR/app ] && mv $HOME_DIR/app $HOME_DIR/app.old; mv $HOME_DIR/app.new $HOME_DIR/app
+
+echo "== virtualenv"
+[ -x $HOME_DIR/venv/bin/python ] || uv venv -q --python 3.12 $HOME_DIR/venv
+uv pip install -q --python $HOME_DIR/venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+uv pip install -q --python $HOME_DIR/venv/bin/python "$HOME_DIR/app[embeddings,voice]" "pgserver>=0.1.4" nvidia-cublas-cu12 "nvidia-cudnn-cu12>=9,<10"
+ln -sfn "$($HOME_DIR/venv/bin/python -c 'import pgserver,pathlib;print(pathlib.Path(pgserver.__file__).parent/"pginstall/bin")')" $HOME_DIR/pgbin
+
+echo "== database cluster"
+if [ ! -s $HOME_DIR/pgdata/PG_VERSION ]; then
+  PWF=$(mktemp); openssl rand -hex 24 > $PWF
+  $HOME_DIR/pgbin/initdb -D $HOME_DIR/pgdata -U postgres --auth-local=trust --auth-host=scram-sha-256 -E UTF8 >/dev/null
+  DBPW=$(cat $PWF); rm -f $PWF
+  JWT=$(openssl rand -hex 32)
+  KEY=$($HOME_DIR/venv/bin/python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')
+  sed -e "s#__DB_PASSWORD__#$DBPW#" -e "s#__JWT_SECRET__#$JWT#" -e "s#__FERNET_KEY__#$KEY#" -e "s#__HOME__#$HOME#" \
+      $HOME_DIR/app/deploy/pc/kms.env.template > $CFG/kms.env
+  chmod 600 $CFG/kms.env
+  NEW_CLUSTER=$DBPW
+fi
+
+echo "== systemd user units"
+cp $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.service $UNITS/
+systemctl --user daemon-reload
+systemctl --user enable -q --now amigo-kms-db
+for i in $(seq 1 30); do $HOME_DIR/pgbin/pg_isready -q -h $HOME_DIR/run -p 5435 && break; sleep 1; done
+PSQL="$HOME_DIR/pgbin/psql -h $HOME_DIR/run -p 5435 -U postgres -v ON_ERROR_STOP=1 -q"
+if [ -n "${NEW_CLUSTER:-}" ]; then
+  $PSQL -c "CREATE ROLE amigo_kms LOGIN PASSWORD '$NEW_CLUSTER'"
+  $PSQL -c "CREATE DATABASE amigo_kms OWNER amigo_kms"
+fi
+$PSQL -d amigo_kms -c "CREATE EXTENSION IF NOT EXISTS vector"
+
+echo "== schema and bootstrap"
+run() { (set -a; . $CFG/kms.env; set +a; cd $HOME_DIR; HF_HUB_OFFLINE=1 $HOME_DIR/venv/bin/python -m mks.cli "$@"); }
+run migrate
+OUT=$(run bootstrap --admin admin)
+if echo "$OUT" | grep -q "one-time password"; then
+  (umask 077; echo "$OUT" > $CFG/initial-admin.txt)
+  echo "   first administrator created: credentials in $CFG/initial-admin.txt"
+fi
+
+echo "== services"
+systemctl --user enable -q amigo-kms-api amigo-kms-tunnel
+# workers: restarted only if they were running (an administrator may have paused ingestion)
+WORKERS=""
+for w in amigo-kms-worker amigo-kms-worker2; do systemctl --user is-active -q $w && WORKERS="$WORKERS $w"; done
+[ -s $CFG/initial-admin.txt ] && WORKERS="amigo-kms-worker"  # first install: start ingestion
+systemctl --user restart amigo-kms-api $WORKERS
+# never restart a working tunnel (the server would keep the old session's port for a while); start it if it is down
+systemctl --user is-active -q amigo-kms-tunnel || systemctl --user restart amigo-kms-tunnel
+for i in $(seq 1 90); do curl -fsS -m 3 127.0.0.1:8125/api/health >/dev/null 2>&1 && break; sleep 1; done
+curl -fsS -m 5 127.0.0.1:8125/api/health && echo
+systemctl --user is-active amigo-kms-db amigo-kms-api amigo-kms-tunnel || true
+echo "workers: $(systemctl --user is-active amigo-kms-worker amigo-kms-worker2 | tr '\\n' ' ')"

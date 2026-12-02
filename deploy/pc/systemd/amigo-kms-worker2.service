@@ -1,0 +1,17 @@
+[Unit]
+Description=Amigo KMS - second worker (parallel ingestion, no scheduler)
+After=amigo-kms-db.service
+Requires=amigo-kms-db.service
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/amigo-kms
+EnvironmentFile=%h/.config/amigo-kms/kms.env
+Environment=PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
+ExecStart=%h/.local/share/amigo-kms/venv/bin/python -m mks.worker --no-scheduler
+Restart=on-failure
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=default.target

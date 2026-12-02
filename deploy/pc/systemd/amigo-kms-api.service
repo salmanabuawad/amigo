@@ -1,0 +1,17 @@
+[Unit]
+Description=Amigo KMS - knowledge service API (127.0.0.1:8125)
+After=amigo-kms-db.service
+Requires=amigo-kms-db.service
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/amigo-kms
+EnvironmentFile=%h/.config/amigo-kms/kms.env
+Environment=LD_LIBRARY_PATH=%h/.local/share/amigo-kms/venv/lib/python3.12/site-packages/nvidia/cublas/lib:%h/.local/share/amigo-kms/venv/lib/python3.12/site-packages/nvidia/cudnn/lib:%h/.local/share/amigo-kms/venv/lib/python3.12/site-packages/nvidia/cuda_nvrtc/lib
+Environment=PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=6 MKL_NUM_THREADS=6
+ExecStart=%h/.local/share/amigo-kms/venv/bin/uvicorn mks.api.app:app --host 127.0.0.1 --port 8125 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,239 @@
+"""Voice: speech-to-text and text-to-speech for Hebrew, Amharic, English, French (and Spanish speech-to-text).
+
+Vendored from MuniFlow (muniflow/speech); settings in mks/speech/settings.py (MKS_ prefix).
+
+Resident audio -> STT -> the MuniFlow assistant (unchanged) -> TTS -> audio. Two independent provider interfaces
+(stt.STTProvider, tts.TTSProvider):
+
+  STT_PROVIDER    faster_whisper (default: local; Hebrew by ivrit.ai's Hebrew Whisper) | azure
+  TTS_PROVIDER    azure (default) | local (Piper for English; French, Hebrew and Amharic only with the switch below)
+  WHISPER_MODEL / WHISPER_DEVICE / WHISPER_COMPUTE_TYPE, AZURE_SPEECH_KEY / AZURE_SPEECH_REGION (config.py)
+
+Policy: VOICE_LOCAL_ONLY=true refuses every cloud provider (never a fallback to the cloud);
+VOICE_ALLOW_NONCOMMERCIAL=true is needed for models licensed for non-commercial use only (Meta MMS: Amharic speech
+and voice; the Hebrew voice "shaul"; the French Piper voice "siwis"). The configured provider is tried first, then the other permitted ones; a
+fallback is logged and shown at GET /api/voice/providers. No audio or transcript is logged.
+
+The pilot runs no model: with MUNIFLOW_SPEECH_BASE_URL set (the LLM relay) every call runs on the GPU host
+(relay_agent answers /speech/transcribe, /speech/synthesize and /speech/info itself).
+"""
+from __future__ import annotations
+
+import base64
+import logging
+
+from mks.speech.settings import get_settings
+from mks.speech.audio import RATE, decode
+from mks.speech.errors import SpeechError
+from mks.speech.stt import LOCALES, AzureSTT, FasterWhisperSTT, MMSAmharicSTT, detect_language
+from mks.speech.text import speakable, voice_language
+from mks.speech.tts import MMSTTS, AzureTTS, ElevenLabsTTS, HebrewTTS, PiperTTS, eleven_config, prepare
+
+__all__ = ["LANGUAGES", "SUPPORTED_LANGUAGES", "SpeechError", "languages_info", "normalize_language",
+           "providers_info", "speakable", "synthesize", "transcribe", "voice_language", "voices_info"]
+
+log = logging.getLogger("mks.speech")
+
+LANGUAGES = ("he", "en", "fr", "am", "es", "ru")
+SUPPORTED_LANGUAGES = {"he-IL": "Hebrew", "am-ET": "Amharic", "en-US": "English", "fr-FR": "French"}
+_WHISPER = FasterWhisperSTT()
+STT = {"faster_whisper": _WHISPER, "azure": AzureSTT(), "mms": MMSAmharicSTT()}
+TTS = {"azure": AzureTTS(), "elevenlabs": ElevenLabsTTS(),
+       "piper": PiperTTS("piper", {"en": "en/en_US/ljspeech/high/en_US-ljspeech-high"},
+                         "piper-tts GPL-3.0; voice LJ Speech (public domain)"),
+       "piper_fr": PiperTTS("piper_fr", {"fr": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium"},
+                            "piper-tts GPL-3.0; voice SIWIS CC-BY 4.0 fine-tuned from lessac (Blizzard licence)",
+                            noncommercial=True),
+       "piper_es": PiperTTS("piper_es", {"es": "es/es_ES/davefx/medium/es_ES-davefx-medium"},
+                            "piper-tts GPL-3.0; voice davefx CC0 (dataset CC0, fine-tuned from rdh CC0)"),
+       "piper_ru": PiperTTS("piper_ru", {"ru": "ru/ru_RU/irina/medium/ru_RU-irina-medium"},
+                            "piper-tts GPL-3.0; voice irina: dataset RHVoice, licence unknown, fine-tuned from lessac "
+                            "(Blizzard licence) - treated as non-commercial", noncommercial=True),
+       "phonikud": HebrewTTS(), "mms": MMSTTS()}
+_LOCAL_TTS = {"he": ("phonikud", "mms"), "en": ("piper", "mms"), "fr": ("piper_fr", "mms"), "am": ("mms",),
+              "es": ("piper_es",), "ru": ("piper_ru",)}
+
+
+def normalize_language(code: str | None) -> str | None:
+    """"he-IL" / "he" -> "he"; None for anything else."""
+    short = (code or "").split("-")[0].lower()
+    return short if short in LANGUAGES else None
+
+
+def _eleven_switch() -> bool | None:
+    """The admin portal's ElevenLabs switch (None = follow the environment)."""
+    return eleven_config()["enabled"] if "elevenlabs" in TTS else None
+
+
+def _permitted(p) -> tuple[bool, str]:
+    s = get_settings()
+    if p.name == "elevenlabs" and _eleven_switch() is not None:
+        return (p.available() if _eleven_switch() else (False, "switched off in the admin portal"))
+    if p.cloud and s.voice_local_only:
+        return False, "local-only mode (VOICE_LOCAL_ONLY)"
+    if p.noncommercial and not s.voice_allow_noncommercial:
+        return False, f"non-commercial license: {p.license} (VOICE_ALLOW_NONCOMMERCIAL)"
+    return p.available()
+
+
+def stt_chain(language: str) -> list:
+    names = [get_settings().stt_provider, "faster_whisper", "mms", "azure"]
+    chain = [STT[n] for n in dict.fromkeys(names) if n in STT]
+    return [p for p in chain if language in p.languages and _permitted(p)[0]]
+
+
+def tts_chain(language: str) -> list:
+    configured = get_settings().tts_provider  # "local" = the local voices only
+    if _eleven_switch():
+        configured = "elevenlabs"
+    names = ((configured,) if configured in TTS else ()) + _LOCAL_TTS.get(language, ())
+    return [TTS[n] for n in dict.fromkeys(names) if language in TTS[n].languages and _permitted(TTS[n])[0]]
+
+
+def _why_none(providers: dict, language: str) -> str:
+    reasons = [f"{n}: {_permitted(p)[1] or 'unavailable'}" for n, p in providers.items() if language in p.languages]
+    return "; ".join(reasons) or "no provider supports it"
+
+
+# ------------------------------------------------------------------ public API (local or through the relay)
+def transcribe(data: bytes, *, hint: str | None = None, language: str | None = None) -> dict:
+    """{"text", "language", "engine", "seconds"} of a voice note. `language` (one the resident chose) is used as
+    given; without it the language is detected. `hint` is the conversation's language so far."""
+    if get_settings().speech_base_url:
+        return _remote("speech/transcribe", {"audio_base64": base64.b64encode(data).decode(), "hint": hint,
+                                             "language": language})
+    return _transcribe_local(data, hint, normalize_language(language))
+
+
+def synthesize(text: str, language: str) -> tuple[bytes, str]:
+    """The reply as a voice note (OGG/Opus bytes, content type)."""
+    lang = normalize_language(language)
+    if lang is None:
+        raise SpeechError(f"no voice for language {language!r}")
+    if get_settings().speech_base_url:
+        out = _remote("speech/synthesize", {"text": text, "language": lang})
+        return base64.b64decode(out["audio_base64"]), out.get("mime", "audio/ogg")
+    return _synthesize_local(text, lang), "audio/ogg"
+
+
+def _transcribe_local(data: bytes, hint: str | None, language: str | None) -> dict:
+    audio = decode(data)
+    seconds = round(len(audio) / RATE, 1)
+    if seconds < 0.3:
+        return {"text": "", "language": language or hint, "engine": "none", "seconds": seconds}
+    if language is None:
+        language = detect_language(_WHISPER, audio, hint) if _permitted(_WHISPER)[0] else (hint or "he")
+    chain = stt_chain(language)
+    if not chain:
+        raise SpeechError(f"no permitted speech-to-text for {LOCALES[language]}: {_why_none(STT, language)}")
+    error: Exception | None = None
+    for p in chain:
+        try:
+            text = p.transcribe(audio, language)
+        except Exception as e:  # noqa: BLE001  (the next provider is tried)
+            log.warning("speech-to-text %s failed for %s: %s", p.name, language, type(e).__name__)
+            error = e
+            continue
+        if p.name != get_settings().stt_provider:
+            log.info("speech-to-text for %s ran on %s (configured: %s)", language, p.name, get_settings().stt_provider)
+        engine = f"{p.name}:{p.model_name(language)}" if p is _WHISPER else p.name
+        return {"text": text, "language": language, "engine": engine, "seconds": seconds}
+    raise error if isinstance(error, SpeechError) else SpeechError(f"speech-to-text failed: {type(error).__name__}")
+
+
+def _synthesize_local(text: str, language: str) -> bytes:
+    said = prepare(text, language)
+    chain = tts_chain(language)
+    if not chain:
+        raise SpeechError(f"no permitted voice for {LOCALES[language]}: {_why_none(TTS, language)}")
+    error: Exception | None = None
+    for p in chain:
+        try:
+            audio = p.synthesize(said, language)
+        except Exception as e:  # noqa: BLE001
+            log.warning("text-to-speech %s failed for %s: %s", p.name, language, str(e)[:160] if isinstance(e, SpeechError) else type(e).__name__)
+            error = e
+            continue
+        if p.name != get_settings().tts_provider:
+            log.info("voice for %s by %s (configured: %s)", language, p.name, get_settings().tts_provider)
+        return audio
+    raise error if isinstance(error, SpeechError) else SpeechError(f"text-to-speech failed: {type(error).__name__}")
+
+
+# ------------------------------------------------------------------ catalog (GET /api/voice/*)
+def _active(chain: list) -> str | None:
+    return chain[0].name if chain else None
+
+
+def providers_info() -> dict:
+    s = get_settings()
+    if s.speech_base_url:
+        return _remote("speech/info", {})["providers"]
+
+    def listing(providers: dict) -> list[dict]:
+        out = []
+        for p in providers.values():
+            ok, why = _permitted(p)
+            out.append({**p.info(), "permitted": ok, "detail": why})
+        return out
+
+    return {"stt": {"configured": s.stt_provider, "providers": listing(STT),
+                    "active": {lang: _active(stt_chain(lang)) for lang in LANGUAGES}},
+            "tts": {"configured": s.tts_provider, "providers": listing(TTS),
+                    "active": {lang: _active(tts_chain(lang)) for lang in LANGUAGES}},
+            "local_only": s.voice_local_only, "allow_noncommercial": s.voice_allow_noncommercial,
+            "limits": {"max_seconds": s.voice_max_seconds, "max_mb": s.voice_max_mb}}
+
+
+def voices_info() -> dict:
+    if get_settings().speech_base_url:
+        return _remote("speech/info", {})["voices"]
+    out = {}
+    for lang in LANGUAGES:
+        chain = tts_chain(lang)
+        entry = {"locale": LOCALES[lang], "provider": _active(chain), "voice": None}
+        if chain:
+            try:
+                entry["voice"] = chain[0].voice(lang)
+            except SpeechError as e:
+                entry["detail"] = str(e)
+            entry["cloud"], entry["license"] = chain[0].cloud, chain[0].license
+        else:
+            entry["detail"] = _why_none(TTS, lang)
+        out[LOCALES[lang]] = entry
+    return out
+
+
+def languages_info() -> list[dict]:
+    p = providers_info()
+    return [{"code": locale, "language": short, "name": SUPPORTED_LANGUAGES[locale], "whisper": short,
+             "dir": "rtl" if short == "he" else "ltr", "stt": p["stt"]["active"].get(short),
+             "tts": p["tts"]["active"].get(short)} for short, locale in LOCALES.items()]
+
+
+# ------------------------------------------------------------------ relay (this host answers the pilot)
+def transcribe_for_relay(body: dict) -> dict:
+    return _transcribe_local(base64.b64decode(body["audio_base64"]), body.get("hint"),
+                             normalize_language(body.get("language")))
+
+
+def synthesize_for_relay(body: dict) -> dict:
+    data = _synthesize_local(str(body["text"]), str(body["language"]))
+    return {"audio_base64": base64.b64encode(data).decode(), "mime": "audio/ogg"}
+
+
+def info_for_relay(body: dict) -> dict:
+    return {"providers": providers_info(), "voices": voices_info()}
+
+
+def _remote(path: str, body: dict) -> dict:
+    import httpx  # noqa: PLC0415
+
+    s = get_settings()
+    try:
+        r = httpx.post(f"{s.speech_base_url.rstrip('/')}/{path}", json=body, timeout=s.speech_timeout_s)
+    except httpx.HTTPError as e:
+        raise SpeechError(f"speech service unreachable: {e}") from e
+    if r.status_code >= 400:
+        raise SpeechError(f"speech service: HTTP {r.status_code} {r.text[:200]}")
+    return r.json()

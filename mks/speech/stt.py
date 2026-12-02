@@ -1,0 +1,260 @@
+"""Speech-to-text providers. Each says which languages it hears, whether it sends audio to a cloud service and
+whether its model is licensed for non-commercial use only; mks.speech picks one per voice note (from MuniFlow)."""
+from __future__ import annotations
+
+import logging
+import shutil
+import subprocess
+import threading
+
+from mks.speech.settings import get_settings
+from mks.speech.audio import RATE, wav_bytes
+from mks.speech.errors import SpeechError
+
+log = logging.getLogger("mks.speech")
+
+LOCALES = {"he": "he-IL", "am": "am-ET", "en": "en-US", "fr": "fr-FR", "es": "es-ES", "ru": "ru-RU"}
+# when the configured Whisper cannot run here (memory, GPU), a smaller one is loaded instead
+_SMALLER = ("large-v3-turbo", "medium", "small")
+
+
+class STTProvider:
+    name = ""
+    cloud = False
+    noncommercial = False
+    license = ""
+    languages: frozenset[str] = frozenset()
+
+    def available(self) -> tuple[bool, str]:
+        return True, ""
+
+    def transcribe(self, audio, language: str) -> str:
+        raise NotImplementedError
+
+    def info(self) -> dict:
+        ok, why = self.available()
+        return {"name": self.name, "cloud": self.cloud, "noncommercial": self.noncommercial, "license": self.license,
+                "languages": sorted(self.languages), "available": ok, "detail": why}
+
+
+# ------------------------------------------------------------------ faster-whisper (local)
+def _gpu_free_mb() -> int | None:
+    if not shutil.which("nvidia-smi"):
+        return None
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=5).stdout
+        return max(int(x) for x in out.split())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def whisper_device() -> tuple[str, str]:
+    """(device, compute type) for WHISPER_DEVICE / WHISPER_COMPUTE_TYPE; "auto" takes the GPU only when it has room
+    (on the lab PC the language model fills it), else the CPU."""
+    s = get_settings()
+    device = s.whisper_device
+    if device == "auto":
+        device = "cpu"
+        try:
+            import ctranslate2  # noqa: PLC0415
+
+            if ctranslate2.get_cuda_device_count() > 0 and (_gpu_free_mb() or 0) >= 3000:
+                device = "cuda"
+        except Exception:  # noqa: BLE001  (no CUDA build or driver)
+            pass
+    compute = s.whisper_compute_type
+    if compute == "auto":
+        compute = "int8_float16" if device == "cuda" else "int8"
+    return device, compute
+
+
+class FasterWhisperSTT(STTProvider):
+    name = "faster_whisper"
+    license = "MIT (Whisper); Hebrew: ivrit-ai Apache-2.0"
+    languages = frozenset({"he", "en", "fr", "es", "ru"})  # Whisper has no usable Amharic
+
+    def __init__(self):
+        self._models: dict[str, object] = {}
+        self._loaded: dict[str, str] = {}  # requested name -> the model actually running
+        self._lock = threading.RLock()
+
+    def available(self) -> tuple[bool, str]:
+        try:
+            import faster_whisper  # noqa: F401,PLC0415
+        except ImportError:
+            return False, "faster-whisper is not installed"
+        return True, ""
+
+    def model_name(self, language: str | None) -> str:
+        s = get_settings()
+        return s.whisper_model_he if language == "he" and s.whisper_model_he else s.whisper_model
+
+    def _model(self, name: str):
+        with self._lock:
+            if name in self._models:
+                return self._models[name]
+            from faster_whisper import WhisperModel  # noqa: PLC0415
+
+            s = get_settings()
+            device, compute = whisper_device()
+            tries = [(name, device, compute)] + ([(name, "cpu", "int8")] if device != "cpu" else [])
+            tries += [(n, "cpu", "int8") for n in _SMALLER if n != name and not name.startswith("ivrit")]
+            for n, d, c in tries:
+                try:
+                    model = WhisperModel(n, device=d, compute_type=c, cpu_threads=s.stt_threads)
+                except Exception as e:  # noqa: BLE001  (out of memory, no CUDA libraries, ...)
+                    log.warning("Whisper %s on %s/%s cannot run here: %s", n, d, c, e)
+                    continue
+                if n != name:
+                    log.warning("Whisper %s could not be loaded; running %s instead", name, n)
+                self._models[name], self._loaded[name] = model, f"{n} ({d}/{c})"
+                return model
+            raise SpeechError(f"no Whisper model can run here (tried {name} and smaller)")
+
+    def detect(self, audio) -> tuple[str, float]:
+        lang, prob, _ = self.detect_all(audio)
+        return lang, prob
+
+    def detect_all(self, audio) -> tuple[str, float, dict[str, float]]:
+        model = self._model(get_settings().whisper_model)
+        with self._lock:
+            lang, prob, probs = model.detect_language(audio)
+        return lang, prob, dict(probs or [])
+
+    def transcribe(self, audio, language: str) -> str:
+        model = self._model(self.model_name(language))
+        with self._lock:
+            # greedy decoding without timestamps: short spoken questions, about twice as fast as the default beam of 5
+            segments, _ = model.transcribe(audio, language=language, vad_filter=True, beam_size=1, best_of=1,
+                                           without_timestamps=True, condition_on_previous_text=False)
+            return " ".join(seg.text.strip() for seg in segments).strip()
+
+    def info(self) -> dict:
+        d, c = whisper_device()
+        return {**super().info(), "device": d, "compute_type": c,
+                "models": {"default": get_settings().whisper_model, "he": get_settings().whisper_model_he},
+                "running": dict(self._loaded)}
+
+
+# ------------------------------------------------------------------ Meta MMS (local, Amharic; non-commercial)
+class MMSAmharicSTT(STTProvider):
+    name = "mms"
+    noncommercial = True
+    license = "CC-BY-NC 4.0 (facebook/mms-1b-all)"
+    languages = frozenset({"am"})
+
+    def __init__(self):
+        self._model = None
+        self._lock = threading.Lock()
+
+    def available(self) -> tuple[bool, str]:
+        try:
+            import torch  # noqa: F401,PLC0415
+            import transformers  # noqa: F401,PLC0415
+        except ImportError:
+            return False, "torch + transformers are not installed"
+        return True, ""
+
+    def transcribe(self, audio, language: str) -> str:
+        import torch  # noqa: PLC0415
+        from transformers import AutoProcessor, Wav2Vec2ForCTC  # noqa: PLC0415
+
+        with self._lock:
+            if self._model is None:
+                proc = AutoProcessor.from_pretrained("facebook/mms-1b-all", target_lang="amh")
+                model = Wav2Vec2ForCTC.from_pretrained("facebook/mms-1b-all", target_lang="amh",
+                                                       ignore_mismatched_sizes=True).eval()
+                self._model = (proc, model)
+            proc, model = self._model
+            inputs = proc(audio, sampling_rate=RATE, return_tensors="pt")
+            with torch.no_grad():
+                ids = torch.argmax(model(**inputs).logits, dim=-1)[0]
+            return proc.decode(ids).strip()
+
+
+# ------------------------------------------------------------------ Azure Speech (cloud)
+def azure_config():
+    """An Azure SpeechConfig, or SpeechError when the key / region / SDK are missing."""
+    s = get_settings()
+    if not (s.azure_speech_key and s.azure_speech_region):
+        raise SpeechError("Azure Speech is not configured (AZURE_SPEECH_KEY, AZURE_SPEECH_REGION)")
+    try:
+        import azure.cognitiveservices.speech as sdk  # noqa: PLC0415
+    except ImportError as e:
+        raise SpeechError("azure-cognitiveservices-speech is not installed") from e
+    return sdk, sdk.SpeechConfig(subscription=s.azure_speech_key, region=s.azure_speech_region)
+
+
+def azure_available() -> tuple[bool, str]:
+    try:
+        azure_config()
+    except SpeechError as e:
+        return False, str(e)
+    return True, ""
+
+
+class AzureSTT(STTProvider):
+    name = "azure"
+    cloud = True
+    license = "Microsoft Azure Speech (paid service)"
+    languages = frozenset(LOCALES)
+
+    def available(self) -> tuple[bool, str]:
+        return azure_available()
+
+    def transcribe(self, audio, language: str) -> str:
+        sdk, config = azure_config()
+        config.speech_recognition_language = LOCALES[language]
+        fmt = sdk.audio.AudioStreamFormat(samples_per_second=RATE, bits_per_sample=16, channels=1)
+        stream = sdk.audio.PushAudioInputStream(stream_format=fmt)
+        stream.write(wav_bytes(audio)[44:])  # PCM after the WAV header
+        stream.close()
+        recognizer = sdk.SpeechRecognizer(speech_config=config, audio_config=sdk.audio.AudioConfig(stream=stream))
+        parts: list[str] = []
+        failed: list[str] = []
+        done = threading.Event()
+
+        def recognized(e):
+            if e.result.reason == sdk.ResultReason.RecognizedSpeech and e.result.text:
+                parts.append(e.result.text)
+
+        def canceled(e):
+            if e.cancellation_details.reason == sdk.CancellationReason.Error:
+                failed.append(str(e.cancellation_details.error_details)[:200])
+            done.set()
+
+        recognizer.recognized.connect(recognized)
+        recognizer.canceled.connect(canceled)
+        recognizer.session_stopped.connect(lambda _e: done.set())
+        recognizer.start_continuous_recognition()
+        done.wait(timeout=max(30.0, len(audio) / RATE * 2 + 15))
+        recognizer.stop_continuous_recognition()
+        if failed and not parts:
+            raise SpeechError(f"Azure Speech failed: {failed[0]}")
+        return " ".join(parts).strip()
+
+
+_AMHARIC_LIKE = ("am", "ar", "ti", "so", "om")  # Whisper has no usable Amharic: these guesses mean Amharic speech
+
+
+def detect_language(whisper: FasterWhisperSTT, audio, hint: str | None) -> str:
+    """One of he / en / fr / es / ru / am, from the speech itself (Whisper's language probabilities).
+
+    The conversation's current language (hint) is kept unless another language is clearly more likely: at least
+    twice as likely; replies shorter than 1.5 s (\"ok\", \"כן\") never switch it."""
+    top, top_p, probs = whisper.detect_all(audio)
+    p = lambda code: probs.get(code, 0.0)  # noqa: E731
+    am = sum(p(c) for c in _AMHARIC_LIKE)
+    scores = {c: p(c) for c in ("he", "en", "fr", "es", "ru")}
+    scores["am"] = am
+    best = max(scores, key=scores.get)
+    seconds = len(audio) / RATE
+    log.info("speech language: top %s %.2f · best %s %.2f · hint %s %.2f · %.1fs", top, top_p, best, scores[best],
+             hint, scores.get(hint or "", 0.0), seconds)
+    if hint in scores and best != hint:
+        if seconds < 1.5:          # one-word replies ("ok", "כן") are too short to judge: keep the language
+            return hint
+        if scores[best] < 2.0 * scores[hint]:
+            return hint
+    return best

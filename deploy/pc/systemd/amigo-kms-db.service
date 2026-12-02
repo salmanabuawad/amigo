@@ -1,0 +1,14 @@
+# PostgreSQL 16 + pgvector for the Amigo knowledge base (binaries bundled with the pgserver package in the venv).
+[Unit]
+Description=Amigo KMS - PostgreSQL knowledge base (127.0.0.1:5435)
+
+[Service]
+Type=exec
+ExecStart=%h/.local/share/amigo-kms/pgbin/postgres -D %h/.local/share/amigo-kms/pgdata -p 5435 -c listen_addresses=127.0.0.1 -k %h/.local/share/amigo-kms/run
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+KillSignal=SIGINT
+
+[Install]
+WantedBy=default.target
