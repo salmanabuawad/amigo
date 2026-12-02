@@ -33,7 +33,8 @@ _TERMS: list[tuple[str, str]] = [
     (r"arnona|property tax|taxe d.habitation|impuesto municipal|арнон|муниципальн\w* налог|አርኖና", "ארנונה הנחה"),
     (r"municipal|municipality|mairie|municipalit[ée]|municipalidad|ayuntamiento|мэри|муниципал|ማዘጋጃ", "עירייה עיריית נתניה"),
     (r"netanya|n[ée]tanya|нетани|ናታንያ", "נתניה"),
-    (r"immigrant|oleh|olim|aliyah|alyah|ali[áa]|nouvel immigr|inmigrante|репатриант|алия|алии|ስደተኛ|አሊያ", "עולה חדש עולים"),
+    (r"immigrant|oleh|olim|aliyah|alyah|ali[áa]|nouvel immigr|inmigrante|репатриант|иммигрант|олим|\bоле\b|алия|алии|"
+     r"ስደተኛ|አሊያ|መጤ|ኦሊም|ኦሌ", "עולה חדש עולים"),
     (r"returning resident|r[ée]sident de retour|residente que regresa|вернувш\w* (жител|резидент)|ቶሻቭ חוזר", "תושב חוזר"),
     (r"advis[eo]r|consult|conseill|asesor|консульт|советник|አማካሪ", "יועץ קליטה ייעוץ"),
     (r"document|papers|pi[èe]ces|documentos|документ|ሰነድ", "מסמכים"),
