@@ -85,62 +85,7 @@ def _other_latin_language(sentence: str, language: str) -> bool:
     return got in ("en", "fr", "es") and got != language
 
 
-# figures with a unit, by kind, in any of the six languages (and the Hebrew sources' own spellings)
-_UNITS = {
-    "pct": r"%|percent|per cent|pour ?cent|por ?ciento|процент\w*|אחוז\w*",
-    "month": r"months?|mois|mes(?:es)?\b|месяц\w*|חודש\w*|ወር\w*",
-    "year": r"years?|ans?\b|années?|años?|лет\b|год\w*|שנ(?:ה|ים|ות)\b|ዓመት\w*",
-    "day": r"days?|jours?|días?|дн(?:я|ей)\b|ימים|יום|ቀን\w*",
-    "week": r"weeks?|semaines?|semanas?|недел\w*|שבוע\w*|ሳምንት\w*",
-    "area": r"m²|m2\b|sq\.? ?m|square met\w*|mètres? carr\w*|metros? cuadrad\w*|кв\.? ?м\w*|квадратн\w*|"
-            r"מ[\"״']{1,2}ר|מטר\w*|ካሬ",
-    "money": r"₪|nis\b|shekel\w*|шекел\w*|שקל\w*|ש[\"״]ח|ብር",
-}
-_FIG = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(?:(" + "|".join(f"(?P<{k}>{v})" for k, v in _UNITS.items()) + "))", re.I)
-# a period the Hebrew sources state in words, said with a number in another language
-_EQUIV = {("month", "12"): ("שנה", "year"), ("month", "24"): ("שנתיים",), ("month", "6"): ("חצי שנה",),
-          ("year", "1"): ("שנה אחת", "שנה", "one year"), ("year", "2"): ("שנתיים",)}
-
-
-def _figures(text: str) -> set[tuple[str, str]]:
-    out = set()
-    for m in _FIG.finditer(text):
-        kind = next((k for k in _UNITS if m.group(k)), None)
-        if kind:
-            out.add((kind, m.group(1).replace(",", "").rstrip(".")))
-    return out
-
-
-def _figures_grounded(sentence: str, context: str) -> bool:
-    """Every figure with a unit in a spoken sentence (81%, 24 months, 100 m², 3,507 ₪) must appear in the sources
-    with the same kind of unit: the small model sometimes turns '6 people' into '6 months' or '15 days' into
-    '15 years'."""
-    said = _figures(sentence)
-    if not said:
-        return True
-    known = _figures(context)
-    for kind, n in said:
-        if (kind, n) in known or any(w in context for w in _EQUIV.get((kind, n), ())):
-            continue
-        return False
-    return True
-
-
-def _grounded(sentence: str, context: str) -> bool:
-    """Every phone number, hotline, e-mail or link in a spoken sentence must appear in the sources it came from, and
-    every figure (percent, period, area, amount) too."""
-    if not _figures_grounded(sentence, context):
-        return False
-    digits_ctx = re.sub(r"\D", "", context)
-    for fact in _FACT.findall(sentence):
-        if "@" in fact or "http" in fact or fact.startswith("www"):
-            if fact.lower().rstrip(".,") not in context.lower():
-                return False
-            continue
-        d = re.sub(r"\D", "", fact)
-        if len(d) >= 4 and d not in digits_ctx:
-            return False
-    return True
+from .grounding import _grounded, _figures, _figures_grounded
 
 
 def split_followups(text: str) -> tuple[str, list[str]]:
@@ -291,11 +236,8 @@ def _with_cards(db: Session, hits: list) -> list:
 
 
 def _sources(hits) -> list[dict]:
-    out, seen = [], set()
+    out = []
     for i, h in enumerate(hits):
-        if (h.document_id, h.url) in seen:
-            continue
-        seen.add((h.document_id, h.url))
         out.append({"n": i + 1, "title": h.title, "url": h.url, "authority": h.authority,
                     "authority_level": h.authority_level, "effective_date": h.effective_date,
                     "excerpt": h.text[:400], "under_review": bool(h.open_conflicts)})
@@ -362,132 +304,83 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
             yield {"type": "done", "status": "smalltalk", "answer": text, "language": language}
             return
 
+    import json
+    from .evidence import PROMPT, VERIFY, apply_audit, parse_answer
     ai_cfg = appsettings.get("ai.models")
-    cache_key = _answer_cache_key(db, question, language, mode, collections) if not hist else None
-    if cache_key and cache_key in _ANSWERS:            # the same first question again: answer at once
-        _ANSWERS.move_to_end(cache_key)
-        cached = _ANSWERS[cache_key]
-        yield {"type": "sources", "sources": cached["sources"], "under_review": cached["under_review"],
-               "query": question, "language": language}
-        yield {"type": "delta", "text": cached["answer"]}
-        yield {"type": "done", "status": "answered", "answer": cached["answer"], "language": language,
-               "followups": cached.get("followups", []), "cached": True}
-        return
     query = standalone_question(question, hist)
-    search = f"{query} {hebrew_terms(query)}".strip()     # Hebrew sources: add the Hebrew terms of the question
-    k = int(ai_cfg.get("retrieval_k") or 5)
-    hits = retrieve(db, search, collections=collections, k=min(k, VOICE_K) if mode == "voice" else k, language=language)
-    hits = _with_cards(db, hits)
-    sources = _sources(hits)
-    under_review = any(h.open_conflicts for h in hits)
-    yield {"type": "sources", "sources": sources, "under_review": under_review, "query": query, "language": language}
-
-    live_lookup = False
-    if not hits:                                 # nothing indexed: ask the official websites before giving up
-        hits = official_lookup(db, query, hebrew_terms(query))
-        live_lookup = bool(hits)
-        if hits:
-            sources = _sources(hits)
-            yield {"type": "sources", "sources": sources, "under_review": False, "query": query,
-                   "language": language, "live_lookup": True}
-            record_gap(db, query, language=language, best_score=None, reported_by=caller,
-                       category=_live_category(hits))
-            db.commit()
+    search = f"{query} {hebrew_terms(query)}".strip()
+    k = max(6, min(12, int(ai_cfg.get("retrieval_k") or 8)))
+    hits = retrieve(db, search, collections=collections, k=k, language=language, strict_freshness=True)
+    # Use approved original passages; extracted cards are not independent evidence.
+    from .retrieval import _link_list
+    has_conflict = any(h.open_conflicts for h in hits)
+    hits = [h for h in hits if not h.pending and not h.open_conflicts and not _link_list(h.text, h.url or "")]
+    lang_name = LANGUAGES.get(language, "Hebrew")
+    model = (ai_cfg.get("llm_model_by_language") or {}).get(language)
+    def gap(reason):
+        record_gap(db, query, language=language, best_score=hits[0].score if hits else None,
+                   reported_by=caller, category=reason)
+        db.commit()
+    def missing(reason):
+        gap(reason)
+        return {"type": "done", "status": "no_knowledge", "answer": None, "language": language,
+                "outcome": "missing_information"}
+    yield {"type": "sources", "sources": _sources(hits), "under_review": has_conflict, "query": query, "language": language}
+    if has_conflict:
+        yield missing("unresolved_source_conflict")
+        return
     if not hits:
-        record_gap(db, query, language=language, best_score=None, reported_by=caller, category="unanswered")
-        db.commit()
-        yield {"type": "done", "status": "no_knowledge", "answer": None, "language": language,
-               "outcome": "missing_information"}
+        yield missing("no_approved_evidence")
         return
-
-    lang_name = LANGUAGES.get(language, "the language of the question")
-    detail = mode == "voice" and bool(hist) and bool(_MORE.search(question))
-    if mode == "voice":
-        system = VOICE_SYSTEM.format(language=lang_name, script_rule=_SCRIPT_RULE.get(language, _LATIN_RULE))
-        if detail:
-            system += VOICE_DETAIL
-        ctx_hits = [replace(h, text=h.text[:VOICE_CHUNK_CHARS]) for h in hits]
-    else:
-        system, ctx_hits = SYSTEM.format(language=lang_name), hits
-    messages = [{"role": "system", "content": system}, *hist,
-                {"role": "user", "content": f"{build_context(ctx_hits)}\n\nResident's question: {question}"
-                                            + (f"\n(Search question: {query})" if query != question else "")
-                                            + f"\n\nAnswer in {lang_name} only."}]
-    if mode == "voice":
-        final = None
-        retry = None
-        if hits and hits[0].score >= RETRY_MIN_SCORE:
-            retry = [*messages[:-1], {**messages[-1], "content": messages[-1]["content"] + "\n" + _NUDGE}]
-        refused = None
-        max_s = 6 if detail else MAX_SPOKEN_SENTENCES
-        for ev in _voice_answer(messages, hits, ai_cfg, language, retry=retry, fallback=not live_lookup,
-                                max_sentences=max_s):
-            if ev["type"] == "refusal":
-                refused = ev["text"]
-                continue
-            if ev["type"] == "done":
-                final = ev
-            yield ev
-        if refused is not None:                  # the indexed passages did not answer: try the official websites
-            live = official_lookup(db, query, hebrew_terms(query))
-            if live:
-                live_lookup = True
-                sources = _sources(live)
-                yield {"type": "sources", "sources": sources, "under_review": False, "query": query,
-                       "language": language, "live_lookup": True}
-                ctx = [replace(h, text=h.text[:VOICE_CHUNK_CHARS]) for h in live]
-                msgs = [*messages[:-1], {**messages[-1], "content": messages[-1]["content"].replace(
-                    build_context(ctx_hits), build_context(ctx), 1)}]
-                for ev in _voice_answer(msgs, live, ai_cfg, language, retry=None, fallback=False,
-                                        max_sentences=max_s):
-                    if ev["type"] == "done":
-                        final = ev
-                    if ev["type"] != "refusal":
-                        yield ev
-                record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller,
-                           category=_live_category(live))
-            else:
-                yield {"type": "delta", "text": refused}
-                final = {"type": "done", "status": "answered", "answer": refused, "language": language,
-                         "followups": [], "outcome": "missing_information"}
-                yield final
-                record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller,
-                           category="unanswered")
-            db.commit()
-        if final and final.get("answer") and _REFUSAL.search(final["answer"]) and refused is None:
-            record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller,
-                       category="unanswered")
-            db.commit()
-        if (cache_key and final and final.get("status") == "answered" and final.get("answer") and not live_lookup
-                and refused is None):
-            _remember(cache_key, {"answer": final["answer"], "sources": sources, "under_review": under_review})
-        return
-    full, sent = "", 0
+    payload = f"{build_context(hits)}\n\nQuestion: {question}\nStandalone question: {query}"
+    llm = get_llm()
     try:
-        model = (ai_cfg.get("llm_model_by_language") or {}).get(language)  # e.g. a Hebrew-native model for he
-        budget = int(ai_cfg.get("answer_max_tokens") or 450)
-        for delta in get_llm().stream(messages, max_tokens=budget, model=model):
-            full += delta
-            # the FOLLOWUPS line is not part of the answer: stream everything before it, keep a small tail in hand
-            cut = _MARKER.search(full)
-            safe = cut.start() if cut else max(sent, len(full) - _HOLD)
-            if safe > sent:
-                yield {"type": "delta", "text": full[sent:safe]}
-                sent = safe
-    except LLMUnavailable:
-        if not full:
-            yield {"type": "done", "status": "ai_offline", "answer": None, "language": language}
+        raw = llm.chat([{"role": "system", "content": PROMPT.format(language=lang_name)},
+                        {"role": "user", "content": payload}], max_tokens=900, temperature=0,
+                       json_mode=True, interactive=True, model=model)
+        checked = parse_answer(raw, hits, _grounded)
+        if checked is None:
+            yield missing("invalid_evidence_contract")
             return
-    answer, followups = split_followups(full)
-    if answer and _REFUSAL.search(answer[:300]):
-        record_gap(db, query, language=language, best_score=hits[0].score, reported_by=caller, category="unanswered")
-        db.commit()
-    if len(answer) > sent:
-        yield {"type": "delta", "text": answer[sent:]}
-    if answer and not followups and mode != "voice":  # the answer used its whole budget: ask separately
-        followups = suggest_followups(question, answer, lang_name)
-    yield {"type": "done", "status": "answered" if answer else "ai_offline", "answer": answer or None,
-           "language": language, "followups": followups}
+        if checked["status"] == "missing":
+            yield missing("insufficient_evidence")
+            return
+        audit = llm.chat([{"role": "system", "content": VERIFY}, {"role": "user", "content":
+            json.dumps({"question": query, "language": lang_name,
+                        "claims": [{"n": i, "claim": c["text"], "quote": c["quote"]}
+                                   for i, c in enumerate(checked["claims"], 1)],
+                        "sources": [{"n": i+1, "title": h.title, "jurisdiction": h.jurisdiction,
+                                      "text": h.text} for i,h in enumerate(hits) if i+1 in
+                                      {c["source"] for c in checked["claims"]}]}, ensure_ascii=False)}],
+            max_tokens=150, temperature=0, json_mode=True, interactive=True, model=model)
+        audited = apply_audit(checked, audit)
+        if audited is None:
+            yield missing("evidence_audit_rejected")
+            return
+        checked = audited
+    except LLMUnavailable:
+        yield {"type": "done", "status": "ai_offline", "answer": None, "language": language}
+        return
+    except (ValueError, AttributeError, TypeError):
+        yield missing("invalid_audit_response")
+        return
+    # Keep original source numbering, including multiple passages from the same page.
+    used = {c["source"] for c in checked["claims"]}
+    refs = [r for r in _sources(hits) if r["n"] in used]
+    for r in refs:
+        r["excerpt"] = " … ".join(c["quote"] for c in checked["claims"] if c["source"] == r["n"])
+    yield {"type": "sources", "sources": refs, "under_review": False, "query": query, "language": language}
+    paragraphs = [f'{c["text"]} [{c["source"]}]' for c in checked["claims"]]
+    if checked["question"]:
+        paragraphs.append(checked["question"])
+    answer = "\n\n".join(paragraphs)
+    status = checked["status"]
+    if status in ("partial", "clarify"):
+        gap(status)
+    if answer:
+        yield {"type": "delta", "text": answer}
+    yield {"type": "done", "status": status, "answer": answer or None, "language": language,
+           "followups": [], "outcome": "answered" if status == "answered" else "missing_information"}
 
 
 MAX_SPOKEN_SENTENCES = 2

@@ -11,7 +11,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
 
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, func, or_, select, literal_column, cast, DateTime
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -55,7 +55,7 @@ def _collections(db: Session, keys: list[str] | None) -> list[int]:
 
 
 def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int = 6, language: str | None = None,
-             exclude_source_ids: list[int] | None = None, include_pending_source_id: int | None = None) -> list[Hit]:
+             exclude_source_ids: list[int] | None = None, include_pending_source_id: int | None = None, strict_freshness: bool = False) -> list[Hit]:
     """collections=None means all collections (administrators)."""
     s = get_settings()
     coll_ids = _collections(db, collections)
@@ -67,8 +67,15 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
     live = and_(Chunk.active, Document.status == DocStatus.active, KnowledgeSource.enabled,
                 KnowledgeSource.removed_at.is_(None),
                 or_(Document.expires_at.is_(None), Document.expires_at >= today),
+                or_(Document.effective_date.is_(None), Document.effective_date <= today),
+                Document.translation_stale.is_(False),
                 or_(KnowledgeSource.valid_until.is_(None), KnowledgeSource.valid_until >= today),
                 or_(KnowledgeSource.valid_from.is_(None), KnowledgeSource.valid_from <= today))
+    if strict_freshness:
+        live = and_(live,
+            or_(KnowledgeSource.sync_interval_minutes.is_(None),
+                and_(DocumentVersion.meta["last_checked_at"].astext.is_not(None),
+                     cast(DocumentVersion.meta["last_checked_at"].astext, DateTime(timezone=True)) >= func.now() - KnowledgeSource.sync_interval_minutes * 2 * literal_column("INTERVAL '1 minute'"))))
     if include_pending_source_id:
         # test lab: also the not-yet-approved latest versions of one source
         pending_versions = select(DocumentVersion.id).where(DocumentVersion.status == VersionStatus.pending)
@@ -76,6 +83,7 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
     base = (select(Chunk, Document, KnowledgeSource)
             .join(Document, Document.id == Chunk.document_id)
             .join(KnowledgeSource, KnowledgeSource.id == Chunk.source_id)
+            .join(DocumentVersion, DocumentVersion.id == Chunk.version_id)
             .where(live, Chunk.collection_id.in_(coll_ids)))
     if exclude_source_ids:
         base = base.where(Chunk.source_id.notin_(exclude_source_ids))
@@ -124,6 +132,10 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         c, d, src = e["c"], e["d"], e["src"]
         if d.id in losers or per_doc.get(d.id, 0) >= 2:
             continue
+        if strict_freshness and d.url:
+            tax_year = re.search(r"/TaxOrder/Pages/(20\d{2})/", d.url, re.I)
+            if tax_year and int(tax_year.group(1)) != today.year:
+                continue  # annual tax orders: never use next year's or a superseded order as current
         if c.injection_flagged and not d.injection_flagged:
             continue  # flagged chunk in a document nobody reviewed for injection
         per_doc[d.id] = per_doc.get(d.id, 0) + 1
@@ -138,22 +150,12 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
     return hits
 
 
-def _link_list(text: str, url: str = "") -> bool:
-    """A web passage that is a menu / list of page titles (e.g. Kol Zchut's olim portal): short lines and almost no
-    sentence punctuation. It only says that topics exist, so it should not outrank a passage that explains one. PDFs are
-    excluded: their extracted text breaks lines anywhere and often loses the punctuation."""
-    if url.lower().split("?")[0].endswith(".pdf"):
-        return False
-    lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
-    if len(lines) < 5:
-        return False
-    punct = len(re.findall(r"[.!?]", text)) / max(1, len(text)) * 100
-    return punct < 0.3 and sum(len(ln) for ln in lines) / len(lines) < 50
+from .grounding import _link_list
 
 
 def build_context(hits: list[Hit]) -> str:
     return "\n\n".join(injection.fence(h.text, f"[{i + 1}] {h.title} (authority {h.authority_level}: {h.authority}"
-                                       f"{', effective ' + h.effective_date if h.effective_date else ''})")
+                                       f"; jurisdiction {h.jurisdiction}{', effective ' + h.effective_date if h.effective_date else ''})")
                        for i, h in enumerate(hits))
 
 

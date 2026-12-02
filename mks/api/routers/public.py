@@ -52,7 +52,7 @@ class ChatIn(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
     language: str | None = None
     history: list[Turn] = Field(default_factory=list, max_length=20)
-    mode: str = Field("chat", pattern="^(chat|voice)$")  # voice: short spoken answers for the avatar
+    mode: str = Field("chat", pattern="^(chat|voice)$")  # voice and chat share the validated answer contract
 
 
 def _kw(body: ChatIn) -> dict:

@@ -83,11 +83,11 @@ class LocalLLM:
                 raise LLMUnavailable("local model server reports it is not ready")
 
     def chat(self, messages: list[dict], *, max_tokens: int = 800, temperature: float = 0.1,
-             json_mode: bool = False, interactive: bool = False) -> str:
+             json_mode: bool = False, interactive: bool = False, model: str | None = None) -> str:
         if not self.enabled:
             raise LLMUnavailable("local LLM disabled (MKS_LLM_ENABLED=false)")
         self._available(interactive)
-        body: dict = {"model": self.model, "messages": messages, "max_tokens": max_tokens,
+        body: dict = {"model": model or self.model, "messages": messages, "max_tokens": max_tokens,
                       "temperature": temperature, "stream": False,
                       # Qwen-style models: no hidden reasoning for extraction tasks
                       "chat_template_kwargs": {"enable_thinking": False}}

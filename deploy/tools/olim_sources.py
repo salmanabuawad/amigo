@@ -64,7 +64,39 @@ GOV_MANUAL = {
     "AMG-022": "https://www.gov.il/es/departments/units/information_maya",
 }
 
+# Direct service-level sources verified on 2026-12-02; URLs are discovery seeds,
+# never evidence until the original full page is successfully ingested and approved.
+GOV_MANUAL.update({
+    "AMG-029": "https://www.gov.il/he/pages/olim-rental-assistance?chapterIndex=1",
+    "AMG-030": "https://www.gov.il/he/pages/olim-rental-assistance?chapterIndex=2",
+    "AMG-031": "https://www.gov.il/he/service/service_entitlement_calculator",
+    "AMG-032": "https://www.gov.il/he/pages/receiving_immigrants_at_the_airport",
+    "AMG-033": "https://www.gov.il/he/pages/koronavacherim",
+    "AMG-034": "https://www.gov.il/he/pages/regulated_professions",
+    "AMG-035": "https://www.gov.il/he/pages/informationforstudents",
+    "AMG-036": "https://www.gov.il/he/pages/introducing_innovative_reforms",
+    "AMG-037": "https://www.gov.il/he/pages/income-tax-guide-for--tax-relief-and-tax-coordination?chapterIndex=1",
+    "AMG-038": "https://www.gov.il/he/pages/olim_rental_aid",
+    "AMG-039": "https://www.gov.il/he/pages/olim_benefits_purchasing_appartment",
+    "AMG-040": "https://www.gov.il/he/pages/preparatory_programs_students?chapterIndex=1",
+    "AMG-041": "https://www.gov.il/he/pages/health-system-in-israel?chapterIndex=7",
+})
+
 SOURCES = [
+    {"name": "עיריית נתניה – הנחת ארנונה לעולים (מקור ישיר)", "type": "url", "authority_level": 4,
+     "jurisdiction": "municipal:netanya", "categories": ["ארנונה", "עולים"], "languages": ["he"],
+     "sync_interval_minutes": DAY, "description": "Direct benefit conditions and application instructions.",
+     "config": {"urls": [NETANYA + "/Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx",
+                         NETANYA + "/Residents/AliyahandIntegration/InfoCenter/Pages/PropertyTax.aspx"], **RULES}},
+    {"name": "משרדי ממשלה – שירותים לעולים (מקורות ישירים)", "type": "url", "authority_level": 3,
+     "jurisdiction": "national", "categories": ["עולים", "דיור", "תעסוקה", "מיסוי", "סטודנטים"],
+     "languages": ["he"], "sync_interval_minutes": DAY,
+     "description": "Direct service pages; if blocked, upload full originals to the manual source.",
+     "config": {"urls": [v for k, v in GOV_MANUAL.items() if int(k.split('-')[1]) >= 29], **RULES}},
+    {"name": "ביטוח לאומי – מענק לימודים לעולים", "type": "url", "authority_level": 3,
+     "jurisdiction": "national", "categories": ["עולים", "ילדים", "מענק לימודים"], "languages": ["he"],
+     "sync_interval_minutes": DAY, "description": "Official application form; not a complete eligibility policy.",
+     "config": {"urls": ["https://www.btl.gov.il/טפסים%20ואישורים/tfassim-mekuvanim/Pages/MAANAKLIMUD.aspx"], **RULES}},
     {"name": "משרד העלייה והקליטה – נהלים (PDF)", "type": "url", "authority_level": 2,
      "jurisdiction": "national", "categories": ["עולים", "סל קליטה", "דיור"], "languages": ["he"],
      "sync_interval_minutes": DAY,
@@ -147,7 +179,7 @@ def main() -> None:
     ap.add_argument("--user", default="admin")
     ap.add_argument("--password", required=True)
     ap.add_argument("--files-dir", default=".", help="where olim-netanya.jsonl is")
-    ap.add_argument("--policy", default="none", help="approval policy for these official sources")
+    ap.add_argument("--policy", default="significant", choices=["all", "significant", "none"], help="approval policy; review significant changes")
     ap.add_argument("--replace", action="store_true", help="remove every source that is not in this list")
     a = ap.parse_args()
     c = httpx.Client(base_url=a.url, timeout=120)

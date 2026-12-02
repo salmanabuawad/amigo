@@ -91,7 +91,7 @@ def test_source_config_keeps_pipeline_settings(monkeypatch):
 def test_spoken_figures_must_be_in_the_sources_with_the_same_unit():
     from mks.conversation import _grounded
     ctx = ("זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר, למשך שנה אחת מתוך 24 חודשים. 6 נפשות ומעלה. "
-           "15 ימים מתוך חודש. עד 3,507 ₪ לנפש")
+           "15 ימים מתוך חודש. עד 3,507 ₪ לנפש. מוקד 106")
     for ok in ["Yes - 81% off for up to 100 square meters, for one year out of 24 months.",
                "Скидка 12 месяцев из 24 месяцев.", "81 % de réduction jusqu'à 100 m².", "Call 106 for details.",
                "עד 3,507 ₪ לנפש", "ለ100 ካሬ ሜትር 81% ቅናሽ"]:

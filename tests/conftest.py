@@ -58,6 +58,14 @@ class FakeLLM:
             raise local_ai.LLMUnavailable("down")
         self.calls.append(messages)
         user = messages[-1]["content"]
+        if "Return ONLY JSON" in messages[0]["content"] and "contiguous supporting quote" in messages[0]["content"]:
+            import json
+            quote = "Residential parking permits are issued by the parking department. Bring your car registration and ID card."
+            return json.dumps({"status":"answered", "claims":[{"text":quote,"source":1,"quote":quote}],"question":""})
+        if "strict evidence auditor" in messages[0]["content"]:
+            return '{"claims":[{"n":1,"supported":true}]}'
+        if "standalone search question" in messages[0]["content"]:
+            return "What documents are needed for a parking permit?"
         if "Translate" in messages[0]["content"]:
             return "[translated] " + user
         return "ANSWER based on: " + user[:200]
