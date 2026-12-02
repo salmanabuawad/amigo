@@ -80,6 +80,8 @@ class OutputAnalysis {
     el.addEventListener('play', () => { if (this.ctx && this.ctx.state !== 'running') void this.ctx.resume().catch(() => {}); this.route(el); });
     this.route(el);
   }
+  /** the element is no longer used (its source node, if any, stays with it) */
+  unregister(el: HTMLMediaElement) { this.elements = this.elements.filter((e) => e.el !== el); }
   private routeAll() { for (const { el } of this.elements) this.route(el); }
   private route(el: HTMLMediaElement) {
     if (!this.ctx || !this.analyser || this.routed.has(el) || this.ctx.state !== 'running') return;
