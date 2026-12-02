@@ -43,6 +43,12 @@ def _clean_spoken(sentence: str) -> str:
 _SCRIPTS = {"he": r"[\u0590-\u05FF]", "am": r"[\u1200-\u137F]", "ru": r"[\u0400-\u04FF]"}
 
 
+def _speakable(sentence: str) -> bool:
+    """At least two real words: what is left after stripping (". .", a lone link or number) is not an answer."""
+    words = re.sub(r"https?://\S+|www\.\S+|\S+\.(?:co\.il|org\.il|gov\.il|muni\.il|com|org|il)\S*", " ", sentence)
+    return len(re.findall(r"[^\W\d_]{2,}", words)) >= 2
+
+
 def _wrong_script(sentence: str, language: str) -> bool:
     """A sentence mostly written in another language's script than the one asked (e.g. Hebrew in a Russian answer)."""
     letters = re.findall(r"\w", sentence)
@@ -212,6 +218,8 @@ VOICE_SYSTEM = (
     "Sound optimistic and "
     "encouraging but stay truthful: never invent amounts, dates, phone numbers, links or eligibility rules; if it "
     "depends on their situation, say they may well be entitled and the absorption advisor will confirm. "
+    "Arnona is the municipal property tax: never present an arnona discount as an answer about income tax, purchase "
+    "tax, customs or any other tax. "
     "Do not introduce yourself or say your name; start with the answer. No lists, markdown, links, [n] citations or emoji.\n"
     "Missing information is NOT ineligibility: never say or suggest the person is not entitled unless a source says so "
     "explicitly (then name the condition); if the sources are silent, say you do not have verified details and whom to "
@@ -265,7 +273,9 @@ def _with_cards(db: Session, hits: list) -> list:
     """Approved rights cards of the retrieved pages go first: the same structured facts in every language."""
     if not hits:
         return hits
-    doc_ids = list(dict.fromkeys(h.document_id for h in hits))
+    # only the cards of the best-matching pages: a card leads the context, so a card of a page that merely came up
+    # (the arnona discount for a question about purchase tax) would steer the answer to the wrong right
+    doc_ids = list(dict.fromkeys(h.document_id for h in hits))[:2]
     cards = db.execute(select(EligibilityRule).where(EligibilityRule.document_id.in_(doc_ids),
                                                      EligibilityRule.extraction_method == "card",
                                                      EligibilityRule.status == RuleStatus.active)).scalars().all()
@@ -488,7 +498,11 @@ _REFUSAL = re.compile(r"אין לי (את ה)?מידע|אין בידי מידע|
                       r"(no|not have|don.t have) (specific )?(details|information)|les sources ne|las fuentes no|"
                       r"источники не|I (do not|don.t) have (that|this|any|specific)? ?(specific )?information|"
                       r"не располагаю|нет (такой |этой )?информации|je n.ai pas (cette|d.|l.)?\s?information|"
-                      r"no tengo (esa |información|informaci)|መረጃ የለኝም", re.I)
+                      r"no tengo (esa |información|informaci)|መረጃ የለኝም|"
+                      r"I (do not|don.t) have (that|this|the|any) (information|details)|I (could not|couldn.t) find|"
+                      r"no (tengo|hay|encontr\w*) (\w+ )?informaci|je n.ai pas (trouv\w* )?(d.|les |de |cette )?informations?|"
+                      r"я не (нашел|нашла|нашёл)|^нет (\w+ )?информации|не (нашел|найден\w*) информаци|"
+                      r"አልተጠቀሰም|አልተገኘም", re.I)
 _NUDGE = ("The sources above DO contain information about this question (even if only briefly, e.g. as an item in a "
           "list or a link). Answer from what they say; do not say that you lack information.")
 RETRY_MIN_SCORE = 0.6
@@ -528,7 +542,7 @@ def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry
             parts = _SENT_END.split(buf)
             for sentence in parts[:-1]:          # complete sentences
                 s = _strip_foreign_script(_clean_spoken(sentence), language)
-                if not s:
+                if not _speakable(s):
                     continue
                 if _wrong_script(s, language) or _other_latin_language(s, language):
                     dropped += 1
@@ -562,6 +576,7 @@ def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry
             stream.close()                        # stops generation on the model server
     if len(spoken) < max_sentences:              # the last sentence of a finished stream has no trailing space
         s = _strip_foreign_script(_clean_spoken(split_followups(buf)[0]), language)
+        s = s if _speakable(s) else ""
         if not spoken and s and (retry is not None or fallback) and _REFUSAL.search(s):
             if retry is not None:
                 log.info("voice answer: refusal although the sources match; asking once more")

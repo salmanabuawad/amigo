@@ -22,12 +22,15 @@ from pathlib import Path
 
 import httpx
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 HERE = Path(__file__).parent
 TSV = HERE / "questions.tsv"
 LANGS = ["he", "en", "fr", "es", "ru", "am"]
 NAMES = {"fr": "French", "es": "Spanish", "ru": "Russian", "am": "Amharic"}
 SCRIPT = {"he": r"[֐-׿]", "ru": r"[Ѐ-ӿ]", "am": r"[ሀ-፿]"}
-REFUSAL = re.compile(r"אין לי (את ה)?מידע|אין בידי|don.t have (specific |verified )?(information|details)|"
+from mks.conversation import _REFUSAL as REFUSAL  # noqa: E402  (the service's own refusal patterns)
+_OLD_REFUSAL = re.compile(r"אין לי (את ה)?מידע|אין בידי|don.t have (specific |verified )?(information|details)|"
                      r"do not have (specific |verified )?(information|details)|je n.ai pas d.information|"
                      r"no tengo (información|informaci)|нет (точной |проверенной )?информации|не располагаю|መረጃ የለኝም", re.I)
 
