@@ -79,8 +79,52 @@ def _other_latin_language(sentence: str, language: str) -> bool:
     return got in ("en", "fr", "es") and got != language
 
 
+# figures with a unit, by kind, in any of the six languages (and the Hebrew sources' own spellings)
+_UNITS = {
+    "pct": r"%|percent|per cent|pour ?cent|por ?ciento|процент\w*|אחוז\w*",
+    "month": r"months?|mois|mes(?:es)?\b|месяц\w*|חודש\w*|ወር\w*",
+    "year": r"years?|ans?\b|années?|años?|лет\b|год\w*|שנ(?:ה|ים|ות)\b|ዓመት\w*",
+    "day": r"days?|jours?|días?|дн(?:я|ей)\b|ימים|יום|ቀን\w*",
+    "week": r"weeks?|semaines?|semanas?|недел\w*|שבוע\w*|ሳምንት\w*",
+    "area": r"m²|m2\b|sq\.? ?m|square met\w*|mètres? carr\w*|metros? cuadrad\w*|кв\.? ?м\w*|квадратн\w*|"
+            r"מ[\"״']{1,2}ר|מטר\w*|ካሬ",
+    "money": r"₪|nis\b|shekel\w*|шекел\w*|שקל\w*|ש[\"״]ח|ብር",
+}
+_FIG = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(?:(" + "|".join(f"(?P<{k}>{v})" for k, v in _UNITS.items()) + "))", re.I)
+# a period the Hebrew sources state in words, said with a number in another language
+_EQUIV = {("month", "12"): ("שנה", "year"), ("month", "24"): ("שנתיים",), ("month", "6"): ("חצי שנה",),
+          ("year", "1"): ("שנה אחת", "שנה", "one year"), ("year", "2"): ("שנתיים",)}
+
+
+def _figures(text: str) -> set[tuple[str, str]]:
+    out = set()
+    for m in _FIG.finditer(text):
+        kind = next((k for k in _UNITS if m.group(k)), None)
+        if kind:
+            out.add((kind, m.group(1).replace(",", "").rstrip(".")))
+    return out
+
+
+def _figures_grounded(sentence: str, context: str) -> bool:
+    """Every figure with a unit in a spoken sentence (81%, 24 months, 100 m², 3,507 ₪) must appear in the sources
+    with the same kind of unit: the small model sometimes turns '6 people' into '6 months' or '15 days' into
+    '15 years'."""
+    said = _figures(sentence)
+    if not said:
+        return True
+    known = _figures(context)
+    for kind, n in said:
+        if (kind, n) in known or any(w in context for w in _EQUIV.get((kind, n), ())):
+            continue
+        return False
+    return True
+
+
 def _grounded(sentence: str, context: str) -> bool:
-    """Every phone number, hotline, e-mail or link in a spoken sentence must appear in the sources it came from."""
+    """Every phone number, hotline, e-mail or link in a spoken sentence must appear in the sources it came from, and
+    every figure (percent, period, area, amount) too."""
+    if not _figures_grounded(sentence, context):
+        return False
     digits_ctx = re.sub(r"\D", "", context)
     for fact in _FACT.findall(sentence):
         if "@" in fact or "http" in fact or fact.startswith("www"):
@@ -156,6 +200,9 @@ VOICE_SYSTEM = (
     "At most 2 short spoken sentences (about 35 words). Sentence 1 answers EXACTLY what was asked: if the question is "
     "'how much / how long / when / by when / who', start with that number, period, date or group, copied exactly from "
     "the sources (as digits); otherwise give the key facts - who is entitled, how much, for how long, where. "
+    "For a yes/no question ('is there', 'can I', 'do I get') never stop at 'yes': in the same sentence state the "
+    "figures the sources give - percentage, amount, size limit, period (e.g. 'Yes - 81% off for up to 100 m², for one "
+    "year'). "
     "Sentence 2: the one next step, named concretely - the office, phone number or website the sources give (say a "
     "website by its name, e.g. olim2netanya.co.il); never say 'the link provided', 'the attached table', 'the "
     "information above' or 'the document' - the resident only hears you. If the sources mention the subject at all, answer "

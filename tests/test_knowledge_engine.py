@@ -86,3 +86,17 @@ def test_source_config_keeps_pipeline_settings(monkeypatch):
     assert cfg["rules_extraction"] == "card" and cfg["rules_max_per_document"] == 5
     with pytest.raises(HTTPException):
         _validate_config(SourceType.url, {"urls": ["https://city.example/"], "rules_extraction": "everything"})
+
+
+def test_spoken_figures_must_be_in_the_sources_with_the_same_unit():
+    from mks.conversation import _grounded
+    ctx = ("זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר, למשך שנה אחת מתוך 24 חודשים. 6 נפשות ומעלה. "
+           "15 ימים מתוך חודש. עד 3,507 ₪ לנפש")
+    for ok in ["Yes - 81% off for up to 100 square meters, for one year out of 24 months.",
+               "Скидка 12 месяцев из 24 месяцев.", "81 % de réduction jusqu'à 100 m².", "Call 106 for details.",
+               "עד 3,507 ₪ לנפש", "ለ100 ካሬ ሜትር 81% ቅናሽ"]:
+        assert _grounded(ok, ctx), ok
+    for bad in ["הסל ניתן למשך 6 חודשים לעולה.",          # '6 people' is not '6 months'
+                "Olim may get public housing for 15 years.",  # '15 days' is not '15 years'
+                "The discount is 90% for 2 years."]:
+        assert not _grounded(bad, ctx), bad
