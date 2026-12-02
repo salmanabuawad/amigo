@@ -29,7 +29,7 @@ const T = {
     level: 'רמת סמכות', savedTitle: 'תשובות שמורות', savedEmpty: 'שמרו תשובות חשובות בלחיצה על "שמירה".',
     settingsTitle: 'הגדרות', language: 'שפה', voiceAnswers: 'הקראת תשובות', voiceAnswersSub: 'אמיגו נתניה מקריא את התשובות בקול',
     handsSub: 'המיקרופון נפתח שוב אחרי כל תשובה', largeText: 'טקסט גדול', clearData: 'מחיקת היסטוריה ושמורים',
-    cleared: 'נמחק', privacy: 'היסטוריית השיחה נשמרת בדפדפן; שאלות נשלחות לשרת השירות. אל תשתפו פרטים מזהים (ת״ז, טלפון, כתובת).',
+    cleared: 'נמחק', privacy: 'השיחות נשמרות רק בדפדפן שלכם. אל תשתפו פרטים מזהים (ת״ז, טלפון, כתובת).',
     noVoice: 'אין קול לשפה הזאת עדיין (אפשר לדבר, התשובה תוצג בכתב).',
     about: 'אמיגו נתניה עונה רק ממקורות מאושרים: משרד העלייה והקליטה, ביטוח לאומי, כל זכות ועיריית נתניה. התשובה אינה מחליפה בדיקת זכאות אישית.',
   },
@@ -47,7 +47,7 @@ const T = {
     official: 'Based on official sources', uncertain: 'Depends on your situation', sources: 'Sources', updated: 'effective',
     review: 'Some of this is being checked against other sources – please confirm with the official office.',
     none: "I don't have a verified answer for that yet, but the Ministry of Aliyah at *2994 will be happy to help you.",
-    offline: 'The assistant is busy right now. The following references may help:',
+    offline: 'The assistant is busy right now. Here is what the official sources say:',
     down: 'The service is unavailable right now. Please try again in a few minutes.', slow: 'Too many questions in a short time. Please wait a few minutes.',
     error: 'Something went wrong. Please try again.', thinking: 'Searching official sources…',
     play: 'Listen', stop: 'Stop', save: 'Save', saved: 'Saved', copy: 'Copy', copied: 'Copied',
@@ -58,7 +58,7 @@ const T = {
     level: 'Authority', savedTitle: 'Saved answers', savedEmpty: 'Save important answers with the "Save" button.',
     settingsTitle: 'Settings', language: 'Language', voiceAnswers: 'Read answers aloud', voiceAnswersSub: 'Amigo Netanya speaks its answers',
     handsSub: 'The microphone reopens after each answer', largeText: 'Large text', clearData: 'Delete history and saved answers',
-    cleared: 'Deleted', privacy: "Conversation history is stored in your browser; questions are sent to the service. Please don't share identifying details (ID, phone, address).",
+    cleared: 'Deleted', privacy: "Conversations are kept only in your browser. Please don't share identifying details (ID, phone, address).",
     noVoice: 'No voice for this language yet (you can speak; the answer is shown as text).',
     about: 'Amigo Netanya answers only from approved sources: the Ministry of Aliyah and Integration, National Insurance, Kol Zchut and the Netanya municipality. An answer is not a personal eligibility decision.',
   },
@@ -443,19 +443,6 @@ function toast(msg) { const t = h('div', { class: 'toast', role: 'status' }, msg
 function fmtDate(ts) { try { return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts)); } catch { return ''; } }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-const SERVICE = {
-  he: ['מרכז שירות לתושב', 'זכויות ושירותים לעולים ולתושבים', 'מה תרצו לברר היום?', 'מידע על זכויות, תנאי זכאות, מסמכים ודרכי מימוש.', 'פתיחת שיחה', 'מידע ממקורות לעיון', 'לא התקבלה תשובה מבוססת לשאלה זו. ניתן לעיין במקורות או לנסח שאלה ממוקדת יותר.', 'מידע כללי בלבד — אינו אישור זכאות אישי.', 'ברכת ראש העיר'],
-  en: ['Resident service center', 'Rights and services for immigrants and residents', 'How can we assist you today?', 'Find information about rights, eligibility, documents and how to apply.', 'Start a conversation', 'Reference sources', 'We could not establish a supported answer. Review the sources or ask a more specific question.', 'General information only — not a personal eligibility decision.', 'Mayor’s welcome'],
-  fr: ['Centre de services aux résidents', 'Droits et services pour les nouveaux arrivants et résidents', 'Comment pouvons-nous vous aider ?', 'Droits, conditions, documents et démarches.', 'Nouvelle conversation', 'Sources de référence', 'Aucune réponse suffisamment étayée. Consultez les sources ou précisez votre question.', 'Information générale, sans décision individuelle d’éligibilité.', 'Message du maire'],
-  es: ['Centro de atención al residente', 'Derechos y servicios para inmigrantes y residentes', '¿En qué podemos ayudarle?', 'Derechos, requisitos, documentos y trámites.', 'Iniciar conversación', 'Fuentes de referencia', 'No se ha obtenido una respuesta respaldada. Consulte las fuentes o concrete su pregunta.', 'Información general; no determina su elegibilidad personal.', 'Bienvenida del alcalde'],
-  ru: ['Центр обслуживания жителей', 'Права и услуги для репатриантов и жителей', 'Чем мы можем помочь?', 'Права, условия, документы и порядок обращения.', 'Начать разговор', 'Источники для справки', 'Не удалось получить обоснованный ответ. Изучите источники или уточните вопрос.', 'Общая информация, не индивидуальное решение о праве на льготы.', 'Приветствие мэра'],
-  am: ['የነዋሪዎች አገልግሎት ማዕከል', 'ለአዲስ ስደተኞችና ለነዋሪዎች መብቶችና አገልግሎቶች', 'ዛሬ እንዴት እንርዳዎት?', 'መብቶች፣ መስፈርቶች፣ ሰነዶችና የማመልከቻ ሂደቶች።', 'ውይይት ይጀምሩ', 'የማጣቀሻ ምንጮች', 'የተረጋገጠ መልስ አልተገኘም። ምንጮቹን ይመልከቱ ወይም ጥያቄዎን ያብራሩ።', 'አጠቃላይ መረጃ ብቻ።', 'የከንቲባው መልእክት']
-};
-const service = () => SERVICE[lang] || SERVICE.en;
-function serviceMark(cls = '') { return h('span', {class: `service-mark ${cls}`, 'aria-hidden':'true'}, 'A'); }
-function languagePicker() { return h('select', {class:'language-select', 'aria-label':t().language, disabled:busy || null, onchange:e=>{lockLang(); applyLang(e.target.value);}}, LANG_ORDER.map(code=>h('option',{value:code, selected:code===lang || null},T[code].name))); }
-function serviceHeader(extra) { return h('header',{class:'service-header'}, h('div',{class:'service-brand'}, serviceMark(), h('div',{},h('div',{class:'service-wordmark',dir:'ltr'},'AMIGO / NETANYA'),h('div',{class:'service-sub'},service()[0]))), h('div',{class:'service-tools'},extra,languagePicker())); }
-
 // ================================================================== state
 let lang = 'he';
 let cfg = { categories: [], voice_answers_default: false };
@@ -690,7 +677,7 @@ let paused = false, idleCycles = 0;   // continuous listening on the avatar scre
 
 function setStatus(s) {
   if (s && s === t().tapToTalk) s = '';      // no "tap and start talking" line: the big mic button says it
-  $('status').textContent = s || ''; $('status').hidden = !s;
+  $('status').textContent = s || ''; $('status').hidden = true;
   const n = document.getElementById('vnote'); if (n) n.textContent = s || '';
 }
 
@@ -698,7 +685,7 @@ async function listen() {
   if (busy || mic.recording) return;
   player.stop(); unwatch();
   try { await mic.open(); } catch { setStatus(t().micDenied); setHands(false); toast(t().micDenied); return; }
-  if (tab !== 'chat') openChat();
+  if (tab !== 'voice') openVoice();
   const btn = $('mic');
   btn.classList.add('on'); btn.setAttribute('aria-label', t().micStop); btn.replaceChildren(icon('stopSq', 24), h('span', { class: 'ring' }));
   setStatus(t().listening); setAmigo('listening'); paintTalk();
@@ -799,15 +786,15 @@ function sourcesBlock(sources, open) {
     const title = url ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', dir: 'auto' }, s.title || url, ' ', icon('external', 13))
       : h('span', { dir: 'auto' }, s.title || '');
     const meta = [s.authority, s.effective_date ? `${t().updated} ${s.effective_date}` : null].filter(Boolean).join(' · ');
-    return h('li', {value:s.n || null}, title, meta ? h('div', { class: 'src-meta' }, meta) : null, s.excerpt ? h('div', { class: 'src-excerpt', dir: 'auto' }, s.excerpt) : null);
+    return h('li', {}, title, meta ? h('div', { class: 'src-meta' }, meta) : null, open && s.excerpt ? h('div', { class: 'src-excerpt', dir: 'auto' }, s.excerpt) : null);
   });
   return h('details', { class: 'sources', open: open || null }, h('summary', {}, icon('shield', 16), `${t().sources} (${sources.length})`), h('ol', {}, items));
 }
-const AVATAR = () => serviceMark('avatar');
+const AVATAR = () => { const s = svgFrom(MASCOT); s.setAttribute('class', 'avatar'); return s; };
 
 function renderUser(m, thread) {
   thread.append(h('div', { class: 'msg me' }, h('div', { class: 'bub', dir: 'auto' }, m.content),
-    m.via === 'voice' ? h('div', { class: 'via' }, icon('mic', 13), t().viaVoice) : null));
+    m.via === 'voice' ? h('div', { class: 'via' }, '🎤 ', t().viaVoice) : null));
 }
 function botShell(thread) {
   const bub = h('div', { class: 'bub' });
@@ -817,9 +804,8 @@ function botShell(thread) {
 }
 function fillBot(bub, col, m, question, isDiscover) {
   bub.replaceChildren(); col.querySelectorAll('.msg-actions,.followups').forEach((x) => x.remove());
-  if (['answered','smalltalk','partial','clarify'].includes(m.status)) {
-    if (m.status === 'answered' && m.sources?.length) bub.append(h('div', { class: 'badge-official' }, icon('shield', 14), service()[5]));
-    if(m.status==='partial')bub.append(h('div',{class:'callout uncertain'},icon('warn',18),t().uncertain));
+  if (m.status === 'answered' || m.status === 'smalltalk') {
+    if (m.status === 'answered' && m.sources?.length) bub.append(h('div', { class: 'badge-official' }, icon('check', 14), t().official));
     bub.append(formatAnswer(m.content));
     if (m.under_review) bub.append(h('div', { class: 'callout review' }, icon('warn', 18), h('div', {}, t().review)));
     bub.append(sourcesBlock(m.sources, false) || '');
@@ -829,7 +815,7 @@ function fillBot(bub, col, m, question, isDiscover) {
   } else if (m.status === 'ai_offline' && m.sources?.length) {
     bub.append(h('p', {}, t().offline), sourcesBlock(m.sources, true));
   } else if (m.status === 'no_knowledge') {
-    bub.append(h('p', {}, m.content || service()[6]), sourcesBlock(m.sources, true) || '');
+    bub.append(h('p', {}, t().none));
   } else {
     bub.append(h('p', {}, m.content || t().error));
   }
@@ -841,7 +827,7 @@ function actions(m, question) {
     b.addEventListener('click', () => {
       player.unlock();
       if (b.getAttribute('aria-pressed') === 'true') { player.stop(); b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = t().play; return; }
-      player.stop(); speakText(m.content.replace(/\[\d+\]/g,'')); b.setAttribute('aria-pressed', 'true'); b.lastChild.textContent = t().stop;
+      player.stop(); speakText(m.content); b.setAttribute('aria-pressed', 'true'); b.lastChild.textContent = t().stop;
       const prev = player.onIdle;
       player.onIdle = () => { b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = t().play; player.onIdle = prev; prev(); };
     });
@@ -971,38 +957,64 @@ const endsWithQuestion = (txt) => /[?？]\s*$/.test((txt || '').trim().split('\n
 // ================================================================== views
 const view = $('view');
 function setTab(name) {
-  if (busy && name !== tab && name !== 'chat') return;
-  if (name === 'voice') name = 'chat';
-  if (name === 'discover' && !discoverState) name = 'rights';
-  if (name !== 'chat') { player.stop(); mic.finish(); mic.close(); }
   tab = name;
-  $('composer').hidden = !['home','chat'].includes(name);
-  $('tabbar').hidden = name === 'welcome';
-  renderTabbar();
-  ({home:renderHome,chat:renderChat,rights:renderRights,settings:renderSettings,history:renderHistory,saved:renderSaved,discover:renderDiscover,welcome:renderWelcomeLangs}[name] || renderHome)();
+  const active = name === 'voice' ? 'home' : name === 'discover' ? 'rights' : name;
+  for (const b of $('tabbar').querySelectorAll('.tab')) if (b.dataset.tab === active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  $('composer').hidden = true;                  // voice only: no text input
+  $('tabbar').hidden = name === 'voice';
+  paintVoicebar();
+  if (name === 'discover' && !discoverState) name = tab = 'rights';
+  if (name === 'chat' || name === 'history' || name === 'saved') name = tab = 'voice';   // text views are retired
+  ({ home: renderHome, voice: renderVoice, rights: renderRights, settings: renderSettings, discover: renderDiscover, welcome: renderWelcomeLangs })[name]();
   view.scrollTop = name === 'chat' ? view.scrollHeight : 0;
 }
 
 function renderTabbar() {
-  const items = [['home','home'],['rights','layers'],['history','chat'],['saved','bookmark'],['settings','gear']];
-  $('tabbar').replaceChildren(...items.map(([k,ic])=>h('button',{type:'button',class:'tab','data-tab':k,disabled:busy || null,'aria-current':(tab===k || (k==='home'&&tab==='chat') || (k==='rights'&&tab==='discover'))?'page':null,onclick:()=>setTab(k)},icon(ic,20),h('span',{},t().tabs[k]))));
-  $('tabbar').setAttribute('aria-label',t().tabs.home);
+  const items = [['home', 'home'], ['rights', 'layers'], ['settings', 'gear']];
+  $('tabbar').replaceChildren(...items.map(([k, ic]) => h('button', { type: 'button', class: 'tab', 'data-tab': k,
+    'aria-current': (tab === k || (k === 'home' && tab === 'chat')) ? 'page' : null, onclick: () => setTab(k) }, icon(ic, 24), h('span', {}, t().tabs[k]))));
+  $('tabbar').setAttribute('aria-label', t().tabs.home);
 }
 
 function renderHome() {
-  const tt=t(), st=service();
-  const categories=h('div',{class:'cards service-cards'},(cfg.categories||[]).map(c=>{
-    const label=c.labels?.[lang]||c.labels?.en||c.labels?.he||c.id;
-    const prompt=c.prompts?.[lang]||c.prompts?.en||c.prompts?.he||label;
-    return h('button',{type:'button',class:'card service-card',onclick:()=>{newConversation();ask(prompt,{label});}},h('span',{class:'ico'},icon(c.icon,25)),h('span',{class:'label',dir:'auto'},label),icon('chevron',18,'chev'));
+  const tt = t();
+  const scene = svgFrom(SCENE); scene.setAttribute('class', 'scene');
+  const logo = h('img', { class: 'logo-img', src: '/static/logo.png', alt: 'AMIGO NETANYA', hidden: true });
+  const wordmark = h('div', { class: 'wordmark', 'aria-label': 'AMIGO NETANYA' }, h('span', {}, 'AMIGO'), h('i', { 'aria-hidden': 'true' }), h('span', {}, 'NETANYA'));
+  logo.addEventListener('load', () => { logo.hidden = false; wordmark.hidden = true; });
+  logo.addEventListener('error', () => logo.remove());
+  const langs = h('div', { class: 'langs', role: 'group', 'aria-label': tt.language }, LANG_ORDER.map((code) =>
+    h('button', { type: 'button', class: 'lang-pill', lang: code, 'aria-pressed': String(code === lang), onclick: () => applyLang(code) }, T[code].name)));
+  const hero = h('section', { class: 'hero' }, scene,
+    h('div', { class: 'hero-top' }, h('div', { class: 'brand' }, logo, wordmark, h('div', { class: 'tagline', dir: 'auto' }, tt.tagline))),
+    h('div', { class: 'hero-body' }, mascotEl('mascot'),
+      h('div', { class: 'bubble-hero', dir: 'auto' }, h('h1', {}, tt.greet), h('p', {}, tt.greetSub))));
+  const bigMic = canListen()
+    ? h('div', { class: 'talk' },
+        h('button', { type: 'button', class: 'big-mic', 'aria-label': tt.tapToTalk, onclick: () => { player.unlock(); newConversation(); lastAnswer = ''; openVoice(); } }, icon('mic', 40), h('span', { class: 'ring' })),
+        h('div', { class: 'talk-label' }, tt.tapToTalk),
+        waveEl())
+    : null;
+  const discover = h('button', { type: 'button', class: 'discover', onclick: () => startDiscover() },
+    h('span', { class: 'd-ico' }, icon('sparkle', 26)), h('span', { class: 'd-text' }, h('strong', {}, tt.discover), h('small', {}, tt.discoverSub)), icon('chevron', 20, 'chev'));
+  const cards = h('div', { class: 'cards' }, (cfg.categories || []).map((c) => {
+    const label = c.labels?.[lang] || c.labels?.en || c.labels?.he || c.id;
+    const prompt = c.prompts?.[lang] || c.prompts?.en || c.prompts?.he || label;
+    return h('button', { type: 'button', class: `card c-${c.color}`, onclick: () => { player.unlock(); newConversation(); openVoice(); ask(prompt, { label }); } },
+      h('span', { class: 'ico' }, icon(c.icon, 28)), h('span', { class: 'label', dir: 'auto' }, label));
   }));
-  const actions=h('div',{class:'service-actions'},h('button',{type:'button',class:'btn-primary',onclick:()=>{newConversation();openChat();$('q').focus();}},icon('chat',20),st[4]),canListen()?h('button',{type:'button',class:'btn-line',onclick:()=>{newConversation();openChat();player.unlock();listen();}},icon('mic',20),tt.mic):null);
-  view.replaceChildren(serviceHeader(),h('div',{class:'service-home'},h('section',{class:'service-intro'},h('div',{class:'service-eyebrow'},st[1]),h('h1',{},st[2]),h('p',{},st[3]),actions),h('div',{class:'service-section-head'},h('h2',{},tt.categoriesTitle)),categories,h('button',{type:'button',class:'discover service-discover',onclick:()=>startDiscover()},icon('steps',25),h('span',{class:'d-text'},h('strong',{},tt.discover),h('small',{},tt.discoverSub)),icon('chevron',20,'chev')),conv?.messages?.length?h('button',{type:'button',class:'resume',onclick:()=>openChat()},icon('chat',18),h('span',{dir:'auto'},conv.title),icon('chevron',16,'flip')):null,welcomeCfg?.enabled?h('button',{type:'button',class:'btn-line welcome-link',onclick:()=>renderWelcomeMessage({autoplay:false})},icon('play',18),st[8]):null,h('p',{class:'service-note'},st[7])));
+  const resume = conv?.messages?.length ? h('button', { type: 'button', class: 'resume', onclick: () => openChat() },
+    icon('chat', 18), h('span', { dir: 'auto' }, conv.title.slice(0, 60)), icon('chevron', 16, 'flip')) : null;
+  view.replaceChildren(hero, langs, bigMic || '', discover, resume || '', h('h3', { class: 'section-title' }, tt.categoriesTitle), cards);
+  $('composer').hidden = true;
 }
 
 // ================================================================== the avatar (voice conversation)
-function openVoice() { openChat(); }
-
+function openVoice() {
+  if (!conv) newConversation(); tab = 'voice'; setTab('voice');
+  paused = false;
+  if (handsFree && canListen()) setTimeout(() => { if (tab === 'voice' && !busy && !player.busy && !mic.recording) listen(); }, 300);
+}
 let lastAnswer = '';
 function paintTalk() {
   const b = document.getElementById('talk'); if (!b) return;
@@ -1100,7 +1112,7 @@ function renderDiscover() {
       h('h2', {}, tt.discover, h('span', { class: 'sub' }, tt.step(st.i + 1, qs.length)))),
     h('div', { class: 'discover-wrap' },
       h('div', { class: 'progress', role: 'progressbar', 'aria-valuenow': String(pct), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('span', { style: `width:${pct}%` })),
-      h('div', { class: 'q-row' }, h('h3', { class: 'q', dir: 'auto' }, q.q)),
+      h('div', { class: 'q-row' }, mascotEl('q-amigo'), h('h3', { class: 'q', dir: 'auto' }, q.q)),
       q.multi ? h('p', { class: 'note' }, tt.multi) : null,
       opts,
       h('div', { class: 'q-nav' },
@@ -1171,15 +1183,24 @@ function planSection() {
     h('span', { class: 'd-ico' }, icon('sparkle', 20)), h('span', { class: 'd-text' }, h('strong', {}, tt.discover)), icon('chevron', 18, 'chev')));
   return wrap;
 }
-function openChat() { if (!conv) newConversation(); setTab('chat'); }
+function openChat() { openVoice(); }
 function newConversation() { player.stop(); usedWaiting = false; lastAnswer = ''; lastClarify = false; conv = { id: uid(), title: '', lang, updated: Date.now(), messages: [] }; store.set('amigo.current', conv.id); }
 
 function chatHeader() {
-  const tt=t();
-  const btn=(ic,label,fn,pressed,id)=>h('button',{type:'button',class:'hbtn',id,'aria-label':label,title:label,'aria-pressed':pressed==null?null:String(pressed),disabled:busy||null,onclick:fn},icon(ic,20));
-  return serviceHeader(h('div',{class:'chat-tools'},canSpeak()?btn('speaker',tt.voice,()=>{player.unlock();setVoice(!voiceOn);},voiceOn,'hv'):null,h('button',{type:'button',class:'hbtn','aria-label':tt.stop,title:tt.stop,id:'stop-speaking',hidden:amigoState!=='speaking',onclick:()=>player.stop()},icon('stopSq',20)),btn('plus',tt.newChat,()=>{newConversation();openChat();$('q').focus();}))); 
+  const tt = t();
+  const btn = (ic, label, onclick, pressed, id) => h('button', { type: 'button', class: 'hbtn', id, 'aria-label': label, title: label,
+    'aria-pressed': pressed == null ? null : String(pressed), onclick }, icon(ic, 20));
+  const stop = h('button', { type: 'button', class: 'stop-pill', id: 'stop-speaking', hidden: amigoState !== 'speaking',
+    onclick: () => { player.stop(); setAmigo(lastClarify ? 'clarify' : 'completed'); } }, icon('stopSq', 14), tt.stopSpeaking);
+  return h('header', { class: 'page-head chat-head' },
+    btn('home', tt.tabs.home, () => setTab('home')),
+    mascotEl('mini'),
+    h('div', { class: 'who' }, h('h2', {}, tt.chatTitle), h('div', { class: 'state-line' }, waveEl(), h('span', { class: 'amigo-status', 'aria-live': 'polite' }, tt.states[amigoState]))),
+    stop,
+    canSpeak() ? btn('speaker', tt.voice, () => { player.unlock(); setVoice(!voiceOn); }, voiceOn, 'hv') : null,
+    canListen() ? btn('mic', tt.hands, () => { player.unlock(); setHands(!handsFree); }, handsFree, 'hh') : null,
+    btn('plus', tt.newChat, () => { newConversation(); setTab('home'); }));
 }
-
 let threadEl = null;
 function renderChat() {
   threadEl = h('div', { class: 'thread', 'aria-live': 'polite' });
@@ -1190,7 +1211,6 @@ function renderChat() {
     else { const { bub, col } = botShell(threadEl); fillBot(bub, col, m, msgs[i - 1]?.content); }
   }
   view.replaceChildren(chatHeader(), threadEl);
-  if (!msgs.length) threadEl.append(h('section',{class:'chat-empty'},h('h1',{},service()[2]),h('p',{},service()[3]),h('p',{class:'service-note'},service()[7])));
 }
 
 function pageHead(title, sub, extra) {
@@ -1271,7 +1291,7 @@ function renderSettings() {
       code === lang ? icon('check', 16) : null, T[code].name)));
   view.replaceChildren(pageHead(tt.settingsTitle), h('div', { class: 'list' },
     h('div', { class: 'setting', style: 'flex-direction:column;align-items:stretch' }, h('div', { class: 't' }, tt.language), langs),
-    canSpeak() ? sw(voiceOn, tt.voiceAnswers, tt.voiceAnswersSub, setVoice) : null,
+    canListen() ? sw(handsFree, tt.keepListening, tt.handsSub, (on) => { handsFree = on; settings.keep = on; store.set('amigo.settings', settings); }) : null,
     sw(settings.large, tt.largeText, null, (on) => { settings.large = on; store.set('amigo.settings', settings); document.documentElement.dataset.size = on ? 'large' : ''; }),
     h('div', { class: 'setting' }, h('div', {}, h('div', { class: 't' }, tt.clearData), h('div', { class: 'm' }, tt.localNote)),
       h('button', { type: 'button', class: 'btn-line danger', onclick: () => { store.del('amigo.conversations'); store.del('amigo.saved'); store.del('amigo.current'); conv = null; toast(tt.cleared); } }, tt.del)),
@@ -1301,7 +1321,7 @@ function renderWelcomeLangs() {
     h('span', { class: 'wl-hello' }, TW[code].hello), h('span', { class: 'wl-name' }, T[code].name)));
   const hellos = h('div', { class: 'wl-hellos', 'aria-hidden': 'true' }, LANG_ORDER.map((c) => h('span', { lang: c }, TW[c].hello)));
   view.replaceChildren(h('section', { class: 'welcome wl-langs' }, hellos,
-    h('div', { class: 'wl-brand' }, serviceMark(), h('div', { class: 'wordmark' }, h('span', {}, 'AMIGO'), h('i', { 'aria-hidden': 'true' }), h('span', {}, 'NETANYA'))),
+    h('div', { class: 'wl-brand' }, mascotEl('wl-mascot'), h('div', { class: 'wordmark' }, h('span', {}, 'AMIGO'), h('i', { 'aria-hidden': 'true' }), h('span', {}, 'NETANYA'))),
     h('h1', { class: 'wl-choose' }, LANG_ORDER.map((c) => h('span', { lang: c, dir: T[c].dir }, TW[c].choose))),
     h('div', { class: 'wl-grid', role: 'group' }, tiles)));
 }
@@ -1325,22 +1345,27 @@ async function renderWelcomeMessage({ autoplay = true } = {}) {
     ? h('div', { class: 'wl-portrait talking' }, audio, h('span', { class: 'wl-ring' }), h('span', { class: 'wl-ring r2' }))
     : welcomeCfg?.photo
     ? h('div', { class: 'wl-portrait' }, h('img', { src: welcomeCfg.photo, alt: msg.title }), h('span', { class: 'wl-ring' }), h('span', { class: 'wl-ring r2' }))
-    : h('div', { class: 'wl-portrait no-photo' }, serviceMark('welcome-mark'));
+    : h('div', { class: 'wl-portrait no-photo' }, mascotEl('wl-mascot-big'));
   const labels = h('div', { class: 'wl-labels' },
-    msg.kind === 'synthetic' ? h('span', { class: 'wl-label' }, w.synthetic) : msg.kind === 'mayor_clone' ? h('span', { class: 'wl-label' }, w.clone) : null,
-    msg.spoken && msg.spoken !== lang && w.spokenHe ? h('span', { class: 'wl-label' }, w.spokenHe) : null,
-    talking ? h('span', { class: 'wl-label' }, w.animated) : null,
-    msg.ai_translated ? h('span', { class: 'wl-label' }, w.translated) : null);
+    msg.kind === 'synthetic' ? h('span', { class: 'wl-label' }, '🤖 ', w.synthetic) : msg.kind === 'mayor_clone' ? h('span', { class: 'wl-label' }, '🤖 ', w.clone) : null,
+    msg.spoken && msg.spoken !== lang && w.spokenHe ? h('span', { class: 'wl-label' }, '🗣️ ', w.spokenHe) : null,
+    talking ? h('span', { class: 'wl-label' }, '🎬 ', w.animated) : null,
+    msg.ai_translated ? h('span', { class: 'wl-label' }, '🌐 ', w.translated) : null);
   const playBtn = h('button', { type: 'button', class: 'wl-ctl', 'aria-label': w.replay, title: w.replay }, icon('replay', 22));
   const muteBtn = h('button', { type: 'button', class: 'wl-ctl', 'aria-label': w.mute, title: w.mute, 'aria-pressed': 'false' }, icon('speaker', 22));
   // language icons along the bottom: one tap replays the welcome in that language (or goes on to Amigo Netanya)
   const langBar = langIcons('wl-langbar', (code) => { lockLang(); audio.pause(); applyLang(code, true); if (avail.includes(code)) renderWelcomeMessage(); else finishWelcome(); });
+  // a festive layer behind everything: drifting confetti, balloons and sparkles (decoration only)
+  const CONF = ['#FFC107', '#FF6584', '#22C55E', '#00E5FF', '#FFFFFF', '#F97316', '#A78BFA'];
+  const party = h('div', { class: 'wl-party', 'aria-hidden': 'true' },
+    ...Array.from({ length: 22 }, (_, i) => h('i', { class: `cf cf${i % 3}`, style: `left:${(i * 37) % 100}%;background:${CONF[i % CONF.length]};animation-delay:${-((i * 1.7) % 9).toFixed(1)}s;animation-duration:${7 + (i % 5)}s` })),
+    ...['🎈', '🎉', '✨', '🎈', '⭐'].map((e, i) => h('span', { class: `bl bl${i}` }, e)));
   const sec = h('section', { class: 'welcome wl-msg', 'data-playing': 'false' },
+    party,
     portrait,
     h('h1', { class: 'wl-title', dir: 'auto' }, msg.title),
     labels, line, bar,
     h('div', { class: 'wl-ctls' }, playBtn, muteBtn),
-    h('button',{type:'button',class:'wl-go',onclick:()=>{audio.pause();finishWelcome();}},w.go),
     welcomeCfg?.photo && welcomeCfg.photo_credit ? h('p', { class: 'wl-credit' }, `${w.credit}: ${welcomeCfg.photo_credit}`) : null,
     langBar);
   view.replaceChildren(sec);
@@ -1402,35 +1427,84 @@ async function renderWelcomeMessage({ autoplay = true } = {}) {
 function finishWelcome() {
   store.set('amigo.welcomed', 1);
   applyLang(lang, true); renderTabbar();
-  setTab('home');
+  if (canListen()) { player.unlock(); newConversation(); openVoice(); } else setTab('home');
 }
 
 // ================================================================== asking
-async function ask(text, {via,label,discover}={}) {
-  text=(text||'').trim(); if(!text||busy)return;
-  if(mic.recording) mic.finish(); mic.close(); player.stop(); unwatch();
-  if(!conv || tab==='home')newConversation();
-  const current=conv, tt=t(), requestedLang=lang;
-  const history=current.messages.filter(m=>m.role==='user'||['answered','partial','clarify','smalltalk'].includes(m.status)).slice(-12).map(({role,content})=>({role,content:String(content||'').slice(0,1500)}));
-  if(!current.title)current.title=(label||text).slice(0,80);
-  current.messages.push({role:'user',content:text,via});
-  $('q').value=''; autosize(); openChat();
-  busy=true; $('send').disabled=true; $('mic').disabled=true; $('q').disabled=true; renderTabbar();
-  const {bub,col}=botShell(threadEl); bub.append(h('p',{class:'pending',role:'status'},tt.thinking));
-  setStatus(tt.thinking); view.scrollTop=view.scrollHeight;
-  const result={role:'assistant',content:'',sources:[],status:'error',under_review:false,followups:[],discover:!!discover};
+async function ask(text, { via, label, discover } = {}) {
+  const discoverRun = !!discover;
+  text = (text || '').trim();
+  if (!text || busy) return;
+  const tt = t();
+  if (!conv) newConversation();
+  const voiceUi = true;   // the resident app is voice-only: the avatar answers aloud with a one-line caption
+  if (tab !== 'voice') openVoice();
+  busy = true; $('send').disabled = true; $('mic').disabled = true;
+  player.stop(); unwatch();
+  if (!conv.title) conv.title = (label || text).slice(0, 80);
+  const history = conv.messages.slice(-12).map(({ role, content }) => ({ role, content: String(content || '').slice(0, 1500) }));
+  const userMsg = { role: 'user', content: text, via };
+  conv.messages.push(userMsg);
+  const speak = true;   // spoken (or captioned, where the language has no voice yet)
+  const bub = h('div'), col = h('div');
+  caption(`🎤 ${text}`, true);
+  document.getElementById('voice-extra')?.replaceChildren();
+  setAmigo('thinking'); paintTalk();
+  let started = false;
+  const waitTimer = speak && !usedWaiting ? setTimeout(() => {
+    if (!started) { usedWaiting = true; player.enqueue(async () => `/api/public/voice/waiting?lang=${lang}&fmt=${audioFmt}`); }
+  }, 900) : null;
+  const result = { role: 'assistant', content: '', sources: [], status: 'error', under_review: false, followups: [] };
+  const speaker = speak ? new StreamSpeaker() : null;
+  if (speak) watchBargeIn();
+  let textNode = null, paintPending = false;
   try {
-    const r=await fetch('/api/public/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,language:requestedLang,history,mode:'chat'})});
-    if(!r.ok)result.content=r.status===429?tt.slow:r.status===503?tt.down:tt.error;
-    else {const d=await r.json();Object.assign(result,{content:d.answer||'',sources:d.sources||[],status:d.status||'error',under_review:!!d.under_review,followups:d.followups||[]});}
-  }catch{result.content=tt.down;}
-  current.messages.push(result); saveConv(); busy=false;
-  $('send').disabled=false;$('mic').disabled=false;$('q').disabled=false;setStatus('');
-  fillBot(bub,col,result,text,discover);renderTabbar();
-  view.querySelector('.service-header')?.replaceWith(chatHeader());
-  view.scrollTop=Math.max(0,bub.getBoundingClientRect().top-view.getBoundingClientRect().top+view.scrollTop-90);
-  if(voiceOn&&canSpeak()&&['answered','partial','clarify','smalltalk'].includes(result.status)&&result.content){lastAnswer=result.content;speakText(result.content.replace(/\[\d+\]/g,''));}
-  else setAmigo('welcoming');
+    const r = await fetch('/api/public/chat/stream', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: text, language: via === 'voice' || history.length ? lang : null, history, mode: voiceUi ? 'voice' : 'chat' }) });
+    if (r.status === 429) result.content = tt.slow;
+    else if (!r.ok || !r.body) result.content = r.status === 503 ? tt.down : tt.error;
+    else {
+      const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf('\n\n')) >= 0) {
+          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 2);
+          if (!line.startsWith('data:')) continue;
+          let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+          if (ev.type === 'sources') {
+            result.sources = ev.sources || []; result.under_review = !!ev.under_review;
+            if (!langLocked && !history.length && ev.language && T[ev.language] && ev.language !== lang) switchTo(ev.language);
+          }
+          else if (ev.type === 'delta') {
+            started = true;
+            result.content += ev.text; speaker?.push(ev.text);
+            if (view.scrollHeight - view.scrollTop - view.clientHeight < 160) view.scrollTop = view.scrollHeight;
+          } else if (ev.type === 'done') { result.status = ev.status; if (ev.answer) result.content = ev.answer; result.followups = ev.followups || []; }
+        }
+      }
+    }
+  } catch { result.content = tt.down; }
+  clearTimeout(waitTimer);
+  started = true;
+  if (discoverRun && result.status === 'answered') {   // the rights found can still go into the plan
+    result.discover = true;
+    const items = planItemsFrom({ content: result.content.split(/(?<=[.!?።])\s+/).map((x) => `- ${x}`).join('\n') });
+    if (items.length) document.getElementById('voice-extra')?.replaceChildren(planButton(items, result));
+  }
+  lastClarify = result.status === 'answered' && endsWithQuestion(result.content);
+  if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
+  if (speaker) {
+    if (result.status === 'answered' || result.status === 'smalltalk') { speaker.flush(); lastAnswer = result.content; }
+    else if (result.status === 'no_knowledge') { speakText(tt.none); lastAnswer = tt.none; }
+    else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; }
+  }
+  conv.messages.push(result);
+  saveConv();
+  busy = false; $('send').disabled = false; $('mic').disabled = false; paintTalk();
+  if (!player.busy && handsFree) player.onIdle();
 }
 
 // ================================================================== language, composer, boot
@@ -1440,13 +1514,12 @@ function switchTo(code) {
   applyLang(code, true);
   if (conv) conv.lang = code;
   if (tab === 'chat') {                       // re-label the open conversation without losing it
-    const head = view.querySelector('.service-header'); if (head) head.replaceWith(chatHeader());
+    const head = view.querySelector('.chat-head'); if (head) head.replaceWith(chatHeader());
   }
-  toast(T[code].name);
+  toast(`🌐 ${T[code].name}`);
 }
 
 function applyLang(code, keepView) {
-  if(busy)return;
   const changed = code !== lang;
   lang = T[code] ? code : 'he';
   if (changed && !keepView && conv?.messages?.length && conv.lang !== lang) newConversation();  // answers follow the language
@@ -1490,13 +1563,12 @@ diag('boot', `ogg=${new Audio().canPlayType('audio/ogg; codecs="opus"')} mp4=${n
   if (c) cfg = c;
   voiceCfg = v;
   if (settings.voice == null && cfg.voice_answers_default) settings.voice = true;
-  handsFree = false;   // listen continuously on the avatar screen   // a voice conversation: listen again after each answer
+  handsFree = settings.keep !== false && canListen();   // listen continuously on the avatar screen   // a voice conversation: listen again after each answer
   applyLang(lang);
   welcomeCfg = await fetch('/api/public/welcome').then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if(tab==='home')renderHome();
   const forced = new URLSearchParams(location.search).has('welcome');
   // the landing page is the mayor's welcome (every visit); ?home opens Amigo's home directly
-  if (welcomeCfg?.enabled && (forced || (!store.get('amigo.welcomed',0) && !new URLSearchParams(location.search).has('home')))) {
+  if (welcomeCfg?.enabled && !new URLSearchParams(location.search).has('home')) {
     if (forced && !store.get('amigo.lang', null)) renderWelcomeLangs(); else renderWelcomeMessage({ autoplay: false });
   }
 })();
