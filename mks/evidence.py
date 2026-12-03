@@ -90,6 +90,8 @@ def _claim_ok(c, hits, grounded) -> dict | None:
     if not isinstance(c, dict):
         return None
     n, text, quote = c.get('source'), c.get('text'), c.get('quote')
+    if isinstance(n, str) and n.strip().isdigit():   # the model sometimes writes "source": "1"
+        n = int(n.strip())
     if type(n) is not int or not 1 <= n <= len(hits) or not isinstance(text, str) or not isinstance(quote, str):
         return None
     hit = hits[n-1]
@@ -137,6 +139,23 @@ def parse_answer(raw: str, hits: list[Hit], grounded) -> dict | None:
         return None
 
 
+_CONTENT = re.compile(r"[^\W\d_]{2,}")
+_HE_PREFIXES = re.compile(r"^(?:ו?(?:ה|ב|ל|מ|ש|כ)|ו)(?=[\u0590-\u05FF]{3,})")
+
+
+def restates_quote(text: str, quote: str) -> bool:
+    """True when at least 70% of the claim's content words (Hebrew prefixes ignored) and all its numbers are in the
+    quote: the claim says what the quote says."""
+    norm = lambda w: _HE_PREFIXES.sub("", w.lower().replace("״", '"').replace("׳", "'"))  # noqa: E731
+    cw = [norm(w) for w in _CONTENT.findall(text)]
+    qw = {norm(w) for w in _CONTENT.findall(quote)}
+    if len(cw) < 4:
+        return False
+    share = sum(w in qw for w in cw) / len(cw)
+    nums = lambda t: set(re.findall(r"\d+(?:[.,]\d+)?", t))  # noqa: E731
+    return share >= 0.7 and nums(text) <= nums(quote)
+
+
 def apply_audit(checked: dict, audit_raw: str) -> dict | None:
     """Keep the claims the auditor found supported (per claim, by their position); None if none survive or the
     verdict is malformed (fail closed)."""
@@ -145,7 +164,9 @@ def apply_audit(checked: dict, audit_raw: str) -> dict | None:
     if not isinstance(verdicts, list):
         return None
     ok = {v.get("n") for v in verdicts if isinstance(v, dict) and v.get("supported") is True}
-    kept = [c for i, c in enumerate(checked["claims"], 1) if i in ok]
+    # the small auditor sometimes rejects a claim that simply restates its own (already verified) quote; such a
+    # near-verbatim claim stands - the auditor still decides on paraphrases and inferences
+    kept = [c for i, c in enumerate(checked["claims"], 1) if i in ok or restates_quote(c["text"], c["quote"])]
     if not kept:
         return None
     status = checked["status"] if len(kept) == len(checked["claims"]) else "partial"

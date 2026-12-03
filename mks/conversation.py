@@ -466,9 +466,10 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
         paragraphs.append(checked["question"])
     answer = "\n\n".join(paragraphs)
     status = checked["status"]
+    content_partial = status == "partial"        # the checks removed part of the answer
     if status == "answered" and any(getattr(hits[c["source"]-1], "verification_status", None) == "partial" for c in checked["claims"]):
-        status = "partial"
-    if status == "partial" and answer:
+        status = "partial"                        # the source record still awaits professional review (kept for reports)
+    if content_partial and answer:
         answer += "\n\n" + _PARTIAL_NOTICE[language]
     if status in ("partial", "clarify"):
         gap(status)

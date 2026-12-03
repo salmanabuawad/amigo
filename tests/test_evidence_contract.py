@@ -95,3 +95,25 @@ def test_follow_up_rewrite_is_validated():
     assert not _rewrite_ok("What is the standalone question?", "ומה עם ילדים?", "איך מוצאים עבודה כעולה חדש?")
     assert not _rewrite_ok("What are the municipal services for children?", "ለልጆች ምን አገልግሎቶች አሉ?", "ስራ")
     assert _rewrite_ok("איך מוצאים עבודה כעולה חדש עם ילדים?", "ומה עם ילדים?", "איך מוצאים עבודה כעולה חדש?")
+
+
+def test_restated_quote_survives_a_false_audit_rejection():
+    import json
+    from mks.evidence import apply_audit, restates_quote
+    q = "עולה חדש, למשך שנה אחת מתוך 24 חודשים, זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר"
+    good = "עולה חדש זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ״ר, למשך שנה אחת מתוך 24 חודשים"
+    assert restates_quote(good, q) and not restates_quote("עולה חדש זכאי להנחה של 90% לכל הדירה", q)
+    checked = {"claims": [{"text": good, "source": 1, "quote": q}], "status": "answered", "question": ""}
+    kept = apply_audit(checked, json.dumps({"claims": [{"n": 1, "supported": False}]}))
+    assert kept and kept["claims"][0]["text"] == good
+
+
+def test_source_number_as_string_is_accepted():
+    from mks.evidence import _claim_ok
+    from types import SimpleNamespace
+    hit = SimpleNamespace(text="עולה חדש זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר משטח דירתו.", url="https://x",
+                          open_conflicts=False, pending=False, curated_record=True)
+    c = {"source": "1", "text": "A new immigrant may get an 81% discount on up to 100 square meters.",
+         "quote": "זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר"}
+    out = _claim_ok(c, [hit], lambda t, q: True)
+    assert out and out["source"] == 1
