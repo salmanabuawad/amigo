@@ -127,13 +127,33 @@ class FasterWhisperSTT(STTProvider):
             lang, prob, probs = model.detect_language(audio)
         return lang, prob, dict(probs or [])
 
-    def transcribe(self, audio, language: str) -> str:
-        model = self._model(self.model_name(language))
+    def _run(self, model, audio, language: str) -> str:
         with self._lock:
             # greedy decoding without timestamps: short spoken questions, about twice as fast as the default beam of 5
             segments, _ = model.transcribe(audio, language=language, vad_filter=True, beam_size=1, best_of=1,
                                            without_timestamps=True, condition_on_previous_text=False)
             return " ".join(seg.text.strip() for seg in segments).strip()
+
+    def _to_cpu(self, name: str):
+        """Replace a GPU model that ran out of memory with the same model on the CPU (slower, but it answers)."""
+        from faster_whisper import WhisperModel  # noqa: PLC0415
+        with self._lock:
+            model = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=get_settings().stt_threads)
+            self._models[name], self._loaded[name] = model, f"{name} (cpu/int8, after GPU out of memory)"
+            return model
+
+    def transcribe(self, audio, language: str) -> str:
+        name = self.model_name(language)
+        model = self._model(name)
+        try:
+            return self._run(model, audio, language)
+        except RuntimeError as e:
+            # the GPU filled up after the model loaded (another model, another process): fall back to the CPU rather
+            # than failing every question
+            if "CUDA" not in str(e) and "out of memory" not in str(e).lower():
+                raise
+            log.warning("Whisper %s ran out of GPU memory while transcribing; moving it to the CPU: %s", name, e)
+            return self._run(self._to_cpu(name), audio, language)
 
     def info(self) -> dict:
         d, c = whisper_device()
