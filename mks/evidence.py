@@ -130,7 +130,7 @@ def parse_answer(raw: str, hits: list[Hit], grounded) -> dict | None:
         question = data.get('question', '')
         # a clarification may be phrased as a request ("please specify your category ...") rather than a question
         asking = status in ('clarify', 'missing') and isinstance(question, str) and 15 <= len(question.strip()) <= 300 \
-            and question.strip().lower() not in ('missing', 'none', 'n/a')
+            and question.strip().lower() not in ('missing', 'none', 'n/a') and bool(re.search(r'[?؟፧]', question))
         if not asking and (not isinstance(question, str) or len(question) > 250 or (question and not re.search(r'[?؟፧]', question))):
             if status == 'clarify':
                 return None

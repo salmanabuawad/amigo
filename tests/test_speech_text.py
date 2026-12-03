@@ -74,7 +74,13 @@ def test_claim_source_written_as_a_list_is_accepted():
 
 def test_clarification_phrased_as_a_request_is_kept():
     from mks.evidence import parse_answer
-    raw = '{"status": "clarify", "question": "Для получения информации о скидке на арнону, пожалуйста, уточните, на какую категорию вы подпадаете (новый репатриант, пенсионер, инвалид)."}'
+    raw = '{"status": "clarify", "question": "Для получения информации о скидке на арнону, пожалуйста, уточните, на какую категорию вы подпадаете (новый репатриант, пенсионер, инвалид)?"}'
     out = parse_answer(raw, [], lambda t, q: True)
     assert out and out["status"] == "clarify" and out["question"].startswith("Для получения")
     assert parse_answer('{"status": "missing", "claims": [], "question": "missing"}', [], lambda t, q: True)["question"] == ""
+
+
+def test_clarification_that_is_not_a_question_is_dropped():
+    from mks.evidence import parse_answer
+    raw = '{"status": "clarify", "question": "የእርስዎ ጥያቄ ስለ ነፃ የዕብራይስጥ ትምህርት ነው፣ ነገር ግን መረጃ የለኝም"}'
+    assert parse_answer(raw, [], lambda t, q: True) is None
