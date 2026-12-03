@@ -121,12 +121,13 @@ export function RightsProviderMap({ rights, run, graph, state, recording, lang, 
     return <div className={`akg rpm ${className}`} data-phase={phase} role="img" aria-label={t.map}><div ref={box} className="akg-area" /></div>;
   }
   const { w, h } = size, cx = w / 2, cy = h / 2;
-  const mx = mobile ? 70 : 150, my = mobile ? 30 : 44;
+  const mx = mobile ? 24 : 150, my = mobile ? 14 : 44;
   const rx = w / 2 - mx, ry = h / 2 - my;
-  const R_RING = 0.7, R_LEAF = 1.0;
+  // phone: a smaller ring so a lit provider's entitlement fits inside the screen
+  const R_RING = mobile ? 0.56 : 0.7, R_LEAF = mobile ? 0.76 : 1.0;
   const angle = new Map<string, number>();
-  // the municipality (first) on the right-hand side, where its departments have room; then clockwise
-  ring.forEach((r, i) => angle.set(r.id, (i / ring.length) * Math.PI * 2));
+  // the municipality (first) at the top of the circle, then clockwise
+  ring.forEach((r, i) => angle.set(r.id, -Math.PI / 2 + (i / ring.length) * Math.PI * 2));
   const at = (a: number, r: number): Pt => ({ x: cx + Math.cos(a) * r * rx, y: cy + Math.sin(a) * r * ry });
   const rC = Math.max(30, Math.min(w, h) * (mobile ? 0.13 : 0.105));
   const rD = mobile ? 15 : 22, rL = mobile ? 11 : 15;

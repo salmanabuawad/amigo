@@ -431,8 +431,13 @@ body.typing-mode .tabbar { display: none; }
 .stage .wave { height: 26px; } .stage .wave span { width: 5px; }
 @media (max-width: 480px) {
   .caption { font-size: 18px; } .caption.muted { font-size: 15px; }
-  .talk-btn { width: 92px; height: 92px; }
+  .talk-btn { width: 72px; height: 72px; }
+  .talk-btn svg { width: 30px; height: 30px; }
+  .talk-btn .ring { inset: -8px; }
+  .talk-row { grid-template-columns: 48px auto 48px; gap: 14px; margin-top: 4px; }
+  .replay { width: 44px; height: 44px; }
   .avatar-big { width: min(52vw, 210px); }
+  .stage { padding-top: 0; gap: 6px; justify-content: flex-start; }
 }
 @media (max-height: 640px) { .avatar-big { width: 150px; } .stage { gap: 6px; } }
 
@@ -834,7 +839,7 @@ body.typing-mode .tabbar { display: none; }
 .akg { --amp: 0; --mic: 0; width: min(96vw, 860px); flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px;
   filter: none; aspect-ratio: auto; height: auto; }
 .akg-area { width: 100%; height: clamp(360px, 58vh, 660px); position: relative; }
-@media (max-width: 600px) { .akg-area { height: 380px; } }
+@media (max-width: 600px) { .akg-area { height: 330px; margin-top: -10px; } }
 @media (max-height: 640px) { .akg-area { height: 260px; } }
 .akg svg { display: block; overflow: visible; font-family: inherit; }
 /* edges */
