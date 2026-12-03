@@ -189,7 +189,8 @@ function watchBargeIn() {
 }
 function setHands(on: boolean) {
   handsFree = !!on && canListen();
-  if (handsFree) { if (!busy && !player.busy) void listen(); } else { unwatch(); mic.finish(); mic.close(); }
+  // iPhone: the microphone stays open for the visit — every reopen makes Safari ask for permission again
+  if (handsFree) { if (!busy && !player.busy) void listen(); } else { unwatch(); mic.finish(); if (!KEEP_MIC) mic.close(); }
 }
 
 // ------------------------------------------------------------------ listening
@@ -242,7 +243,7 @@ async function listen() {
       setTimeout(() => { if (handsFree && !paused && tab === 'voice' && !busy && !player.busy) void listen(); }, 150);
       return;
     }
-    mic.close(); idleCycles = 0;
+    if (!KEEP_MIC) mic.close(); idleCycles = 0;   // iPhone: keep it open (no new permission prompt)
     setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return;
   }
   setStatus(t().transcribing); setAmigo('thinking'); paintTalk();
