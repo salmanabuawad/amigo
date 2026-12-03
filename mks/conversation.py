@@ -525,17 +525,33 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
                 yield missing("answer_language_mismatch")
                 return
         log.info("resident generation_ms=%.1f lang=%s", (perf_counter()-generation_started)*1000, language)
+
+        def run_audit(chk):
+            return llm.chat([{"role": "system", "content": VERIFY}, {"role": "user", "content":
+                json.dumps({"question": query, "language": lang_name,
+                            "claims": [{"n": i, "claim": c["text"], "source": c["source"], "quote": c["quote"]}
+                                       for i, c in enumerate(chk["claims"], 1)],
+                            "sources": [{"n": i+1, "title": h.title, "jurisdiction": h.jurisdiction,
+                                          "text": h.text} for i,h in enumerate(hits) if i+1 in
+                                          {c["source"] for c in chk["claims"]}]}, ensure_ascii=False)}],
+                max_tokens=150, temperature=0, json_mode=True, interactive=True, model=model)
+
         audit_started = perf_counter()
-        audit = llm.chat([{"role": "system", "content": VERIFY}, {"role": "user", "content":
-            json.dumps({"question": query, "language": lang_name,
-                        "claims": [{"n": i, "claim": c["text"], "source": c["source"], "quote": c["quote"]}
-                                   for i, c in enumerate(checked["claims"], 1)],
-                        "sources": [{"n": i+1, "title": h.title, "jurisdiction": h.jurisdiction,
-                                      "text": h.text} for i,h in enumerate(hits) if i+1 in
-                                      {c["source"] for c in checked["claims"]}]}, ensure_ascii=False)}],
-            max_tokens=150, temperature=0, json_mode=True, interactive=True, model=model)
+        audit = run_audit(checked)
         log.info("resident audit_ms=%.1f lang=%s", (perf_counter()-audit_started)*1000, language)
         audited = apply_audit(checked, audit)
+        if audited is None:
+            # every claim rejected (usually one that adds a word its quote does not say): one stricter attempt
+            raw3 = llm.chat([{"role": "system", "content": PROMPT.format(language=lang_name)},
+                             {"role": "user", "content": payload + "\nIMPORTANT: each claim must say ONLY what its quote "
+                              "says, in " + lang_name + " — no added dates, years, amounts, conditions or conclusions; "
+                              "copy each quote exactly from its source. Fewer, shorter claims are better."}],
+                            max_tokens=900, temperature=0, json_mode=True, interactive=True, model=model)
+            retry = parse_answer(raw3, hits, _grounded)
+            if retry and retry["claims"] and all(answer_language_ok(c["text"], language) for c in retry["claims"]):
+                audited = apply_audit(retry, run_audit(retry))
+                if audited is not None:
+                    log.info("resident audit passed on the stricter attempt lang=%s", language)
         if audited is None:
             yield missing("evidence_audit_rejected")
             return
