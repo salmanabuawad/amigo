@@ -23,7 +23,6 @@ from .ai.language import detect, resolve_language, answer_language_ok
 from .ai.local import LLMUnavailable, get_llm
 from .ai.rights import card_text
 from .models import LANGUAGES, Chunk, EligibilityRule, RuleStatus
-from .official_lookup import lookup as official_lookup
 from .retrieval import build_context, record_gap, retrieve
 
 log = logging.getLogger("mks.conversation")
