@@ -16,20 +16,32 @@ const R_DEPT = 500, R_SERVICE = 680, NORM = 700;   // organizations at ~0.71 of 
 const cache = new Map<string, Layout>();
 
 export function layoutGraph(g: KnowledgeGraph): Layout {
-  const key = g.departments.map((d) => d.id).join(',') + '|' + g.services.map((s) => s.id).join(',');
+  const key = 'v2|' + g.departments.map((d) => d.id).join(',') + '|' + g.services.map((s) => s.id).join(',');
   const hit = cache.get(key);
   if (hit) return hit;
   // related organizations side by side (the city's own departments together, the national ones around them)
   const ORDER = ['05', 'nt', '06', '13', '12', '01', '08', '09', '10', '07', '03', '02', '04', '11', 'src'];
   const rank = (id: string) => { const i = ORDER.indexOf(id); return i < 0 ? ORDER.length : i; };
   const deps = [...g.departments].sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
+  // the 13 fair divisions are the ring; other nodes (the municipality, generic official sources) sit on a small inner
+  // ring and are drawn only when an answer uses them, so the resting drawing is exactly the 13 divisions around AMIGO
+  const isFair = (d: { id: string; kind?: string }) => (d.kind ? d.kind === 'fair' : /^\d+$/.test(d.id));
+  const ring = deps.filter(isFair), inner = deps.filter((d) => !isFair(d));
   const nodes: N[] = [{ id: 'amigo', kind: 'center', x: 0, y: 0, fx: 0, fy: 0 }];
   const angleOf = new Map<string, number>();
-  deps.forEach((d, i) => {
-    const a = -Math.PI / 2 + (i / deps.length) * Math.PI * 2;
+  ring.forEach((d, i) => {
+    const a = -Math.PI / 2 + (i / ring.length) * Math.PI * 2;
     angleOf.set(d.id, a);
-    // organizations: fixed, evenly spaced on the inner ring (a calm, regular drawing); services settle around them
+    // organizations: fixed, evenly spaced on the ring (a calm, regular drawing); services settle around them
     nodes.push({ id: d.id, kind: 'dept', x: Math.cos(a) * R_DEPT, y: Math.sin(a) * R_DEPT, fx: Math.cos(a) * R_DEPT, fy: Math.sin(a) * R_DEPT });
+  });
+  inner.forEach((d, i) => {
+    // between the ring and the centre, next to the most related division (the municipality beside its departments)
+    const near = d.id === 'nt' ? angleOf.get('05') : undefined;
+    const a = near !== undefined ? near + Math.PI / ring.length : Math.PI / 2 + i * 0.9;
+    angleOf.set(d.id, a);
+    const r = R_DEPT * 0.55;
+    nodes.push({ id: d.id, kind: 'dept', x: Math.cos(a) * r, y: Math.sin(a) * r, fx: Math.cos(a) * r, fy: Math.sin(a) * r });
   });
   const per = new Map<string, number>();
   for (const s of g.services) {
