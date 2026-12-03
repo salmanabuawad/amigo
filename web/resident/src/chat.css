@@ -833,9 +833,9 @@ body.typing-mode .tabbar { display: none; }
    cyan and violet light travels on active edges (width/brightness follow Amigo's voice through --amp). */
 .akg { --amp: 0; --mic: 0; width: min(96vw, 860px); flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px;
   filter: none; aspect-ratio: auto; height: auto; }
-.akg-area { width: 100%; height: clamp(300px, 46vh, 540px); position: relative; }
-@media (max-width: 600px) { .akg-area { height: 300px; } }
-@media (max-height: 640px) { .akg-area { height: 240px; } }
+.akg-area { width: 100%; height: clamp(360px, 58vh, 660px); position: relative; }
+@media (max-width: 600px) { .akg-area { height: 380px; } }
+@media (max-height: 640px) { .akg-area { height: 260px; } }
 .akg svg { display: block; overflow: visible; font-family: inherit; }
 /* edges */
 .akg-edge path { fill: none; }

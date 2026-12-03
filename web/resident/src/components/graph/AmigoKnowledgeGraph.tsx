@@ -91,12 +91,12 @@ export function AmigoKnowledgeGraph({ graph, run, state, recording, lang, dir, c
   const cx = w / 2, cy = h / 2;
   // desktop: room at the sides for the source cards beyond the services; phone: sources are dots, titles listed below
   const cw = mobile ? 0 : Math.min(190, Math.max(120, w * 0.2)), ch = 46;
-  const mx = mobile ? 26 : cw + 22, my = mobile ? 22 : 40;
+  const mx = mobile ? 74 : Math.max(cw + 22, 150), my = mobile ? 34 : 46;   // titles sit outside the ring
   const rx = w / 2 - mx, ry = h / 2 - my;
   const at = (nx: number, ny: number): Pt => ({ x: cx + nx * rx, y: cy + ny * ry });
   const pos = (id: string): Pt | null => { const p = layout.nodes.get(id); return p ? at(p.x, p.y) : null; };
-  const rC = Math.max(22, Math.min(w, h) * (mobile ? 0.1 : 0.085));
-  const rD = mobile ? 11 : 17, rS = mobile ? 8 : 11;
+  const rC = Math.max(30, Math.min(w, h) * (mobile ? 0.13 : 0.105));   // room for "AMIGO NETANYA"
+  const rD = mobile ? 16 : 24, rS = mobile ? 9 : 12;
   const label = (labels: Record<string, string | undefined> | undefined, short?: Record<string, string | undefined>) =>
     (short?.[lang] || labels?.[lang] || short?.he || labels?.he || '') as string;
 
@@ -139,7 +139,7 @@ export function AmigoKnowledgeGraph({ graph, run, state, recording, lang, dir, c
   const activeS = path?.services || new Set<string>();
   // department labels without overlaps: each faces the centre; when it would collide with a label already placed it
   // flips to the other side, then shortens, and as a last resort is left out (the full name stays in the node's title)
-  const deptLabels = new Map<string, { text: string; below: boolean }>();
+  const deptLabels = new Map<string, { text: string; below: boolean; lx?: number; ly?: number; anchor?: 'start' | 'end' | 'middle' }>();
   const svcLabels = new Map<string, { text: string; anchor: 'start' | 'end' | 'middle'; above: boolean }>();
   {
     const fs = mobile ? 10 : 12, charW = fs * 0.62, placed: { x0: number; x1: number; y0: number; y1: number }[] = [];
@@ -154,16 +154,19 @@ export function AmigoKnowledgeGraph({ graph, run, state, recording, lang, dir, c
     for (const d of order) {
       const p = pos(d.id); if (!p) continue;
       const on = activeD.has(d.id);
-      if (!(mobile ? on : !lit || on)) continue;
+      if (!isRing(d) && !on) continue;   // every division on the ring always has its title
       const full = label(d.labels, d.short), first = p.y < cy - 4;
       let done = false;
-      for (const text of [cut(full, mobile ? 12 : 22), cut(full, mobile ? 8 : 14)]) {
-        for (const below of [first, !first]) {
-          const b = box(p, text, below);
-          if (!hits(b)) { placed.push(b); deptLabels.set(d.id, { text, below }); done = true; break; }
-        }
-        if (done) break;
+      if (isRing(d)) {   // outside the ring, pointing away from AMIGO
+        const ang = Math.atan2(p.y - cy, p.x - cx), c = Math.cos(ang), sn = Math.sin(ang), off = rD + 8;
+        // SVG text-anchor follows the text direction: in Hebrew "start" is the right edge
+        const rtl = dir === 'rtl', toRight = rtl ? 'end' : 'start', toLeft = rtl ? 'start' : 'end';
+        const anchor: 'start' | 'end' | 'middle' = Math.abs(c) < 0.08 ? 'middle' : c > 0 ? toRight : toLeft;
+        const lx = p.x + c * off, ly = p.y + sn * off + (anchor === 'middle' ? sn * 8 : 0);
+        deptLabels.set(d.id, { text: cut(full, mobile ? 13 : 24), below: first, lx, ly, anchor });
+        continue;
       }
+      if (!done) { const text = cut(full, mobile ? 10 : 16); placed.push(box(p, text, first)); deptLabels.set(d.id, { text, below: first }); }
     }
     // service labels next, the same way (kept inside the drawing; left out when there is no free room)
     for (const sid of activeS) {
@@ -221,9 +224,9 @@ export function AmigoKnowledgeGraph({ graph, run, state, recording, lang, dir, c
           if (!isRing(d) && !on) return null;   // the municipality / generic-source nodes appear only when used
           const lb = deptLabels.get(d.id);
           return <DepartmentNode key={d.id} x={p.x} y={p.y} r={rD} icon={d.icon} title={label(d.labels)}
-            label={lb?.text || ''} on={on} dim={lit && !on} showLabel={!!lb} labelBelow={lb?.below ?? false} />;
+            label={lb?.text || ''} on={on} dim={lit && !on} showLabel={!!lb} labelBelow={lb?.below ?? false} lx={lb?.lx} ly={lb?.ly} anchor={lb?.anchor} />;
         })}
-        <IntelligenceNode x={cx} y={cy} r={rC} label="AMIGO" />
+        <IntelligenceNode x={cx} y={cy} r={rC} label="AMIGO" sub="NETANYA" />
         {mobile ? cards.map((c) => { const p = sourcePos.get(c.key); return p ? <circle key={c.key} className={`akg-source-dot${c.review ? ' review' : ''}`} cx={p.x} cy={p.y} r={5} /> : null; })
           : cards.map((c) => <KnowledgeSourceNode key={c.key} x={c.x} y={c.y} w={c.w} h={c.h} title={c.title} underReview={c.review} reviewLabel={t.review} dir={dir} />)}
       </svg>
