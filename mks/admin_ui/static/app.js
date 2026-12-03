@@ -3126,7 +3126,7 @@ async function screenRightsProviders(root, q) {
         const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: 'application/json' })), download: 'AMIGO_RIGHTS_PROVIDERS.export.json' });
         a.click(); } }),
       editable && tab === 'providers' && btn('Add organization', { variant: 'primary', onClick: () => editProvider(null) })]);
-  root.append(head);
+  root.append(head, h('p', { class: 'small muted' }, `Question matcher: ${data.matcher || 'unknown'} — bge-m3 on the PC's GPU matches residents' questions against the knowledge base's question bank; the word lists are the fallback.`));
 
   if (tab === 'providers') {
     for (const g of data.groups) {

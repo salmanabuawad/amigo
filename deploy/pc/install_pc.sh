@@ -71,6 +71,15 @@ if [ -n "$RESTORE" ] && [ -n "${NEW_CLUSTER:-}" ]; then
   cp -a "$RESTORE/storage/." $HOME_DIR/storage/
 fi
 
+echo "== the rights map's question matcher (bge-m3 for CTranslate2, run on the GPU)"
+if [ ! -s $HOME_DIR/models/bge-m3-ct2/model.bin ]; then
+  mkdir -p $HOME_DIR/models
+  # offline: converted from the bge-m3 already in the Hugging Face cache (the knowledge base's embedding model)
+  HF_HUB_OFFLINE=1 $HOME_DIR/venv/bin/ct2-transformers-converter --model BAAI/bge-m3 --output_dir $HOME_DIR/models/bge-m3-ct2 \
+    --quantization float16 --copy_files tokenizer.json tokenizer_config.json special_tokens_map.json sentencepiece.bpe.model \
+    >/dev/null 2>&1 || echo "   conversion failed: the map uses the word-based matcher"
+fi
+
 echo "== schema and bootstrap"
 run() { (set -a; . $CFG/kms.env; set +a; cd $HOME_DIR; HF_HUB_OFFLINE=1 $HOME_DIR/venv/bin/python -m mks.cli "$@"); }
 run migrate

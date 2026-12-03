@@ -293,3 +293,52 @@ def test_weak_matches_that_disagree_route_nowhere(client):
     """An ID-card question has no strong match and its nearest questions point to different domains: nothing is
     highlighted (no provider is forced)."""
     assert route(client, "איך מוציאים תעודת זהות לעולה חדש?")["kind"] == "none"
+
+
+class _FakeSemantic:
+    """Stands in for the GPU matcher: fixed neighbours per question (the decision rules are what is tested)."""
+
+    def __init__(self, hits):
+        bank = json.loads(R.QUESTIONS_FILE.read_text(encoding="utf-8"))
+        self.questions = {q["id"]: q for q in bank["questions"]}
+        self.hits = hits
+
+    def search(self, text, k=5):
+        return self.hits.get(text, [])
+
+
+@pytest.fixture
+def semantic(monkeypatch):
+    def use(hits):
+        monkeypatch.setattr(R, "_sem", _FakeSemantic(hits))
+    return use
+
+
+def test_semantic_clear_match_uses_that_questions_organizations(client, semantic):
+    semantic({"q": [("ABS-0001", 0.9), ("ABS-0002", 0.8), ("ABS-0003", 0.79), ("FIN-0001", 0.78), ("ABS-0004", 0.77)]})
+    r = route(client, "q")
+    assert r["match"]["question_id"] == "ABS-0001" and r["providers"][0]["provider"] == "aliyah"
+    assert r["providers"][0]["entitlements"] == ["סל קליטה"]
+
+
+def test_semantic_generic_question_uses_the_domain_wording(client, semantic):
+    """Several arnona questions almost equally near: the registry's wording, not one specific question's."""
+    semantic({"q": [("ARN-0030", 0.83), ("ARN-0033", 0.80), ("ARN-0016", 0.78), ("ARN-0001", 0.77), ("ARN-0011", 0.76)]})
+    r = route(client, "q")
+    assert r["domains"] == ["3"]
+    assert r["providers"][0] == {"provider": "netanya_arnona", "role": "grants", "entitlements": ["הנחות בארנונה"]}
+
+
+def test_semantic_disagreeing_neighbours_route_nowhere(client, semantic):
+    semantic({"q": [("DEG-0002", 0.74), ("ARN-0001", 0.73), ("HOU-0019", 0.73), ("MIL-0009", 0.72), ("HED-0045", 0.72)]})
+    assert route(client, "q")["kind"] == "none"
+
+
+def test_semantic_low_similarity_routes_nowhere(client, semantic):
+    semantic({"שלום": [("DEG-0002", 0.53), ("ARN-0001", 0.51)]})
+    assert route(client, "שלום")["kind"] == "none"
+
+
+def test_semantic_open_question_shows_the_domains(client, semantic):
+    semantic({"מה מגיע לי כעולה חדש?": [("PRO-0001", 0.8), ("SEN-0001", 0.74), ("NET-0001", 0.74), ("HOU-0001", 0.73), ("PRO-0002", 0.73)]})
+    assert route(client, "מה מגיע לי כעולה חדש?")["kind"] == "general"

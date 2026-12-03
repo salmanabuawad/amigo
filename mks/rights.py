@@ -390,6 +390,116 @@ def bank() -> QuestionBank | None:
 SURE, LIKELY = 0.55, 0.45     # bank similarity: the question itself / its domain (by the top matches' votes)
 
 
+# ------------------------------------------------------------------------------------------ semantic matching (GPU)
+SEM_SURE, SEM_DOMAIN, SEM_AGREE = 0.80, 0.72, 3   # bge-m3 cosine: the question itself / a domain most neighbours share
+
+
+class SemanticBank:
+    """The question bank matched by meaning: bge-m3 (the knowledge base's own embedding model) converted to CTranslate2
+    and run on the PC's GPU (int8 weights, ~0.6 GB; CPU when the GPU has no room). Works across languages — also
+    Russian, which the bank lacks. The bank's vectors are computed once (≈30 s on the GPU) and cached on disk."""
+
+    def __init__(self, data: dict, model_dir: Path, device: str, cache_dir: Path):
+        import numpy as np
+        import ctranslate2
+        from tokenizers import Tokenizer
+
+        self.np, self.ct2 = np, ctranslate2
+        self.tok = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
+        self.tok.enable_truncation(128)
+        try:
+            self.enc = ctranslate2.Encoder(str(model_dir), device=device, compute_type="int8_float16" if device == "cuda" else "int8")
+            self.device = device
+        except RuntimeError as e:                      # no room on the GPU (or no GPU): the CPU, slower but the same model
+            log.warning("rights encoder on %s failed (%s); using the CPU", device, e)
+            self.enc = ctranslate2.Encoder(str(model_dir), device="cpu", compute_type="int8")
+            self.device = "cpu"
+        self.questions = {q["id"]: q for q in data["questions"]}
+        texts, self.qids = [], []
+        for q in data["questions"]:
+            for ts in q["texts"].values():
+                for t in ts:
+                    texts.append(t)
+                    self.qids.append(q["id"])
+        key = hashlib.sha256(("\n".join(texts) + str(model_dir)).encode()).hexdigest()[:16]
+        cache = cache_dir / f"rights_bank_{key}.npy"
+        if cache.exists():
+            self.vecs = np.load(cache)
+        else:
+            self.vecs = self.embed(texts)
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            np.save(cache, self.vecs)
+        self.vecs32 = self.vecs.astype(np.float32)
+
+    def embed(self, texts: list[str], batch: int = 32):
+        np, ct2 = self.np, self.ct2
+        out = []
+        for i in range(0, len(texts), batch):
+            ids = [e.ids for e in self.tok.encode_batch(texts[i:i + batch])]
+            h = np.array(self.enc.forward_batch(ids).last_hidden_state.to_device(ct2.Device.cpu)).astype(np.float32)[:, 0, :]
+            out.append(h / np.linalg.norm(h, axis=1, keepdims=True))
+        return np.vstack(out).astype(np.float16)
+
+    def search(self, text: str, k: int = 5) -> list[tuple[str, float]]:
+        if not text.strip():
+            return []
+        s = self.vecs32 @ self.embed([text])[0].astype(self.np.float32)
+        best: dict[str, float] = {}
+        for i in self.np.argsort(-s)[:12 * k]:
+            q = self.qids[i]
+            if q not in best:
+                best[q] = float(s[i])
+                if len(best) == k:
+                    break
+        return list(best.items())
+
+
+_sem: SemanticBank | None = None
+_sem_state = "not loaded"
+
+
+def semantic_bank() -> SemanticBank | None:
+    """The GPU matcher once it is ready (loaded in the background at start-up); None until then, in tests, or when
+    the converted model is missing — the word-based bank is used meanwhile."""
+    return _sem
+
+
+def load_semantic(block: bool = True) -> str:
+    global _sem, _sem_state
+    import os
+
+    from .config import get_settings
+
+    s = get_settings()
+    model_dir = Path(os.environ.get("MKS_RIGHTS_ENCODER_DIR") or Path.home() / ".local/share/amigo-kms/models/bge-m3-ct2")
+    if s.is_test or os.environ.get("MKS_RIGHTS_SEMANTIC", "on") == "off":
+        _sem_state = "off"
+        return _sem_state
+    if not (model_dir / "model.bin").exists():
+        _sem_state = f"no model at {model_dir}"
+        return _sem_state
+    if _sem is not None or _sem_state == "loading":
+        return _sem_state
+    _sem_state = "loading"
+
+    def go():
+        global _sem, _sem_state
+        try:
+            data = json.loads(QUESTIONS_FILE.read_text(encoding="utf-8"))
+            sb = SemanticBank(data, model_dir, os.environ.get("MKS_RIGHTS_DEVICE", "cuda"), Path(s.storage_dir) / "cache")
+            _sem, _sem_state = sb, f"ready ({sb.device})"
+        except Exception as e:  # noqa: BLE001 - the word-based bank keeps working
+            log.exception("rights semantic matcher failed")
+            _sem_state = f"failed: {e}"
+
+    if block:
+        go()
+    else:
+        import threading
+        threading.Thread(target=go, daemon=True, name="rights-semantic").start()
+    return _sem_state
+
+
 def organization_provider(code: str | None, domain: str | None, category: str | None, files: dict) -> str | None:
     """The registry provider of a question-bank organization code, or None (not every organization is in the registry)."""
     if not code:
@@ -445,7 +555,52 @@ def route_question(db: Session, question: str, answer: str = "") -> dict:
                 out.append({"provider": pid, "role": "assists", "entitlements_he": ents})
         return out[:4]
 
+    def semantic(text: str) -> tuple[dict | None, bool]:
+        """(route, open_question): the GPU matcher's answer, and whether its best match is an open PRO question."""
+        from collections import Counter
+
+        sb = semantic_bank()
+        hits = sb.search(text) if sb else []
+        if not hits or hits[0][1] < SEM_DOMAIN:
+            return None, False
+        top_q, top_s = sb.questions[hits[0][0]], hits[0][1]
+        near = [(sb.questions[qid], sc) for qid, sc in hits if sc >= SEM_DOMAIN - 0.02]
+        votes = Counter(q.get("domain") for q, _ in near if q.get("domain"))
+        did, n = votes.most_common(1)[0] if votes else (None, 0)
+        if n < SEM_AGREE or did not in doms:
+            return None, top_q.get("category") == "PRO"
+        # one bank question only when it is clearly the one meant (a generic question sits near many specific ones)
+        clear = len(hits) < 2 or top_s - hits[1][1] >= 0.06
+        if top_s >= SEM_SURE and clear and top_q.get("domain") == did:
+            provs = from_bank_question(top_q)
+            if provs:
+                return {"kind": "domains", "domains": [did], "providers": provs, "match": _match(top_q, top_s)}, False
+        # the domain most neighbours share; its providers: those that several of them name (no single guess)
+        count: Counter = Counter()
+        first: dict[str, dict] = {}
+        for q, _ in near:
+            if q.get("domain") != did:
+                continue
+            for p in from_bank_question(q):
+                count[p["provider"]] += 1
+                first.setdefault(p["provider"], p)
+        reg = {x["provider"]: x["entitlements_he"] for x in domain_providers(did)}
+        provs = [{**first[pid], "entitlements_he": reg.get(pid, []), "service_en": None}
+                 for pid, c in count.most_common() if c >= 2]     # the domain's own wording, not one question's
+        best = next(q for q, _ in near if q.get("domain") == did)
+        return {"kind": "domains", "domains": [did], "providers": provs, "match": _match(best, hits[0][1])}, False
+
     def attempt(text: str) -> dict | None:
+        sem, open_q = semantic(text)
+        if sem:
+            return sem
+        if semantic_bank() is not None:
+            kw = router_for(db).route(text)
+            if kw["kind"] == "domains":
+                return {**kw, "providers": [p for d in kw["domains"] for p in domain_providers(d)], "match": None}
+            if kw["kind"] == "general" or open_q:
+                return {"kind": "general", "domains": [], "providers": [], "match": None}
+            return None
         b = bank()
         hits = b.search(text) if b else []
         if hits and hits[0][1] >= SURE:
@@ -612,6 +767,7 @@ def admin_view(db: Session) -> dict:
                                                                      .order_by(RightsLink.position))]}
                     for d in db.scalars(select(RightsDomain).order_by(RightsDomain.position))],
         "translations": {"texts": len(texts), "by_language": by_lang},
+        "matcher": _sem_state,
     }
 
 

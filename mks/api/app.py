@@ -34,6 +34,9 @@ def create_app() -> FastAPI:
             get_embedder().embed_query("warm up")
             from .routers.public import warm_up_voice
             warm_up_voice()
+            # the rights map's question matcher (bge-m3 on the GPU), after speech so Whisper gets the GPU first
+            from .. import rights
+            rights.load_semantic(block=True)
 
         threading.Thread(target=warm, daemon=True).start()
 
