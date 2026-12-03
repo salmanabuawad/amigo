@@ -314,7 +314,10 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   lastClarify = result.status === 'clarify' || endsWithQuestion(result.content);
   if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
   if (result.status === 'answered' || result.status === 'smalltalk' || result.status === 'partial' || result.status === 'clarify') { speaker.flush(); lastAnswer = result.content; }
-  else if (result.status === 'no_knowledge') { speakText(t().none); lastAnswer = t().none; }
+  else if (result.status === 'no_knowledge') {   // no verified answer: ask the resident to sharpen the question
+    speakText(t().none); lastAnswer = t().none; lastClarify = true; caption(t().none);
+    if (!player.busy) setAmigo('clarify');
+  }
   else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; if (!cited) set({ fault: true }); }
   rightsAfter(rid, text, result.status === 'answered' || result.status === 'partial' || result.status === 'clarify' ? result.content : '');
   c.messages.push(result);
