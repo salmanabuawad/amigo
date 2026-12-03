@@ -218,8 +218,9 @@ function shouldDetect(): boolean {
 const KEEP_MIC = isApple && !new URLSearchParams(location.search).has('micrelease');
 if (KEEP_MIC) {
   const release = () => { try { mic.finish(); mic.close(); } catch { /* */ } };
+  // released only when the page goes away: closing it when the phone locks or another app opens made Safari ask for
+  // permission again on return. iOS pauses the open microphone in the background by itself.
   addEventListener('pagehide', release);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') release(); });
 }
 
 async function listen() {

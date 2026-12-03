@@ -20,7 +20,11 @@ export class MicRecorder {
   static supported() { return typeof navigator.mediaDevices?.getUserMedia === 'function' && !!window.MediaRecorder; }
 
   async open() {
-    if (this.stream && this.stream.getAudioTracks().some((t) => t.readyState === 'live')) return;
+    if (this.stream && this.stream.getAudioTracks().some((t) => t.readyState === 'live')) {
+      // back from the background: the same microphone (no new permission prompt), its audio context resumed
+      if (this.ctx && this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {});
+      return;
+    }
     this.close();
     setAudioSession('play-and-record');
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
