@@ -339,6 +339,11 @@ def standalone_question(question: str, history: list[dict]) -> str:
     return f"{users[-1]} {question}" if len(question) < 60 else question
 
 
+# a "clarification" that only says there is no information (it names no category to choose from)
+_NO_INFO = re.compile(r"אין (לי|בידי) מידע|no information|do(?:es)? ?n[o']t have|нет (точной )?информации|не располагаю|"
+                      r"የለኝም|pas d.information|aucune information|no tengo información|no dispongo", re.I)
+
+
 TO_HEBREW = (
     "Translate the resident's question into Hebrew, for searching Israeli government and Netanya municipality pages. "
     "Use the terms Israeli offices use (e.g. ארנונה, סל קליטה, אולפן, קופת חולים, ביטוח לאומי, רישיון). "
@@ -462,6 +467,20 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
         if checked is None:
             yield missing("invalid_evidence_contract")
             return
+        # A clarification although the sources are on the subject: ask once more for the supported facts; keep the
+        # clarification only if the answer really depends on the resident's situation
+        empty_clarify = checked["status"] == "clarify" and _NO_INFO.search(checked.get("question") or "")
+        if hits and (checked["status"] == "missing" or empty_clarify):
+            nudge = ("\nIMPORTANT: if any source states facts that answer the question (who is entitled, what is given, how "
+                     "to apply), answer with those facts (status partial) instead of asking. Ask a clarification only when "
+                     "the answer differs by the resident's category and no general fact can be given.")
+            raw2 = llm.chat([{"role": "system", "content": PROMPT.format(language=lang_name)},
+                             {"role": "user", "content": payload + nudge}],
+                            max_tokens=900, temperature=0, json_mode=True, interactive=True, model=model)
+            again = parse_answer(raw2, hits, _grounded)
+            if again and again["status"] in ("answered", "partial") and again["claims"]:
+                checked = again
+                payload = payload + nudge          # a language retry below keeps the same instruction
         if checked["status"] == "missing":
             # the sources fit but the answer depends on the resident's situation: the model's own question for the
             # missing details is a clarification (ask to sharpen the question), not "no knowledge"
