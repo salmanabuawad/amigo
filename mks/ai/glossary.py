@@ -10,6 +10,18 @@ import re
 
 # pattern (lower-case, any of the five languages) → Hebrew search terms
 _TERMS: list[tuple[str, str]] = [
+    # added 2026-12-03 from the Smart FAQ multilingual check (terms that left non-Hebrew questions without Hebrew keys)
+    (r"\bid card|identity card|teudat zehut|carte d.identit|tarjeta de identidad|documento de identidad|удостоверени\w* личност|"
+     r"теудат|паспорт гражданин|መታወቂያ", "תעודת זהות רשות האוכלוסין"),
+    (r"klita m[ea]?itiva|klita metiva|клита ме\w*тив|ክሊታ መይቲቫ|ክሊታ", "קליטה מיטיבה"),
+    (r"doctor|physician|m[ée]decin|m[ée]dico|врач|ሐኪም|ዶክተር", "רופאים רישיון לעסוק ברפואה"),
+    (r"medical licen[cs]e|licen[cs]e (to practi[cs]e|m[ée]dicale)|licencia m[ée]dica|лицензи\w* врач|የሕክምና ፈቃድ|ፈቃድ", "רישיון רישוי"),
+    (r"permiso de conducir|licencia de conducir|carn[ée]t? de conducir|መንጃ ፈቃድ", "רישיון נהיגה"),
+    (r"job seeker|demandeur d.emploi|demandante de empleo|соискател|ሥራ ፈላጊ", "דורשי עבודה רישום שירות התעסוקה"),
+    (r"የመቀበያ ድጋፍ|የመቀበያ ገንዘብ|የመቋቋሚያ", "סל קליטה"),
+    (r"ማኅበራዊ አገልግሎት|ማህበራዊ አገልግሎት|ማኅበራዊ ጉዳይ", "רווחה לשכת הרווחה"),
+    (r"ጤና ድርጅት|የጤና ድርጅት|የጤና መድን", "קופת חולים ביטוח בריאות"),
+    (r"የትምህርት ድጋፍ|ስኮላርሺፕ", "מלגה מלגות"),
     (r"absorption basket|sal klita|sal k'lita|panier d.int[ée]gration|panier d.absorption|canasta de absorci[óo]n|"
      r"корзин\w* абсорбции|корзин\w* абсорбци|сал клит|የመምጠጫ ቅርጫት|ሳል ክሊታ", "סל קליטה"),
     (r"\brent\b|renting|rental|loyer|alquiler|аренд|съ[её]м|квартплат|ኪራይ", "סיוע בשכר דירה שכר דירה"),
@@ -63,7 +75,7 @@ _TERMS += [
      "הכרה בתואר הכרה בתעודות מקצוע"),
     (r"business|entrepreneur|entreprise|negocio|emprend|бизнес|предпринимат|ንግድ", "עסק יזמות עצמאי"),
     (r"disabilit|handicap|discapacidad|инвалид|አካል ጉዳ", "נכות מוגבלות"),
-    (r"customs|duty.free|import|douane|aduana|таможн|ввез|ጉምሩክ", "מכס פטור ממכס ייבוא"),
+    (r"customs|duty.free|import|douan|aduan|тамож|ввез|ጉምሩክ", "מכס פטור ממכס ייבוא"),
     (r"\bcar\b|voiture|coche|auto(m[óo]vil)?\b|машин|автомобил|መኪና", "רכב"),
     (r"purchase tax|taxe d.achat|impuesto de compra|налог на покупк", "מס רכישה"),
     (r"\bdogs?\b|\bchien|\bperros?\b|собак|ውሻ", "כלב רישום כלבים וטרינר"),
