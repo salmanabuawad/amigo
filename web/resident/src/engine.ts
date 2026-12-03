@@ -5,10 +5,13 @@
 import { useSyncExternalStore } from 'react';
 import { T, isLang, type AmigoState, type Lang, type Strings } from './i18n';
 import * as api from './api';
-import type { AvatarConfig, KnowledgeGraph, PublicConfig, VoiceInfo, WelcomeConfig, WelcomeMessage, Source } from './api';
+import type { AvatarConfig, KnowledgeGraph, PublicConfig, RightsView, VoiceInfo, WelcomeConfig, WelcomeMessage, Source } from './api';
 
 /** idle: nothing asked yet · searching: question sent, no sources yet · lit: sources retrieved (verified = the cited ones)
  *  · none: no verified knowledge (no_knowledge / error) */
+/** the rights providers a question is about: routed from the question's words (the answer's, when the question had
+ *  none); `lit` once the answer starts, so the drawing follows the voice and text */
+export interface RightsRun { id: number; kind: 'none' | 'domains' | 'general'; domains: string[]; providers: api.RpRouted[]; lit: boolean }
 export interface GraphRun { id: number; phase: 'idle' | 'searching' | 'lit' | 'none'; sources: Source[]; verified: boolean }
 import { audioFmt, diag, isApple } from './audio/platform';
 import { createLips } from './audio/lips';
@@ -46,6 +49,9 @@ export interface UiState {
   /** the knowledge graph's current answer path: the question's phase and the sources actually retrieved */
   graph: GraphRun;
   knowledge: KnowledgeGraph | null;
+  /** the rights-providers registry in the current language, and the current question's providers */
+  rights: RightsView | null;
+  rightsRun: RightsRun;
   /** a failed request or recording just happened — for the avatar's error look (cleared on the next try) */
   fault: boolean;
   toast: { id: number; text: string } | null;
@@ -61,7 +67,7 @@ export interface UiState {
 
 let ui: UiState = {
   screen: 'boot', lang: 'he', amigo: 'welcoming', caption: { text: '', muted: false }, note: '',
-  recording: false, speaking: false, busy: false, lastAnswer: '', searching: false, graph: { id: 0, phase: 'idle', sources: [], verified: false }, knowledge: null, fault: false, toast: null,
+  recording: false, speaking: false, busy: false, lastAnswer: '', searching: false, graph: { id: 0, phase: 'idle', sources: [], verified: false }, knowledge: null, rights: null, rightsRun: { id: 0, kind: 'none', domains: [], providers: [], lit: false }, fault: false, toast: null,
   avatar: { mode: 'orb' }, voice: null, config: { categories: [] }, welcome: null,
   welcomeMsg: null, welcomeAutoplay: false, welcomeKey: 0,
 };
@@ -257,6 +263,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   const history = c.messages.slice(-12).map(({ role, content }) => ({ role, content: String(content || '').slice(0, 1500) }));
   c.messages.push({ role: 'user', content: text, via });
   caption(`🎤 ${text}`, true);
+  const rid = rightsStart(text);
   set({ searching: true, fault: false, graph: { id: ui.graph.id + 1, phase: 'searching', sources: [], verified: false } });
   setAmigo('thinking'); paintTalk();
   let started = false;
@@ -280,7 +287,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
           result.sources = ev.sources || []; result.under_review = !!ev.under_review;
           if (!langLocked && ev.language && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
         } else if (ev.type === 'delta') {
-          started = true;
+          started = true; rightsLight(rid);
           result.content += ev.text; speaker.push(ev.text);
         } else if (ev.type === 'done') {
           result.status = ev.status; if (ev.answer) result.content = ev.answer; result.followups = ev.followups || [];
@@ -300,6 +307,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   if (result.status === 'answered' || result.status === 'smalltalk' || result.status === 'partial' || result.status === 'clarify') { speaker.flush(); lastAnswer = result.content; }
   else if (result.status === 'no_knowledge') { speakText(t().none); lastAnswer = t().none; }
   else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; if (!cited) set({ fault: true }); }
+  rightsAfter(rid, text, result.status === 'answered' || result.status === 'partial' || result.status === 'clarify' ? result.content : '');
   c.messages.push(result);
   saveConv();
   busy = false; paintTalk();
@@ -334,8 +342,34 @@ export function applyLang(code: string) {
   const tt = t();
   document.documentElement.lang = lang; document.documentElement.dir = tt.dir;
   store.set('amigo.lang', lang);
+  loadRights();
   if (!canListen() && handsFree) setHands(false);
   set({ lang });
+}
+
+let rightsLang = '';
+function loadRights() {
+  if (rightsLang === lang) return;
+  rightsLang = lang;
+  const want = lang;
+  void api.getRights(want).then((r) => { if (r && want === lang) set({ rights: r }); });
+}
+function rightsStart(question: string) {
+  const id = ui.rightsRun.id + 1;
+  set({ rightsRun: { id, kind: 'none', domains: [], providers: [], lit: false } });
+  void api.routeRights(question, lang).then((r) => {
+    if (!r || ui.rightsRun.id !== id) return;
+    set({ rightsRun: { ...ui.rightsRun, kind: r.kind, domains: r.domains, providers: r.providers || [] } });
+  });
+  return id;
+}
+function rightsLight(id: number) { if (ui.rightsRun.id === id && !ui.rightsRun.lit) set({ rightsRun: { ...ui.rightsRun, lit: true } }); }
+function rightsAfter(id: number, question: string, answer: string) {
+  rightsLight(id);
+  if (ui.rightsRun.kind !== 'none' || !answer) return;
+  void api.routeRights(question, lang, answer).then((r) => {
+    if (r && ui.rightsRun.id === id && r.kind === 'domains') set({ rightsRun: { ...ui.rightsRun, kind: r.kind, domains: r.domains, providers: r.providers || [] } });
+  });
 }
 
 // ------------------------------------------------------------------ voice screen actions
@@ -348,7 +382,7 @@ export function talkClick() {
 }
 export function replayClick() { player.unlock(); player.stop(); speakText(lastAnswer); paintTalk(); }
 export function newChatClick() {
-  player.stop(); mic.finish(); langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } newConversation(); lastAnswer = ''; caption(''); set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false } }); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
+  player.stop(); mic.finish(); langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } newConversation(); lastAnswer = ''; caption(''); set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false }, rightsRun: { id: ui.rightsRun.id + 1, kind: 'none', domains: [], providers: [], lit: false } }); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
 }
 /** a flag on the talking screen: that language from now on, and the tap that turns the microphone on */
 export function voiceLangPick(code: Lang) {
@@ -405,7 +439,7 @@ export async function boot() {
   const currentId = store.get<string | null>('amigo.current', null);
   conv = conversations().find((c) => c.id === currentId) || null;
   applyLang(lang);
-  void api.getKnowledgeGraph().then((g) => { if (g) set({ knowledge: g }); });   // the knowledge graph (kept in memory: works offline once loaded)
+  loadRights();   // the rights-providers registry (the old knowledge graph is no longer drawn)
   const [c, v, av] = await Promise.all([api.getConfig(), api.getVoiceInfo(), api.getAvatar()]);
   set({ avatar: av || ui.avatar, config: c || ui.config, voice: v });
   handsFree = settings.keep !== false && canListen();   // a voice conversation: listen again after each answer

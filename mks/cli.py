@@ -37,6 +37,10 @@ def bootstrap(admin: str | None) -> str | None:
             db.add(u)
             db.flush()
             audit.record(db, "system", "user.created", "user", u.id, username=admin, role="admin")
+        from . import rights
+        made = rights.seed(db)
+        if any(made.values()):
+            audit.record(db, "system", "rights.seeded", "rights", "registry", **made)
     return password
 
 

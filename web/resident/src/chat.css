@@ -944,3 +944,22 @@ body.typing-mode .tabbar { display: none; }
    screen — it gets a bounded area and scrolls inside it. */
 .akg.akg-tree { max-height: min(52vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 @media (max-width: 480px) { .akg.akg-tree { max-height: 40vh; } .akg-tree-tile { padding: 6px; } .akg-fair-logo { max-height: 26px; } }
+
+/* ---- rights-providers map (RightsProviderMap): AMIGO → provider → entitlement ---- */
+.rpm svg text { direction: ltr; unicode-bidi: plaintext; }   /* anchors are physical (left/right), Hebrew still reads right to left */
+.rpm .akg-dept .label { font-size: 12.5px; }
+.rpm-leaf { color: #0b4aa0; animation: akgPop .5s ease .25s both; transform-box: fill-box; transform-origin: center; }
+.rpm-leaf .body { fill: #fff; stroke: #3fc6ef; stroke-width: 1.6; filter: drop-shadow(0 0 6px rgb(63 198 239 / .45)); }
+.rpm-leaf.child .body { fill: #0b4aa0; stroke: #8fd3f5; }
+.rpm-leaf.child { color: #fff; }
+.rpm-leaf .label { fill: #0b4aa0; font-size: 12px; font-weight: 700; paint-order: stroke; stroke: rgb(255 255 255 / .92); stroke-width: 3.5px; }
+.rpm-leaf .label .org { fill: #18325a; font-weight: 800; }
+.rpm-leaf .label .ent { fill: #0b6fb8; font-weight: 700; }
+.akg.mobile .rpm-leaf .label { font-size: 10px; }
+.rpm-card { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 13.5px; color: #33507a; text-align: center; }
+.rpm-card .pending { color: #9a6400; font-weight: 600; }
+.followups.domains { justify-content: center; max-width: min(96vw, 820px); margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) { .rpm-leaf { animation: none; } }
+.rpm-leaf.assists .body { stroke-dasharray: 3 3; fill: #f4f9ff; }
+.rpm-leaf.assists.child .body { fill: #5f86c4; }
+.rpm-leaf.assists .label .ent { fill: #5f7aa0; font-weight: 600; font-style: italic; }

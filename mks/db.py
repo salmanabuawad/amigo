@@ -51,7 +51,7 @@ def get_db() -> Iterator[Session]:
 
 def create_schema() -> None:
     """Create the pgvector extension and all tables (idempotent)."""
-    from . import appsettings, avatar, avatar_gen, models, welcome  # noqa: F401 - register models
+    from . import appsettings, avatar, avatar_gen, models, rights, welcome  # noqa: F401 - register models
 
     eng = get_engine()
     with eng.begin() as c:

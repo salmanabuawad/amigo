@@ -19,6 +19,8 @@ export function VoiceScreen() {
     label: c.labels?.[s.lang] || c.labels?.en || c.labels?.he || c.id,
     prompt: c.prompts?.[s.lang] || c.prompts?.en || c.prompts?.he || c.labels?.[s.lang] || c.id,
   }));
+  // a general question ("what rights do I have?"): the 15 rights domains, to explore one by one (by voice or a tap)
+  const domains = s.rightsRun.kind === 'general' && s.rightsRun.lit && s.rights ? s.rights.domains : [];
   return (
     <>
       {/* no top bar (owner's request): the chart starts at the top; the language shows on the flags below */}
@@ -31,6 +33,13 @@ export function VoiceScreen() {
         <p className={s.caption.muted ? 'caption muted' : 'caption'} id="caption" dir="auto" aria-live="polite">{s.caption.text}</p>
         <div className="vnote" id="vnote" aria-live="polite">{s.note}</div>
         <div className="voice-extra" id="voice-extra">
+          {domains.length ? (
+            <div className="followups domains" role="list">
+              {domains.map((d) => (
+                <button key={d.id} type="button" role="listitem" className="fu" dir="auto" onClick={() => askCategory(d.label, d.label)}>{d.label}</button>
+              ))}
+            </div>
+          ) : null}
           {topics.length ? (
             <div className="followups">
               {topics.map((c) => (

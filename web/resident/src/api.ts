@@ -33,6 +33,23 @@ export interface KnowledgeGraph {
     bySource?: Record<string, string>; titleContact?: Record<string, number>; contacts?: string[];
   };
 }
+/** the rights-providers registry (GET /api/public/rights-providers; AMIGO_RIGHTS_PROVIDERS.json), in one language */
+export interface RpGroup { id: string; label: string }
+export interface RpProvider {
+  id: string; group: string; parent_id: string | null; label: string; summary: string;
+  verification_status: string; official_source_url: string | null; verified_at: string | null;
+}
+export interface RpLink { provider: string; role: 'grants' | 'assists'; entitlements: string[] }
+export interface RpDomain { id: string; label: string; links: RpLink[] }
+export interface RightsView {
+  version: number; language: string; center: { label: string; sub: string };
+  groups: RpGroup[]; providers: RpProvider[]; domains: RpDomain[]; machine_translated: number; status: string;
+}
+export interface RpRouted { provider: string; role: 'grants' | 'assists'; entitlements: string[] }
+export interface RightsRoute {
+  kind: 'none' | 'domains' | 'general'; domains: string[]; providers: RpRouted[]; via?: string | null;
+  match?: { question_id: string; score: number; references: { url: string; check_status?: string }[]; independent_verification_date: string | null } | null;
+}
 export interface HistoryTurn { role: string; content: string }
 export type StreamEvent =
   | { type: 'language'; language: string }
@@ -47,6 +64,15 @@ export const getConfig = () => getJson<PublicConfig>('/api/public/config');
 export const getVoiceInfo = () => getJson<VoiceInfo>('/api/public/voice/info');
 export const getAvatar = () => getJson<AvatarConfig>('/api/public/avatar');
 export const getKnowledgeGraph = () => getJson<KnowledgeGraph>('/api/public/knowledge-graph');
+export const getRights = (lang: Lang) => getJson<RightsView>(`/api/public/rights-providers?lang=${lang}`);
+export async function routeRights(question: string, language: string, answer = ''): Promise<RightsRoute | null> {
+  try {
+    const r = await fetch('/api/public/rights-providers/route', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, answer, language }),
+    });
+    return r.ok ? ((await r.json()) as RightsRoute) : null;
+  } catch { return null; }
+}
 export const getWelcome = () => getJson<WelcomeConfig>('/api/public/welcome');
 export const getWelcomeMessage = (lang: Lang) => getJson<WelcomeMessage>(`/api/public/welcome/${lang}`);
 

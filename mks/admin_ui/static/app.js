@@ -524,6 +524,7 @@ const NAV = [
   { id: 'assistant/avatar', label: 'Avatar', perm: 'dashboard.read' },
   { id: 'assistant/welcome', label: "Mayor's welcome", perm: 'dashboard.read' },
   { id: 'assistant/graph', label: 'Knowledge graph', perm: 'dashboard.read' },
+  { id: 'assistant/rights', label: 'Rights providers', perm: 'dashboard.read' },
   { section: 'Operations' },
   { id: 'monitoring', label: 'Monitoring', perm: 'sources.read', badge: (c) => c.open_errors },
   { id: 'test', label: 'Test lab', perm: 'test.answer' },
@@ -608,6 +609,7 @@ const ROUTES = [
   { re: /^\/assistant\/avatar$/, nav: 'assistant/avatar', perm: 'dashboard.read', render: (r) => screenAvatar(r) },
   { re: /^\/assistant\/welcome$/, nav: 'assistant/welcome', perm: 'dashboard.read', render: (r) => screenWelcome(r) },
   { re: /^\/assistant\/graph$/, nav: 'assistant/graph', perm: 'dashboard.read', render: (r) => screenKnowledgeGraph(r) },
+  { re: /^\/assistant\/rights$/, nav: 'assistant/rights', perm: 'dashboard.read', render: (r, m, q) => screenRightsProviders(r, q) },
   { re: /^\/audit$/, nav: 'audit', perm: 'audit.read', render: (r, m, q) => screenAudit(r, q) },
   { re: /^\/settings$/, nav: 'settings', anyPerm: ['users.manage', 'collections.manage', 'clients.manage'], render: (r, m, q) => screenSettings(r, q) },
 ];
@@ -3003,6 +3005,191 @@ async function screenKnowledgeGraph(root) {
         h('div', { class: 'row end' }, btn('Save JSON', { onClick: (ev) => {
           let v; try { v = JSON.parse(json.value); } catch (e) { toast('Invalid JSON: ' + e.message, 'error'); return; }
           save(ev, v); } })))));
+}
+
+/* =========================================================================================== rights providers */
+
+const RP_LANGS = ['en', 'fr', 'es', 'ru', 'am'];
+const RP_ROLE = { grants: 'Grants the right', assists: 'Assists' };
+/** candidate entitlement phrases of a summary ("א, ב וג" → א, ב, ג); an entitlement must quote the summary */
+function rpPhrases(summary) {
+  const out = [];
+  for (const part of String(summary || '').split(/\s*,\s*/)) {
+    const bits = part.split(/\s+ו(?=[^\s])/);
+    if (bits.length > 1) out.push(...bits.map((b) => b.trim())); else out.push(part.trim());
+  }
+  return [...new Set(out.filter(Boolean).filter((x) => String(summary).includes(x)))];
+}
+
+async function screenRightsProviders(root, q) {
+  const editable = can('collections.manage');
+  const tab = (q && q.tab) || 'providers';
+  const data = await api.get('/api/admin/rights-providers');
+  const go = (hash) => { if (location.hash === hash) render(); else location.hash = hash; };   // a new hash renders by itself
+  const reload = (t) => go(`#/assistant/rights?tab=${t || tab}`);
+  const byId = Object.fromEntries(data.providers.map((p) => [p.id, p]));
+  const groupName = (g) => (data.groups.find((x) => x.id === g) || {}).name_he || g;
+  const statusChip = (p) => chip(p.verification_status === 'verified' ? 'verified' : 'not verified', p.verification_status === 'verified' ? 'ok' : 'warn');
+
+  async function editProvider(p) {
+    const isNew = !p;
+    p = p || { id: '', name_he: '', services_summary_he: '', group: 'netanya', parent_id: '', parent_name_he: '', kind: 'provider', enabled: true,
+      verification_status: 'pending', official_source_url: '', verified_at: '' };
+    const f = {
+      id: h('input', { type: 'text', value: p.id, disabled: !isNew, pattern: '[a-z][a-z0-9_]{1,39}', required: true, dir: 'ltr' }),
+      name: h('input', { type: 'text', value: p.name_he, required: true, dir: 'rtl', maxlength: '200' }),
+      summary: h('textarea', { rows: '2', dir: 'rtl' }, p.services_summary_he || ''),
+      group: select(data.groups.map((g) => [g.id, g.name_he]), p.group),
+      parent: select([['', '— none —'], ...data.groups.filter((g) => g.id !== 'supporting').map((g) => [g.id, `group: ${g.name_he}`]),
+        ...data.providers.filter((x) => x.id !== p.id).map((x) => [x.id, x.name_he])], p.parent_id || ''),
+      parentName: h('input', { type: 'text', value: p.parent_name_he || '', dir: 'rtl' }),
+      kind: select([['provider', 'Rights provider'], ['supporting', 'Supporting organization (never grants)']], p.kind),
+      status: select([['pending', 'pending'], ['in_review', 'in review'], ['verified', 'verified']], p.verification_status),
+      url: h('input', { type: 'url', value: p.official_source_url || '', dir: 'ltr', placeholder: 'https://…' }),
+      at: h('input', { type: 'date', value: p.verified_at || '' }),
+    };
+    const en = checkbox('Shown to residents (enabled)', p.enabled);
+    const ok = await modal({
+      title: isNew ? 'Add organization' : `Edit · ${p.name_he}`, wide: true,
+      content: h('div', null,
+        h('div', { class: 'grid' }, field('Id', f.id, 'Stable, never reused: a–z, 0–9, _'), field('Name (Hebrew)', f.name)),
+        field('Services summary (Hebrew)', f.summary, 'Entitlements shown to residents are quoted from this text.'),
+        h('div', { class: 'grid' }, field('Branch', f.group), field('Parent', f.parent), field('Parent name (as given)', f.parentName)),
+        h('div', { class: 'grid' }, field('Kind', f.kind), field('Verification', f.status), field('Official source', f.url), field('Verified on', f.at)),
+        en.el),
+      onSubmit: async () => {
+        const body = { name_he: f.name.value, services_summary_he: f.summary.value, group: f.group.value, parent_id: f.parent.value || null,
+          parent_name_he: f.parentName.value || null, kind: f.kind.value, enabled: en.input.checked, verification_status: f.status.value,
+          official_source_url: f.url.value || null, verified_at: f.at.value || null };
+        if (isNew) await api.post('/api/admin/rights-providers/providers', { id: f.id.value, ...body });
+        else await api.put(`/api/admin/rights-providers/providers/${encodeURIComponent(p.id)}`, body);
+        return true;
+      },
+    });
+    if (ok) { toast('Saved.'); reload('providers'); }
+  }
+
+  async function editLink(domain, ln) {
+    const isNew = !ln;
+    const provSel = select(data.providers.map((p) => [p.id, `${p.name_he}${p.kind === 'supporting' ? ' (supporting)' : ''}`]), ln ? ln.provider_id : data.providers[0].id,
+      { disabled: !isNew });
+    const role = select([['grants', RP_ROLE.grants], ['assists', RP_ROLE.assists]], ln ? ln.role : 'grants');
+    const box = h('div', { class: 'checks' });
+    const other = h('input', { type: 'text', dir: 'rtl', placeholder: 'Another phrase — must appear in the summary' });
+    const paint = () => {
+      const p = byId[provSel.value] || {};
+      const chosen = new Set(ln ? ln.entitlements_he : []);
+      box.replaceChildren(h('p', { class: 'small muted', dir: 'rtl' }, p.services_summary_he || '(no summary)'),
+        ...rpPhrases(p.services_summary_he).map((ph) => checkbox(ph, chosen.has(ph), { value: ph }).el));
+    };
+    provSel.addEventListener('change', paint); paint();
+    const ok = await modal({
+      title: `${isNew ? 'Link an organization to' : 'Edit link ·'} ${domain.name_he}`, wide: true,
+      content: h('div', null, h('div', { class: 'grid' }, field('Organization', provSel), field('Role', role)),
+        field('Entitlements (quoted from the summary)', box), field('Other phrase', other)),
+      onSubmit: async () => {
+        const ents = [...box.querySelectorAll('input:checked')].map((i) => i.value);
+        if (other.value.trim()) ents.push(other.value.trim());
+        const body = { role: role.value, entitlements_he: ents };
+        if (isNew) await api.post('/api/admin/rights-providers/links', { domain_id: domain.id, provider_id: provSel.value, ...body });
+        else await api.put(`/api/admin/rights-providers/links/${ln.id}`, body);
+        return true;
+      },
+    });
+    if (ok) { toast('Saved.'); reload('domains'); }
+  }
+
+  async function editDomain(d) {
+    const name = h('input', { type: 'text', value: d.name_he, dir: 'rtl', required: true });
+    const en = checkbox('Shown to residents (enabled)', d.enabled);
+    const kws = Object.fromEntries(['he', ...RP_LANGS].map((l) => [l, h('textarea', { rows: '2', dir: l === 'he' ? 'rtl' : 'ltr', lang: l }, ((d.keywords || {})[l] || []).join(', '))]));
+    const ok = await modal({
+      title: `Domain · ${d.name_he}`, wide: true,
+      content: h('div', null, field('Name (Hebrew)', name), en.el,
+        h('h3', null, 'Routing words'), h('p', { class: 'small muted' }, 'A question is routed to this domain when it contains one of these words (start of a word; Hebrew prefixes ו, ה, ב, ל, מ, ש, כ allowed). They are never shown to residents.'),
+        h('div', { class: 'grid' }, Object.entries(kws).map(([l, ta]) => field(l, ta)))),
+      onSubmit: async () => {
+        const keywords = Object.fromEntries(Object.entries(kws).map(([l, ta]) => [l, ta.value.split(',').map((x) => x.trim()).filter(Boolean)]));
+        await api.put(`/api/admin/rights-providers/domains/${encodeURIComponent(d.id)}`, { name_he: name.value, enabled: en.input.checked, keywords });
+        return true;
+      },
+    });
+    if (ok) { toast('Saved.'); reload('domains'); }
+  }
+
+  const head = pageHead('Rights providers',
+    'Who provides which rights (AMIGO_RIGHTS_PROVIDERS.json). The resident app routes each question to a rights domain and lights its providers. Routing is guidance, not eligibility; entitlements are quoted from each provider’s summary.',
+    [linkBtn('#/assistant/rights?tab=providers', 'Providers'), linkBtn('#/assistant/rights?tab=domains', 'Domains & links'),
+      linkBtn('#/assistant/rights?tab=translations', 'Translations'),
+      btn('Export JSON', { onClick: async () => {
+        const j = await api.get('/api/admin/rights-providers/export');
+        const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: 'application/json' })), download: 'AMIGO_RIGHTS_PROVIDERS.export.json' });
+        a.click(); } }),
+      editable && tab === 'providers' && btn('Add organization', { variant: 'primary', onClick: () => editProvider(null) })]);
+  root.append(head);
+
+  if (tab === 'providers') {
+    for (const g of data.groups) {
+      const rows = data.providers.filter((p) => p.group === g.id);
+      root.append(card({ title: `${g.name_he} (${rows.length})` },
+        g.id === 'supporting' && h('p', { class: 'small muted' }, 'Supporting organizations help residents realize a right; they never grant one and are not shown on the residents’ map.'),
+        table([
+          { label: 'Organization', render: (p) => h('span', { dir: 'auto' }, h('strong', null, p.name_he), h('br'), h('small', { class: 'muted mono' }, p.id)) },
+          { label: 'Services', render: (p) => h('span', { dir: 'rtl' }, p.services_summary_he || '—') },
+          { label: 'Parent', render: (p) => (p.parent_id ? (byId[p.parent_id] ? byId[p.parent_id].name_he : `group: ${groupName(p.parent_id)}`) : (p.parent_name_he || '—')) },
+          { label: 'Domains', render: (p) => String(data.domains.filter((d) => d.links.some((l) => l.provider_id === p.id)).length) },
+          { label: 'Status', render: (p) => h('span', null, statusChip(p), ' ', p.enabled ? chip('on', 'outline') : chip('disabled', 'danger'),
+            p.official_source_url ? [' ', h('a', { href: p.official_source_url, target: '_blank', rel: 'noopener' }, 'source')] : '') },
+          { label: '', render: (p) => editable && h('div', { class: 'row' },
+            btn('Edit', { small: true, onClick: () => editProvider(p) }),
+            btn(p.enabled ? 'Disable' : 'Enable', { small: true, onClick: (ev) => withBusy(ev.currentTarget, async () => {
+              await api.put(`/api/admin/rights-providers/providers/${encodeURIComponent(p.id)}`, { enabled: !p.enabled }); reload('providers'); }) }),
+            p.origin === 'admin' && btn('Delete', { small: true, variant: 'danger', onClick: (ev) => withBusy(ev.currentTarget, async () => {
+              if (!(await confirmDialog({ title: `Delete ${p.name_he}?`, message: 'Only organizations added here can be deleted, and only without domain links.', confirmLabel: 'Delete', danger: true }))) return;
+              await api.del(`/api/admin/rights-providers/providers/${encodeURIComponent(p.id)}`); reload('providers'); }) })) },
+        ], rows)));
+    }
+  } else if (tab === 'domains') {
+    root.append(h('p', { class: 'muted' }, `${data.domains.length} rights domains. A general question (“what rights do I have?”) shows these domains; a specific one lights the organizations linked here.`));
+    for (const d of data.domains) {
+      root.append(card({ title: d.name_he, actions: editable && [btn('Edit domain', { small: true, onClick: () => editDomain(d) }),
+        btn('Link organization', { small: true, onClick: () => editLink(d, null) })] },
+        h('p', { class: 'small muted' }, d.id, ' · ', d.enabled ? 'shown' : 'hidden', ' · ',
+          Object.entries(d.keywords || {}).map(([l, w]) => `${l}: ${w.length}`).join(' · '), ' routing words'),
+        table([
+          { label: 'Organization', render: (l) => h('span', { dir: 'auto' }, (byId[l.provider_id] || {}).name_he || l.provider_id, (byId[l.provider_id] || {}).enabled === false ? [' ', chip('disabled', 'danger')] : '') },
+          { label: 'Role', render: (l) => chip(RP_ROLE[l.role] || l.role, l.role === 'grants' ? 'ok' : 'outline') },
+          { label: 'Entitlements shown', render: (l) => h('span', { dir: 'rtl' }, l.entitlements_he.join(' · ') || '—') },
+          { label: '', render: (l) => editable && h('div', { class: 'row' }, btn('Edit', { small: true, onClick: () => editLink(d, l) }),
+            btn('Remove', { small: true, variant: 'danger', onClick: (ev) => withBusy(ev.currentTarget, async () => {
+              await api.del(`/api/admin/rights-providers/links/${l.id}`); reload('domains'); }) })) },
+        ], d.links, { empty: 'No organization is linked: residents asking about this domain see nothing highlighted.' })));
+    }
+  } else {
+    const lang = (q && q.lang) || 'en';
+    const tr = await api.get('/api/admin/rights-providers/translations', { lang });
+    const st = data.translations.by_language;
+    const langTabs = h('div', { class: 'row' }, RP_LANGS.map((l) => linkBtn(`#/assistant/rights?tab=translations&lang=${l}`,
+      `${l.toUpperCase()} · ${st[l].approved}/${data.translations.texts} approved`, l === lang ? 'primary' : '')));
+    const rows = tr.items.map((it) => {
+      const inp = h('input', { type: 'text', value: it.text || '', dir: lang === 'he' ? 'rtl' : 'auto', lang });
+      const save = (approve) => (ev) => withBusy(ev.currentTarget, async () => {
+        await api.put('/api/admin/rights-providers/translations', { he: it.he, lang, text: inp.value, approve });
+        toast(approve ? 'Approved.' : 'Saved.'); go(`#/assistant/rights?tab=translations&lang=${lang}`); });
+      return { ...it, inp, save };
+    });
+    root.append(card({ title: 'Translations', actions: editable && btn('Translate missing with local AI', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
+      const r = await api.post('/api/admin/rights-providers/translate', { languages: [lang] });
+      toast(`Translated ${r.translated[lang] || 0} texts (${lang}).`); render(); }) }) },
+      h('p', { class: 'small muted' }, 'Machine translations come from the local model only and are shown to residents until replaced; approve each one after checking it (especially Amharic). Approved translations are never overwritten. Text without a translation is shown in English, then Hebrew.'),
+      langTabs,
+      table([
+        { label: 'Hebrew', render: (r) => h('span', { dir: 'rtl' }, r.he) },
+        { label: lang, render: (r) => r.inp },
+        { label: 'Status', render: (r) => chip(r.status, r.status === 'approved' ? 'ok' : r.status === 'missing' ? 'danger' : 'warn') },
+        { label: '', render: (r) => editable && h('div', { class: 'row' }, btn('Save', { small: true, onClick: r.save(false) }), btn('Approve', { small: true, variant: 'primary', onClick: r.save(true) })) },
+      ], rows)));
+  }
 }
 
 /* =========================================================================================== start */
