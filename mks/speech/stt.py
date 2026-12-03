@@ -122,7 +122,8 @@ class FasterWhisperSTT(STTProvider):
         return lang, prob
 
     def detect_all(self, audio) -> tuple[str, float, dict[str, float]]:
-        model = self._model(get_settings().whisper_model)
+        s = get_settings()
+        model = self._model(s.whisper_detect_model or s.whisper_model)
         with self._lock:
             lang, prob, probs = model.detect_language(audio)
         return lang, prob, dict(probs or [])

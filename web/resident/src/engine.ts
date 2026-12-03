@@ -182,20 +182,10 @@ let langLocked = (() => { try { return sessionStorage.getItem('amigo.langLocked'
 // a flag tapped by the resident = the answer language from now on (this visit); speech detection no longer switches it
 export function lockLang() { langLocked = true; try { sessionStorage.setItem('amigo.langLocked', '1'); } catch { /* */ } }
 
-// When to detect the spoken language: the first spoken question of each visit (page load) and again after a pause
-// long enough that the next person at the kiosk is probably someone else; in between the language is kept (detection
-// costs ~6 s per question). A flag tapped by one visitor is released after that pause too.
-const NEW_VISITOR_MS = 2 * 60 * 1000;
-let detectedThisVisit = false, lastTurnAt = 0;
-function shouldDetect(): boolean {
-  const now = Date.now();
-  if (lastTurnAt && now - lastTurnAt > NEW_VISITOR_MS) {
-    detectedThisVisit = false;
-    if (langLocked) { langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } }
-  }
-  lastTurnAt = now;
-  return !langLocked && !detectedThisVisit;
-}
+// The spoken language is detected on every question (a small Whisper model, about 1 s). A tapped flag is a strong
+// hint, not a lock: the server keeps the current language unless another one is clearly more likely (at least twice
+// as likely, and at least 1.5 s of speech, so "ok" / "כן" never switch it).
+function shouldDetect(): boolean { return true; }
 
 // iPhone: Safari shows its "Microphone access allowed" bar every time the page opens the microphone, so on Apple
 // devices the microphone stays open for the whole visit (released when the page is hidden or closed) instead of per
@@ -237,9 +227,8 @@ async function listen() {
     // without); after that the conversation's language - or the flag the resident tapped - is kept
     const detectNow = shouldDetect();
     const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
-    if (detectNow && text && text.trim()) detectedThisVisit = true;   // an empty recording does not use up detection
     setStatus('');
-    if (!langLocked && language && isLang(language) && language !== lang) switchTo(language);
+    if (detectNow && language && isLang(language) && language !== lang) { switchTo(language); langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } }
     if (text && text.trim()) void ask(text.trim(), { via: 'voice' });
     else { setStatus(t().noSpeech); setAmigo('welcoming'); paintTalk(); if (handsFree) setHands(false); }   // not left on "thinking"
   } catch { setStatus(t().voiceErr); set({ fault: true }); setAmigo('welcoming'); if (handsFree) setHands(false); }

@@ -14,6 +14,9 @@ class SpeechSettings(BaseSettings):
     stt_provider: str = "faster_whisper"
     tts_provider: str = "local"          # local voices only (Piper, phonikud, MMS)
     whisper_model: str = "large-v3-turbo"
+    # language detection only: the small multilingual model is ~5x faster on the CPU and, on the six Amigo languages,
+    # as accurate (it also recognises Amharic, which large-v3-turbo mistook for Albanian)
+    whisper_detect_model: str = "small"
     # Hebrew: the general Whisper wrote Hebrew speech as Latin-script gibberish even when told the language
     whisper_model_he: str = "ivrit-ai/whisper-large-v3-turbo-ct2"
     whisper_device: str = "auto"         # GPU only when it has room (the language model fills it), else CPU
