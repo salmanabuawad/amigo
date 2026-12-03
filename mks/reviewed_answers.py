@@ -35,6 +35,7 @@ LANGS = ("he", "en", "fr", "es", "ru", "am")
 NAMES = {"en": "English", "fr": "French", "es": "Spanish", "ru": "Russian", "am": "Amharic"}
 _J = JSONB().with_variant(JSON(), "sqlite")
 SEM_MATCH, SEM_MARGIN = 0.86, 0.03     # bge-m3 cosine to a covered bank question; lead over a different answer
+SEM_SURE_ALONE = 0.90                  # this close, an uncovered neighbouring question does not block the match
 
 
 def utcnow() -> datetime:
@@ -145,6 +146,9 @@ def find(db: Session, question: str) -> tuple[ReviewedAnswer | None, str]:
     n = norm(question)
     if n in aliases and aliases[n] in answers:
         return answers[aliases[n]], "exact"
+    for a in answers.values():                     # the card's own question
+        if a.question_he and norm(a.question_he) == n:
+            return a, "exact"
     for qid in qtexts.get(n, ()):
         if qid in by_q:
             return answers[by_q[qid]], "exact"
@@ -160,8 +164,9 @@ def find(db: Session, question: str) -> tuple[ReviewedAnswer | None, str]:
         return None, ""
     # no different (or unanswered) bank question nearly as close: otherwise the intent is not clear
     for qid, s in hits[1:]:
-        if s >= hits[0][1] - SEM_MARGIN and by_q.get(qid) != aid:
-            return None, ""
+        other = by_q.get(qid)
+        if s >= hits[0][1] - SEM_MARGIN and other != aid and (other is not None or hits[0][1] < SEM_SURE_ALONE):
+            return None, ""     # a different card nearly as close (or, for a weaker match, an uncovered question)
     return answers[aid], f"meaning {hits[0][1]:.2f}"
 
 

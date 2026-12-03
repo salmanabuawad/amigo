@@ -131,3 +131,18 @@ def test_verified_answer_is_replayed_from_the_cache(db, monkeypatch):
     list(C.chat_events(db, "מה זה סל קליטה?", language="he", history=[{"role": "user", "content": "x"}],
                        collections=["public"], caller="t"))
     assert len(calls) == 2                      # a follow-up in a conversation is never served from the cache
+
+
+def test_the_cards_own_question_matches_exactly(db):
+    RA.seed(db)
+    a = db.get(RA.ReviewedAnswer, "A-HEB-0002")
+    assert RA.find(db, a.question_he)[0].id == "A-HEB-0002"
+
+
+def test_a_close_match_is_not_blocked_by_an_uncovered_neighbour(db, monkeypatch):
+    RA.seed(db)
+    q1 = db.get(RA.ReviewedAnswer, "A-HEB-0002").question_ids[0]
+    monkeypatch.setattr(R, "_sem", _Sem([(q1, 0.93), ("HED-0049", 0.92)]))      # HED-0049 has no card
+    assert RA.find(db, "x y z")[0].id == "A-HEB-0002"
+    monkeypatch.setattr(R, "_sem", _Sem([(q1, 0.88), ("HED-0049", 0.87)]))      # weaker: stay careful
+    assert RA.find(db, "x y z")[0] is None
