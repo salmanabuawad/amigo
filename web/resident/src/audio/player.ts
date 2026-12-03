@@ -83,7 +83,7 @@ export class Player {
   resume() { this.blocked = false; this.unlocked = false; if (!this.playing) void this.next(); }
   stop() {
     this.lips.stop(); this.gen++; this.queue = []; this.current = null;
-    this.el.pause(); this.el.removeAttribute('src'); this.el.load(); this.playing = false;
+    this.el.pause(); this.el.removeAttribute('src'); this.el.load(); this.playing = false; this.blocked = false;
   }
   get busy() { return this.playing || this.queue.length > 0; }
   /** iPhone (Safari and Chrome): sound may only start after a tap — play a real silent clip during the tap */

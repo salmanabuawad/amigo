@@ -25,7 +25,7 @@ export function Avatar({ cls, state }: { cls: string; state: AmigoState; cfg?: A
   if (FORCE) st = FORCE;
   // the voice screen: the rights-providers map (which body provides what the resident asks about); elsewhere the wave pill as before
   if (cls === 'avatar-big') {
-    return <RightsProviderMap className={cls} rights={s.rights} run={s.rightsRun} graph={s.graph} state={state} recording={s.recording} lang={s.lang} dir={T[s.lang].dir} />;
+    return <RightsProviderMap className={cls} rights={s.rights} run={s.rightsRun} graph={s.graph} state={state} recording={s.recording} busy={s.busy} lang={s.lang} dir={T[s.lang].dir} />;
   }
   return <AmigoWavePill className={cls} state={st} />;
 }

@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 from typing import Protocol
 
 import httpx
+
 import numpy as np
 
 from ..config import get_settings
@@ -149,6 +151,19 @@ class E5OnnxEmbedder:
 _embedder: Embedder | None = None
 
 
+class CT2Embedder(_SymmetricQuery):
+    """bge-m3 on the GPU (mks/ai/ct2_encoder.py): MKS_EMBEDDING_BACKEND=ct2 with MKS_EMBEDDING_MODEL=bge-m3."""
+
+    def __init__(self, dim: int):
+        from .ct2_encoder import get_encoder
+
+        self.dim = dim
+        self._e = get_encoder()
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        return self._e.embed(texts).tolist()
+
+
 def get_embedder() -> Embedder:
     global _embedder
     if _embedder is None:
@@ -159,9 +174,16 @@ def get_embedder() -> Embedder:
             _embedder = E5OnnxEmbedder(s.embedding_model_dir, s.embedding_threads, s.embedding_dim)
         elif s.embedding_model == "remote":
             _embedder = RemoteLocalEmbedder(s.embedding_base_url, s.embedding_remote_model, s.embedding_dim)
+        elif s.embedding_model == "bge-m3" and os.environ.get("MKS_EMBEDDING_BACKEND") == "ct2" and _ct2_ok():
+            _embedder = CT2Embedder(s.embedding_dim)
         else:
             _embedder = SentenceTransformerEmbedder(s.embedding_model, s.embedding_dim, s.embedding_device)
     return _embedder
+
+
+def _ct2_ok() -> bool:
+    from .ct2_encoder import available
+    return available()
 
 
 def cosine(a: list[float], b: list[float]) -> float:

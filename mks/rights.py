@@ -401,19 +401,12 @@ class SemanticBank:
 
     def __init__(self, data: dict, model_dir: Path, device: str, cache_dir: Path):
         import numpy as np
-        import ctranslate2
-        from tokenizers import Tokenizer
 
-        self.np, self.ct2 = np, ctranslate2
-        self.tok = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
-        self.tok.enable_truncation(128)
-        try:
-            self.enc = ctranslate2.Encoder(str(model_dir), device=device, compute_type="int8_float16" if device == "cuda" else "int8")
-            self.device = device
-        except RuntimeError as e:                      # no room on the GPU (or no GPU): the CPU, slower but the same model
-            log.warning("rights encoder on %s failed (%s); using the CPU", device, e)
-            self.enc = ctranslate2.Encoder(str(model_dir), device="cpu", compute_type="int8")
-            self.device = "cpu"
+        from .ai.ct2_encoder import get_encoder
+
+        self.np = np
+        self.encoder = get_encoder()          # shared with the knowledge base's embedder (one copy on the GPU)
+        self.device = self.encoder.device
         self.questions = {q["id"]: q for q in data["questions"]}
         texts, self.qids = [], []
         for q in data["questions"]:
@@ -431,14 +424,8 @@ class SemanticBank:
             np.save(cache, self.vecs)
         self.vecs32 = self.vecs.astype(np.float32)
 
-    def embed(self, texts: list[str], batch: int = 32):
-        np, ct2 = self.np, self.ct2
-        out = []
-        for i in range(0, len(texts), batch):
-            ids = [e.ids for e in self.tok.encode_batch(texts[i:i + batch])]
-            h = np.array(self.enc.forward_batch(ids).last_hidden_state.to_device(ct2.Device.cpu)).astype(np.float32)[:, 0, :]
-            out.append(h / np.linalg.norm(h, axis=1, keepdims=True))
-        return np.vstack(out).astype(np.float16)
+    def embed(self, texts: list[str]):
+        return self.encoder.embed(texts, max_tokens=128, batch=32).astype(self.np.float16)
 
     def search(self, text: str, k: int = 5) -> list[tuple[str, float]]:
         if not text.strip():

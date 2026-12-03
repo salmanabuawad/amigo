@@ -968,3 +968,19 @@ body.typing-mode .tabbar { display: none; }
 .rpm-leaf.assists .body { stroke-dasharray: 3 3; fill: #f4f9ff; }
 .rpm-leaf.assists.child .body { fill: #5f86c4; }
 .rpm-leaf.assists .label .ent { fill: #5f7aa0; font-weight: 600; font-style: italic; }
+
+/* thinking: one provider at a time takes the highlight colour, round the circle, until the answer's providers are lit
+   (the same colour as a lit provider, so the matching one "keeps" it) */
+.rpm { --scan-step: .2s; }
+.rpm[data-scan="true"] .rpm-scan .akg-dept .body { animation: rpmScanBody calc(var(--n, 14) * var(--scan-step)) linear infinite;
+  animation-delay: calc(var(--i, 0) * var(--scan-step)); }
+.rpm[data-scan="true"] .rpm-scan .akg-dept .ring { animation: rpmScanRing calc(var(--n, 14) * var(--scan-step)) linear infinite;
+  animation-delay: calc(var(--i, 0) * var(--scan-step)); }
+@keyframes rpmScanBody {
+  0% { fill: #10306a; filter: none; }
+  3% { fill: #0b4aa0; filter: drop-shadow(0 0 9px rgb(63 198 239 / .75)); }
+  12% { fill: #0b4aa0; filter: drop-shadow(0 0 9px rgb(63 198 239 / .75)); }
+  20%, 100% { fill: #10306a; filter: none; }
+}
+@keyframes rpmScanRing { 0% { opacity: 0; } 3%, 12% { opacity: .95; } 20%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .rpm[data-scan="true"] .rpm-scan .akg-dept .body, .rpm[data-scan="true"] .rpm-scan .akg-dept .ring { animation: none; } }

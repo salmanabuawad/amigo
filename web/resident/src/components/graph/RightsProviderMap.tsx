@@ -78,11 +78,11 @@ export function leavesOf(v: RightsView, routed: RpRouted[]): Leaf[] {
 }
 
 export interface RightsProviderMapProps {
-  rights: RightsView | null; run: RightsRun; graph: GraphRun; state: AmigoState; recording: boolean;
+  rights: RightsView | null; run: RightsRun; graph: GraphRun; state: AmigoState; recording: boolean; busy?: boolean;
   lang: string; dir: 'rtl' | 'ltr'; className?: string;
 }
 
-export function RightsProviderMap({ rights, run, graph, state, recording, lang, className = '' }: RightsProviderMapProps) {
+export function RightsProviderMap({ rights, run, graph, state, recording, busy = false, lang, className = '' }: RightsProviderMapProps) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
@@ -116,6 +116,9 @@ export function RightsProviderMap({ rights, run, graph, state, recording, lang, 
   const phase = state === 'listening' || recording ? 'listening' : graph.phase === 'searching' && !run.lit ? 'searching'
     : state === 'speaking' ? 'speaking' : lit ? 'lit' : 'idle';
   const mobile = size.w < 560;
+  // thinking (transcribing, searching, waiting for the answer): the providers light up one after another, round the
+  // circle, until the answer's providers are known — those keep the colour
+  const scanning = !lit && !recording && (busy || state === 'thinking' || graph.phase === 'searching');
 
   if (!rights || !size.w) {
     return <div className={`akg rpm ${className}`} data-phase={phase} role="img" aria-label={t.map}><div ref={box} className="akg-area" /></div>;
@@ -145,7 +148,8 @@ export function RightsProviderMap({ rights, run, graph, state, recording, lang, 
   const labelMax = mobile ? 14 : 24;
 
   return (
-    <div className={`akg rpm ${className}${mobile ? ' mobile' : ''}`} data-phase={phase} data-lit={String(lit)} role="img"
+    <div className={`akg rpm ${className}${mobile ? ' mobile' : ''}`} data-phase={phase} data-lit={String(lit)} data-scan={String(scanning)}
+      style={{ ['--n' as string]: ring.length }} role="img"
       aria-label={t.map + (lit ? ': ' + leaves.map((l) => `${l.provider.label} – ${l.entitlement}`).join('; ') : '')}>
       <div ref={box} className="akg-area">
         <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
@@ -161,7 +165,7 @@ export function RightsProviderMap({ rights, run, graph, state, recording, lang, 
             {[...activeRing].map((rid) => <AnimatedConnection key={`c-${rid}`} a={center} b={at(angle.get(rid)!, R_RING)} active />)}
             {drawn.map((l) => { const lp = leafPos.get(l.key)!; return <AnimatedConnection key={`l-${l.key}`} a={at(angle.get(l.ring)!, R_RING)} b={lp.p} active delay={0.3} kind="source" />; })}
           </g>
-          {ring.map((r) => {
+          {ring.map((r, i) => {
             const a = angle.get(r.id)!, p = at(a, R_RING), on = activeRing.has(r.id);
             const c = Math.cos(a), sn = Math.sin(a), off = rD + 8;
             const anchor: 'start' | 'end' | 'middle' = Math.abs(c) < 0.15 ? 'middle' : c > 0 ? 'start' : 'end';
@@ -169,8 +173,12 @@ export function RightsProviderMap({ rights, run, graph, state, recording, lang, 
             const k = on ? -1 : 1;
             const lx = p.x + k * c * off, ly = p.y + k * sn * off + (anchor === 'middle' ? k * sn * 8 : 0);
             const flip = on ? (anchor === 'start' ? 'end' : anchor === 'end' ? 'start' : 'middle') : anchor;
-            return <DepartmentNode key={r.id} x={p.x} y={p.y} r={rD} icon={r.icon} title={r.label} label={cut(r.label, mobile ? 13 : 22)}
-              on={on} dim={lit && !on} showLabel={!mobile || !lit || on} labelBelow={false} lx={lx} ly={ly} anchor={flip} />;
+            return (
+              <g key={r.id} className="rpm-scan" style={{ ['--i' as string]: i }}>
+                <DepartmentNode x={p.x} y={p.y} r={rD} icon={r.icon} title={r.label} label={cut(r.label, mobile ? 13 : 22)}
+                  on={on} dim={lit && !on} showLabel={!mobile || !lit || on} labelBelow={false} lx={lx} ly={ly} anchor={flip} />
+              </g>
+            );
           })}
           {drawn.map((l) => {
             const { p, a } = leafPos.get(l.key)!;

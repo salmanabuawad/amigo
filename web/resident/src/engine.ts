@@ -168,9 +168,18 @@ function onPlayerIdle() {
 }
 // the browser refused to play without a recent tap: no button for it, the next tap anywhere plays the answer
 function onPlayerBlocked() {
-  const resume = () => { removeEventListener('pointerdown', resume, true); player.resume(); };
+  const resume = () => { removeEventListener('pointerdown', resume, true); if (player.blocked) player.resume(); };
   removeEventListener('pointerdown', resume, true);
   addEventListener('pointerdown', resume, { capture: true, once: true });
+  // a hands-free conversation must not stall on audio the browser refused: the text is on screen, listen again
+  if (handsFree && !paused && tab === 'voice') {
+    setTimeout(() => {
+      if (!player.blocked || busy || !handsFree || paused || tab !== 'voice') return;
+      removeEventListener('pointerdown', resume, true);
+      player.stop(); setAmigo('welcoming'); paintTalk();
+      void listen();
+    }, 1500);
+  }
 }
 function watchBargeIn() {
   if (!handsFree || !mic.stream || isApple) return;
@@ -375,6 +384,13 @@ function rightsAfter(id: number, question: string, answer: string) {
 // ------------------------------------------------------------------ voice screen actions
 export function talkClick() {
   player.unlock(); if (ui.fault) set({ fault: false });
+  // audio the browser blocked (or still loading, not audible yet): the tap means "I want to talk", not "stop" —
+  // otherwise the tap that resumes the blocked audio is the same tap that stops it, and nothing happens
+  if (player.blocked || (player.busy && !ui.speaking)) {
+    player.stop(); paused = false; idleCycles = 0; paintTalk();
+    if (!busy) void listen();
+    return;
+  }
   if (player.busy) { player.stop(); setAmigo(lastClarify ? 'clarify' : 'completed'); paintTalk(); return; }
   if (mic.recording) { paused = true; mic.finish(); if (!KEEP_MIC) mic.close(); setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return; }
   paused = false; idleCycles = 0;
