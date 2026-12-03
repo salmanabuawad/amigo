@@ -387,6 +387,20 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
             yield {"type": "done", "status": "smalltalk", "answer": text, "language": language}
             return
 
+    # Reviewed answers: approved by staff, returned as they are (same answer every time, no model judgment)
+    from . import reviewed_answers
+    try:
+        hit = reviewed_answers.match(db, question, language, history)
+    except Exception:
+        log.exception("reviewed answers unavailable; falling back to retrieval")
+        db.rollback()
+        hit = None
+    if hit:
+        ra, text, how = hit
+        log.info("resident reviewed answer %s (%s) lang=%s", ra.id, how, language)
+        yield from reviewed_answers.events(db, ra, text, question, language)
+        return
+
     # Direct FAQs are deliberately limited to fresh, approved, exact first-turn matches.
     # The regular evidence pipeline remains the fallback for all other questions.
     from . import smart_faq

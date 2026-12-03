@@ -41,6 +41,10 @@ def bootstrap(admin: str | None) -> str | None:
         made = rights.seed(db)
         if any(made.values()):
             audit.record(db, "system", "rights.seeded", "rights", "registry", **made)
+        from . import reviewed_answers
+        added = reviewed_answers.seed(db)
+        if added:
+            audit.record(db, "system", "reviewed_answers.seeded", "reviewed_answers", "file", drafts=added)
     return password
 
 

@@ -525,6 +525,7 @@ const NAV = [
   { id: 'assistant/welcome', label: "Mayor's welcome", perm: 'dashboard.read' },
   { id: 'assistant/graph', label: 'Knowledge graph', perm: 'dashboard.read' },
   { id: 'assistant/rights', label: 'Rights providers', perm: 'dashboard.read' },
+  { id: 'assistant/reviewed', label: 'Reviewed answers', perm: 'dashboard.read' },
   { section: 'Operations' },
   { id: 'monitoring', label: 'Monitoring', perm: 'sources.read', badge: (c) => c.open_errors },
   { id: 'test', label: 'Test lab', perm: 'test.answer' },
@@ -610,6 +611,7 @@ const ROUTES = [
   { re: /^\/assistant\/welcome$/, nav: 'assistant/welcome', perm: 'dashboard.read', render: (r) => screenWelcome(r) },
   { re: /^\/assistant\/graph$/, nav: 'assistant/graph', perm: 'dashboard.read', render: (r) => screenKnowledgeGraph(r) },
   { re: /^\/assistant\/rights$/, nav: 'assistant/rights', perm: 'dashboard.read', render: (r, m, q) => screenRightsProviders(r, q) },
+  { re: /^\/assistant\/reviewed$/, nav: 'assistant/reviewed', perm: 'dashboard.read', render: (r, m, q) => screenReviewedAnswers(r, q) },
   { re: /^\/audit$/, nav: 'audit', perm: 'audit.read', render: (r, m, q) => screenAudit(r, q) },
   { re: /^\/settings$/, nav: 'settings', anyPerm: ['users.manage', 'collections.manage', 'clients.manage'], render: (r, m, q) => screenSettings(r, q) },
 ];
@@ -3190,6 +3192,72 @@ async function screenRightsProviders(root, q) {
         { label: '', render: (r) => editable && h('div', { class: 'row' }, btn('Save', { small: true, onClick: r.save(false) }), btn('Approve', { small: true, variant: 'primary', onClick: r.save(true) })) },
       ], rows)));
   }
+}
+
+/* =========================================================================================== reviewed answers */
+
+const RA_LANGS = ['en', 'fr', 'es', 'ru', 'am'];
+async function screenReviewedAnswers(root, q) {
+  const editable = can('collections.manage');
+  const rows = await api.get('/api/admin/reviewed-answers');
+  const filter = (q && q.status) || 'all';
+  const go = (hash) => { if (location.hash === hash) render(); else location.hash = hash; };
+  const shown = rows.filter((a) => filter === 'all' || a.status === filter);
+  const count = (st) => rows.filter((a) => a.status === st).length;
+  const tone = (st) => (st === 'approved' ? 'ok' : st === 'disabled' ? 'danger' : 'warn');
+
+  async function open(a) {
+    const ta = h('textarea', { rows: '5', dir: 'rtl' }, a.answer_he);
+    const proc = h('input', { type: 'text', dir: 'rtl', value: a.procedure || '' });
+    const docs = h('input', { type: 'text', dir: 'rtl', value: a.documents || '' });
+    const trs = Object.fromEntries(RA_LANGS.map((l) => [l, h('textarea', { rows: '4', dir: 'auto', lang: l }, ((a.translations || {})[l] || {}).text || '')]));
+    const busy = (fn) => (ev) => withBusy(ev.currentTarget, async () => { await fn(); toast('Saved.'); dlg.close(); go(`#/assistant/reviewed?status=${filter}`); });
+    const trStatus = (l) => { const t = (a.translations || {})[l]; return chip(t ? t.status : 'missing', t && t.status === 'approved' ? 'ok' : t ? 'warn' : 'danger'); };
+    const content = h('div', null,
+      h('p', { class: 'small muted', dir: 'rtl' }, a.question_he, ' · ', a.agency || '', ' · questions: ', (a.question_ids || []).join(', ')),
+      field('Answer (Hebrew) — residents get exactly this text', ta),
+      h('div', { class: 'grid' }, field('How to apply', proc), field('Documents', docs)),
+      h('p', null, h('strong', null, 'Official sources: '), ...(a.source_refs || []).map((r) => [h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.url), ' ', h('small', { class: 'muted' }, `(snapshot ${String(r.downloaded_at || '').slice(0, 10)})`), h('br')])),
+      a.changed_since_approval ? h('p', { class: 'notice warn' }, 'Changed since it was approved: approve it again to serve it.') : null,
+      h('h3', null, 'Translations'),
+      h('p', { class: 'small muted' }, 'Served in a language only when its translation is approved and the Hebrew text has not changed since.'),
+      ...RA_LANGS.map((l) => h('div', { class: 'card' },
+        h('div', { class: 'row' }, h('strong', null, l.toUpperCase()), trStatus(l),
+          editable && btn('Save', { small: true, onClick: busy(() => api.put(`/api/admin/reviewed-answers/${a.id}/translations/${l}`, { text: trs[l].value, approve: false })) }),
+          editable && btn('Approve', { small: true, variant: 'primary', onClick: busy(() => api.put(`/api/admin/reviewed-answers/${a.id}/translations/${l}`, { text: trs[l].value, approve: true })) })),
+        trs[l])));
+    const actions = editable && h('div', { class: 'row' },
+      btn('Save Hebrew text', { onClick: busy(() => api.put(`/api/admin/reviewed-answers/${a.id}`, { answer_he: ta.value, procedure: proc.value, documents: docs.value })) }),
+      btn('Translate missing (local AI)', { onClick: busy(() => api.post(`/api/admin/reviewed-answers/${a.id}/translate`, {})) }),
+      btn(a.status === 'disabled' ? 'Enable (as draft)' : 'Disable', { variant: 'danger', onClick: busy(() => api.post(`/api/admin/reviewed-answers/${a.id}/status`, { status: a.status === 'disabled' ? 'draft' : 'disabled' })) }),
+      btn('Approve Hebrew answer', { variant: 'primary', onClick: busy(async () => {
+        if (ta.value.trim() !== a.answer_he.trim()) await api.put(`/api/admin/reviewed-answers/${a.id}`, { answer_he: ta.value, procedure: proc.value, documents: docs.value });
+        await api.post(`/api/admin/reviewed-answers/${a.id}/approve`); }) }));
+    const dlg = h('dialog', { class: 'wide' });
+    const close = h('button', { type: 'button', class: 'btn', onClick: () => dlg.close() }, 'Close');
+    dlg.append(h('div', { class: 'dialog-body' }, h('h2', { dir: 'auto' }, `${a.id} · `, chip(a.status, tone(a.status))), content, h('div', { class: 'dialog-actions' }, actions, close)));
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg); dlg.showModal();
+  }
+
+  const qin = h('input', { type: 'text', dir: 'auto', placeholder: 'Type a resident question to see which answer it gets' });
+  const qlang = select(['he', ...RA_LANGS].map((l) => [l, l]), 'he');
+  const qout = h('span', { class: 'small' });
+  root.append(pageHead('Reviewed answers',
+    'Answers to common questions, written from the official sources. Residents get one as it is — the same text every time, instantly — only after staff approve it (and each language’s translation). Everything else goes through the regular answer pipeline.'),
+    card({ title: 'Check a question' }, h('div', { class: 'row' }, qin, qlang, btn('Check', { onClick: (ev) => withBusy(ev.currentTarget, async () => {
+      const r = await api.post('/api/admin/reviewed-answers/match', { question: qin.value, language: qlang.value });
+      qout.textContent = r.answer_id ? `→ ${r.answer_id} (${r.how}) · ${r.served ? 'served in this language' : 'not served yet (not approved in this language)'}` : '→ no reviewed answer: the regular pipeline answers';
+    }) }), qout)),
+    h('div', { class: 'row' }, ['all', 'draft', 'approved', 'disabled'].map((st) => linkBtn(`#/assistant/reviewed?status=${st}`,
+      `${st} (${st === 'all' ? rows.length : count(st)})`, st === filter ? 'primary' : ''))),
+    card({ title: `${shown.length} answers` }, table([
+      { label: 'Question', render: (a) => h('span', { dir: 'rtl' }, a.question_he) },
+      { label: 'Answer', render: (a) => h('span', { dir: 'rtl', class: 'small' }, a.answer_he.length > 140 ? a.answer_he.slice(0, 140) + '…' : a.answer_he) },
+      { label: 'Status', render: (a) => h('span', null, chip(a.status, tone(a.status)), a.changed_since_approval ? [' ', chip('changed', 'warn')] : '') },
+      { label: 'Served in', render: (a) => (a.served_in || []).join(', ') || '—' },
+      { label: '', render: (a) => btn(editable ? 'Review' : 'View', { small: true, onClick: () => open(a) }) },
+    ], shown)));
 }
 
 /* =========================================================================================== start */

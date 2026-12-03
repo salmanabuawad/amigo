@@ -148,6 +148,10 @@ def _hebrew(t: str) -> str:
     t = _DECIMAL.sub(lambda m: f"{m.group(1)} נקודה {m.group(2)}", t)
     t = re.sub(r"(\d)\s*%", r"\1 אחוז", t)
     t = _HE_ABBR_RE.sub(lambda m: _HE_ABBR_KEY.get(re.sub(r"[״׳'\"”’]", "", m.group(0)), m.group(0)), t)
+    # "עולה" without vowels is read "olah" (a woman, or "rises"): an immigrant is "oleh" (עוֹלֶה); "עולה חדשה" is a
+    # woman (עוֹלָה חֲדָשָׁה). Vowel marks only in what the voice says; the screen keeps the plain text.
+    t = re.sub(r"(?<![\u0590-\u05FF])([והבלמשכ]{0,2})עולה(?=\s+חדשה)", r"\1עוֹלָה", t)
+    t = re.sub(r"(?<![\u0590-\u05FF])([והבלמשכ]{0,2})עולה(?![\u0590-\u05FF])", r"\1עוֹלֶה", t)
     return t
 
 
