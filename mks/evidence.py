@@ -92,8 +92,10 @@ def _claim_ok(c, hits, grounded) -> dict | None:
     if not isinstance(c, dict):
         return None
     n, text, quote = c.get('source'), c.get('text'), c.get('quote')
-    if isinstance(n, str) and n.strip().isdigit():   # the model sometimes writes "source": "1"
-        n = int(n.strip())
+    if isinstance(n, list) and len(n) == 1:            # ... or "source": [1]
+        n = n[0]
+    if isinstance(n, str) and n.strip().strip("[]").isdigit():   # the model sometimes writes "source": "1" or "[1]"
+        n = int(n.strip().strip("[]"))
     if type(n) is not int or not 1 <= n <= len(hits) or not isinstance(text, str) or not isinstance(quote, str):
         return None
     hit = hits[n-1]

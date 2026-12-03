@@ -58,3 +58,15 @@ def test_sentence_audio_is_kept_per_voice(tmp_path, monkeypatch):
     P._audio_cache.clear()
     P._synth("שלום לכם", "he")
     assert calls == ["שלום לכם", "שלום לכם"]
+
+
+def test_claim_source_written_as_a_list_is_accepted():
+    from types import SimpleNamespace
+
+    from mks.evidence import _claim_ok
+    src = "The absorption basket is financial assistance provided monthly as living expenses for the first six months."
+    hit = SimpleNamespace(text=src, url="https://www.gov.il/en/pages/new-olim-rights-guide", open_conflicts=[], pending=False,
+                          curated_record=False)
+    claim = {"text": "The absorption basket is monthly financial assistance for the first six months.", "source": [1],
+             "quote": "The absorption basket is financial assistance provided monthly as living expenses"}
+    assert _claim_ok(claim, [hit], lambda t, q: True)["source"] == 1

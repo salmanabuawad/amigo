@@ -406,7 +406,13 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     query = standalone_question(question, hist)
     rewrite_ms = (perf_counter() - started) * 1000
     he_query = hebrew_query(query, language)
-    search = f"{query} {he_query} {hebrew_terms(query)}".strip()
+    terms = hebrew_terms(query)
+    # the glossary knows the subject (e.g. "סל קליטה") and the model's translation lost it: a mistranslation
+    # (Amharic especially) would only mislead the search and the answer step
+    if he_query and terms and not any(w in he_query for w in terms.split() if len(w) > 2):
+        log.info("hebrew rendering dropped (lost the glossary's terms) lang=%s", language)
+        he_query = ""
+    search = f"{query} {he_query} {terms}".strip()
     k = max(2, min(10, int(ai_cfg.get("retrieval_k") or 5)))
     retrieval_started = perf_counter()
     hits = retrieve(db, search, collections=collections, k=k, language=language, strict_freshness=True)
@@ -443,6 +449,9 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     payload = f"{build_context(hits)}\n\nQuestion: {question}\nStandalone question: {query}"
     if he_query:
         payload += f"\nThe question in Hebrew (for matching the sources): {he_query}"
+    elif terms and language != "he":
+        # no reliable translation (Amharic especially): the subject in the sources' words, from the glossary
+        payload += f"\nThe question's subject in Hebrew (key terms): {terms}"
     llm = get_llm()
     try:
         generation_started = perf_counter()
