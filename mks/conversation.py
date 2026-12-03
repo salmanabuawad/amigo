@@ -341,7 +341,11 @@ def standalone_question(question: str, history: list[dict]) -> str:
 
 # a "clarification" that only says there is no information (it names no category to choose from)
 _NO_INFO = re.compile(r"אין (לי|בידי) מידע|no information|do(?:es)? ?n[o']t have|нет (точной )?информации|не располагаю|"
-                      r"የለኝም|pas d.information|aucune information|no tengo información|no dispongo", re.I)
+                      r"የለኝም|pas d.information|aucune information|no tengo información|no dispongo|"
+                      # a "clarification" that only restates the question or says something is not stated
+                      r"your question is about|השאלה שלכם (היא )?(על|לגבי)|ваш вопрос (касается|о)|votre question (porte|concerne)|"
+                      r"su pregunta (es sobre|trata)|የእርስዎ ጥያቄ ስለ|not (clearly )?(stated|specified|mentioned)|לא צוין|לא מצוין|"
+                      r"не указан|ne (sont|est) pas précis|no se especifica|አልተገለጸም|አይሰጡም", re.I)
 
 
 TO_HEBREW = (
@@ -495,6 +499,11 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
             if again and again["status"] in ("answered", "partial") and again["claims"]:
                 checked = again
                 payload = payload + nudge          # a language retry below keeps the same instruction
+            elif empty_clarify:
+                # still no facts: an empty "clarification" is not worth saying — the app asks the resident to sharpen
+                # the question and names the bodies that handle the subject
+                yield missing("empty_clarification")
+                return
         if checked["status"] == "missing":
             # the sources fit but the answer depends on the resident's situation: the model's own question for the
             # missing details is a clarification (ask to sharpen the question), not "no knowledge"
