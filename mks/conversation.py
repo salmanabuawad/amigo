@@ -211,12 +211,12 @@ _SMALLTALK = {
                          r"አመሰግናለሁ|спасибо( большое)?)[\s!.,]*$", re.I),
 }
 _REPLY = {
-    "greeting": {"he": "שלום! אני אמיגו נתניה, העוזר של עיריית נתניה. על מה תרצו לשאול?",
+    "greeting": {"he": "שלום! אני אמיגו נתניה, העוזרת של עיריית נתניה. על מה תרצו לשאול?",
                  "en": "Hi! I'm Amigo Netanya, Netanya municipality's assistant. What would you like to know?",
-                 "fr": "Bonjour ! Je suis Amigo Netanya, l'assistant de la mairie de Netanya. Que voulez-vous savoir ?",
-                 "es": "¡Hola! Soy Amigo Netanya, el asistente de la municipalidad de Netanya. ¿Qué te gustaría saber?",
+                 "fr": "Bonjour ! Je suis Amigo Netanya, l'assistante de la mairie de Netanya. Que voulez-vous savoir ?",
+                 "es": "¡Hola! Soy Amigo Netanya, la asistente de la municipalidad de Netanya. ¿Qué te gustaría saber?",
                  "am": "ሰላም! እኔ አሚጎ ናታንያ ነኝ፣ የናታንያ ማዘጋጃ ቤት ረዳት። ምን ማወቅ ይፈልጋሉ?",
-                 "ru": "Здравствуйте! Я Амиго Нетания, помощник мэрии Нетании. Что вы хотите узнать?"},
+                 "ru": "Здравствуйте! Я Амиго Нетания, помощница мэрии Нетании. Что вы хотите узнать?"},
     "thanks": {"he": "בשמחה! אם יש עוד שאלה, אני כאן.", "en": "You're welcome! I'm here if you have another question.",
                "fr": "Avec plaisir ! Je suis là si vous avez une autre question.",
                "es": "¡Con gusto! Aquí estoy si tienes otra pregunta.",

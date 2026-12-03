@@ -121,7 +121,7 @@ def loudness_track(audio: bytes) -> str:
     lv[rms < ref * 0.08] = 0                           # pauses: mouth closed
     return "".join("0123456789abcdef"[int(round(v * 15))] for v in lv)
 
-WAITING = {"he": "רגע, אני בודק במקורות הרשמיים.", "en": "One moment, I'm checking the official sources.",
+WAITING = {"he": "רגע, אני בודקת במקורות הרשמיים.", "en": "One moment, I'm checking the official sources.",
            "fr": "Un instant, je vérifie les sources officielles.", "es": "Un momento, estoy revisando las fuentes oficiales.",
            "am": "እባክዎ ትንሽ ይጠብቁ፣ ኦፊሴላዊ ምንጮችን እያጣራሁ ነው።",
            "ru": "Минутку, я проверяю официальные источники."}
