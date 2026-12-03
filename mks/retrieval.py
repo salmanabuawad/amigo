@@ -138,8 +138,15 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         list_penalty = 0.85 if _link_list(e["c"].text or "", e["d"].url or "") else 1.0
         # the page is about the question's subject: a distinctive word in its title
         title_boost = 1.2 if any(_he_stem(w) in (e["d"].title or "").lower() for w in title_words) else 1.0
+        # Amigo is Netanya's assistant: the city's own pages come before national ones on the same subject (a question
+        # that does not name a city means Netanya)
+        local_boost = s.local_jurisdiction_boost if (e["src"].jurisdiction or "") == s.local_jurisdiction else 1.0
+        # the national olim rights guide ("עלייה טובה", gov.il) is the reference for national rights
+        url = (e["d"].url or "")
+        if local_boost == 1.0 and any(p in url for p in s.preferred_reference_urls):
+            local_boost = s.preferred_reference_boost
         score = (0.7 * e["sim"] + 0.3 * e["rrf"] * 30) * authority_boost * lang_boost * lead_boost * list_penalty \
-            * title_boost
+            * title_boost * local_boost
         ranked.append((score, e))
     ranked.sort(key=lambda x: -x[0])
 

@@ -454,6 +454,14 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
             yield missing("invalid_evidence_contract")
             return
         if checked["status"] == "missing":
+            # the sources fit but the answer depends on the resident's situation: the model's own question for the
+            # missing details is a clarification (ask to sharpen the question), not "no knowledge"
+            if hits and (checked.get("question") or "").strip() and answer_language_ok(checked["question"], language):
+                gap("needs_clarification")
+                yield {"type": "delta", "text": checked["question"]}
+                yield {"type": "done", "status": "clarify", "answer": checked["question"], "language": language,
+                       "outcome": "missing_information", "followups": []}
+                return
             yield missing("insufficient_evidence")
             return
         # Clarification-only answers have no factual claims to audit.
