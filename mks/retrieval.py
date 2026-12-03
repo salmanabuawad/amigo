@@ -145,8 +145,11 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         url = (e["d"].url or "")
         if local_boost == 1.0 and any(p in url for p in s.preferred_reference_urls):
             local_boost = s.preferred_reference_boost
+        # Amigo's residents are new immigrants: a page written for olim (by its title or address) comes before a
+        # general one on the same subject, even when the question does not say "as an oleh"
+        olim_boost = s.olim_page_boost if _OLIM_PAGE.search(f"{e['d'].title or ''} {url}") else 1.0
         score = (0.7 * e["sim"] + 0.3 * e["rrf"] * 30) * authority_boost * lang_boost * lead_boost * list_penalty \
-            * title_boost * local_boost
+            * title_boost * local_boost * olim_boost
         ranked.append((score, e))
     ranked.sort(key=lambda x: -x[0])
 
@@ -222,6 +225,9 @@ los las una para con como cuando donde que por del mis sus
 
 
 _HE_PREFIX = re.compile(r"^(?:ו?(?:ש|כש|מ|ב|ל|כ|ה)|ו)(?=[\u0590-\u05FF]{4,})")
+
+
+_OLIM_PAGE = re.compile(r"עולים|עולה|עלייה|olim|oleh|aliyah|aliya-tova|repatr|репатри", re.I)
 
 
 def _he_stem(w: str) -> str:

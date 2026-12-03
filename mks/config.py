@@ -80,6 +80,7 @@ class Settings(BaseSettings):
     # the national olim rights guide (web chapters and the ALIYA-TOVA PDFs): the preferred national reference
     preferred_reference_urls: list[str] = ["new-olim-rights-guide", "ALIYA-TOVA-"]
     preferred_reference_boost: float = 1.08
+    olim_page_boost: float = 1.12   # pages written for new immigrants (title or address)
     answer_cache_ttl_minutes: int = 24 * 60
     smart_faq_approvals: str | None = None  # local reviewer-approved content-hash JSON; unset = disabled
     # questions per visitor per 5 minutes on the public chat. Keep 30 in production; a loopback-only STAGING
