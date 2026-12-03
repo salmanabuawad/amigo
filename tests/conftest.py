@@ -59,7 +59,7 @@ class FakeLLM:
             raise local_ai.LLMUnavailable("down")
         self.calls.append(messages)
         user = messages[-1]["content"]
-        if "Return ONLY JSON" in messages[0]["content"] and "contiguous supporting quote" in messages[0]["content"]:
+        if "Return ONLY JSON" in messages[0]["content"] and "supporting sentence" in messages[0]["content"]:
             import json
             quote = "Residential parking permits are issued by the parking department. Bring your car registration and ID card."
             return json.dumps({"status":"answered", "claims":[{"text":quote,"source":1,"quote":quote}],"question":""})

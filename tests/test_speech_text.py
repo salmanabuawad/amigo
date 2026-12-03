@@ -91,3 +91,10 @@ def test_clarification_that_is_not_a_question_is_dropped():
     from mks.evidence import parse_answer
     raw = '{"status": "clarify", "question": "የእርስዎ ጥያቄ ስለ ነፃ የዕብራይስጥ ትምህርት ነው፣ ነገር ግን መረጃ የለኝም"}'
     assert parse_answer(raw, [], lambda t, q: True) is None
+
+
+def test_a_quoted_sentence_start_expands_to_the_whole_sentence():
+    from mks.evidence import expand_quote
+    src = "מבוא קצר. עולים זכאים להנחה של 81% עד 100 מ״ר במשך שנה אחת. משפט אחר."
+    assert expand_quote("עולים זכאים להנחה של 81%", src) == "עולים זכאים להנחה של 81% עד 100 מ״ר במשך שנה אחת."
+    assert expand_quote("משהו שלא מופיע במקור כלל", src) == "משהו שלא מופיע במקור כלל"
