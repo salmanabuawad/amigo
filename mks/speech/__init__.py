@@ -107,6 +107,7 @@ def transcribe(data: bytes, *, hint: str | None = None, language: str | None = N
 
 def synthesize(text: str, language: str) -> tuple[bytes, str]:
     """The reply as a voice note (OGG/Opus bytes, content type)."""
+    _last_engine.name = None
     lang = normalize_language(language)
     if lang is None:
         raise SpeechError(f"no voice for language {language!r}")
@@ -141,6 +142,34 @@ def _transcribe_local(data: bytes, hint: str | None, language: str | None) -> di
     raise error if isinstance(error, SpeechError) else SpeechError(f"speech-to-text failed: {type(error).__name__}")
 
 
+import threading as _threading
+
+_last_engine = _threading.local()   # the provider that produced this thread's last synthesis
+
+
+def voice_signature(language: str) -> str:
+    """What makes a sentence's audio: the first permitted voice for the language and, for ElevenLabs, its voice, model
+    and settings. Cached audio is stored under it, so a change of voice never replays the old one."""
+    import json as _json
+
+    lang = normalize_language(language) or language
+    chain = tts_chain(lang)
+    if not chain:
+        return "none"
+    p = chain[0]
+    if p.name == "elevenlabs":
+        from .tts import eleven_config
+        c = eleven_config()
+        return "elevenlabs|" + _json.dumps({"voice": p.voice(lang), "model": c["models"].get(lang) or c["model"],
+                                             "settings": c.get("voice_settings") or {},
+                                             "language_code": get_settings().elevenlabs_send_language}, sort_keys=True)
+    return p.name
+
+
+def last_engine() -> str | None:
+    return getattr(_last_engine, "name", None)
+
+
 def _synthesize_local(text: str, language: str) -> bytes:
     said = prepare(text, language)
     chain = tts_chain(language)
@@ -156,6 +185,7 @@ def _synthesize_local(text: str, language: str) -> bytes:
             continue
         if p.name != get_settings().tts_provider:
             log.info("voice for %s by %s (configured: %s)", language, p.name, get_settings().tts_provider)
+        _last_engine.name = p.name
         return audio
     raise error if isinstance(error, SpeechError) else SpeechError(f"text-to-speech failed: {type(error).__name__}")
 

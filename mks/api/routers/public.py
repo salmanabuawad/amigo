@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import threading
 import time
 from collections import OrderedDict, deque
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response, StreamingResponse
@@ -22,6 +24,7 @@ from ...config import get_settings
 from ...conversation import chat_events, chat_once
 from ...db import SessionLocal, get_db
 
+log = logging.getLogger("mks.public")
 router = APIRouter(prefix="/api/public", tags=["resident"])
 
 PUBLIC_COLLECTIONS = ["public"]
@@ -160,24 +163,52 @@ async def transcribe(request: Request, audio: UploadFile = File(...), language: 
             "detected": auto}
 
 
+_EXT_MIME = {"ogg": "audio/ogg", "m4a": "audio/mp4", "mp3": "audio/mpeg"}
+
+
+def _audio_dir(sig: str) -> Path:
+    """Spoken sentences kept on disk, one folder per voice (engine, voice, model, settings): a sentence is synthesized
+    once — ElevenLabs is not asked again for it, also after a restart — and a change of voice starts a new folder."""
+    return Path(get_settings().storage_dir) / "tts-cache" / hashlib.sha256(sig.encode()).hexdigest()[:16]
+
+
 def _synth(text: str, lang: str, fmt: str = "ogg") -> tuple[bytes, str]:
     sp = _speech()
-    key = hashlib.sha256(f"{lang}|{fmt}|{text}".encode()).hexdigest()  # its first 32 characters address the audio
-    if key in _audio_cache:
-        _audio_cache.move_to_end(key)
-        return _audio_cache[key]
     try:
-        with _tts_lock:
-            out = sp.synthesize(text, lang)
-            if fmt == "m4a":
-                from ...speech.audio import m4a_from_ogg  # noqa: PLC0415
-                out = (m4a_from_ogg(out[0]), "audio/mp4")
-            elif fmt == "mp3":  # iPhone browsers (their players refused our M4A: NotSupportedError)
-                from ...speech.audio import mp3_from_ogg  # noqa: PLC0415
-                out = (mp3_from_ogg(out[0]), "audio/mpeg")
-    except sp.SpeechError as e:
-        raise HTTPException(422, str(e)) from e
-    _audio_cache[key] = out
+        sig = sp.voice_signature(lang)
+    except Exception:  # noqa: BLE001 - no signature: memory cache only
+        sig = ""
+    key = hashlib.sha256(f"{lang}|{fmt}|{text}".encode()).hexdigest()  # its first 32 characters address the audio
+    mem = f"{key}|{sig}"
+    if mem in _audio_cache:
+        _audio_cache.move_to_end(mem)
+        return _audio_cache[mem]
+    path = _audio_dir(sig) / key[:2] / f"{key[:32]}.{fmt}" if sig else None
+    if path is not None and path.exists():
+        out = (path.read_bytes(), _EXT_MIME.get(fmt, "audio/ogg"))
+    else:
+        try:
+            with _tts_lock:
+                out = sp.synthesize(text, lang)
+                engine = sp.last_engine()
+                if fmt == "m4a":
+                    from ...speech.audio import m4a_from_ogg  # noqa: PLC0415
+                    out = (m4a_from_ogg(out[0]), "audio/mp4")
+                elif fmt == "mp3":  # iPhone browsers (their players refused our M4A: NotSupportedError)
+                    from ...speech.audio import mp3_from_ogg  # noqa: PLC0415
+                    out = (mp3_from_ogg(out[0]), "audio/mpeg")
+        except sp.SpeechError as e:
+            raise HTTPException(422, str(e)) from e
+        # kept on disk only when the configured voice made it (a fallback voice's audio is used once, not kept)
+        if path is not None and engine and sig.split("|", 1)[0] == engine:
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = path.with_suffix(".tmp")
+                tmp.write_bytes(out[0])
+                tmp.replace(path)
+            except OSError as e:
+                log.warning("speech cache not written: %s", e)
+    _audio_cache[mem] = out
     while len(_audio_cache) > _CACHE_MAX:
         _audio_cache.popitem(last=False)
     return out
@@ -210,9 +241,6 @@ def speak(body: SpeakIn, request: Request):
     return Response(audio, media_type=mime, headers={"Cache-Control": "no-store"})
 
 
-_EXT_MIME = {"ogg": "audio/ogg", "m4a": "audio/mp4", "mp3": "audio/mpeg"}
-
-
 @router.get("/voice/audio/{name}")
 def voice_audio(name: str, request: Request):
     """A spoken sentence by its address (from /voice/speak with as_url). Supports byte ranges: iPhone players
@@ -221,6 +249,15 @@ def voice_audio(name: str, request: Request):
     if ext not in _EXT_MIME or not key.isalnum() or len(key) != 32:
         raise HTTPException(404, "not found")
     hit = next((v for k, v in _audio_cache.items() if k.startswith(key)), None)
+    if hit is None:
+        for lang in VOICE_LANGS:        # after a restart: the sentence kept on disk under the current voice
+            try:
+                p = _audio_dir(_speech().voice_signature(lang)) / key[:2] / f"{key}.{ext}"
+            except Exception:  # noqa: BLE001
+                continue
+            if p.exists():
+                hit = (p.read_bytes(), _EXT_MIME[ext])
+                break
     if hit is None:
         raise HTTPException(404, "expired; request the sentence again")
     return _ranged(hit[0], _EXT_MIME[ext], request, "private, max-age=1800")

@@ -21,3 +21,40 @@ def test_hebrew_speech(text, said):
 def test_hebrew_rules_only_for_hebrew():
     said = speakable("Up to 81% until 31/10/2026", "en")
     assert "אחוז" not in said and "באוקטובר" not in said
+
+
+def test_sentence_audio_is_kept_per_voice(tmp_path, monkeypatch):
+    """A sentence is synthesized once and kept on disk under its voice; a change of voice synthesizes it anew."""
+    from mks.api.routers import public as P
+    from mks.config import get_settings
+
+    calls = []
+
+    class FakeSpeech:
+        SpeechError = RuntimeError
+        sig = "elevenlabs|voice-A"
+
+        @staticmethod
+        def voice_signature(lang):
+            return FakeSpeech.sig
+
+        @staticmethod
+        def synthesize(text, lang):
+            calls.append(text)
+            return b"OGG:" + text.encode(), "audio/ogg"
+
+        @staticmethod
+        def last_engine():
+            return "elevenlabs"
+
+    monkeypatch.setattr(P, "_speech", lambda: FakeSpeech)
+    monkeypatch.setattr(get_settings(), "storage_dir", tmp_path)
+    P._audio_cache.clear()
+    assert P._synth("שלום לכם", "he")[0] == "OGG:שלום לכם".encode()
+    P._audio_cache.clear()                       # a restart: memory gone, the disk copy stays
+    assert P._synth("שלום לכם", "he")[0] == "OGG:שלום לכם".encode()
+    assert calls == ["שלום לכם"]
+    FakeSpeech.sig = "elevenlabs|voice-B"        # another voice: synthesized again
+    P._audio_cache.clear()
+    P._synth("שלום לכם", "he")
+    assert calls == ["שלום לכם", "שלום לכם"]
