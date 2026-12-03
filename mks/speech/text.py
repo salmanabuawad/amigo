@@ -118,9 +118,45 @@ def _words(n: int, lang: str) -> str:
     return o[n]
 
 
+_HE_MONTHS = ["", "בינואר", "בפברואר", "במרץ", "באפריל", "במאי", "ביוני", "ביולי", "באוגוסט", "בספטמבר", "באוקטובר",
+              "בנובמבר", "בדצמבר"]
+# Hebrew abbreviations a voice reads letter by letter or skips: written out (gershayim ״, two apostrophes or a quote)
+_HE_ABBR = {"מ״ר": "מטר רבוע", "ש״ח": "שקלים", "ת״ז": "תעודת זהות", "בי״ס": "בית ספר", "ביה״ס": "בית הספר",
+            "עו״ד": "עורך דין", "חו״ל": "חוץ לארץ", "ע״י": "על ידי", "ק״מ": "קילומטר", "ס״מ": "סנטימטר",
+            "ד״ר": "דוקטור", "רו״ח": "רואה חשבון", "מע״מ": "מעמ", "ת״א": "תל אביב", "ב״ש": "באר שבע", "פ״ת": "פתח תקווה",
+            "מס׳": "מספר", "וכו׳": "וכולי", "ר״ח": "ראש חודש", "יו״ר": "יושב ראש", "צה״ל": "צהל", "ש״ש": "שעות שבועיות"}
+_HE_ABBR_RE = re.compile("|".join(re.escape(k).replace("״", "(?:״|''|\"|”)").replace("׳", "(?:׳|'|’)")
+                                  for k in sorted(_HE_ABBR, key=len, reverse=True)))
+_HE_ABBR_KEY = {re.sub(r"[״׳'\"”’]", "", k): v for k, v in _HE_ABBR.items()}
+_DATE = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b")
+_RANGE = re.compile(r"\b(\d{1,4})\s*[-–]\s*(\d{1,4})\b(?![-/.]\d)")
+_DECIMAL = re.compile(r"\b(\d+)\.(\d+)\b")
+
+
+def _hebrew(t: str) -> str:
+    """Hebrew a voice reads well: dates with month names, ranges with "עד", "אחוז", decimals and abbreviations in words."""
+    def date(m: re.Match) -> str:
+        d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
+        if not (1 <= d <= 31 and 1 <= mo <= 12):
+            return m.group(0)
+        return f"{d} {_HE_MONTHS[mo]} {('20' + y) if len(y) == 2 else y}"
+    t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", t)                 # 1,500 → 1500
+    t = re.sub(r"(?<![\u0590-\u05FF])([לבמשוכ])[-־](?=\d)", r"\1", t)   # ל-63 → ל63 (read "לשישים ושלוש")
+    t = re.sub(r"(?<![\u0590-\u05FF])ה[-־](?=\d)", "", t)          # ה-7 (an ordinal) → 7
+    t = _DATE.sub(date, t)
+    t = _RANGE.sub(lambda m: f"{m.group(1)} עד {m.group(2)}", t)
+    t = _DECIMAL.sub(lambda m: f"{m.group(1)} נקודה {m.group(2)}", t)
+    t = re.sub(r"(\d)\s*%", r"\1 אחוז", t)
+    t = _HE_ABBR_RE.sub(lambda m: _HE_ABBR_KEY.get(re.sub(r"[״׳'\"”’]", "", m.group(0)), m.group(0)), t)
+    return t
+
+
 def speakable(text: str, lang: str) -> str:
     """What the voice says: no links or markup; numbers in words, phone and reference numbers digit by digit."""
-    t = _MARKUP.sub(" ", _URL.sub(" ", text or ""))
+    t = _URL.sub(" ", text or "")
+    if lang == "he":
+        t = _hebrew(t)
+    t = _MARKUP.sub(" ", t)
 
     def num(m: re.Match) -> str:
         raw = m.group(0)
@@ -130,6 +166,7 @@ def speakable(text: str, lang: str) -> str:
         return _words(int(digits), lang)
 
     t = _DIGITS.sub(lambda m: f" {num(m)} ", t)
+    t = re.sub(r"(?<![\u0590-\u05FF])([לבמשוכ]) (?=[\u0590-\u05FF])", r"\1", t) if lang == "he" else t
     return " ".join(t.split())[:_MAX_CHARS]
 
 
