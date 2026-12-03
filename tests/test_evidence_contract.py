@@ -88,3 +88,10 @@ def test_scrambled_pdf_numbers_are_not_trusted():
     assert not scrambled_numbers("ההטבה ניתנת לעולים חדשים.", garbled)          # no figures in the claim
     clean = "3 נקודות זיכוי ב-18 החודשים הבאים"
     assert not scrambled_numbers("3 נקודות זיכוי למשך 18 חודשים.", clean)
+
+
+def test_follow_up_rewrite_is_validated():
+    from mks.conversation import _rewrite_ok
+    assert not _rewrite_ok("What is the standalone question?", "ומה עם ילדים?", "איך מוצאים עבודה כעולה חדש?")
+    assert not _rewrite_ok("What are the municipal services for children?", "ለልጆች ምን አገልግሎቶች አሉ?", "ስራ")
+    assert _rewrite_ok("איך מוצאים עבודה כעולה חדש עם ילדים?", "ומה עם ילדים?", "איך מוצאים עבודה כעולה חדש?")

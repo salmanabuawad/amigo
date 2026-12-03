@@ -267,8 +267,8 @@ _AMHARIC_LIKE = ("am", "ar", "ti", "so", "om")  # Whisper has no usable Amharic:
 def detect_language(whisper: FasterWhisperSTT, audio, hint: str | None) -> str:
     """One of he / en / fr / es / ru / am, from the speech itself (Whisper's language probabilities).
 
-    The conversation's current language (hint) is kept unless another language is clearly more likely: at least
-    twice as likely; replies shorter than 1.5 s (\"ok\", \"כן\") never switch it."""
+    The conversation's current language (hint) is kept unless another language is clearly more likely: at least 75%
+    and at least three times as likely as the hint, with 2 s of speech or more (short replies never switch it)."""
     top, top_p, probs = whisper.detect_all(audio)
     p = lambda code: probs.get(code, 0.0)  # noqa: E731
     am = sum(p(c) for c in _AMHARIC_LIKE)
@@ -279,8 +279,10 @@ def detect_language(whisper: FasterWhisperSTT, audio, hint: str | None) -> str:
     log.info("speech language: top %s %.2f · best %s %.2f · hint %s %.2f · %.1fs", top, top_p, best, scores[best],
              hint, scores.get(hint or "", 0.0), seconds)
     if hint in scores and best != hint:
-        if seconds < 1.5:          # one-word replies ("ok", "כן") are too short to judge: keep the language
+        # switching away from the conversation's language needs strong evidence: phone audio, accents and short
+        # phrases make the language guess unreliable, and a wrong switch also means a wrong transcription
+        if seconds < 2.0:          # short replies ("ok", "כן", a name) are too short to judge: keep the language
             return hint
-        if scores[best] < 2.0 * scores[hint]:
+        if scores[best] < 0.75 or scores[best] < 3.0 * scores[hint]:
             return hint
     return best

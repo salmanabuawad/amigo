@@ -182,10 +182,19 @@ let langLocked = (() => { try { return sessionStorage.getItem('amigo.langLocked'
 // a flag tapped by the resident = the answer language from now on (this visit); speech detection no longer switches it
 export function lockLang() { langLocked = true; try { sessionStorage.setItem('amigo.langLocked', '1'); } catch { /* */ } }
 
-// The spoken language is detected on every question (a small Whisper model, about 1 s). A tapped flag is a strong
-// hint, not a lock: the server keeps the current language unless another one is clearly more likely (at least twice
-// as likely, and at least 1.5 s of speech, so "ok" / "כן" never switch it).
-function shouldDetect(): boolean { return true; }
+// The spoken language: a flag the resident tapped is respected (no automatic switching); otherwise it is detected on
+// every question with a small Whisper model (about 1 s), and the server only switches on strong evidence. A flag
+// tapped by one visitor is released after a pause long enough that the next person at the kiosk is someone else.
+const NEW_VISITOR_MS = 2 * 60 * 1000;
+let lastTurnAt = 0;
+function shouldDetect(): boolean {
+  const now = Date.now();
+  if (lastTurnAt && now - lastTurnAt > NEW_VISITOR_MS && langLocked) {
+    langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ }
+  }
+  lastTurnAt = now;
+  return !langLocked;
+}
 
 // iPhone: Safari shows its "Microphone access allowed" bar every time the page opens the microphone, so on Apple
 // devices the microphone stays open for the whole visit (released when the page is hidden or closed) instead of per
@@ -228,7 +237,7 @@ async function listen() {
     const detectNow = shouldDetect();
     const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
     setStatus('');
-    if (detectNow && language && isLang(language) && language !== lang) { switchTo(language); langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } }
+    if (detectNow && language && isLang(language) && language !== lang) switchTo(language);
     if (text && text.trim()) void ask(text.trim(), { via: 'voice' });
     else { setStatus(t().noSpeech); setAmigo('welcoming'); paintTalk(); if (handsFree) setHands(false); }   // not left on "thinking"
   } catch { setStatus(t().voiceErr); set({ fault: true }); setAmigo('welcoming'); if (handsFree) setHands(false); }

@@ -291,6 +291,28 @@ def suggest_followups(question: str, answer: str, lang_name: str) -> list[str]:
     return [q for q in qs if 3 <= len(q) <= 160][:3]
 
 
+_META = re.compile(r"standalone|rewrit|search question|last message|user \(|\bquestion:|השאלה המלאה|שאלה עצמאית", re.I)
+_SCRIPTS = {"he": r"[\u0590-\u05FF]", "ru": r"[\u0400-\u04FF]", "am": r"[\u1200-\u137F]", "lat": r"[A-Za-zÀ-ÿ]"}
+
+
+def _script(text: str) -> str | None:
+    counts = {k: len(re.findall(v, text)) for k, v in _SCRIPTS.items()}
+    k = max(counts, key=counts.get)
+    return k if counts[k] else None
+
+
+def _rewrite_ok(rewritten: str, question: str, previous: str) -> bool:
+    """The model's standalone rewrite is used only if it is a real question about the same thing: not an echo of the
+    instruction, in the same script as what the resident said, and sharing content words with the question or the
+    previous one. Otherwise the original question is searched (a wrong rewrite answers a different question)."""
+    if _META.search(rewritten):
+        return False
+    if _script(rewritten) != _script(question):
+        return False
+    words = lambda t: {w for w in re.findall(r"[^\W\d_]{3,}", t.lower())}   # noqa: E731
+    return bool(words(rewritten) & (words(question) | words(previous)))
+
+
 def standalone_question(question: str, history: list[dict]) -> str:
     """Follow-ups ('and for kids?') become a complete search question; the local LLM does it, a join is the fallback."""
     users = [m["content"] for m in history if m["role"] == "user"]
@@ -302,7 +324,7 @@ def standalone_question(question: str, history: list[dict]) -> str:
                             {"role": "user", "content": f"{convo}\nuser (last message): {question}"}],
                            max_tokens=80, temperature=0.0, interactive=True)
         q = q.strip().strip('"').splitlines()[0] if q.strip() else ""
-        if 3 <= len(q) <= 400:
+        if 3 <= len(q) <= 400 and _rewrite_ok(q, question, users[-1]):
             return q
     except LLMUnavailable:
         pass
