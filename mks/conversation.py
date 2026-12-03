@@ -43,6 +43,14 @@ def _clean_spoken(sentence: str) -> str:
     return re.sub(r"\s{2,}", " ", t).strip()
 
 
+_QUESTION = re.compile(r"[?؟፧]\s*$")
+
+
+def _is_question(sentence: str) -> bool:
+    """A sentence that asks the resident something: answers do not end with one (owner's decision, 2026-12-03)."""
+    return bool(_QUESTION.search(sentence.strip().rstrip('"\'»”)')))
+
+
 _SCRIPTS = {"he": r"[\u0590-\u05FF]", "am": r"[\u1200-\u137F]", "ru": r"[\u0400-\u04FF]"}
 
 
@@ -108,15 +116,15 @@ SYSTEM = (
     "sentence that you do not have verified information and refer the person as below.\n"
     "Never start with a disclaimer; say you lack information only when nothing in the sources is relevant. If the "
     "question is broad (e.g. 'what am I entitled to?'), give a short overview of the main areas (3-5 bullets, one line "
-    "each) and then ask the questions needed to narrow it down. "
+    "each) and say whom to ask for a personal check. "
     "Otherwise, in at most about 120 words: what the person may be entitled to, the steps in order (a short numbered "
     "list), the documents and forms needed, and where to go (phone, address, hours, link) exactly as the sources state "
     "them. Never invent facts, amounts, dates, phone numbers, links, eligibility rules or procedures, and never present "
     "a list of topics or links as the contents of a benefit.\n"
     "Confirmed vs. uncertain: state plainly what the sources confirm; put anything that depends on the person's "
     "situation or that the sources leave open on its own line starting with \"⚠️ \".\n"
-    "If the answer depends on details you do not know (e.g. date of aliyah, age, family situation, employment), ask "
-    "at most two short questions at the end. Never ask for ID numbers, phone numbers, addresses, names or other "
+    "If the answer depends on details you do not know (e.g. date of aliyah, age, family situation, employment), state "
+    "the condition as a fact (e.g. 'for olim in their first year'); do not end with a question. Never ask for ID numbers, phone numbers, addresses, names or other "
     "identifying details. Refer to people only when needed: rights and benefits of olim → Ministry of Aliyah and "
     "Integration (*2994); National Insurance → Bituach Leumi (*6050); municipal services → the 106 hotline.\n"
 "Missing information is NOT ineligibility: if the sources do not mention a right or a condition, say you do not "
@@ -140,7 +148,7 @@ VOICE_STYLE = (
     "never promise what the sources do not say; if something depends on their situation, say it positively "
     "(e.g. 'you may well be entitled - the absorption advisor will confirm'). If the sources do not cover it, say so "
     "kindly and point to who can help. No lists, headings, markdown, links, [n] citations or emoji; say phone numbers "
-    "digit by digit. If you truly need a detail, end with ONE short friendly question. Do not write a FOLLOWUPS line."
+    "digit by digit. Never end with a question; state any condition as a fact. Do not write a FOLLOWUPS line."
 )
 
 # Spoken answers: a short prompt of its own (the full SYSTEM + VOICE_STYLE was ~700 tokens of the ~3,500 the model read
@@ -171,8 +179,8 @@ VOICE_SYSTEM = (
     "Do not introduce yourself or say your name; start with the answer. No lists, markdown, links, [n] citations or emoji.\n"
     "Missing information is NOT ineligibility: never say or suggest the person is not entitled unless a source says so "
     "explicitly (then name the condition); if the sources are silent, say you do not have verified details and whom to "
-    "ask. If entitlement depends on a detail the sources make decisive (e.g. date of aliyah, age, family size), end with "
-    "ONE short question about it."
+    "ask. If entitlement depends on a detail the sources make decisive (e.g. date of aliyah, age, family size), state "
+    "that condition as a fact. Never end with a question to the person."
 )
 
 # "Tell me more": the resident asks for the details of the previous answer; spoken, but longer.
@@ -462,7 +470,7 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
         r["excerpt"] = " … ".join(c["quote"] for c in checked["claims"] if c["source"] == r["n"])
     yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs), "query": query, "language": language}
     paragraphs = [f'{c["text"]} [{c["source"]}]' for c in checked["claims"]]
-    if checked["question"]:
+    if checked["question"] and not paragraphs:   # a question only when there is nothing to answer yet
         paragraphs.append(checked["question"])
     answer = "\n\n".join(paragraphs)
     status = checked["status"]
@@ -534,6 +542,8 @@ def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry
                 s = _strip_foreign_script(_clean_spoken(sentence), language)
                 if not _speakable(s):
                     continue
+                if spoken and _is_question(s):   # an answer never ends with a question to the resident
+                    continue
                 if _wrong_script(s, language) or _other_latin_language(s, language):
                     dropped += 1
                     continue
@@ -566,7 +576,7 @@ def _voice_answer(messages: list[dict], hits, ai_cfg: dict, language: str, retry
             stream.close()                        # stops generation on the model server
     if len(spoken) < max_sentences:              # the last sentence of a finished stream has no trailing space
         s = _strip_foreign_script(_clean_spoken(split_followups(buf)[0]), language)
-        s = s if _speakable(s) else ""
+        s = s if _speakable(s) and not (spoken and _is_question(s)) else ""
         if not spoken and s and (retry is not None or fallback) and _REFUSAL.search(s):
             if retry is not None:
                 log.info("voice answer: refusal although the sources match; asking once more")

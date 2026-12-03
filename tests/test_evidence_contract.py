@@ -117,3 +117,12 @@ def test_source_number_as_string_is_accepted():
          "quote": "זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר"}
     out = _claim_ok(c, [hit], lambda t, q: True)
     assert out and out["source"] == 1
+
+
+def test_answers_do_not_end_with_a_question():
+    from mks.conversation import _is_question
+    assert _is_question("האם עלית בשנה האחרונה?")
+    assert _is_question("Would you like to know more? ")
+    assert _is_question("Вы репатриант?»")
+    assert not _is_question("Олим получают скидку 81% на 100 м².")
+    assert not _is_question("הנחה של 81% עד 100 מ״ר.")
