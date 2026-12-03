@@ -978,9 +978,9 @@ body.typing-mode .tabbar { display: none; }
   animation-delay: calc(var(--i, 0) * var(--scan-step)); }
 @keyframes rpmScanBody {
   0% { fill: #10306a; filter: none; }
-  3% { fill: #0b4aa0; filter: drop-shadow(0 0 9px rgb(63 198 239 / .75)); }
-  12% { fill: #0b4aa0; filter: drop-shadow(0 0 9px rgb(63 198 239 / .75)); }
+  3% { fill: #00b4e6; filter: drop-shadow(0 0 14px rgb(0 200 255 / .95)) drop-shadow(0 0 4px rgb(0 200 255 / .9)); }
+  12% { fill: #00b4e6; filter: drop-shadow(0 0 14px rgb(0 200 255 / .95)) drop-shadow(0 0 4px rgb(0 200 255 / .9)); }
   20%, 100% { fill: #10306a; filter: none; }
 }
-@keyframes rpmScanRing { 0% { opacity: 0; } 3%, 12% { opacity: .95; } 20%, 100% { opacity: 0; } }
+@keyframes rpmScanRing { 0% { opacity: 0; stroke: #00c8ff; stroke-width: 3px; } 3%, 12% { opacity: 1; stroke: #00c8ff; stroke-width: 3px; } 20%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rpm[data-scan="true"] .rpm-scan .akg-dept .body, .rpm[data-scan="true"] .rpm-scan .akg-dept .ring { animation: none; } }
