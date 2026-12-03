@@ -70,3 +70,11 @@ def test_claim_source_written_as_a_list_is_accepted():
     claim = {"text": "The absorption basket is monthly financial assistance for the first six months.", "source": [1],
              "quote": "The absorption basket is financial assistance provided monthly as living expenses"}
     assert _claim_ok(claim, [hit], lambda t, q: True)["source"] == 1
+
+
+def test_clarification_phrased_as_a_request_is_kept():
+    from mks.evidence import parse_answer
+    raw = '{"status": "clarify", "question": "Для получения информации о скидке на арнону, пожалуйста, уточните, на какую категорию вы подпадаете (новый репатриант, пенсионер, инвалид)."}'
+    out = parse_answer(raw, [], lambda t, q: True)
+    assert out and out["status"] == "clarify" and out["question"].startswith("Для получения")
+    assert parse_answer('{"status": "missing", "claims": [], "question": "missing"}', [], lambda t, q: True)["question"] == ""

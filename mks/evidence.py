@@ -121,12 +121,17 @@ def parse_answer(raw: str, hits: list[Hit], grounded) -> dict | None:
             return None
         status = data.get('status')
         claims = data.get('claims')
+        if claims is None and status in ('missing', 'clarify'):
+            claims = []                      # a clarification may leave the claims out
         if status not in ('answered', 'partial', 'missing', 'clarify') or not isinstance(claims, list) or len(claims) > 6:
             return None
         if bool(claims) != (status in ('answered', 'partial')):
             return None
         question = data.get('question', '')
-        if not isinstance(question, str) or len(question) > 250 or (question and not re.search(r'[?؟፧]', question)):
+        # a clarification may be phrased as a request ("please specify your category ...") rather than a question
+        asking = status in ('clarify', 'missing') and isinstance(question, str) and 15 <= len(question.strip()) <= 300 \
+            and question.strip().lower() not in ('missing', 'none', 'n/a')
+        if not asking and (not isinstance(question, str) or len(question) > 250 or (question and not re.search(r'[?؟፧]', question))):
             if status == 'clarify':
                 return None
             question = ''                   # a statement in the question field: drop it, keep the claims
