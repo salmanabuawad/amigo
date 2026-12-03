@@ -78,6 +78,33 @@ def from_html(raw: str, url: str = "") -> Extracted:
                      meta={"html_lang": lang, "mime": "text/html"}, hidden_findings=hidden)
 
 
+_BIDI_MARKS = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+
+
+def _pdftotext(data: bytes) -> list[str] | None:
+    """Pages via poppler's pdftotext, which keeps Hebrew/Arabic text and its numbers in logical order (pypdf often
+    glues digits to the wrong words in right-to-left lines: "תוספת של18" instead of "תוספת של 3"). None when the tool
+    is missing or fails; the caller falls back to pypdf. Runs on a private temp file with a timeout, no shell."""
+    import shutil
+    import subprocess
+    import tempfile
+    exe = shutil.which("pdftotext")
+    if not exe:
+        return None
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(data)
+        f.flush()
+        try:
+            r = subprocess.run([exe, "-enc", "UTF-8", "-q", f.name, "-"],
+                               capture_output=True, timeout=60, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+    if r.returncode != 0 or not r.stdout:
+        return None
+    text = _BIDI_MARKS.sub(" ", r.stdout.decode("utf-8", "replace"))   # the marks separate numbers from words
+    return [pg for pg in text.split("\f")]
+
+
 def from_pdf(data: bytes) -> Extracted:
     from pypdf import PdfReader
 
@@ -85,7 +112,7 @@ def from_pdf(data: bytes) -> Extracted:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted:
             raise ExtractionError("encrypted PDF")
-        pages = [p.extract_text() or "" for p in reader.pages]
+        pages = _pdftotext(data) or [p.extract_text() or "" for p in reader.pages]
     except ExtractionError:
         raise
     except Exception as e:  # noqa: BLE001

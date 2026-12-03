@@ -75,6 +75,16 @@ def misbound_numbers(text: str, quote: str) -> list[str]:
     return bad
 
 
+_SCRAMBLED = re.compile(r"[\u0590-\u05FF][0-9]{1,4}(?=[\s,.–-])|(?<=[\s,.–-])[0-9]{1,4}[\u0590-\u05FF]")
+
+
+def scrambled_numbers(text: str, quote: str) -> bool:
+    """A claim with figures quoted from text whose digits are glued to Hebrew words ("תוספת של18") — the mark of a
+    PDF extracted in the wrong right-to-left order, where numbers may belong to other words. Such figures are not
+    trusted; the claim is dropped (other sources or claims still answer)."""
+    return bool(re.search(r"\d", text)) and bool(_SCRAMBLED.search(quote))
+
+
 def _claim_ok(c, hits, grounded) -> dict | None:
     """One claim, checked against its own numbered source; None when anything about it is off."""
     if not isinstance(c, dict):
@@ -89,7 +99,7 @@ def _claim_ok(c, hits, grounded) -> dict | None:
         return None
     if not quote_in_source(quote, hit.text) or not grounded(text, quote):
         return None
-    if misbound_numbers(text, quote):
+    if misbound_numbers(text, quote) or scrambled_numbers(text, quote):
         return None
     if re.search(r'\[\d+\]', text):
         return None

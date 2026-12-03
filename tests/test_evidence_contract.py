@@ -79,3 +79,12 @@ def test_misbound_numbers_catches_swapped_figures():
     a = 'זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ"ר משטח דירתו'
     assert misbound_numbers("עולה חדש זכאי ל-81% הנחה בארנונה עד 100 מ״ר.", a) == []
     assert misbound_numbers("הפטור הוא ל-10 שנים מיום ההגעה.", "פטורים מדיווח למשך 10 שנים מיום ההגעה") == []
+
+
+def test_scrambled_pdf_numbers_are_not_trusted():
+    from mks.evidence import scrambled_numbers
+    garbled = "נקודות זיכוי3 חודשים לאחר מכן – תוספת של18"
+    assert scrambled_numbers("עולה מקבל תוספת של 18 נקודות זיכוי.", garbled)
+    assert not scrambled_numbers("ההטבה ניתנת לעולים חדשים.", garbled)          # no figures in the claim
+    clean = "3 נקודות זיכוי ב-18 החודשים הבאים"
+    assert not scrambled_numbers("3 נקודות זיכוי למשך 18 חודשים.", clean)
