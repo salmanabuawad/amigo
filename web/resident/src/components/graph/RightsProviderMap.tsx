@@ -184,7 +184,15 @@ export function RightsProviderMap({ rights, run, graph, state, recording, busy =
             const { p, a } = leafPos.get(l.key)!;
             const c = Math.cos(a), sn = Math.sin(a);
             // beside the node (never above or below it: the drawing is wider than it is tall)
-            const anchor: 'start' | 'end' = c >= -0.05 ? 'start' : 'end';
+            // the label stays inside the drawing: the side with room (preferred: away from AMIGO), shortened to fit
+            const fs = mobile ? 10 : 12, cw = fs * 0.58;
+            const roomR = w - (p.x + rL + 6) - 2, roomL = p.x - rL - 6 - 2;
+            const want = Math.max((l.child ? l.provider.label.length : 0), (l.entitlement || '').length) * cw;
+            let anchor: 'start' | 'end' = c >= -0.05 ? 'start' : 'end';
+            if ((anchor === 'start' ? roomR : roomL) < want && (anchor === 'start' ? roomL : roomR) > (anchor === 'start' ? roomR : roomL)) {
+              anchor = anchor === 'start' ? 'end' : 'start';
+            }
+            const fit = Math.max(6, Math.floor((anchor === 'start' ? roomR : roomL) / cw));
             const dx = anchor === 'start' ? rL + 6 : -(rL + 6);
             const y0 = p.y - (l.child ? 7 : 0) + (Math.abs(c) < 0.3 ? sn * 4 : 0);
             return (
@@ -193,8 +201,8 @@ export function RightsProviderMap({ rights, run, graph, state, recording, busy =
                 <circle className="body" cx={p.x} cy={p.y} r={rL} />
                 <g className="icon"><GraphIcon name={l.child ? ICON[l.provider.id] || 'building' : 'spark'} x={p.x} y={p.y} size={rL * 1.15} /></g>
                 <text className="label" x={p.x + dx} y={y0} dy="0.35em" textAnchor={anchor} direction="ltr">
-                  {l.child ? <tspan className="org" x={p.x + dx}>{cut(l.provider.label, labelMax)}</tspan> : null}
-                  <tspan className="ent" x={p.x + dx} dy={l.child ? '1.25em' : 0}>{cut(l.entitlement || TXT_ASSIST[lang] || TXT_ASSIST.en, labelMax + 6)}</tspan>
+                  {l.child ? <tspan className="org" x={p.x + dx}>{cut(l.provider.label, Math.min(labelMax, fit))}</tspan> : null}
+                  <tspan className="ent" x={p.x + dx} dy={l.child ? '1.25em' : 0}>{cut(l.entitlement || TXT_ASSIST[lang] || TXT_ASSIST.en, Math.min(labelMax + 6, fit))}</tspan>
                 </text>
               </g>
             );

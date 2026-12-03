@@ -317,7 +317,8 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
   if (result.status === 'answered' || result.status === 'smalltalk' || result.status === 'partial' || result.status === 'clarify') { speaker.flush(); lastAnswer = result.content; }
   else if (result.status === 'no_knowledge') {   // no verified answer: ask the resident to sharpen the question
-    speakText(t().none); lastAnswer = t().none; lastClarify = true; caption(t().none);
+    const msg = noneMessage();
+    speakText(msg); lastAnswer = msg; lastClarify = true; caption(msg);
     if (!player.busy) setAmigo('clarify');
   }
   else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; if (!cited) set({ fault: true }); }
@@ -384,6 +385,23 @@ function rightsAfter(id: number, question: string, answer: string) {
   void api.routeRights(question, lang, answer).then((r) => {
     if (r && ui.rightsRun.id === id && r.kind === 'domains') set({ rightsRun: { ...ui.rightsRun, kind: r.kind, domains: r.domains, providers: r.providers || [] } });
   });
+}
+
+/** "no exact answer" — naming the bodies the map lit for this question, so the voice matches the drawing */
+function noneMessage(): string {
+  const tt = t(), v = ui.rights, run = ui.rightsRun;
+  if (!v || run.kind !== 'domains') return tt.none;
+  const names: string[] = [];
+  for (const p of run.providers) {
+    if (p.role !== 'grants') continue;
+    const label = p.provider.startsWith('g:') ? v.groups.find((g) => 'g:' + g.id === p.provider)?.label
+      : v.providers.find((x) => x.id === p.provider)?.label;
+    if (label && !names.includes(label)) names.push(label);
+    if (names.length === 3) break;
+  }
+  if (!names.length) return tt.none;
+  const orgs = names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + tt.and + names[names.length - 1];
+  return tt.noneProviders.replace('{orgs}', orgs);
 }
 
 // ------------------------------------------------------------------ voice screen actions

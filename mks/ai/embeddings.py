@@ -164,6 +164,35 @@ class CT2Embedder(_SymmetricQuery):
         return self._e.embed(texts).tolist()
 
 
+def internal_key() -> str:
+    """The key the worker uses for the API's internal embedding endpoint (derived from the service's JWT secret)."""
+    import hashlib
+    import hmac
+
+    return hmac.new(get_settings().jwt_secret.encode(), b"internal-embeddings", hashlib.sha256).hexdigest()
+
+
+class ViaApiEmbedder(_SymmetricQuery):
+    """The worker's documents embedded by the API's bge-m3 on the GPU (POST {base}/internal/embeddings): one copy of
+    the model on the 6 GB card serves both. Falls back to the local encoder if the API cannot be reached."""
+
+    def __init__(self, base: str, dim: int):
+        self.base, self.dim, self._local = base.rstrip("/"), dim, None
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        try:
+            r = httpx.post(f"{self.base}/internal/embeddings", json={"texts": texts}, timeout=120,
+                           headers={"X-Internal-Key": internal_key()})
+            r.raise_for_status()
+            return r.json()["vectors"]
+        except (httpx.HTTPError, KeyError, ValueError) as e:
+            if self._local is None:
+                import logging
+                logging.getLogger("mks.embeddings").warning("API embedding unavailable (%s); embedding locally", e)
+                self._local = CT2Embedder(self.dim)
+            return self._local.embed(texts)
+
+
 def get_embedder() -> Embedder:
     global _embedder
     if _embedder is None:
@@ -174,6 +203,8 @@ def get_embedder() -> Embedder:
             _embedder = E5OnnxEmbedder(s.embedding_model_dir, s.embedding_threads, s.embedding_dim)
         elif s.embedding_model == "remote":
             _embedder = RemoteLocalEmbedder(s.embedding_base_url, s.embedding_remote_model, s.embedding_dim)
+        elif s.embedding_model == "bge-m3" and os.environ.get("MKS_EMBEDDING_BACKEND") == "ct2" and os.environ.get("MKS_EMBED_VIA_API"):
+            _embedder = ViaApiEmbedder(os.environ["MKS_EMBED_VIA_API"], s.embedding_dim)
         elif s.embedding_model == "bge-m3" and os.environ.get("MKS_EMBEDDING_BACKEND") == "ct2" and _ct2_ok():
             _embedder = CT2Embedder(s.embedding_dim)
         else:

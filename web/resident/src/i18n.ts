@@ -19,6 +19,9 @@ export interface Strings {
   transcribing: string;
   voiceErr: string;
   none: string;
+  /** no verified answer, but the map routed the question: the bodies that handle it ({orgs}) */
+  noneProviders: string;
+  and: string;
   down: string;
   slow: string;
   error: string;
@@ -39,6 +42,7 @@ export const T: Record<Lang, Strings> = {
     noSpeech: 'לא שמעתי כלום. נסו שוב.', listening: 'מקשיב… דברו עכשיו', transcribing: 'מתמלל…', micDenied: 'אין גישה למיקרופון. אפשרו אותה בהגדרות הדפדפן.',
     voiceErr: 'לא הצלחתי להבין את ההקלטה. נסו שוב.',
     none: 'לא מצאתי תשובה מדויקת. תוכלו לחדד את השאלה? למשל, באיזה תחום מדובר ומה המצב שלכם.',
+    noneProviders: "לא מצאתי תשובה מדויקת, אבל הנושא הזה בטיפול {orgs}. תוכלו לחדד את השאלה?", and: " ו",
     down: 'השירות אינו זמין כרגע. נסו שוב בעוד כמה דקות.', slow: 'יותר מדי שאלות בזמן קצר. נסו שוב בעוד כמה דקות.',
     error: 'משהו השתבש. נסו שוב.', language: 'שפה',
     noVoice: 'אין קול לשפה הזאת עדיין (אפשר לדבר, התשובה תוצג בכתב).',
@@ -52,6 +56,7 @@ export const T: Record<Lang, Strings> = {
     noSpeech: "I didn't hear anything. Please try again.", listening: 'Listening… speak now', transcribing: 'Transcribing…', micDenied: 'No microphone access. Allow it in your browser settings.',
     voiceErr: "I couldn't understand the recording. Please try again.",
     none: "I couldn't find an exact answer. Could you make your question more specific? For example, which topic it is about and what your situation is.",
+    noneProviders: "I couldn't find an exact answer, but this is handled by {orgs}. Could you make your question more specific?", and: " and ",
     down: 'The service is unavailable right now. Please try again in a few minutes.', slow: 'Too many questions in a short time. Please wait a few minutes.',
     error: 'Something went wrong. Please try again.', language: 'Language',
     noVoice: 'No voice for this language yet (you can speak; the answer is shown as text).',
@@ -65,6 +70,7 @@ export const T: Record<Lang, Strings> = {
     noSpeech: 'Je n’ai rien entendu. Réessayez.', listening: 'Je vous écoute…', transcribing: 'Transcription…', micDenied: 'Pas d’accès au micro. Autorisez-le dans le navigateur.',
     voiceErr: 'Je n’ai pas compris l’enregistrement. Réessayez.',
     none: 'Je n’ai pas trouvé de réponse précise. Pouvez-vous préciser votre question ? Par exemple, le domaine concerné et votre situation.',
+    noneProviders: "Je n’ai pas trouvé de réponse précise, mais ce sujet relève de {orgs}. Pouvez-vous préciser votre question ?", and: " et ",
     down: 'Le service est momentanément indisponible. Réessayez dans quelques minutes.', slow: 'Trop de questions en peu de temps. Patientez quelques minutes.',
     error: 'Une erreur s’est produite. Réessayez.', language: 'Langue',
     noVoice: 'Pas encore de voix pour cette langue (vous pouvez parler, la réponse s’affiche en texte).',
@@ -78,6 +84,7 @@ export const T: Record<Lang, Strings> = {
     noSpeech: 'No escuché nada. Inténtalo de nuevo.', listening: 'Te escucho…', transcribing: 'Transcribiendo…', micDenied: 'Sin acceso al micrófono. Permítelo en el navegador.',
     voiceErr: 'No entendí la grabación. Inténtalo de nuevo.',
     none: 'No encontré una respuesta precisa. ¿Puede precisar su pregunta? Por ejemplo, de qué tema se trata y cuál es su situación.',
+    noneProviders: "No encontré una respuesta precisa, pero de este tema se ocupa {orgs}. ¿Puede precisar su pregunta?", and: " y ",
     down: 'El servicio no está disponible ahora. Inténtalo en unos minutos.', slow: 'Demasiadas preguntas en poco tiempo. Espera unos minutos.',
     error: 'Algo salió mal. Inténtalo de nuevo.', language: 'Idioma',
     noVoice: 'Todavía no hay voz en español (puedes hablar; la respuesta se muestra en texto).',
@@ -91,6 +98,7 @@ export const T: Record<Lang, Strings> = {
     noSpeech: 'ምንም አልሰማሁም። እንደገና ይሞክሩ።', listening: 'እያዳመጥኩ ነው… ይናገሩ', transcribing: 'በመገልበጥ ላይ…', micDenied: 'የማይክሮፎን ፈቃድ የለም። በአሳሹ ቅንብሮች ይፍቀዱ።',
     voiceErr: 'ቀረጻውን መረዳት አልቻልኩም። እንደገና ይሞክሩ።',
     none: 'ትክክለኛ መልስ አላገኘሁም። ጥያቄዎን ትንሽ ማብራራት ይችላሉ? ለምሳሌ ስለ የትኛው ጉዳይ እንደሆነና ሁኔታዎ ምን እንደሆነ።',
+    noneProviders: "ትክክለኛ መልስ አላገኘሁም፤ ይህን ጉዳይ የሚመለከተው {orgs} ነው። ጥያቄዎን ማብራራት ይችላሉ?", and: " እና ",
     down: 'አገልግሎቱ አሁን አይገኝም። ከጥቂት ደቂቃዎች በኋላ ይሞክሩ።', slow: 'በአጭር ጊዜ ብዙ ጥያቄዎች። ጥቂት ደቂቃዎች ይጠብቁ።',
     error: 'የሆነ ችግር ተፈጥሯል። እንደገና ይሞክሩ።', language: 'ቋንቋ',
     noVoice: 'ለዚህ ቋንቋ ገና ድምፅ የለም።',
@@ -104,6 +112,7 @@ export const T: Record<Lang, Strings> = {
     noSpeech: 'Я ничего не услышал. Попробуйте ещё раз.', listening: 'Слушаю… говорите', transcribing: 'Распознаю…', micDenied: 'Нет доступа к микрофону. Разрешите его в настройках браузера.',
     voiceErr: 'Не удалось распознать запись. Попробуйте ещё раз.',
     none: 'Я не нашёл точного ответа. Можете уточнить вопрос? Например, о какой теме речь и какова ваша ситуация.',
+    noneProviders: "Я не нашёл точного ответа, но этим занимается {orgs}. Можете уточнить вопрос?", and: " и ",
     down: 'Сервис сейчас недоступен. Попробуйте через несколько минут.', slow: 'Слишком много вопросов за короткое время. Подождите несколько минут.',
     error: 'Что-то пошло не так. Попробуйте ещё раз.', language: 'Язык',
     noVoice: 'Голоса для русского пока нет (можно говорить, ответ будет текстом).',

@@ -21,6 +21,22 @@ def create_app() -> FastAPI:
     for r in (ops.router, sources.router, knowledge.router, consumer.router, welcome.router, avatar.router, knowledge_graph.router, rights.router, public.router):
         app.include_router(r)
 
+    @app.post("/internal/embeddings", include_in_schema=False)
+    async def internal_embeddings(request: Request):
+        """For the worker on this PC only (nginx forwards /api/ alone; the key is derived from the JWT secret)."""
+        import hmac
+
+        from starlette.concurrency import run_in_threadpool
+
+        from ..ai.embeddings import get_embedder, internal_key
+
+        if not hmac.compare_digest(request.headers.get("x-internal-key", ""), internal_key()):
+            return JSONResponse({"detail": "forbidden"}, status_code=403)
+        body = await request.json()
+        texts = [str(t) for t in (body.get("texts") or [])][:64]
+        vecs = await run_in_threadpool(get_embedder().embed, texts)
+        return {"vectors": vecs}
+
     @app.on_event("startup")
     def warm_up():
         """Load the embedding model in the background so the first resident question is not slow."""

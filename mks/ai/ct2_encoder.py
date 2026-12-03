@@ -33,6 +33,7 @@ class Encoder:
         from tokenizers import Tokenizer
 
         self.ct2 = ctranslate2
+        self._path = path
         self.tok = Tokenizer.from_file(str(path / "tokenizer.json"))
         try:
             self.enc = ctranslate2.Encoder(str(path), device=device, compute_type="int8_float16" if device == "cuda" else "int8")
@@ -49,11 +50,29 @@ class Encoder:
         for i in range(0, len(texts), batch):
             ids = [e.ids[:max_tokens - 1] + ([e.ids[-1]] if len(e.ids) > max_tokens else [])
                    for e in self.tok.encode_batch([t or " " for t in texts[i:i + batch]])]
-            with self._run:
-                h = self.enc.forward_batch(ids).last_hidden_state
-                h = np.array(h.to_device(self.ct2.Device.cpu)).astype(np.float32)[:, 0, :]
+            h = self._forward(ids)
             out.append(h / np.maximum(np.linalg.norm(h, axis=1, keepdims=True), 1e-12))
         return np.vstack(out) if out else np.zeros((0, 1024), np.float32)
+
+
+    def _forward(self, ids: list[list[int]]) -> np.ndarray:
+        """[CLS] states of a batch; on GPU out-of-memory (long passages, a busy card) the batch is split in halves and,
+        for a single passage, run on a CPU copy of the model."""
+        try:
+            with self._run:
+                h = self.enc.forward_batch(ids).last_hidden_state
+                return np.array(h.to_device(self.ct2.Device.cpu)).astype(np.float32)[:, 0, :]
+        except RuntimeError as e:
+            if "out of memory" not in str(e) or self.device != "cuda":
+                raise
+            if len(ids) > 1:
+                m = len(ids) // 2
+                return np.vstack([self._forward(ids[:m]), self._forward(ids[m:])])
+            if getattr(self, "_cpu", None) is None:
+                threads = int(os.environ.get("MKS_CT2_CPU_THREADS") or 4)
+                self._cpu = self.ct2.Encoder(str(self._path), device="cpu", compute_type="int8", intra_threads=threads)
+            h = self._cpu.forward_batch(ids).last_hidden_state
+            return np.array(h).astype(np.float32)[:, 0, :]
 
 
 def get_encoder() -> Encoder:

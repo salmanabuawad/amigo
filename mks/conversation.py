@@ -339,6 +339,36 @@ def standalone_question(question: str, history: list[dict]) -> str:
     return f"{users[-1]} {question}" if len(question) < 60 else question
 
 
+TO_HEBREW = (
+    "Translate the resident's question into Hebrew, for searching Israeli government and Netanya municipality pages. "
+    "Use the terms Israeli offices use (e.g. ארנונה, סל קליטה, אולפן, קופת חולים, ביטוח לאומי, רישיון). "
+    "Do not answer it and do not add anything. Output only the Hebrew question."
+)
+_HEB_RE = re.compile("[\u0590-\u05FF]")
+_he_cache: dict[str, str] = {}
+
+
+def hebrew_query(query: str, language: str | None) -> str:
+    """The question in Hebrew (local model, cached), so a question in another language finds the Hebrew pages most of
+    the knowledge base is written in. Empty for Hebrew questions or when the model is unavailable."""
+    if language == "he" or _HEB_RE.search(query) or len(query) > 600:
+        return ""
+    if query in _he_cache:
+        return _he_cache[query]
+    try:
+        out = get_llm().chat([{"role": "system", "content": TO_HEBREW}, {"role": "user", "content": query}],
+                             max_tokens=90, temperature=0.0, interactive=True)
+    except LLMUnavailable:
+        return ""
+    out = (out or "").strip().strip('"').splitlines()[0].strip() if (out or "").strip() else ""
+    if not (3 <= len(out) <= 400) or len(_HEB_RE.findall(out)) < 0.5 * len(re.sub(r"\W", "", out) or "x"):
+        out = ""
+    if len(_he_cache) > 2000:
+        _he_cache.clear()
+    _he_cache[query] = out
+    return out
+
+
 def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
                 collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
     """Events: {"type": "sources", ...} → {"type": "delta", "text"}* → {"type": "done", "status", "answer"}."""
@@ -375,7 +405,8 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     started = perf_counter()
     query = standalone_question(question, hist)
     rewrite_ms = (perf_counter() - started) * 1000
-    search = f"{query} {hebrew_terms(query)}".strip()
+    he_query = hebrew_query(query, language)
+    search = f"{query} {he_query} {hebrew_terms(query)}".strip()
     k = max(2, min(10, int(ai_cfg.get("retrieval_k") or 5)))
     retrieval_started = perf_counter()
     hits = retrieve(db, search, collections=collections, k=k, language=language, strict_freshness=True)
@@ -410,6 +441,8 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     # quote: give it the proper gershayim (״) instead. The quote check ignores punctuation, so it still matches.
     hits = [replace(h, text=_JSON_UNSAFE.sub("\u05f4", h.text)) for h in hits]
     payload = f"{build_context(hits)}\n\nQuestion: {question}\nStandalone question: {query}"
+    if he_query:
+        payload += f"\nThe question in Hebrew (for matching the sources): {he_query}"
     llm = get_llm()
     try:
         generation_started = perf_counter()
