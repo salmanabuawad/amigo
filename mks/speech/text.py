@@ -152,7 +152,15 @@ def _hebrew(t: str) -> str:
     # woman (עוֹלָה חֲדָשָׁה). Vowel marks only in what the voice says; the screen keeps the plain text.
     t = re.sub(r"(?<![\u0590-\u05FF])([והבלמשכ]{0,2})עולה(?=\s+חדשה)", r"\1עוֹלָה", t)
     t = re.sub(r"(?<![\u0590-\u05FF])([והבלמשכ]{0,2})עולה(?![\u0590-\u05FF])", r"\1עוֹלֶה", t)
+    # "בית" (a home, "bayit") is read "bit": vowel marks where it stands on its own — before punctuation, the end, or a
+    # definite adjective ("הבית החדש"); "בית ספר", "בית חולים" (construct, "beit") are left as they are
+    t = _BAYIT.sub(lambda m: _BAYIT_FORMS.get(m.group(1), m.group(0)), t)
     return t
+
+
+_BAYIT_FORMS = {"": "בַּיִת", "ב": "בַּבַּיִת", "כ": "כְּבַיִת", "ל": "לַבַּיִת", "ה": "הַבַּיִת", "מה": "מֵהַבַּיִת", "ו": "וּבַיִת",
+                "וב": "וּבַבַּיִת", "בה": "בַּבַּיִת", "לה": "לַבַּיִת", "וה": "וְהַבַּיִת"}
+_BAYIT = re.compile(r"(?<![\u0590-\u05FF])(מה|וב|בה|לה|וה|[בכלהו]?)בית(?=\s*[.,!?;:)]|\s*$|\s+ה[\u05D0-\u05EA])")
 
 
 def speakable(text: str, lang: str) -> str:
