@@ -66,3 +66,16 @@ def test_one_bad_claim_is_dropped_not_the_whole_answer():
 def test_calendar_year_is_a_date_not_a_period():
     assert _grounded("Under the Law of Return of 1950 a new immigrant gets 81%.", "חוק השבות, התש''י-1950 ... 81%")
     assert not _grounded("Under the law of 1952 a new immigrant gets 81%.", "חוק השבות, התש''י-1950 ... 81%")
+
+
+def test_misbound_numbers_catches_swapped_figures():
+    from mks.evidence import misbound_numbers
+    q = "נקודה אחת ב-12 החודשים הראשונים, 3 נקודות ב-18 החודשים הבאים, 2 נקודות ב-12 החודשים הבאים"
+    # the model turned "3 points for 18 months" into "18 points": dropped
+    assert misbound_numbers("יש תוספת של 18 נקודות זיכוי.", q)
+    # the correct reading passes
+    assert misbound_numbers("עולה מקבל 3 נקודות זיכוי במשך 18 חודשים.", q) == []
+    # units the quote never puts after a number are not checked (ordinary paraphrase)
+    a = 'זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ"ר משטח דירתו'
+    assert misbound_numbers("עולה חדש זכאי ל-81% הנחה בארנונה עד 100 מ״ר.", a) == []
+    assert misbound_numbers("הפטור הוא ל-10 שנים מיום ההגעה.", "פטורים מדיווח למשך 10 שנים מיום ההגעה") == []

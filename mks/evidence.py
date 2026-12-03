@@ -52,6 +52,29 @@ def quote_in_source(quote: str, source: str, max_gap: int = 4) -> bool:
     return False
 
 
+_NUM_UNIT = re.compile(r"(?<![\w.,/])(\d+(?:[.,]\d+)?)\s*%?\s*[-–]?\s*([^\W\d_]{2,})")
+_UNIT_PREFIX = re.compile(r"^(?:ו?(?:ה|ב|ל|מ|ש|כ)|ו)(?=[\u0590-\u05FF]{3,})")
+
+
+def _unit(word: str) -> str:
+    return _UNIT_PREFIX.sub("", word.lower())
+
+
+def misbound_numbers(text: str, quote: str) -> list[str]:
+    """Figures the claim attaches to the wrong thing: "18 נקודות" when the quote says "3 נקודות ב-18 החודשים".
+    A claim pair (number, unit word) is mis-bound when the quote uses that unit word right after OTHER numbers but
+    never after this number. Narrow on purpose: a unit the quote does not use after numbers is not checked, so
+    ordinary paraphrases ("81% הנחה") pass."""
+    q_pairs = [(n.replace(",", "."), _unit(w)) for n, w in _NUM_UNIT.findall(quote)]
+    q_units = {u for _, u in q_pairs}
+    bad = []
+    for n, w in _NUM_UNIT.findall(text):
+        n, u = n.replace(",", "."), _unit(w)
+        if u in q_units and (n, u) not in q_pairs and any(qn != n for qn, qu in q_pairs if qu == u):
+            bad.append(f"{n} {w}")
+    return bad
+
+
 def _claim_ok(c, hits, grounded) -> dict | None:
     """One claim, checked against its own numbered source; None when anything about it is off."""
     if not isinstance(c, dict):
@@ -65,6 +88,8 @@ def _claim_ok(c, hits, grounded) -> dict | None:
     if hit.open_conflicts or hit.pending or (not getattr(hit, "curated_record", False) and _link_list(hit.text, hit.url or '')):
         return None
     if not quote_in_source(quote, hit.text) or not grounded(text, quote):
+        return None
+    if misbound_numbers(text, quote):
         return None
     if re.search(r'\[\d+\]', text):
         return None

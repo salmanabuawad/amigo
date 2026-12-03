@@ -1,7 +1,7 @@
 // The voice conversation: header, Amigo, state line with level wave, one-line caption, note, the extra area, the big
 // talk button with replay, and the language flags. There is no text input.
 import { T } from '../i18n';
-import { askCategory, canListen, canSpeak, newChatClick, replayClick, talkClick, useUi, voiceLangPick } from '../engine';
+import { askCategory, canListen, canSpeak, replayClick, talkClick, useUi, voiceLangPick } from '../engine';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
 import { LangIcons } from './LangIcons';
@@ -21,11 +21,7 @@ export function VoiceScreen() {
   }));
   return (
     <>
-      <header className="page-head voice-head">
-        <span className="hbtn-space" aria-hidden="true" />
-        <h2>AMIGO NETANYA<span className="sub">{tt.name}</span></h2>
-        <button type="button" className="hbtn" aria-label={tt.newChat} title={tt.newChat} onClick={newChatClick}><Icon name="plus" size={20} /></button>
-      </header>
+      {/* no top bar (owner's request): the chart starts at the top; the language shows on the flags below */}
       <section className="stage">
         <Avatar cls="avatar-big" state={s.amigo} cfg={s.avatar} />
         <div className="stage-state">
