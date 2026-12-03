@@ -218,8 +218,9 @@ async function listen() {
   }
   setStatus(t().transcribing); setAmigo('thinking'); paintTalk();
   try {
-    // Detect each turn unless the visitor explicitly selected a language.
-    const detectNow = !langLocked;
+    // detect the language on the first question of a conversation only (about 6 s with detection vs under 1 s
+    // without); after that the conversation's language - or the flag the resident tapped - is kept
+    const detectNow = !langLocked && !(conv && conv.messages && conv.messages.length);
     const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
     setStatus('');
     if (!langLocked && language && isLang(language) && language !== lang) switchTo(language);
