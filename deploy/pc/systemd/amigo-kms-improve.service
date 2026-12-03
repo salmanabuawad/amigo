@@ -1,0 +1,12 @@
+[Unit]
+Description=Amigo KMS - nightly self-improvement (measure; draft cards from failures; never publishes)
+After=amigo-kms-db.service amigo-kms-api.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/amigo-kms
+EnvironmentFile=%h/.config/amigo-kms/kms.env
+Environment=PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 MKS_RIGHTS_DEVICE=cpu
+ExecStart=%h/.local/share/amigo-kms/venv/bin/python -m mks.cli improve
+Nice=19
+IOSchedulingClass=idle

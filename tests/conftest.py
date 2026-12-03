@@ -19,6 +19,7 @@ os.environ.update({
     "MKS_CRAWL_DELAY_S": "0",
     "MKS_RETRIEVAL_MIN_SCORE": "0.05",
     "MKS_CONFLICT_LLM_CONFIRM": "true",
+    "MKS_ANSWER_CACHE": "false",
 })
 
 if "MKS_TEST_DATABASE_URL" not in os.environ:

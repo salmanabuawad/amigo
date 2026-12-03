@@ -52,7 +52,7 @@ elif [ ! -s $HOME_DIR/pgdata/PG_VERSION ]; then
 fi
 
 echo "== systemd user units"
-cp $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.service $UNITS/
+cp $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.service $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.timer $UNITS/
 systemctl --user daemon-reload
 systemctl --user enable -q --now amigo-kms-db
 for i in $(seq 1 30); do $HOME_DIR/pgbin/pg_isready -q -h $HOME_DIR/run -p 5435 && break; sleep 1; done
@@ -96,6 +96,7 @@ if [ -x $HOME_DIR/llama/llama-server ] && [ -s $HOME_DIR/models/gemma-4-E4B_q4_0
   systemctl --user enable -q --now amigo-kms-llm
 fi
 systemctl --user enable -q amigo-kms-api amigo-kms-tunnel
+systemctl --user enable -q --now amigo-kms-improve.timer   # nightly self-improvement (drafts only, never publishes)
 # workers: restarted only if they were running (an administrator may have paused ingestion)
 WORKERS=""
 for w in amigo-kms-worker amigo-kms-worker2; do systemctl --user is-active -q $w && WORKERS="$WORKERS $w"; done

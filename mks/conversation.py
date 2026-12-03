@@ -13,6 +13,7 @@ from collections.abc import Iterator
 from dataclasses import replace
 
 from sqlalchemy import func, select
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from . import appsettings
@@ -377,8 +378,69 @@ def hebrew_query(query: str, language: str | None) -> str:
     return out
 
 
+# ------------------------------------------------------------------ verified-answer cache
+# A first question already answered (and verified) from the same knowledge base is replayed at once: no model call.
+# The key includes the knowledge base's version (its active documents), so any change to the knowledge clears it.
+_answer_cache: "OrderedDict[str, list[dict]]" = None  # type: ignore[assignment]
+_kb_version: tuple[float, str] = (0.0, "")
+CACHE_MAX = 3000
+
+
+def kb_version(db: Session) -> str:
+    global _kb_version
+    now = perf_counter()
+    if now - _kb_version[0] > 30:
+        row = db.execute(text("select count(*), coalesce(max(updated_at)::text, '') from documents where status = 'active'")).one()
+        _kb_version = (now, f"{row[0]}|{row[1]}")
+    return _kb_version[1]
+
+
+def _cache_key(db: Session, question: str, language: str | None, locked: bool, collections: list[str], mode: str) -> str:
+    import hashlib
+    from .reviewed_answers import norm
+    raw = "|".join([norm(question), language or "", str(locked), ",".join(sorted(collections)), mode, kb_version(db)])
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
 def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
                 collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
+    """The answer events, from the verified-answer cache when the same first question was answered before."""
+    global _answer_cache
+    from collections import OrderedDict
+    if _answer_cache is None:
+        _answer_cache = OrderedDict()
+    key = None
+    if not history and get_settings().answer_cache:
+        try:
+            key = _cache_key(db, question, language, language_locked, collections, mode)
+        except Exception:  # noqa: BLE001 - no cache, the regular path
+            db.rollback()
+            key = None
+    if key and key in _answer_cache:
+        _answer_cache.move_to_end(key)
+        log.info("resident answer from cache lang=%s", language)
+        yield from (dict(e) for e in _answer_cache[key])
+        return
+    lang_ev = sources_ev = done_ev = None
+    for ev in _chat_events(db, question, language=language, history=history, collections=collections, caller=caller,
+                           mode=mode, language_locked=language_locked):
+        if ev["type"] == "language":
+            lang_ev = ev
+        elif ev["type"] == "sources" and ev.get("verified"):
+            sources_ev = ev
+        elif ev["type"] == "done":
+            done_ev = ev
+        yield ev
+    if key and done_ev and done_ev.get("status") in ("answered", "partial") and done_ev.get("answer") and sources_ev \
+            and done_ev.get("answer_path", "standard") == "standard":
+        _answer_cache[key] = [e for e in (lang_ev, sources_ev, {"type": "delta", "text": done_ev["answer"]},
+                                          {**done_ev, "answer_path": "cache"}) if e]
+        while len(_answer_cache) > CACHE_MAX:
+            _answer_cache.popitem(last=False)
+
+
+def _chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
+                 collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
     """Events: {"type": "sources", ...} → {"type": "delta", "text"}* → {"type": "done", "status", "answer"}."""
     language = resolve_language(question, language, locked=language_locked)
     hist = _clean_history(history)

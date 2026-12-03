@@ -75,6 +75,7 @@ class Settings(BaseSettings):
     conflict_llm_confirm: bool = False
     rule_support_similarity: float = 0.80  # another source supports a rule whose source went offline
     retrieval_min_score: float = 0.25
+    answer_cache: bool = True   # replay verified first answers while the knowledge base is unchanged
     local_jurisdiction: str = "municipal:netanya"   # the city Amigo serves: its own sources are preferred
     local_jurisdiction_boost: float = 1.18
     # the national olim rights guide (web chapters and the ALIYA-TOVA PDFs): the preferred national reference

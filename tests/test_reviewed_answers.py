@@ -104,3 +104,30 @@ def test_admin_flow(client, admin):
     assert r["served_in"] == ["he", "ru"]
     r = client.put("/api/admin/reviewed-answers/A-ARN-0001", headers=admin, json={"source_refs": [{"url": "http://x"}]})
     assert r.status_code == 422
+
+
+def test_verified_answer_is_replayed_from_the_cache(db, monkeypatch):
+    """The same first question, same knowledge: the second answer comes from the cache (no pipeline run)."""
+    from mks import conversation as C
+    from mks.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "answer_cache", True)
+    C._answer_cache = None
+    calls = []
+
+    def fake(db, question, **kw):
+        calls.append(question)
+        yield {"type": "language", "language": "he"}
+        yield {"type": "sources", "verified": True, "sources": [{"n": 1, "url": "https://www.gov.il/x"}]}
+        yield {"type": "delta", "text": "תשובה"}
+        yield {"type": "done", "status": "answered", "answer": "תשובה [1]", "language": "he"}
+
+    monkeypatch.setattr(C, "_chat_events", fake)
+    kw = dict(language="he", history=[], collections=["public"], caller="t")
+    first = list(C.chat_events(db, "מה זה סל קליטה?", **kw))
+    second = list(C.chat_events(db, "מה זה סל קליטה ?", **kw))
+    assert calls == ["מה זה סל קליטה?"]
+    assert second[-1]["answer"] == first[-1]["answer"] and second[-1]["answer_path"] == "cache"
+    list(C.chat_events(db, "מה זה סל קליטה?", language="he", history=[{"role": "user", "content": "x"}],
+                       collections=["public"], caller="t"))
+    assert len(calls) == 2                      # a follow-up in a conversation is never served from the cache

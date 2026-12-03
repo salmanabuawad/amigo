@@ -52,6 +52,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="mks")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("migrate")
+    sub.add_parser("improve", help="nightly: measure answers and search, draft cards from failures (never publishes)")
     b = sub.add_parser("bootstrap")
     b.add_argument("--admin", default="admin")
     u = sub.add_parser("create-user")
@@ -65,6 +66,13 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("verify-audit")
     a = ap.parse_args(argv)
 
+    if a.cmd == "improve":
+        import json as _json
+        from .improve import run
+        r = run()
+        print(_json.dumps({"tests": {k: v for k, v in r["tests"].items() if k != "rows"}, "search": r["search"], "learn": r["learn"]},
+                          ensure_ascii=False, indent=1))
+        return
     if a.cmd == "migrate":
         create_schema()
         print("schema up to date")
