@@ -193,12 +193,6 @@ export function RightsProviderMap({ rights, run, graph, state, recording, lang, 
           <IntelligenceNode x={cx} y={cy} r={rC} label="AMIGO" sub="NETANYA" />
         </svg>
       </div>
-      {lit ? (
-        <div className="akg-card rpm-card" dir="auto">
-          <span>{t.note}</span>
-          {leaves.some((l) => l.provider.verification_status !== 'verified') ? <span className="pending">{t.pending}</span> : null}
-        </div>
-      ) : null}
     </div>
   );
 }
