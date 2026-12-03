@@ -385,7 +385,12 @@ export function finishWelcome() {
   // chat.js opened its home page when the browser cannot record; this app has only the voice screen, which then
   // offers the topics instead of the talk button
   if (canListen()) player.unlock();
-  newConversation(); openVoice();
+  newConversation();
+  // Amigo's official opening, right after the mayor: shown and spoken; hands-free listening starts when it ends
+  const intro = t().intro;
+  if (canSpeak()) { speakText(intro); setAmigo('speaking'); }
+  openVoice();
+  caption(intro);
 }
 
 // ------------------------------------------------------------------ boot
