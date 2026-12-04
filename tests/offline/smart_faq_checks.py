@@ -7,7 +7,8 @@ from mks.ai.language import detect,answer_language_ok
 es=entries();ix=index();today=date(2026,12,3); approved={e['id']:fingerprint(e) for e in es}
 assert len(es)==78 and len({e['provider_id'] for e in es})==13
 assert all({x['language'] for x in es if x['record_id']==e['record_id']}=={'he','en','fr','es','ru','am'} for e in es)
-records={r['id']:r for r in map(json.loads,(ROOT/'mks/data/fair_kb/all-records.jsonl').read_text().splitlines())}
+from mks.knowledge_graph import load_inputs
+records={r['id']:r for r in load_inputs(ROOT)[0]}  # the active records in knowledge/fair-2026 (the mks/data/fair_kb snapshot is generated, not in git)
 assert all(e['canonical_text']==records[e['record_id']]['text'] and not records[e['record_id']].get('conflict_review') for e in es)
 for (lang,q),e in ix.items():
     args=dict(history=[],collections=['public'],approvals=approved,today=today)
