@@ -84,8 +84,10 @@ def _make_chunks(db: Session, src: KnowledgeSource, doc: Document, ver: Document
         chunks.append(c)
     db.flush()
     if not src.confidential:
-        db.execute(update(Chunk).where(Chunk.version_id == ver.id)
-                   .values(tsv=func.to_tsvector("simple", func.coalesce(Chunk.text, ""))))
+        from .retrieval import search_text
+        for c in chunks:
+            db.execute(update(Chunk).where(Chunk.id == c.id)
+                       .values(tsv=func.to_tsvector("simple", search_text(c.text, ver.title, src.name))))
     return chunks
 
 
@@ -204,6 +206,16 @@ def process_item(db: Session, src: KnowledgeSource, item: Item, run: SyncRun, ac
         latest.meta = {**(latest.meta or {}), **item.meta, "last_checked_at": utcnow().isoformat()}
         if doc.status == DocStatus.archived and current and current.content_hash == h:
             activate_version(db, current, actor)  # came back
+            return "updated"
+        # same text, new title (a display name, not content): applied directly, no approval needed
+        new_title = (item.extracted.title or "").strip()
+        if new_title and new_title != doc.title:
+            audit.record(db, actor, "document.retitled", "document", doc.id, old=doc.title, new=new_title)
+            doc.title = new_title
+            latest.title = new_title
+            if current is not None and current.id != latest.id:
+                current.title = new_title
+            invalidate_cache(db, document_ids=[doc.id])
             return "updated"
         return "unchanged"
     exact_dup = db.scalar(select(Document).where(Document.content_hash == h, Document.status == DocStatus.active,
@@ -411,8 +423,13 @@ def reindex_source(db: Session, source_id: int, actor: str = "system") -> dict:
         raise ValueError(f"source {source_id} does not exist")
     done = 0
     if not src.confidential:
-        done = db.execute(update(Chunk).where(Chunk.source_id == src.id)
-                          .values(tsv=func.to_tsvector("simple", func.coalesce(Chunk.text, "")))).rowcount or 0
+        from .retrieval import search_text
+        titles = dict(db.execute(select(DocumentVersion.id, DocumentVersion.title)
+                                 .join(Chunk, Chunk.version_id == DocumentVersion.id).where(Chunk.source_id == src.id)).all())
+        for c in db.scalars(select(Chunk).where(Chunk.source_id == src.id)):
+            db.execute(update(Chunk).where(Chunk.id == c.id)
+                       .values(tsv=func.to_tsvector("simple", search_text(c.text, titles.get(c.version_id), src.name))))
+            done += 1
     invalidate_cache(db, source_ids=[src.id])
     audit.record(db, actor, "source.reindexed", "source", src.id, chunks=done)
     db.commit()

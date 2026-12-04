@@ -88,7 +88,10 @@ def test_hebrew_prefix_stems_for_keyword_search():
     from mks.retrieval import _he_stem, _tsq_word
     assert _he_stem("בארנונה") == "ארנונה" and _he_stem("במשכנתא") == "משכנתא" and _he_stem("לעולים") == "עולים"
     assert _he_stem("הטבה") == "הטבה"          # 'טבה' is not a word: stems keep at least four letters
-    assert _tsq_word("בארנונה") == "בארנונה:* | ארנונה:*" and _tsq_word("arnona") == "arnona:*" and _tsq_word("id") == "id"
+    from mks.retrieval import he_root, he_roots
+    assert all("הנח" in he_roots(w) for w in ("הנחה", "הנחת", "הנחות", "בהנחה", "וההנחות"))
+    assert he_root("עולים") == he_root("לעולים") == he_root("עולה") == "עול" and he_root("זכאים") == "זכא"
+    assert _tsq_word("arnona") == "arnona:*" and _tsq_word("id") == "id" and "הנח:*" in _tsq_word("הנחות")
 
 
 def test_rule_cues_are_heuristic_candidates_only():
@@ -116,5 +119,17 @@ def test_written_answers_keep_only_sentences_whose_numbers_are_in_the_sources():
     assert grounded("התקשרו לטלפון 09-9678142.", src) and grounded("היריד ב-9.12.2026 בשעה 10:00.", src)
     assert not grounded("ההנחה היא 90% [1].", src)            # an invented figure
     assert not grounded("התקשרו ל-09-9999999.", src)
+    assert grounded("מתוך 120 מ\"ר שלכם, 20 מ\"ר מחויבים במלואם.", "דירה של 120 מ\"ר\n" + src)   # 120 - 100
     out = list(sentences(iter(["ההנחה היא 81%. ", "ואולי ", "90% לגמלאים. ", "פנו לאגף הקליטה."]), src))
     assert out == ["ההנחה היא 81%.", "פנו לאגף הקליטה."]
+
+
+def test_index_holds_hebrew_words_also_without_their_prefix_letter():
+    from mks.retrieval import search_text
+    t = search_text("הנחה בארנונה לעולים חדשים", "הנחה בארנונה בנתניה")
+    assert {"בארנונה", "ארנונה", "עולים", "נתניה"} <= set(t.split())
+
+
+def test_hebrew_day_ranges_get_their_meaning_for_the_model():
+    from mks.llm import _days
+    assert _days("קבלת קהל בימים א'–ה' בתיאום מראש") == "קבלת קהל בימים א'–ה' (Sunday–Thursday) בתיאום מראש"

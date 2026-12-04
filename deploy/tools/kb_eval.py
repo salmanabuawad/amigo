@@ -1,0 +1,110 @@
+"""Knowledge-base answer check: every item of the knowledge base asked in the residents' languages and phrasings.
+
+    python deploy/tools/kb_eval.py [--only arnona]        # with the service's environment (kms.env)
+
+Each case names the document that must be the FIRST source (external id), the facts the answer must contain
+(regular expressions, any one per group), and facts it must not contain. Written after the arnona case of 2026-12-04:
+Hebrew prefix letters and construct forms, titles that did not name Netanya, a right extended to the wrong group, and
+Hebrew weekdays mistranslated. Run it after every change to the search, the model or the knowledge; a failing case is
+a bug to fix, not a number to accept.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+
+# (case id, question, first source external id, [required patterns: each "a|b" means any], [forbidden patterns])
+CASES = [
+    # ---------------------------------------------------------------- Netanya: arnona (the case that started this)
+    ("arnona-he-1", "הנחת ארנונה בנתניה", "manual:arnona", ["81", "100"], ["90%", "תושבים חוזרים זכאי"]),
+    ("arnona-he-2", "כמה הנחה בארנונה מקבל עולה חדש?", "manual:arnona", ["81", "100", "24"], ["90%"]),
+    ("arnona-he-3", "אני עולה חדש עם דירה של 120 מטר, כמה הנחה בארנונה?", "manual:arnona", ["81", "100", r"20|השאר|יתר"], ["90%"]),
+    ("arnona-he-4", "לכמה זמן מקבלים הנחה בארנונה?", "manual:arnona", [r"שנה אחת|שנה", "24"], []),
+    ("arnona-he-5", "אני תושב חוזר, מגיעה לי הנחה בארנונה?", ("manual:arnona", "manual:olim-dept"), [r"עול(ה|ים) חד"], [r"תושבים חוזרים זכאים להנחה"]),
+    # Hebrew forms of one root (the owner's example: הנחה / הנחת / הנחות) and prefix letters
+    ("forms-1", "אילו הנחות יש בארנונה לעולים?", "manual:arnona", ["81"], ["90%"]),
+    ("forms-2", "הנחת ארנונה לעולה", "manual:arnona", ["81"], []),
+    ("forms-3", "מה הזכאות של עולה חדש להנחה בארנונה?", "manual:arnona", ["81"], []),
+    ("forms-4", "ההנחות בארנונה בעיריית נתניה", "manual:arnona", ["81"], []),
+    ("forms-5", "זכויות עולים בארנונה", "manual:arnona", ["81"], []),
+    ("arnona-en", "What arnona discount do I get in Netanya?", "manual:arnona", ["81", "100"], ["90%", r"returning residents (are|get)"]),
+    ("arnona-ru", "Какая скидка на арнону в Нетании?", "manual:arnona", ["81", "100"], ["90%"]),
+    ("arnona-fr", "Quelle réduction d'arnona pour un nouvel immigrant à Netanya ?", "manual:arnona", ["81", "100"], ["90%"]),
+    ("arnona-es", "¿Qué descuento de arnona tiene un nuevo inmigrante en Netanya?", "manual:arnona", ["81", "100"], ["90%"]),
+    ("arnona-am", "በናታንያ ለአዲስ ስደተኛ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81"], ["90%"]),
+    # ---------------------------------------------------------------- Netanya: contact details
+    ("contact-he-1", "מה הטלפון של אגף הקליטה?", "manual:contact", ["09-9678142"], []),
+    ("contact-he-2", "איפה נמצא אגף הקליטה בנתניה?", ("manual:contact", "manual:olim-dept"), [r"יואל סולומון|Yoel Solomon"], []),
+    ("contact-he-3", "מתי יש קבלת קהל באגף הקליטה?", "manual:contact", [r"א'.?.?ה'|ראשון.*חמישי"], []),
+    ("contact-en", "What are the opening hours of the Klita department?", "manual:contact", [r"Sunday"], [r"Monday to Friday|Monday-Friday|Monday through Friday"]),
+    ("contact-ru", "Какой телефон отдела абсорбции в Нетании?", "manual:contact", ["09-9678142"], []),
+    ("contact-ru-days", "В какие дни принимает отдел абсорбции?", "manual:contact", [r"воскресень"], [r"понедельник.{0,6}пятниц"]),
+    # ---------------------------------------------------------------- Netanya: fair
+    ("fair-he-1", "מתי היריד?", "manual:fair-2026", ["9.12.2026", "10:00"], []),
+    ("fair-he-2", "איפה יריד מיצוי הזכויות?", "manual:fair-2026", [r"אצטדיון מרים"], []),
+    ("fair-en", "When and where is the rights fair for olim?", "manual:fair-2026", [r"9\.12\.2026|December 9|9 December", r"Miriam|מרים"], []),
+    ("fair-fr", "Quand a lieu la foire des droits pour les olim ?", "manual:fair-2026", [r"9\.12\.2026|9 décembre"], []),
+    # ---------------------------------------------------------------- Netanya: departments' services
+    ("idf-he", "אני חייל בודד, במה אגף הקליטה יכול לעזור?", "manual:idf", [r"חייל(ים)? בודד"], []),
+    ("edu-he", "האם העירייה עוזרת בהמרת תארים?", "manual:education", [r"המרת תארים"], []),
+    ("public-he", "מי יעזור לי מול משרדי הממשלה?", "manual:public-bodies", [r"משרדי ממשלה"], []),
+    # ---------------------------------------------------------------- gov.il guide
+    ("basket-he", "מה זה סל קליטה?", "manual:ch01", [r"ששת החודשים|6 חודשים|שישה חודשים"], []),
+    ("license-en", "How do I convert my driving license?", "manual:ch15", [r"year|license"], []),
+    ("ulpan-he", "איך לומדים עברית באולפן?", "manual:ch06", [r"אולפן"], []),
+    ("tax-he", "אילו הטבות מס יש לעולים?", "manual:ch10", [r"נקודות זיכוי|מס"], []),
+    ("health-ru", "Как зарегистрироваться в больничной кассе?", "manual:ch05", [r"больничн"], []),
+    ("rent-es", "¿Qué ayuda hay para el alquiler?", "manual:ch07", [r"alquiler"], []),
+    ("soldier-en", "I am a lone soldier, what help is there?", "manual:ch13", [r"soldier"], []),
+    ("kids-en", "Can my kids get help at school?", "manual:ch11", [r"Hebrew|school"], []),
+    ("seniors-he", "אילו זכויות יש לעולים אזרחים ותיקים?", "manual:ch16", [r"אזרח(ים)? ותיק"], []),
+]
+
+
+def run(only: str | None) -> int:
+    """In-process (the service's own chat, no rate limit). A Netanya case needs its document FIRST (the city's data
+    comes first); a gov.il / Kol Zchut case needs it among the sources."""
+    from sqlalchemy import select
+
+    from mks.conversation import chat_once
+    from mks.db import session_scope
+    from mks.models import Document
+    fails = n = 0
+    with session_scope() as db:
+        ext = dict(db.execute(select(Document.id, Document.external_id)).all())
+        for cid, q, first, need, never in CASES:
+            if only and only not in cid:
+                continue
+            n += 1
+            t0 = time.time()
+            d = chat_once(db, q, language=None, history=[], collections=["public"], caller="kb-eval")
+            dt = time.time() - t0
+            answer, srcs = d.get("answer") or "", [ext.get(x.get("document_id")) for x in d.get("sources") or []]
+            probs = []
+            if d.get("status") not in ("answered", "partial"):
+                probs.append(f"status {d.get('status')}")
+            firsts = first if isinstance(first, tuple) else (first,)
+            first = firsts[0]
+            netanya = not re.match(r"manual:ch\d|url:", first)
+            if netanya and (not srcs or srcs[0] not in firsts):
+                probs.append(f"first source {srcs[:1]}, expected {first}")
+            elif not netanya and first not in srcs:
+                probs.append(f"sources {srcs}, expected {first}")
+            probs += [f"missing /{p}/" for p in need if not re.search(p, answer, re.I)]
+            probs += [f"must not say /{p}/" for p in never if re.search(p, answer, re.I)]
+            fails += bool(probs)
+            print(f"{'FAIL' if probs else 'ok  '} {cid:16} {dt:4.1f}s  {'; '.join(probs)}")
+            if probs:
+                print(f"       {answer[:260]!r}")
+    print(f"\n{n - fails} passed, {fails} failed")
+    return fails
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only")
+    a = ap.parse_args()
+    sys.exit(1 if run(a.only) else 0)

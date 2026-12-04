@@ -49,6 +49,7 @@ class Hit:
     category: str | None = None   # the document's category (knowledge graph: which service answered)
     verification_status: str | None = None
     curated_record: bool = False
+    source_type: str = ""
 
 
 def _collections(db: Session, keys: list[str] | None) -> list[int]:
@@ -125,16 +126,22 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
             e["rel"] = bm * (cover / weight)
             e["cover"] = cover / weight
 
+    # a question that names the city, its municipality or its integration department asks for the city's own answer
+    local_named = s.local_jurisdiction_boost * (1.6 if _NAMES_CITY.search(query) else 1.0)
+    # the general overview (a page that only lists the topics) gives way to the page about the topic: a passage whose
+    # title holds none of the question's words is worth less when another one's title does
+    titled = {cid for cid, e in scored.items() if any(
+        _he_stem(w) in (e["d"].title or "").lower() or w in (e["d"].title or "").lower() for w in (words if scored else []))}
     ranked = []
     for e in scored.values():
         authority_boost = 1 + (6 - e["src"].authority_level) * 0.03
         lang_boost = 1.05 if language and e["c"].language == language else 1.0
         # a page's first passage is usually its summary (who is entitled, how much, for how long): slightly preferred
         lead_boost = 1.05 if e["c"].ordinal == 0 else 1.0
-        list_penalty = 0.85 if _link_list(e["c"].text or "", e["d"].url or "") else 1.0
+        list_penalty = 0.85 if _web(e["src"]) and _link_list(e["c"].text or "", e["d"].url or "") else 1.0
         # Amigo is Netanya's assistant: the city's own pages come before national ones on the same subject (a question
         # that does not name a city means Netanya)
-        local_boost = s.local_jurisdiction_boost if (e["src"].jurisdiction or "") == s.local_jurisdiction else 1.0
+        local_boost = (local_named if (e["src"].jurisdiction or "") == s.local_jurisdiction else 1.0)
         # the national olim rights guide ("עלייה טובה", gov.il) is the reference for national rights
         url = (e["d"].url or "")
         if local_boost == 1.0 and any(p in url for p in s.preferred_reference_urls):
@@ -142,7 +149,10 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         # Amigo's residents are new immigrants: a page written for olim (by its title or address) comes before a
         # general one on the same subject, even when the question does not say "as an oleh"
         olim_boost = s.olim_page_boost if _OLIM_PAGE.search(f"{e['d'].title or ''} {url}") else 1.0
-        score = e["rel"] * authority_boost * lang_boost * lead_boost * list_penalty * local_boost * olim_boost
+        # only against pages of the same source (the city's overview vs the city's arnona page)
+        same_titled = any(scored[c]["src"].id == e["src"].id for c in titled)
+        topic = 1.0 if (not same_titled or e["c"].id in titled) else 0.8
+        score = e["rel"] * topic * authority_boost * lang_boost * lead_boost * list_penalty * local_boost * olim_boost
         ranked.append((score, e))
     ranked.sort(key=lambda x: -x[0])
     # only passages about the question: at least a third of its weight, and not far behind the best one
@@ -180,7 +190,8 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
                         authority=AUTHORITY_LEVELS.get(src.authority_level, ""), jurisdiction=src.jurisdiction,
                         effective_date=str(d.effective_date) if d.effective_date else None, score=round(score, 4),
                         collection=coll_keys.get(c.collection_id, ""), open_conflicts=open_.get(d.id, []),
-                        pending=not c.active, category=d.category, verification_status=verification, curated_record=curated))
+                        pending=not c.active, category=d.category, verification_status=verification, curated_record=curated,
+                        source_type=getattr(src.type, "value", str(src.type))))
         if curated:
             complete_versions[len(hits)-1] = c.version_id
         if len(hits) >= k:
@@ -203,6 +214,11 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
             hits[idx].text = full
         hits = [h for i,h in enumerate(hits) if i not in unsafe]
     return hits
+
+
+def _web(src) -> bool:
+    """A crawled web page (its menus and link lists are noise); texts entered or uploaded by staff are not."""
+    return getattr(src.type, "value", str(src.type)) in ("url", "website_section")
 
 
 def _link_list(text: str, url: str = "") -> bool:
@@ -234,14 +250,41 @@ los las una para con como cuando donde que por del mis sus
 # question words that say nothing about the subject (Hebrew)
 _HE_STOP = set("""
 מה של איך כמה מי את על אני אנחנו יש לי לנו לך לכם זה זו זאת הם הן אם או גם כל עם אל עד כי לא כן מתי איפה היכן למה
-האם אפשר צריך צריכה רוצה רוצים מקבל מקבלת מקבלים יכול יכולה ניתן הוא היא שלי שלנו עבור בשביל
+האם אפשר צריך צריכה רוצה רוצים מקבל מקבלת מקבלים יכול יכולה ניתן הוא היא שלי שלנו עבור בשביל במה אילו איזה איזו
 """.split())
 
 
 _HE_PREFIX = re.compile(r"^(?:ו?(?:ש|כש|מ|ב|ל|כ|ה)|ו)(?=[\u0590-\u05FF]{4,})")
 
 
+_NAMES_CITY = re.compile(r"נתניה|עירי(י)?ה|אגף הקליטה|netanya|municipality|klita department|נתני", re.I)
+
+
 _OLIM_PAGE = re.compile(r"עולים|עולה|עלייה|olim|oleh|aliyah|aliya-tova|repatr|репатри", re.I)
+
+
+_HE_SUFFIX = ("יות", "ות", "ים", "ית", "ה", "ת", "י")
+
+
+def _strip_suffix(w: str) -> str:
+    for suf in _HE_SUFFIX:
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)]
+    return w
+
+
+def he_roots(w: str) -> set[str]:
+    """Light Hebrew stems: a plural / construct / feminine ending removed, with and without a prefix letter (a first
+    ה may be the article or part of the word: הנחות is "discounts", not "the נחות"). At least 3 letters left.
+    הנחה, הנחת, הנחות, בהנחה -> הנח; זכות, זכויות -> זכו; עולה, עולים, לעולים -> עול."""
+    if not re.match(r"[\u0590-\u05FF]", w):
+        return {w}
+    return {_strip_suffix(w), _strip_suffix(_he_stem(w))}
+
+
+def he_root(w: str) -> str:
+    """The stem with the prefix removed (one reading of he_roots)."""
+    return _strip_suffix(_he_stem(w)) if re.match(r"[\u0590-\u05FF]", w) else w
 
 
 def _he_stem(w: str) -> str:
@@ -249,11 +292,23 @@ def _he_stem(w: str) -> str:
     return _HE_PREFIX.sub("", w)
 
 
+def search_text(text: str | None, title: str | None = None, source: str | None = None) -> str:
+    """What the full-text index holds for a passage: its source's name (who says it: "עיריית נתניה – אגף הקליטה"),
+    its page's title and its text, and every Hebrew word also without its prefix letter (בארנונה -> ארנונה), so a
+    question's plain word finds it."""
+    body = f"{source or ''}\n{title or ''}\n{text or ''}"
+    toks = re.findall(r"[\u0590-\u05FF\w]+", body.lower())
+    extra = ({_he_stem(w) for w in toks} | {r for w in toks for r in he_roots(w)}) - set(toks)
+    return body + ("\n" + " ".join(sorted(extra)) if extra else "")
+
+
 def _tsq_word(w: str) -> str:
     """The word, its Hebrew stem without a prefix letter, and (4+ letters) any longer form: permit -> permits,
     עולה -> עולים is not covered, but ארנונה -> ארנונות and זכאי -> זכאים are."""
-    forms = [w] + ([_he_stem(w)] if _he_stem(w) != w else [])
-    return " | ".join(f"{f}:*" if len(f) >= 4 else f for f in forms)
+    # the word, without its prefix letter, and its root (every form of the word shares it: הנחת ~ הנחה ~ הנחות)
+    forms = [w, _he_stem(w), *sorted(he_roots(w))]
+    return " | ".join(f"{f}:*" if len(f) >= 3 and re.match(r"[\u0590-\u05FF]", f) or len(f) >= 4 else f
+                      for f in dict.fromkeys(forms))
 
 
 def _distinctive(db: Session, words: list[str]) -> list[tuple[str, float]]:

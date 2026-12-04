@@ -182,7 +182,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     hits = retrieve(db, query, collections=collections, k=K, language=language, strict_freshness=True)
     # a conflict among the leading passages is material: say nothing rather than quote a disputed text
     material_conflict = any(h.open_conflicts for h in hits[:2])
-    hits = [h for h in hits if not h.pending and not h.open_conflicts and (h.curated_record or not _link_list(h.text, h.url or ""))]
+    hits = [h for h in hits if not h.pending and not h.open_conflicts and (
+        h.curated_record or h.source_type not in ("url", "website_section") or not _link_list(h.text, h.url or ""))]
     if material_conflict or not hits:
         record_gap(db, query, language=language, best_score=hits[0].score if hits else None, reported_by=caller,
                    category="unresolved_source_conflict" if material_conflict else "no_approved_evidence")
@@ -207,7 +208,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     if llm.available():
         written = []
         try:
-            sources_text = "\n".join(f"{h.title}\n{h.text}" for h in shown)
+            sources_text = question + "\n" + "\n".join(f"{h.title}\n{h.text}" for h in shown)
             for sentence in llm.sentences(llm.stream(question, language, shown), sources_text):
                 written.append(sentence)
                 yield {"type": "delta", "text": sentence + " "}
