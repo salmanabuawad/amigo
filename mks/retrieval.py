@@ -91,29 +91,39 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
     if exclude_source_ids:
         base = base.where(Chunk.source_id.notin_(exclude_source_ids))
 
-    # OR over the query's words (min. 2 letters); ts_rank_cd rewards chunks that cover more of them
-    words = sorted({w for w in re.findall(r"\w+", query.lower()) if len(w) > 1})[:30]
-    # distinctive words: those in few passages ("במשכנתא"), not the ones nearly every olim passage has ("עולים").
-    # The keyword search uses only them when there are any, so a common word cannot drown the subject.
-    rare = _distinctive(db, words)
-    # One SQL round trip rather than one per distinct word. Preserve per-term RRF and top-40 limits.
-    terms = [(_tsq_word(w), min(1.5, math.log(1 / share) / math.log(1 / TITLE_SHARE))
-              if share <= TITLE_SHARE else 1.0) for w, share in rare]
-    if not terms and words:
-        terms = [(" | ".join(words), 1.0)]
-    fts_rows: list = []
-    if terms:
-        positions: dict[int, int] = {}
-        for c, d, src, rank, term_id in db.execute(batch_fts(base, Chunk, terms)).all():
-            pos = positions.get(term_id, 0)
-            positions[term_id] = pos + 1
-            fts_rows.append(((c, d, src, rank), terms[term_id][1], pos))
-    title_words = [w for w, share in rare if share <= TITLE_SHARE]   # the subject itself: "במשכנתא", not "לעולים"
-
+    # keyword relevance (BM25 style): every content word of the question counts by how rare it is in the knowledge
+    # base (idf); a passage scores by the words it contains, more when they are also in its page's title, and by how
+    # much of the question's weight it covers. Works the same on a small and a large knowledge base.
+    words = sorted({w for w in re.findall(r"\w+", query.lower()) if len(w) > 1 and w not in _STOP and w not in _HE_STOP})[:30]
     scored: dict[int, dict] = {}
-    for (c, d, src, _r), weight, rank in fts_rows:
-        e = scored.setdefault(c.id, {"c": c, "d": d, "src": src, "rrf": 0.0})
-        e["rrf"] += weight / (60 + rank)
+    if words:
+        tsqs = [_tsq_word(w) for w in words]
+        total, *dfs = db.execute(batch_frequencies(Chunk, tsqs)).one()
+        n = max(1, total or 0)
+        idf = [math.log(1 + (n - df + 0.5) / (df + 0.5)) for df in dfs]
+        # a word that is nowhere in the knowledge base (an English word for Hebrew pages) neither helps nor penalizes
+        weight = sum(i for i, df in zip(idf, dfs) if df) or 1.0
+        for c, d, src, rank, term_id in db.execute(batch_fts(base, Chunk, [(t, 1.0) for t in tsqs], limit=60)).all():
+            e = scored.setdefault(c.id, {"c": c, "d": d, "src": src, "terms": {}})
+            e["terms"][term_id] = max(e["terms"].get(term_id, 0.0), float(rank or 0))
+        # the question's content words in their order, for phrases ("סל קליטה")
+        idx = {w: i for i, w in enumerate(words)}
+        phrase = [w for w in re.findall(r"\w+", query.lower()) if w in idx]
+        for e in scored.values():
+            title = (e["d"].title or "").lower()
+            bm = cover = 0.0
+            for t, rank in e["terms"].items():
+                in_title = _he_stem(words[t]) in title or words[t] in title
+                bm += idf[t] * (1.0 + min(rank, 1.0) + (2.0 if in_title else 0.0))
+                cover += idf[t]
+            # the question's words together, as a phrase ("סל קליטה", "רישיון נהיגה"): the passage is about exactly that
+            text = f"{title} {(e['c'].text or '').lower()}"
+            for i in range(len(phrase) - 1):
+                a, b = phrase[i], phrase[i + 1]
+                if a in idx and b in idx and re.search(rf"{re.escape(_he_stem(a))}\S*\s+\S?{re.escape(_he_stem(b))}", text):
+                    bm += idf[idx[a]] + idf[idx[b]]
+            e["rel"] = bm * (cover / weight)
+            e["cover"] = cover / weight
 
     ranked = []
     for e in scored.values():
@@ -122,8 +132,6 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         # a page's first passage is usually its summary (who is entitled, how much, for how long): slightly preferred
         lead_boost = 1.05 if e["c"].ordinal == 0 else 1.0
         list_penalty = 0.85 if _link_list(e["c"].text or "", e["d"].url or "") else 1.0
-        # the page is about the question's subject: a distinctive word in its title
-        title_boost = 1.2 if any(_he_stem(w) in (e["d"].title or "").lower() for w in title_words) else 1.0
         # Amigo is Netanya's assistant: the city's own pages come before national ones on the same subject (a question
         # that does not name a city means Netanya)
         local_boost = s.local_jurisdiction_boost if (e["src"].jurisdiction or "") == s.local_jurisdiction else 1.0
@@ -134,10 +142,13 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         # Amigo's residents are new immigrants: a page written for olim (by its title or address) comes before a
         # general one on the same subject, even when the question does not say "as an oleh"
         olim_boost = s.olim_page_boost if _OLIM_PAGE.search(f"{e['d'].title or ''} {url}") else 1.0
-        score = e["rrf"] * 30 * authority_boost * lang_boost * lead_boost * list_penalty \
-            * title_boost * local_boost * olim_boost
+        score = e["rel"] * authority_boost * lang_boost * lead_boost * list_penalty * local_boost * olim_boost
         ranked.append((score, e))
     ranked.sort(key=lambda x: -x[0])
+    # only passages about the question: at least a third of its weight, and not far behind the best one
+    if ranked:
+        top = ranked[0][0]
+        ranked = [(sc, e) for sc, e in ranked if e["cover"] >= 0.34 and sc >= 0.35 * top]
 
     doc_ids = list({e["d"].id for _, e in ranked})
     losers, open_ = suppressed_documents(db, doc_ids)
@@ -220,6 +231,13 @@ los las una para con como cuando donde que por del mis sus
 """.split())
 
 
+# question words that say nothing about the subject (Hebrew)
+_HE_STOP = set("""
+מה של איך כמה מי את על אני אנחנו יש לי לנו לך לכם זה זו זאת הם הן אם או גם כל עם אל עד כי לא כן מתי איפה היכן למה
+האם אפשר צריך צריכה רוצה רוצים מקבל מקבלת מקבלים יכול יכולה ניתן הוא היא שלי שלנו עבור בשביל
+""".split())
+
+
 _HE_PREFIX = re.compile(r"^(?:ו?(?:ש|כש|מ|ב|ל|כ|ה)|ו)(?=[\u0590-\u05FF]{4,})")
 
 
@@ -232,8 +250,10 @@ def _he_stem(w: str) -> str:
 
 
 def _tsq_word(w: str) -> str:
-    stem = _he_stem(w)
-    return f"{w} | {stem}" if stem != w else w
+    """The word, its Hebrew stem without a prefix letter, and (4+ letters) any longer form: permit -> permits,
+    עולה -> עולים is not covered, but ארנונה -> ארנונות and זכאי -> זכאים are."""
+    forms = [w] + ([_he_stem(w)] if _he_stem(w) != w else [])
+    return " | ".join(f"{f}:*" if len(f) >= 4 else f for f in forms)
 
 
 def _distinctive(db: Session, words: list[str]) -> list[tuple[str, float]]:

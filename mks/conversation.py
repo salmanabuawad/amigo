@@ -124,9 +124,12 @@ def _clean_history(history: list[dict] | None) -> list[dict]:
 
 
 def search_question(question: str, history: list[dict]) -> str:
-    """A short follow-up ('and for kids?') is searched together with the resident's previous question."""
+    """A short follow-up ('and for kids?') is searched together with the resident's previous question; a question in
+    another language also gets the Hebrew terms of the olim glossary (mks/glossary.py), since the sources are Hebrew."""
+    from .glossary import hebrew_terms
     users = [m["content"] for m in history if m["role"] == "user"]
-    return f"{users[-1]} {question}" if users and len(question) < 60 else question
+    q = f"{users[-1]} {question}" if users and len(question) < 60 else question
+    return f"{q} {hebrew_terms(q)}".strip()
 
 
 def _chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,

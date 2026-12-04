@@ -88,7 +88,7 @@ def test_hebrew_prefix_stems_for_keyword_search():
     from mks.retrieval import _he_stem, _tsq_word
     assert _he_stem("בארנונה") == "ארנונה" and _he_stem("במשכנתא") == "משכנתא" and _he_stem("לעולים") == "עולים"
     assert _he_stem("הטבה") == "הטבה"          # 'טבה' is not a word: stems keep at least four letters
-    assert _tsq_word("בארנונה") == "בארנונה | ארנונה" and _tsq_word("arnona") == "arnona"
+    assert _tsq_word("בארנונה") == "בארנונה:* | ארנונה:*" and _tsq_word("arnona") == "arnona:*" and _tsq_word("id") == "id"
 
 
 def test_rule_cues_are_heuristic_candidates_only():
