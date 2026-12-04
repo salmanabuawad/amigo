@@ -7,6 +7,7 @@
     python -m mks.cli gen-key                             # MKS_ENCRYPTION_KEY
     python -m mks.cli verify-audit
     python -m mks.cli wipe-knowledge                      # reviewed answers, rights registry, graph, answer cache
+    python -m mks.cli set-elevenlabs-key                  # the ElevenLabs API key, stored encrypted
     python -m mks.cli purge-knowledge                     # everything above plus all sources and their history
 """
 from __future__ import annotations
@@ -68,6 +69,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("verify-audit")
     w = sub.add_parser("wipe-knowledge", help="delete reviewed answers, the rights registry, the graph and cached answers")
     w.add_argument("--yes", action="store_true", help="delete without asking")
+    sub.add_parser("set-elevenlabs-key", help="store the ElevenLabs API key in the database (encrypted; asked for, never shown)")
     pg = sub.add_parser("purge-knowledge", help="permanently delete all sources, documents and their history")
     pg.add_argument("--yes", action="store_true", help="delete without asking")
     a = ap.parse_args(argv)
@@ -110,6 +112,14 @@ def main(argv: list[str] | None = None) -> None:
             print(audit.verify_chain(db))
     elif a.cmd == "wipe-knowledge":
         print(wipe_knowledge(a.yes))
+    elif a.cmd == "set-elevenlabs-key":
+        import getpass
+        from . import appsettings
+        k = getpass.getpass("ElevenLabs API key: ").strip()
+        with session_scope() as db:
+            v = appsettings.put(db, "elevenlabs", {"api_key": k} if k else {"clear_api_key": True}, "cli")
+            audit.record(db, "cli", "settings.updated", "setting", "elevenlabs", value=appsettings.public_view("elevenlabs", v))
+        print("ElevenLabs key saved (encrypted)." if k else "ElevenLabs key cleared.")
     elif a.cmd == "purge-knowledge":
         print(purge_knowledge(a.yes))
 

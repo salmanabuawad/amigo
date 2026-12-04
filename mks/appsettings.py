@@ -64,10 +64,14 @@ DEFAULT_CATEGORIES = [
 # spoken: "he" = the mayor speaks Hebrew and other languages get subtitles; "each" = a recording per language
 DEFAULT_WELCOME = {"enabled": False, "show_photo": True, "spoken": "he"}
 
+# The ElevenLabs API key (stored Fernet-encrypted as "api_key_enc"; never returned: the API shows "api_key_set").
+DEFAULT_ELEVENLABS = {"api_key_enc": ""}
+
 DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
+            "elevenlabs": DEFAULT_ELEVENLABS,
             # the resident app's municipal knowledge graph (mks/knowledge_graph.py; generator deploy/tools/build_knowledge_graph.py)
             "knowledge_graph": _graph_seed()}
-SECRET_FIELDS: dict[str, tuple[str, ...]] = {}
+SECRET_FIELDS: dict[str, tuple[str, ...]] = {"elevenlabs": ("api_key_enc",)}
 
 
 def public_view(key: str, value: dict) -> dict:
@@ -133,6 +137,16 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
             out.append({"id": cid, "icon": c["icon"], "color": c["color"], "enabled": bool(c.get("enabled", True)),
                         "labels": labels, "prompts": prompts})
         return {"categories": out}
+    if key == "elevenlabs":
+        from .security.crypto import encrypt_text
+        new_key = str(value.get("api_key") or "").strip()
+        if value.get("clear_api_key"):
+            return {"api_key_enc": ""}
+        if not new_key:
+            return {"api_key_enc": (previous or {}).get("api_key_enc", "")}
+        if len(new_key) < 20 or not re.fullmatch(r"[A-Za-z0-9_\-]+", new_key):
+            raise ValueError("that does not look like an ElevenLabs API key (it usually starts with sk_)")
+        return {"api_key_enc": encrypt_text(new_key).decode()}
     if key == "welcome":
         v = {**DEFAULT_WELCOME, **{k: (previous or {})[k] for k in DEFAULT_WELCOME if k in (previous or {})},
              **{k: value[k] for k in DEFAULT_WELCOME if k in value}}
