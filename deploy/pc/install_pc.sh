@@ -113,6 +113,8 @@ systemctl --user restart amigo-kms-api $WORKERS
 # never restart a working tunnel (the server would keep the old session's port for a while); start it if it is down
 if [ "$TUNNEL" = on ]; then systemctl --user is-active -q amigo-kms-tunnel || systemctl --user restart amigo-kms-tunnel; fi
 for i in $(seq 1 90); do curl -fsS -m 3 127.0.0.1:8125/api/health >/dev/null 2>&1 && break; sleep 1; done
+echo "== voice: the fixed phrases spoken in advance (stored on disk; nothing to do when they already are)"
+run voice-prewarm || echo "   voice prewarm skipped"
 curl -fsS -m 5 127.0.0.1:8125/api/health && echo
 systemctl --user is-active amigo-kms-db amigo-kms-api amigo-kms-tunnel || true
 echo "workers: $(systemctl --user is-active amigo-kms-worker amigo-kms-worker2 | tr '\\n' ' ')"

@@ -7,6 +7,7 @@
     python -m mks.cli gen-key                             # MKS_ENCRYPTION_KEY
     python -m mks.cli verify-audit
     python -m mks.cli wipe-knowledge                      # reviewed answers, rights registry, graph, answer cache
+    python -m mks.cli voice-prewarm                       # the fixed phrases, spoken once and kept on disk
     python -m mks.cli set-elevenlabs-key                  # the ElevenLabs API key, stored encrypted
     python -m mks.cli purge-knowledge                     # everything above plus all sources and their history
 """
@@ -69,6 +70,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("verify-audit")
     w = sub.add_parser("wipe-knowledge", help="delete reviewed answers, the rights registry, the graph and cached answers")
     w.add_argument("--yes", action="store_true", help="delete without asking")
+    sub.add_parser("voice-prewarm", help="speak every fixed phrase once in advance (stored on disk; no ElevenLabs call later)")
     sub.add_parser("set-elevenlabs-key", help="store the ElevenLabs API key in the database (encrypted; asked for, never shown)")
     pg = sub.add_parser("purge-knowledge", help="permanently delete all sources, documents and their history")
     pg.add_argument("--yes", action="store_true", help="delete without asking")
@@ -112,6 +114,8 @@ def main(argv: list[str] | None = None) -> None:
             print(audit.verify_chain(db))
     elif a.cmd == "wipe-knowledge":
         print(wipe_knowledge(a.yes))
+    elif a.cmd == "voice-prewarm":
+        print(voice_prewarm())
     elif a.cmd == "set-elevenlabs-key":
         import getpass
         from . import appsettings
@@ -122,6 +126,35 @@ def main(argv: list[str] | None = None) -> None:
         print("ElevenLabs key saved (encrypted)." if k else "ElevenLabs key cleared.")
     elif a.cmd == "purge-knowledge":
         print(purge_knowledge(a.yes))
+
+
+
+def voice_prewarm() -> dict:
+    """Speak every fixed phrase of the resident app once, in both audio formats, so it is served from disk: the
+    opening, the "no answer" and error messages, greetings (mks/data/spoken_phrases.json, made by
+    web/resident/scripts/spoken-phrases.mjs) and the waiting phrase. Already stored phrases cost nothing."""
+    import json
+    from pathlib import Path
+
+    from fastapi import HTTPException
+
+    from . import speech
+    from .api.routers import public
+    phrases = json.loads((Path(__file__).parent / "data" / "spoken_phrases.json").read_text(encoding="utf-8"))
+    done = failed = 0
+    for lang in speech.LANGUAGES:
+        if not speech.tts_chain(lang):
+            continue
+        for text in list(dict.fromkeys(phrases.get(lang, []) + [public.WAITING.get(lang, "")])):
+            if not text:
+                continue
+            for fmt in ("ogg", "mp3"):
+                try:
+                    public._synth(text, lang, fmt)
+                    done += 1
+                except (HTTPException, Exception):  # noqa: BLE001 - the others still count
+                    failed += 1
+    return {"phrases_ready": done, "failed": failed}
 
 
 # Every table that holds knowledge or its history, children first. Users, API clients, collections, settings,
