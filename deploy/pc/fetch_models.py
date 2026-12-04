@@ -25,6 +25,7 @@ SNAPSHOTS = [
 ]
 FILES = [
     ("thewh1teagle/phonikud-onnx", "phonikud-1.0.int8.onnx"),   # Hebrew diacritics
+    ("dicta-il/dictabert-large-char-menaked", "tokenizer.json"),  # its tokenizer (without it Hebrew falls back to MMS)
 ]
 PIPER = ["en/en_US/ljspeech/high/en_US-ljspeech-high", "fr/fr_FR/siwis/medium/fr_FR-siwis-medium",
          "es/es_ES/davefx/medium/es_ES-davefx-medium", "ru/ru_RU/irina/medium/ru_RU-irina-medium"]
