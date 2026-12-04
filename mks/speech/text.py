@@ -124,7 +124,12 @@ _HE_MONTHS = ["", "בינואר", "בפברואר", "במרץ", "באפריל", 
 _HE_ABBR = {"מ״ר": "מטר רבוע", "ש״ח": "שקלים", "ת״ז": "תעודת זהות", "בי״ס": "בית ספר", "ביה״ס": "בית הספר",
             "עו״ד": "עורך דין", "חו״ל": "חוץ לארץ", "ע״י": "על ידי", "ק״מ": "קילומטר", "ס״מ": "סנטימטר",
             "ד״ר": "דוקטור", "רו״ח": "רואה חשבון", "מע״מ": "מעמ", "ת״א": "תל אביב", "ב״ש": "באר שבע", "פ״ת": "פתח תקווה",
-            "מס׳": "מספר", "וכו׳": "וכולי", "ר״ח": "ראש חודש", "יו״ר": "יושב ראש", "צה״ל": "צהל", "ש״ש": "שעות שבועיות"}
+            "מס׳": "מספר", "וכו׳": "וכולי", "ר״ח": "ראש חודש", "יו״ר": "יושב ראש", "צה״ל": "צהל", "ש״ש": "שעות שבועיות",
+            # olim terms (2026-12-04): read as words, not letter by letter
+            "מלש״ב": "מיועד לשירות ביטחון", "מלש״בים": "מיועדים לשירות ביטחון", "נעל״ה": "נעלה",
+            "שכ״ד": "שכר דירה", "ב״ל": "ביטוח לאומי", "קופ״ח": "קופת חולים", "משה״ב": "משרד הביטחון",
+            "חו״ד": "חוות דעת", "אח״כ": "אחר כך", "בע״מ": "בעמ", "סה״כ": "סך הכול", "מס״ב": "מסב",
+            "עמ׳": "עמוד", "ד׳": "דקות", "ת״ד": "תא דואר"}
 _HE_ABBR_RE = re.compile("|".join(re.escape(k).replace("״", "(?:״|''|\"|”)").replace("׳", "(?:׳|'|’)")
                                   for k in sorted(_HE_ABBR, key=len, reverse=True)))
 _HE_ABBR_KEY = {re.sub(r"[״׳'\"”’]", "", k): v for k, v in _HE_ABBR.items()}
@@ -133,8 +138,28 @@ _RANGE = re.compile(r"\b(\d{1,4})\s*[-–]\s*(\d{1,4})\b(?![-/.]\d)")
 _DECIMAL = re.compile(r"\b(\d+)\.(\d+)\b")
 
 
+_HE_DAY = {"א": "ראשון", "ב": "שני", "ג": "שלישי", "ד": "רביעי", "ה": "חמישי", "ו": "שישי"}
+_DAY_RANGE_HE = re.compile(r"(?<![\u0590-\u05FF])([א-ו])['׳]\s*[–\-]\s*([א-ו])['׳]")
+_DAY_ONE_HE = re.compile(r"(?<=יום )([א-ו])['׳]|(?<=ימי )([א-ו])['׳]")
+_TIME = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+_CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
+
+
+def _time(m: re.Match) -> str:
+    """10:00 -> "10", 10:30 -> "10 ושלושים" (the numbers become words afterwards)."""
+    h, mi = int(m.group(1)), int(m.group(2))
+    return f"{h}" if mi == 0 else (f"{h} וחצי" if mi == 30 else f"{h} ו{mi}")
+
+
 def _hebrew(t: str) -> str:
-    """Hebrew a voice reads well: dates with month names, ranges with "עד", "אחוז", decimals and abbreviations in words."""
+    """Hebrew a voice reads well: dates with month names, ranges with "עד", "אחוז", decimals and abbreviations in words,
+    times ("10:00" -> עשר), day ranges ("א'–ה'" -> ראשון עד חמישי), no source references ("[1]")."""
+    t = _CITE.sub("", t)
+    t = _DAY_RANGE_HE.sub(lambda m: f"{_HE_DAY[m.group(1)]} עד {_HE_DAY[m.group(2)]}", t)
+    t = _DAY_ONE_HE.sub(lambda m: _HE_DAY[m.group(1) or m.group(2)], t)
+    t = re.sub(r"\b([01]?\d|2[0-3]):([0-5]\d)\s*[–\-]\s*([01]?\d|2[0-3]):([0-5]\d)\b",
+               lambda m: f"{_time(re.match(_TIME, m.group(1) + ':' + m.group(2)))} עד {_time(re.match(_TIME, m.group(3) + ':' + m.group(4)))}", t)
+    t = _TIME.sub(_time, t)
     def date(m: re.Match) -> str:
         d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
         if not (1 <= d <= 31 and 1 <= mo <= 12):
@@ -165,7 +190,7 @@ _BAYIT = re.compile(r"(?<![\u0590-\u05FF])(מה|וב|בה|לה|וה|[בכלהו]
 
 def speakable(text: str, lang: str) -> str:
     """What the voice says: no links or markup; numbers in words, phone and reference numbers digit by digit."""
-    t = _URL.sub(" ", text or "")
+    t = _CITE.sub("", _URL.sub(" ", text or ""))
     if lang == "he":
         t = _hebrew(t)
     t = _MARKUP.sub(" ", t)

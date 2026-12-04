@@ -141,3 +141,10 @@ def test_answer_sentences_in_another_script_are_dropped():
     assert script_ok("አዲስ ኦሌ በናታንያ የአርኖና ቅናሽ 81% ነው", "am")
     assert script_ok("Адрес: יואל סולומון 4, נתניה", "ru") and not script_ok("Скидка ቅናሽ 81%", "ru")
     assert list(sentences(iter(["ቅናሹ 81% ነው። ", "ለአዲስ مهاجر ብቻ። "]), "81%", "am")) == ["ቅናሹ 81% ነው።"]
+
+
+def test_hebrew_speech_text_reads_times_days_references_and_olim_abbreviations():
+    from mks.speech.text import speakable
+    said = speakable("קבלת קהל בימים א'–ה', 10:00–14:00 [1]. מלש\"בים ושכ\"ד.", "he")
+    assert "ראשון עד חמישי" in said and "עשר עד ארבע עשרה" in said and "אפס" not in said and "אחת" not in said
+    assert "מיועדים לשירות ביטחון" in said and "שכר דירה" in said

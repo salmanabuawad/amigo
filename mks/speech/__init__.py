@@ -151,6 +151,10 @@ import threading as _threading
 _last_engine = _threading.local()   # the provider that produced this thread's last synthesis
 
 
+# raised whenever what the voice is given changes (mks/speech/text.py): audio kept on disk for the old text is not reused
+SPEECH_TEXT_VERSION = 2
+
+
 def voice_signature(language: str) -> str:
     """What makes a sentence's audio: the first permitted voice for the language and, for ElevenLabs, its voice, model
     and settings. Cached audio is stored under it, so a change of voice never replays the old one."""
@@ -165,6 +169,7 @@ def voice_signature(language: str) -> str:
         from .tts import eleven_config
         c = eleven_config()
         return "elevenlabs|" + _json.dumps({"voice": p.voice(lang), "model": c["models"].get(lang) or c["model"],
+                                             "text_prep": SPEECH_TEXT_VERSION,
                                              "settings": c.get("voice_settings") or {},
                                              "language_code": get_settings().elevenlabs_send_language}, sort_keys=True)
     return p.name
