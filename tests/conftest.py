@@ -2,12 +2,16 @@
 hash embedder and a scripted local LLM."""
 from __future__ import annotations
 
+import atexit
 import os
+import shutil
 import tempfile
 
 from cryptography.fernet import Fernet
 
 _tmp = tempfile.mkdtemp(prefix="mks-test-")
+# Registered before pgserver's own atexit hook, so it runs after Postgres has stopped (atexit is LIFO).
+atexit.register(shutil.rmtree, _tmp, ignore_errors=True)
 os.environ.update({
     "MKS_ENVIRONMENT": "test",
     "MKS_EMBEDDING_MODEL": "hash",
