@@ -37,6 +37,8 @@ Rules:
 - Answer in {language}, in 2 to 5 short, clear sentences, friendly and professional.
 - Copy every number exactly as written in the passages: amounts, percentages, dates, hours, phone numbers, addresses.
 - Say who is eligible exactly as the passage says (e.g. "a new oleh"); never extend a right to other groups.
+- When asked whether a group is entitled and the passage names a different group, say clearly who the passage names
+  (e.g. "the passage gives the arnona discount to new olim; it does not mention returning residents").
 - When the resident gives their own figures (apartment size, dates, family size), apply the passage's rule to them
   step by step, e.g. "the discount covers the first 100 m² of your 120 m²; the other 20 m² are charged in full".
   Never invent rates, prices or amounts the passages do not give.
@@ -45,6 +47,10 @@ Rules:
 - Netanya municipality's passages come first: when one of them answers the question, answer from it alone and do not
   add other sites' figures or conditions on the same subject; use the other passages only for what Netanya's do not say.
 - Do not greet or introduce yourself; start with the answer.
+- Write only in the script of {language}; never use Arabic words or letters.
+- Amharic terms (Ethiopian-Israeli olim use them): a new immigrant (oleh) = ኦሌ / አዲስ ስደተኛ, immigrants (olim) =
+  ኦሊም, arnona = አርኖና, ulpan = ኡልፓን, absorption basket = ሳል ክሊጣ, the Klita department = የክሊታ ክፍል,
+  health fund = ኩፓት ሆሊም, National Insurance = ቢቱዋህ ሌኡሚ, municipality = ማዘጋጃ ቤት.
 - Hebrew weekdays: יום א' = Sunday, ב' = Monday, ג' = Tuesday, ד' = Wednesday, ה' = Thursday, ו' = Friday, שבת =
   Saturday; "א'–ה'" means Sunday to Thursday. Translate the department's name as the municipality's Klita (integration)
   department.
@@ -137,20 +143,38 @@ def grounded(sentence: str, sources_text: str) -> bool:
     return True
 
 
-def sentences(pieces: Iterator[str], sources_text: str) -> Iterator[str]:
-    """Complete, checked sentences from the model's stream; a sentence with an unsupported number is dropped."""
+_ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
+_ETHIOPIC = re.compile(r"[\u1200-\u139F\u2D80-\u2DDF]")
+_CYRILLIC = re.compile(r"[\u0400-\u04FF]")
+
+
+def script_ok(sentence: str, language: str | None) -> bool:
+    """The sentence is written in its language's script: no Arabic in any answer (Amigo has no Arabic), Ethiopic
+    only in Amharic, Cyrillic only in Russian. Hebrew may appear (an address or official name as written)."""
+    if _ARABIC.search(sentence):
+        return False
+    if language != "am" and _ETHIOPIC.search(sentence):
+        return False
+    if language != "ru" and _CYRILLIC.search(sentence):
+        return False
+    return True
+
+
+def sentences(pieces: Iterator[str], sources_text: str, language: str | None = None) -> Iterator[str]:
+    """Complete, checked sentences from the model's stream; a sentence with an unsupported number, or written partly
+    in another script, is dropped."""
     buf = ""
     for p in pieces:
         buf += p
         parts = _SENT_END.split(buf)
         for s in parts[:-1]:
             s = s.strip()
-            if s and grounded(s, sources_text):
+            if s and grounded(s, sources_text) and script_ok(s, language):
                 yield s
             elif s:
-                log.info("answer sentence dropped (number not in the sources)")
+                log.info("answer sentence dropped (number not in the sources, or another script)")
         buf = parts[-1]
-    if buf.strip() and grounded(buf.strip(), sources_text):
+    if buf.strip() and grounded(buf.strip(), sources_text) and script_ok(buf.strip(), language):
         yield buf.strip()
 
 

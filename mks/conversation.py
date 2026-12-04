@@ -209,7 +209,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         written = []
         try:
             sources_text = question + "\n" + "\n".join(f"{h.title}\n{h.text}" for h in shown)
-            for sentence in llm.sentences(llm.stream(question, language, shown), sources_text):
+            for sentence in llm.sentences(llm.stream(question, language, shown), sources_text, language):
                 written.append(sentence)
                 yield {"type": "delta", "text": sentence + " "}
         except Exception:  # noqa: BLE001 - the model failed mid-way: the quoted passages follow

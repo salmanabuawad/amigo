@@ -34,7 +34,11 @@ CASES = [
     ("arnona-ru", "Какая скидка на арнону в Нетании?", "manual:arnona", ["81", "100"], ["90%"]),
     ("arnona-fr", "Quelle réduction d'arnona pour un nouvel immigrant à Netanya ?", "manual:arnona", ["81", "100"], ["90%"]),
     ("arnona-es", "¿Qué descuento de arnona tiene un nuevo inmigrante en Netanya?", "manual:arnona", ["81", "100"], ["90%"]),
-    ("arnona-am", "በናታንያ ለአዲስ ስደተኛ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81"], ["90%"]),
+    ("arnona-am", "በናታንያ ለአዲስ ስደተኛ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81", "100"], ["90%"]),
+    ("arnona-am-2", "ለኦሌ የአርኖና ቅናሽ ለምን ያህል ጊዜ ነው?", "manual:arnona", ["81|24"], ["90%"]),
+    ("arnona-am-3", "120 ካሬ ሜትር ቤት አለኝ፣ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81", "100"], ["90%"]),
+    ("contact-am", "የክሊታ ክፍል ስልክ ቁጥር ስንት ነው?", "manual:contact", ["09-9678142"], []),
+    ("fair-am", "ዓውደ ርዕዩ መቼ ነው?", "manual:fair-2026", ["9.12.2026"], []),
     # ---------------------------------------------------------------- Netanya: contact details
     ("contact-he-1", "מה הטלפון של אגף הקליטה?", "manual:contact", ["09-9678142"], []),
     ("contact-he-2", "איפה נמצא אגף הקליטה בנתניה?", ("manual:contact", "manual:olim-dept"), [r"יואל סולומון|Yoel Solomon"], []),
@@ -95,6 +99,8 @@ def run(only: str | None) -> int:
                 probs.append(f"sources {srcs}, expected {first}")
             probs += [f"missing /{p}/" for p in need if not re.search(p, answer, re.I)]
             probs += [f"must not say /{p}/" for p in never if re.search(p, answer, re.I)]
+            if re.search(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]", answer):
+                probs.append("Arabic letters in the answer")
             fails += bool(probs)
             print(f"{'FAIL' if probs else 'ok  '} {cid:16} {dt:4.1f}s  {'; '.join(probs)}")
             if probs:

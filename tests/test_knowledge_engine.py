@@ -133,3 +133,11 @@ def test_index_holds_hebrew_words_also_without_their_prefix_letter():
 def test_hebrew_day_ranges_get_their_meaning_for_the_model():
     from mks.llm import _days
     assert _days("קבלת קהל בימים א'–ה' בתיאום מראש") == "קבלת קהל בימים א'–ה' (Sunday–Thursday) בתיאום מראש"
+
+
+def test_answer_sentences_in_another_script_are_dropped():
+    from mks.llm import script_ok, sentences
+    assert not script_ok("አዲስ مهاجر በናታንያ ከተማ የአርኖና ቅናሽ 81% ነው", "am")      # an Arabic word in Amharic
+    assert script_ok("አዲስ ኦሌ በናታንያ የአርኖና ቅናሽ 81% ነው", "am")
+    assert script_ok("Адрес: יואל סולומון 4, נתניה", "ru") and not script_ok("Скидка ቅናሽ 81%", "ru")
+    assert list(sentences(iter(["ቅናሹ 81% ነው። ", "ለአዲስ مهاجر ብቻ። "]), "81%", "am")) == ["ቅናሹ 81% ነው።"]
