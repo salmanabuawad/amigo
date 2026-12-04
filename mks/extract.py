@@ -102,7 +102,29 @@ def _pdftotext(data: bytes) -> list[str] | None:
     if r.returncode != 0 or not r.stdout:
         return None
     text = _BIDI_MARKS.sub(" ", r.stdout.decode("utf-8", "replace"))   # the marks separate numbers from words
-    return [pg for pg in text.split("\f")]
+    return [rtl_tidy(pg) for pg in text.split("\f")]
+
+
+_HE = re.compile(r"[֐-׿]")
+_PUNCT_BEFORE = re.compile(r"(?<=\S) ([,.;:!?])(?=[֐-׿\"״(])")     # "דיור ,תעסוקה" -> "דיור, תעסוקה"
+_PREFIXED_NUMBER = re.compile(r"(?<![֐-׿])([הבלמו]) (\d[\d.,]*)-(?=\s|$)")   # mirrored "ה-7", "ב-2026", "ל-3"
+_MIRRORED = re.compile(r"\)([^()\n]{1,200})\(")                   # ")שלוש נקודות(" -> "(שלוש נקודות)"
+
+
+def rtl_tidy(text: str) -> str:
+    """Right-to-left layout artifacts of pdftotext in Hebrew lines: punctuation on the wrong side of the space and
+    mirrored parentheses. Lines without Hebrew are left as they are."""
+    out = []
+    for line in text.split("\n"):
+        if _HE.search(line):
+            line = re.sub(r"[ \t]{2,}", " ", line).strip()
+            line = _PUNCT_BEFORE.sub(lambda m: m.group(1) + " ", line)
+            line = re.sub(r" ([,.;:!?])(?=\s|$)", r"\1", line)              # "בחשבון ," -> "בחשבון,"
+            line = _PREFIXED_NUMBER.sub(lambda m: f"{m.group(1)}-{m.group(2)}", line)   # "ה 7-" -> "ה-7"
+            line = _MIRRORED.sub(lambda m: "(" + m.group(1) + ")", line)
+            line = re.sub(r"(?<=[֐-׿]) (\d[\d.,]*): (?=[֐-׿])", r": \1 ", line)      # "הסיוע 6: חודשים" -> "הסיוע: 6 חודשים"
+        out.append(line)
+    return "\n".join(out)
 
 
 def from_pdf(data: bytes) -> Extracted:

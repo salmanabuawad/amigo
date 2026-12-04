@@ -197,6 +197,11 @@ class FilesConnector:
 
     def validate_config(self, config: dict) -> dict:
         out = {"rows_as_records": bool(config.get("rows_as_records", False))}
+        # the official address of each uploaded file, so answers can cite it: {"filename.pdf": "https://..."}
+        urls = config.get("file_urls") or {}
+        if not isinstance(urls, dict) or not all(isinstance(u, str) and u.startswith("https://") for u in urls.values()):
+            raise ConfigError("file_urls must map file names to https:// addresses")
+        out["file_urls"] = urls
         out.update(_rules_cfg(config))
         if self.allow_urls and config.get("urls"):
             out.update(UrlConnector().validate_config({"urls": config["urls"]}))
@@ -267,7 +272,8 @@ class FilesConnector:
             except ExtractionError as e:
                 yield ItemError(f.filename, "extract", str(e))
                 continue
-            yield Item(external_id=f"file:{f.id}", extracted=ex, url=None, language_hint=f.language_hint,
+            yield Item(external_id=f"file:{f.id}", extracted=ex, url=(ctx.config.get("file_urls") or {}).get(f.filename),
+                       language_hint=f.language_hint,
                        meta={"filename": f.filename, "sha256": f.sha256, "file_id": f.id})
         if self.allow_urls and ctx.config.get("urls"):
             yield from UrlConnector().items(ctx)
