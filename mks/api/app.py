@@ -38,6 +38,11 @@ def create_app() -> FastAPI:
         return {"vectors": vecs}
 
     @app.on_event("startup")
+    def start_answer_engine():
+        from ..engine import service   # MKS_ANSWER_ENGINE=layers only; builds and warms in the background
+        service.start_background()
+
+    @app.on_event("startup")
     def warm_up():
         """Load the embedding model in the background so the first resident question is not slow."""
         if s.is_test:

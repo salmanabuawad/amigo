@@ -88,6 +88,18 @@ class Settings(BaseSettings):
     # instance may raise it for the evaluation (MKS_PUBLIC_CHAT_LIMIT), never the public service.
     public_chat_limit: int = 30
     resident_evidence_chars: int = 4800  # conservative budget; never truncate curated evidence
+    # the resident answer engine: "current" (mks/conversation.py) or "layers" (mks/engine: approved answers ->
+    # structured rights records -> Haystack retrieval + one streamed local-model call). Default stays "current" until
+    # the benchmark (deploy/tools/benchmark_engines.py) shows the new engine is better.
+    answer_engine: str = "current"
+    rag_model: str = "gemma4:e4b"                  # an Ollama model name
+    rag_ollama_url: str = "http://127.0.0.1:11434"
+    rag_top_k: int = 3
+    rag_min_score: float = 0.35
+    # retrieval benchmark 2026-12-04 (bge-m3, 396 cases): vector search alone over all records beat keyword fusion
+    # and the domain filter (hit@1 80.7% vs 51.5%); both stay available for later re-tests
+    rag_keywords: bool = False
+    rag_domain_filter: bool = False
 
     # --- workers ----------------------------------------------------------------------------------------------
     worker_poll_s: float = 2.0

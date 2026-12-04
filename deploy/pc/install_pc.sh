@@ -2,6 +2,7 @@
 # Install / update the knowledge + AI node on this PC (no root needed; systemd user services, linger on).
 #
 #   bash deploy/pc/install_pc.sh            # from the project folder
+#   TUNNEL=off bash deploy/pc/install_pc.sh # a local / test node: never connects to the web server (its tunnel stays off)
 #   RESTORE=~/amigo-backup-<date> bash deploy/pc/install_pc.sh
 #                                           # a NEW PC: same secrets, database and files as the old one
 #                                           # (the backup is made by deploy/pc/backup_pc.sh; see docs/MIGRATION.md)
@@ -14,7 +15,7 @@ SRC=$(cd "$(dirname "$0")/../.." && pwd)
 HOME_DIR=$HOME/.local/share/amigo-kms
 CFG=$HOME/.config/amigo-kms
 UNITS=$HOME/.config/systemd/user
-PY=${PY:-python3.12}
+TUNNEL=${TUNNEL:-on}
 
 echo "== application -> $HOME_DIR/app"
 mkdir -p $HOME_DIR/{run,storage} $CFG $UNITS
@@ -28,7 +29,7 @@ rm -rf $HOME_DIR/app.old; [ -d $HOME_DIR/app ] && mv $HOME_DIR/app $HOME_DIR/app
 echo "== virtualenv"
 [ -x $HOME_DIR/venv/bin/python ] || uv venv -q --python 3.12 $HOME_DIR/venv
 uv pip install -q --python $HOME_DIR/venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
-uv pip install -q --python $HOME_DIR/venv/bin/python "$HOME_DIR/app[embeddings,voice]" "pgserver>=0.1.4" nvidia-cublas-cu12 "nvidia-cudnn-cu12>=9,<10"
+uv pip install -q --python $HOME_DIR/venv/bin/python "$HOME_DIR/app[embeddings,voice,rag]" "pgserver>=0.1.4" nvidia-cublas-cu12 "nvidia-cudnn-cu12>=9,<10"
 ln -sfn "$($HOME_DIR/venv/bin/python -c 'import pgserver,pathlib;print(pathlib.Path(pgserver.__file__).parent/"pginstall/bin")')" $HOME_DIR/pgbin
 
 echo "== database cluster"
@@ -97,7 +98,10 @@ echo "== services"
 if [ -x $HOME_DIR/llama/llama-server ] && [ -s $HOME_DIR/models/gemma-4-E4B_q4_0-it.gguf ]; then
   systemctl --user enable -q --now amigo-kms-llm
 fi
-systemctl --user enable -q amigo-kms-api amigo-kms-tunnel
+systemctl --user enable -q amigo-kms-api
+# the tunnel takes over the web server's port 18125 from whichever PC holds it: only on the node that serves the site
+if [ "$TUNNEL" = on ]; then systemctl --user enable -q amigo-kms-tunnel
+else systemctl --user disable -q --now amigo-kms-tunnel 2>/dev/null || true; echo "   tunnel off (TUNNEL=$TUNNEL)"; fi
 systemctl --user enable -q --now amigo-kms-improve.timer   # nightly self-improvement (drafts only, never publishes)
 # workers: restarted only if they were running (an administrator may have paused ingestion)
 WORKERS=""
@@ -105,7 +109,7 @@ for w in amigo-kms-worker amigo-kms-worker2; do systemctl --user is-active -q $w
 [ -s $CFG/initial-admin.txt ] && WORKERS="amigo-kms-worker"  # first install: start ingestion
 systemctl --user restart amigo-kms-api $WORKERS
 # never restart a working tunnel (the server would keep the old session's port for a while); start it if it is down
-systemctl --user is-active -q amigo-kms-tunnel || systemctl --user restart amigo-kms-tunnel
+if [ "$TUNNEL" = on ]; then systemctl --user is-active -q amigo-kms-tunnel || systemctl --user restart amigo-kms-tunnel; fi
 for i in $(seq 1 90); do curl -fsS -m 3 127.0.0.1:8125/api/health >/dev/null 2>&1 && break; sleep 1; done
 curl -fsS -m 5 127.0.0.1:8125/api/health && echo
 systemctl --user is-active amigo-kms-db amigo-kms-api amigo-kms-tunnel || true

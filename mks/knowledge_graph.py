@@ -357,6 +357,10 @@ def regenerate(db) -> dict:
     from .models import KnowledgeSource
 
     root = Path(os.environ.get("MKS_KNOWLEDGE_DIR") or KB_SNAPSHOT)
+    repo = Path(__file__).resolve().parents[1]
+    if not os.environ.get("MKS_KNOWLEDGE_DIR") and not (root / "all-records.jsonl").exists() \
+            and (repo / "knowledge/fair-2026").exists():
+        root = repo   # a repository checkout (development, tests): the snapshot is only written at install
     records, routing = load_inputs(root)
     sources = [{"id": s.id, "name": s.name, "type": getattr(s.type, "value", s.type), "config": s.config or {}}
                for s in db.scalars(select(KnowledgeSource).where(KnowledgeSource.removed_at.is_(None)))]

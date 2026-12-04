@@ -71,6 +71,17 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
     return chat_once(db, body.question.strip(), **_kw(body))
 
 
+def _engine_events(db, question: str, kw: dict):
+    """The configured answer engine; the layered engine only once it is built and warm (else the current one)."""
+    if get_settings().answer_engine == "layers":
+        from ...engine import service
+        eng = service.get()
+        if eng is not None:
+            return eng.events(db, question, language=kw["language"], history=kw["history"],
+                              collections=kw["collections"], language_locked=kw["language_locked"])
+    return chat_events(db, question, **kw)
+
+
 @router.post("/chat/stream")
 def chat_stream(body: ChatIn, request: Request):
     """Server-sent events: `sources`, then `delta` text pieces as the local model writes, then `done`."""
@@ -80,7 +91,7 @@ def chat_stream(body: ChatIn, request: Request):
     def events():
         db = SessionLocal()
         try:
-            for ev in chat_events(db, question, **kw):
+            for ev in _engine_events(db, question, kw):
                 yield f"data: {json.dumps(ev, ensure_ascii=False, default=str)}\n\n"
         except Exception:  # noqa: BLE001 - the stream must end with an event the page understands
             yield f"data: {json.dumps({'type': 'done', 'status': 'error', 'answer': None})}\n\n"
