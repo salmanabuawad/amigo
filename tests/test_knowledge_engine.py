@@ -107,3 +107,14 @@ def test_conflict_similarity_is_word_overlap():
     b = words("Residents aged 67 and over get a 25% arnona discount")
     c = words("Parking permits are issued by the parking department")
     assert overlap(a, b) > 0.5 > overlap(a, c)
+
+
+def test_written_answers_keep_only_sentences_whose_numbers_are_in_the_sources():
+    from mks.llm import grounded, sentences
+    src = "הנחה בשיעור של 81% על שטח של עד 100 מ\"ר. טלפון: 09-9678142. יום רביעי, 9.12.2026, 10:00–14:00."
+    assert grounded("עולה חדש זכאי להנחה של 81% על עד 100 מ\"ר [1].", src)
+    assert grounded("התקשרו לטלפון 09-9678142.", src) and grounded("היריד ב-9.12.2026 בשעה 10:00.", src)
+    assert not grounded("ההנחה היא 90% [1].", src)            # an invented figure
+    assert not grounded("התקשרו ל-09-9999999.", src)
+    out = list(sentences(iter(["ההנחה היא 81%. ", "ואולי ", "90% לגמלאים. ", "פנו לאגף הקליטה."]), src))
+    assert out == ["ההנחה היא 81%.", "פנו לאגף הקליטה."]

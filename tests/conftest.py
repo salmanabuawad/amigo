@@ -17,6 +17,7 @@ os.environ.update({
     "MKS_JWT_SECRET": "test-secret-test-secret-test-secret-42",
     "MKS_ENCRYPTION_KEY": Fernet.generate_key().decode(),
     "MKS_CRAWL_DELAY_S": "0",
+    "MKS_LLM_ENABLED": "false",      # answers are quoted in tests (the model is tested on its own)
     "MKS_ANSWER_CACHE": "false",
 })
 

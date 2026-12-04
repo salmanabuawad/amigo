@@ -86,9 +86,20 @@ done
 systemctl --user daemon-reload
 # the language-model, embedding, voice and answer-engine settings (and the ElevenLabs key) are no longer read;
 # the similarity thresholds now mean word overlap, so the old embedding values are dropped too
-if grep -qE '^MKS_(LLM|EMBEDDING|WHISPER|VOICE|ELEVENLABS|TTS|RAG|ANSWER_ENGINE|RIGHTS|RETRIEVAL_MIN_SCORE|CONFLICT_SIMILARITY|DUPLICATE_SIMILARITY|RULE_SUPPORT_SIMILARITY|CONFLICT_LLM)' $CFG/kms.env; then
-  sed -i -E '/^MKS_(LLM|EMBEDDING|WHISPER|VOICE|ELEVENLABS|TTS|RAG|ANSWER_ENGINE|RIGHTS|RETRIEVAL_MIN_SCORE|CONFLICT_SIMILARITY|DUPLICATE_SIMILARITY|RULE_SUPPORT_SIMILARITY|CONFLICT_LLM)[A-Z_]*=/d' $CFG/kms.env
+if grep -qE '^MKS_(LLM_HEALTH|LLM_REASONING|EMBEDDING|WHISPER|RAG|ANSWER_ENGINE|RIGHTS|RETRIEVAL_MIN_SCORE|CONFLICT_SIMILARITY|DUPLICATE_SIMILARITY|RULE_SUPPORT_SIMILARITY|CONFLICT_LLM)' $CFG/kms.env; then
+  sed -i -E '/^MKS_(LLM_HEALTH|LLM_REASONING|EMBEDDING|WHISPER|RAG|ANSWER_ENGINE|RIGHTS|RETRIEVAL_MIN_SCORE|CONFLICT_SIMILARITY|DUPLICATE_SIMILARITY|RULE_SUPPORT_SIMILARITY|CONFLICT_LLM)[A-Z_]*=/d' $CFG/kms.env
   echo "   AI settings removed from kms.env"
+fi
+
+echo "== the local language model that writes the answers (Ollama, ~/.local/ollama; model gemma4:e4b)"
+if [ -x $HOME/.local/ollama/bin/ollama ]; then
+  cp $HOME_DIR/app/deploy/pc/systemd/ollama.service $UNITS/ && systemctl --user daemon-reload
+  systemctl --user enable -q --now ollama
+  for i in $(seq 1 30); do curl -fsS -m 2 127.0.0.1:11434/api/version >/dev/null 2>&1 && break; sleep 1; done
+  MODEL=$(sed -n 's/^MKS_LLM_MODEL=//p' $CFG/kms.env); MODEL=${MODEL:-gemma4:e4b}
+  $HOME/.local/ollama/bin/ollama list 2>/dev/null | grep -q "^$MODEL " || $HOME/.local/ollama/bin/ollama pull "$MODEL"
+else
+  echo "   Ollama is not installed in ~/.local/ollama: answers quote the official passages"
 fi
 
 echo "== schema and bootstrap"

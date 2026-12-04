@@ -33,7 +33,7 @@ _TERMS: list[tuple[str, str]] = [
     (r"health fund|health insurance|kupat|caisse (de )?maladie|caja de salud|seguro m[ée]dico|больничн\w* касс|купат|"
      r"медицинск\w* страхов|ጤና ፈንድ|ጤና መድን|ኩፓት", "קופת חולים ביטוח בריאות"),
     (r"national insurance|bituach|assurance nationale|seguro nacional|битуах|национальн\w* страхов|ብሔራዊ መድን", "ביטוח לאומי"),
-    (r"ulpan|oulpan|ulp[áa]n|hebrew (course|class|lessons?)|cours d.h[ée]breu|clases? de hebreo|ульпан|иврит|ኡልፓን|ዕብራይስጥ",
+    (r"ulpan|oulpan|ulp[áa]n|\bhebrew\b|h[ée]breu|hebreo|ульпан|иврит|ኡልፓን|ዕብራይስጥ",
      "אולפן לימוד עברית"),
     (r"tax credit|credit points?|points? de cr[ée]dit|cr[ée]dit d.imp[ôo]t|puntos? de cr[ée]dito|налогов\w* (льгот|балл|кредит)|"
      r"некудот|የግብር ቅናሽ", "נקודות זיכוי מס הכנסה"),

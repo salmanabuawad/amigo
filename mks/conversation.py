@@ -1,4 +1,6 @@
-"""Resident conversations: small talk, staff-approved answers and quoted official passages. No AI.
+"""Resident conversations: small talk, staff-approved answers, and answers written by the local language model from
+the official passages retrieval found (each sentence checked against them); the passages are quoted when the model is
+unavailable.
 
 The conversation history lives in the resident's browser and is sent with each question (nothing identifying is
 stored on the server). Every factual answer is the approved official text itself, quoted with its source: nothing is
@@ -174,6 +176,9 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         return
 
     query = search_question(question, hist)
+    if language != "he" and not re.search(r"[\u0590-\u05FF]", question):
+        from . import llm
+        query = f"{query} {llm.to_hebrew(query)}".strip()      # the sources are Hebrew: search in Hebrew too
     hits = retrieve(db, query, collections=collections, k=K, language=language, strict_freshness=True)
     # a conflict among the leading passages is material: say nothing rather than quote a disputed text
     material_conflict = any(h.open_conflicts for h in hits[:2])
@@ -188,11 +193,35 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                "outcome": "missing_information"}
         return
     shown = hits[:3]
+    # Netanya first (the owner's rule): when the best passage is the city's own, the answer and its sources use only
+    # the city's passages, so another site's figures on the same subject cannot creep in
+    local = get_settings().local_jurisdiction
+    if shown[0].jurisdiction == local:
+        shown = [h for h in shown if h.jurisdiction == local]
     refs = _sources(shown)
     yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs),
            "query": query, "language": language}
-    answer = extract_answer(shown)
     partial = any(getattr(h, "verification_status", None) == "partial" for h in shown)
+    # the local model writes the answer from these passages (each sentence checked); without it, they are quoted
+    from . import llm
+    if llm.available():
+        written = []
+        try:
+            sources_text = "\n".join(f"{h.title}\n{h.text}" for h in shown)
+            for sentence in llm.sentences(llm.stream(question, language, shown), sources_text):
+                written.append(sentence)
+                yield {"type": "delta", "text": sentence + " "}
+        except Exception:  # noqa: BLE001 - the model failed mid-way: the quoted passages follow
+            log.warning("answer writing failed; quoting the passages")
+        if written:
+            answer = " ".join(written)
+            if partial:
+                answer += "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])
+                yield {"type": "delta", "text": "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])}
+            yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer,
+                   "language": language, "answer_path": "llm"}
+            return
+    answer = extract_answer(shown)
     if partial:
         answer += "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])
     yield {"type": "delta", "text": answer}

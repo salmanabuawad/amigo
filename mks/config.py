@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     # --- encryption of confidential documents (Fernet key, urlsafe base64, 32 bytes) -----------------------------
     encryption_key: str | None = None
 
+    # --- the local language model that writes the answers (Ollama on this PC; local hosts only) ---------------------
+    llm_enabled: bool = True
+    llm_base_url: str = "http://127.0.0.1:11434"
+    llm_model: str = "gemma4:e4b"
+    llm_timeout_s: float = 60.0
+
     # --- crawling / SSRF --------------------------------------------------------------------------------------
     # Hosts on private networks are refused unless listed here (e.g. the municipal document server).
     internal_hosts_allowlist: list[str] = []
