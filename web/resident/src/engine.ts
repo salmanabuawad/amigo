@@ -302,7 +302,12 @@ export async function boot() {
   if (conv) conv.messages = conv.messages.filter((m) => !m.pending);
   applyLang(lang);
   paintMessages();
-  const c = await api.getConfig();
+  // the topics come from the config: retry a few times (a busy server may answer 429), never leave them out
+  let c = await api.getConfig();
+  for (let i = 1; !c && i <= 4; i++) {
+    await new Promise((r) => setTimeout(r, 1500 * i));
+    c = await api.getConfig();
+  }
   if (c) set({ config: { ...c, categories: c.categories || [] } });
   const welcome = await api.getWelcome();
   set({ welcome });
