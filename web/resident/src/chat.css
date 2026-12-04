@@ -830,3 +830,12 @@ body.typing-mode .tabbar { display: none; }
   .turns { padding: 10px 14px 0; }
   .avatar-big.compact.ai-pill { width: min(30vw, 110px); }
 }
+
+/* chat page: the map, answer and buttons scroll; the question box and the flags stay at the bottom, never on top of
+   the content (the flags bar is opaque, the question row sits right above it) */
+.stage .akg-area { height: clamp(240px, 44vh, 520px); }
+@media (max-width: 600px) { .stage .akg-area { height: clamp(220px, 38vh, 330px); } }
+.voice-langbar { background: #fff; z-index: 6; }
+.stage .ask-row { position: sticky; bottom: var(--langbar-h, 84px); z-index: 5; width: 100%; max-width: 640px;
+  padding: 8px 0 6px; margin-top: 4px; background: linear-gradient(to bottom, rgb(255 255 255 / 0), #fff 30%); }
+.stage { padding-bottom: 8px; }

@@ -120,9 +120,7 @@ export function ChatScreen() {
             {cur.q ? <p className="caption muted" id="caption" dir="auto">{cur.q}</p> : null}
             {cur.a && (cur.a.content || !cur.a.pending) ? <Answer m={cur.a} tt={tt} cls="caption answer" /> : null}
           </>
-        ) : (
-          <div className="caption answer" dir="auto">{tt.intro}</div>
-        )}
+        ) : null}
         <div className="vnote" id="vnote" aria-live="polite">{cur ? '' : tt.anyLang}</div>
         <div className="voice-extra" id="voice-extra">
           {followups.length ? (
