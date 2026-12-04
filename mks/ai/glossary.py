@@ -15,13 +15,18 @@ _TERMS: list[tuple[str, str]] = [
      r"теудат|паспорт гражданин|መታወቂያ", "תעודת זהות רשות האוכלוסין"),
     (r"klita m[ea]?itiva|klita metiva|клита ме\w*тив|ክሊታ መይቲቫ|ክሊታ", "קליטה מיטיבה"),
     (r"doctor|physician|m[ée]decin|m[ée]dico|врач|ሐኪም|ዶክተር", "רופאים רישיון לעסוק ברפואה"),
-    (r"medical licen[cs]e|licen[cs]e (to practi[cs]e|m[ée]dicale)|licencia m[ée]dica|лицензи\w* врач|የሕክምና ፈቃድ|ፈቃድ", "רישיון רישוי"),
+    (r"medical licen[cs]e|licen[cs]e (to practi[cs]e|m[ée]dicale)|licencia m[ée]dica|лицензи\w* врач|የሕክምና ፈቃ|(?<!በጎ )ፈቃ[ድዴ]", "רישיון רישוי"),   # "በጎ ፈቃድ" is volunteering, not a license
     (r"permiso de conducir|licencia de conducir|carn[ée]t? de conducir|መንጃ ፈቃድ", "רישיון נהיגה"),
     (r"job seeker|demandeur d.emploi|demandante de empleo|соискател|ሥራ ፈላጊ", "דורשי עבודה רישום שירות התעסוקה"),
     (r"የመቀበያ ድጋፍ|የመቀበያ ገንዘብ|የመቋቋሚያ", "סל קליטה"),
     (r"ማኅበራዊ አገልግሎት|ማህበራዊ አገልግሎት|ማኅበራዊ ጉዳይ", "רווחה לשכת הרווחה"),
     (r"ጤና ድርጅት|የጤና ድርጅት|የጤና መድን", "קופת חולים ביטוח בריאות"),
-    (r"የትምህርት ድጋፍ|ስኮላርሺፕ", "מלגה מלגות"),
+    (r"የትምህርት ድጋፍ|ስኮላርሺፕ|የትምህርት ዕድ", "מלגה מלגות"),   # ዕድል / ዕድሌ (my ...)
+    # added 2026-12-04 from the answer benchmark (Amharic questions that found no record)
+    (r"በጎ ፈቃ", "התנדבות שעות התנדבות"),
+    (r"የሙያ ፈቃ|የሥራ ፈቃ", "רישיון מקצועי רישוי מקצועות רישיון בתוקף"),
+    (r"ዲግሪ|በርቀት|ርቀት ትምህርት", "תואר לימודים אקדמיים לימודים מרחוק"),
+    (r"ሊመዘገብ|ሊቀጠር|ወታደር|ሠራዊት|የጦር ሠራዊት", "גיוס צה\"ל חייל בודד"),
     (r"absorption basket|sal klita|sal k'lita|panier d.int[ée]gration|panier d.absorption|canasta de absorci[óo]n|"
      r"корзин\w* абсорбции|корзин\w* абсорбци|сал клит|የመምጠጫ ቅርጫት|ሳል ክሊታ", "סל קליטה"),
     (r"\brent\b|renting|rental|loyer|alquiler|аренд|съ[её]м|квартплат|ኪራይ", "סיוע בשכר דירה שכר דירה"),

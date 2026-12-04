@@ -94,7 +94,7 @@ class Settings(BaseSettings):
     answer_engine: str = "current"
     rag_model: str = "gemma4:e4b"                  # an Ollama model name
     rag_ollama_url: str = "http://127.0.0.1:11434"
-    rag_top_k: int = 3
+    rag_top_k: int = 5
     rag_min_score: float = 0.35
     # retrieval benchmark 2026-12-04 (bge-m3, 396 cases): vector search alone over all records beat keyword fusion
     # and the domain filter (hit@1 80.7% vs 51.5%); both stay available for later re-tests

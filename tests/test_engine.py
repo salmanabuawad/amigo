@@ -98,7 +98,7 @@ def test_grounded_sentences_stream_and_ungrounded_are_dropped(setup, monkeypatch
     deltas = "".join(e["text"] for e in events if e["type"] == "delta")
     assert "99%" not in deltas and "ההנחה מפורטת ברשומה" in deltas
     assert trace.dropped == ["ההנחה היא 99% לעשר שנים ."] or any("99%" in d for d in trace.dropped)
-    assert R.APPLICABILITY["possibly_applicable"]["he"] in deltas        # the notice is code, not model
+    assert R.APPLICABILITY["under_review"]["he"] in deltas               # notices are code, not model
     done = events[-1]
     assert done["status"] in ("answered", "partial") and trace.layer == "C"
     assert "first_sentence_ms" in trace.timings and trace.prompt_chars > 0
@@ -122,3 +122,41 @@ def test_wrong_language_sentence_is_dropped(setup, monkeypatch):
     events, trace = _run(setup, monkeypatch, "Это ответ на русском языке про скидку [1].", language="en",
                          question="How much arnona discount does a new immigrant get?")
     assert trace.dropped and events[-1]["status"] == "no_knowledge"
+
+
+def test_notices_and_answer_tidying(setup):
+    recs, _, _, retr, _ = setup
+    eng = A.Engine(retr, recs)
+    doc = lambda rid: type("D", (), {"meta": {"record_id": rid}})()   # noqa: E731
+    assert eng._is_right(doc("FAIR-032"))            # arnona discount: a benefit -> "may apply to you"
+    assert not eng._is_right(doc("FAIR-202"))        # the absorption department's phone: no benefit notice
+    assert A._similar("ניתן ליצור קשר בטלפון 09-9678142 לתיאום", "הטלפון של האגף הוא 09-9678142")
+    assert not A._similar("מוקד המידע הוא *2994", "הטלפון של האגף הוא 09-9678142")
+    assert A._CITE.sub("", "ברחוב 12 [1, 3].") == "ברחוב 12."
+    from datetime import date
+    fair = "האולפן ברחוב 12. ביריד אפשר לפנות לדוכן הביטוח הלאומי. יריד תעסוקה עירוני."
+    assert "ביריד" in A.for_model(fair, date(2026, 12, 4))            # before the fair its lines are useful
+    after = A.for_model(fair, date(2026, 12, 10))
+    assert "ביריד" not in after and "יריד תעסוקה" in after and "האולפן" in after
+
+
+def test_official_names_only_when_present():
+    from mks.engine.names import names_for
+    out = names_for("יש לפנות לביטוח הלאומי ולקופת חולים", "es")
+    assert "Bituaj Leumí" in out and "kupat jolim" in out and "arnona" not in out
+    assert names_for("ביטוח לאומי", "he") == ""
+
+
+def test_hebrew_weekdays_are_explained():
+    from mks.engine.names import names_for
+    out = names_for("קבלת קהל בימים א'-ה' בתיאום מראש", "ru")
+    assert "воскресенье" in out and "четверг" in out
+    assert "воскресенье" not in names_for("אגף הקליטה", "ru")
+
+
+def test_weekday_letters_localized_only_after_day_words():
+    from mks.engine.names import localize_days
+    assert localize_days("קבלת קהל בימים א'-ה' בתיאום", "ru") == "קבלת קהל בימים воскресенье-четверг בתיאום"
+    assert localize_days("בימים ג' ו-ה' בשעות 9", "en") == "בימים Tuesday ו-Thursday בשעות 9"
+    assert localize_days("מי שסיים עברית ברמה א'", "en") == "מי שסיים עברית ברמה א'"
+    assert localize_days("בימים א'-ה'", "he") == "בימים א'-ה'"
