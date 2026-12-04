@@ -280,7 +280,8 @@ class FilesConnector:
 
 
 class ManualConnector:
-    """Knowledge typed in by administrators: config.entries = [{id, title, text, language, effective_date}]."""
+    """Knowledge typed in by administrators: config.entries = [{id, title, text, language, effective_date, url}]
+    (url: the official page the text comes from, shown with the answer)."""
 
     def validate_config(self, config: dict) -> dict:
         entries = config.get("entries") or []
@@ -292,6 +293,8 @@ class ManualConnector:
             if e["id"] in seen:
                 raise ConfigError(f"duplicate entry id {e['id']}")
             seen.add(e["id"])
+            if e.get("url"):
+                validate_url(str(e["url"]))
         return {"entries": entries}
 
     def items(self, ctx: SyncContext) -> Iterator[Item | ItemError]:
@@ -300,4 +303,5 @@ class ManualConnector:
         for e in ctx.config.get("entries", []):
             yield Item(external_id=f"manual:{e['id']}",
                        extracted=Extracted(title=e["title"].strip(), text=_norm(e["text"]), meta={"mime": "manual"}),
-                       language_hint=e.get("language"), effective_date=_parse_date(e.get("effective_date")))
+                       language_hint=e.get("language"), effective_date=_parse_date(e.get("effective_date")),
+                       url=e.get("url") or None)

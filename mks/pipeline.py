@@ -237,6 +237,18 @@ def process_item(db: Session, src: KnowledgeSource, item: Item, run: SyncRun, ac
     chunks = _make_chunks(db, src, doc, ver, text)
     near_dup = None if exact_dup else _near_duplicate_of(db, doc, chunks)
     dup = exact_dup.id if exact_dup else near_dup
+    # the city's own information comes first: a Netanya page is never the duplicate of another site's page; that
+    # other copy becomes the duplicate instead (kept for traceability, no longer searched)
+    local = get_settings().local_jurisdiction
+    if dup and src.jurisdiction == local:
+        other = db.get(Document, dup)
+        osrc = db.get(KnowledgeSource, other.source_id) if other else None
+        if other is not None and osrc is not None and osrc.jurisdiction != local:
+            other.duplicate_of_id = doc.id
+            db.execute(update(Chunk).where(Chunk.document_id == other.id).values(active=False))
+            invalidate_cache(db, document_ids=[other.id])
+            audit.record(db, actor, "document.duplicate_of_local", "document", other.id, local_document=doc.id)
+            dup = None
     # 5. eligibility rules (never active without approval)
     rules_cfg = src.config.get("rules_extraction") or "heuristic"
     if rules_cfg not in ("heuristic", "off"):        # older sources: "llm" / "card" (AI) became the patterns

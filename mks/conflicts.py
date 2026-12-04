@@ -6,6 +6,7 @@ percentages, ages, dates). No AI: a reviewer decides what the rules below leave 
 
 Evaluation, in order:
 1. applicability — a document that is expired or not yet effective loses;
+1a. local jurisdiction — Netanya's own information (MKS_LOCAL_JURISDICTION) prevails over other sites';
 2. authority — the lower authority level (1 = legislation) prevails;
 3. effective date — at equal authority and jurisdiction, the more recent document prevails;
 4. jurisdiction — at equal authority with different jurisdictions the answer depends on the resident's
@@ -62,6 +63,11 @@ def evaluate(doc_a: Document, src_a: KnowledgeSource, doc_b: Document, src_b: Kn
     if app_a != app_b:
         ev["decided_by"] = "applicability"
         return (doc_a.id if app_a else doc_b.id), ev
+    # the city Amigo serves: its own information prevails over other sites' (the owner's rule), then authority
+    local = get_settings().local_jurisdiction
+    if (src_a.jurisdiction == local) != (src_b.jurisdiction == local):
+        ev["decided_by"] = "local_jurisdiction"
+        return (doc_a.id if src_a.jurisdiction == local else doc_b.id), ev
     if src_a.authority_level != src_b.authority_level:
         ev["decided_by"] = "authority"
         return (doc_a.id if src_a.authority_level < src_b.authority_level else doc_b.id), ev

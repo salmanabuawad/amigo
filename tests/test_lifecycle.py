@@ -114,6 +114,28 @@ def test_conflict_resolved_by_authority(client, admin):
     assert muni["id"]
 
 
+def test_netanya_prevails_over_other_sites_in_a_conflict(client, admin):
+    gov = manual(client, admin, "gov.il", [{"title": "Arnona senior discount", "text": ARNONA_LAW}],
+                 authority_level=3, jurisdiction="national", approval_policy="none")
+    city = manual(client, admin, "Netanya municipality", [{"title": "Arnona senior discount", "text": ARNONA}],
+                  authority_level=4, jurisdiction="municipal:netanya", approval_policy="none")
+    c = client.get("/api/admin/conflicts", headers=admin).json()[0]
+    assert c["status"] == "auto_resolved" and c["evaluation"]["decided_by"] == "local_jurisdiction"
+    city_doc = c["a"]["document_id"] if c["a"]["source_id"] == city["id"] else c["b"]["document_id"]
+    assert c["preferred_document_id"] == city_doc
+    hits = retrieve(client, api_key(client, admin), "arnona discount senior citizens")
+    assert {h["source_id"] for h in hits} == {city["id"]} and gov["id"]
+
+
+def test_netanya_page_is_never_the_duplicate(client, admin):
+    kz = manual(client, admin, "Kol Zchut", [{"title": "Parking", "text": PARKING}],
+                authority_level=5, jurisdiction="national", approval_policy="none")
+    city = manual(client, admin, "Netanya municipality", [{"title": "Parking", "text": PARKING}],
+                  authority_level=4, jurisdiction="municipal:netanya", approval_policy="none")
+    hits = retrieve(client, api_key(client, admin), "parking permit")
+    assert {h["source_id"] for h in hits} == {city["id"]} and kz["id"]     # the other site's copy is the duplicate
+
+
 def test_unresolved_conflict_is_flagged_and_held(client, admin):
     manual(client, admin, "Site A", [{"title": "Arnona senior discount", "text": ARNONA_LAW}],
            approval_policy="none")
