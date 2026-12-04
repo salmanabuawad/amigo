@@ -989,3 +989,14 @@ body.typing-mode .tabbar { display: none; }
 .view:has(> .stage) { display: flex; flex-direction: column; }
 .view > .stage { flex: 1 1 auto; min-height: 0; }
 .view > .voice-langbar { flex: none; }
+
+/* a smaller microphone button (owner's request, 2026-12-04): about a quarter smaller, icon and glow to match */
+.talk-btn { width: 76px; height: 76px; }
+.talk-btn svg { width: 28px; height: 28px; }
+.talk-btn .ring { inset: -9px; }
+.talk-btn:not(.on) { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgb(80 205 255 / .75), 0 0 20px 8px rgb(70 160 255 / .30); }
+@media (max-width: 480px), (max-height: 700px) {
+  .talk-btn { width: 56px; height: 56px; }
+  .talk-btn svg { width: 22px; height: 22px; }
+  .talk-btn .ring { inset: -7px; }
+}
