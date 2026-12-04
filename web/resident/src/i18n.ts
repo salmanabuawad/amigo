@@ -49,7 +49,7 @@ export const T: Record<Lang, Strings> = {
     anyLang: 'אפשר לדבר בכל שפה – אזהה אותה', tapToTalk: 'לחצו והתחילו לדבר',
     states: { welcoming: 'אמיגו נתניה כאן בשבילכם', listening: 'מקשיבה…', thinking: 'חושבת…', speaking: 'מדברת…', completed: 'מוכנה', clarify: 'צריך עוד פרט' },
     stopSpeaking: 'עצירת הקראה', replay: 'השמעה חוזרת',
-    intro: "אני אמיגו נתניה, העוזרת החכמה של עיריית נתניה למיצוי זכויות עולים. אני כאן כדי להסביר לכם על הזכויות וההטבות המגיעות לכם, החל מסל קליטה, דיור והנחות בארנונה ועד לתעסוקה, חינוך, בריאות, מיסוי ושירותים עירוניים – והכול בשפה שלכם.\n\nעל מה תרצו לדעת יותר?",
+    intro: "אני אמיגו נתניה, העוזרת הדיגיטלית של עיריית נתניה למיצוי זכויות עולים. אני כאן כדי להסביר לכם על הזכויות וההטבות המגיעות לכם, החל מסל קליטה, דיור והנחות בארנונה ועד לתעסוקה, חינוך, בריאות, מיסוי ושירותים עירוניים – והכול בשפה שלכם.\n\nעל מה תרצו לדעת יותר?",
   },
   en: {
     dir: 'ltr', name: 'English', mic: 'Ask by voice', micStop: 'Stop recording', newChat: 'New chat',
@@ -63,7 +63,7 @@ export const T: Record<Lang, Strings> = {
     anyLang: "Speak in any language – I'll recognise it", tapToTalk: 'Tap and start talking',
     states: { welcoming: 'Amigo Netanya is here for you', listening: 'Listening…', thinking: 'Thinking…', speaking: 'Speaking…', completed: 'Ready', clarify: 'Needs one more detail' },
     stopSpeaking: 'Stop speaking', replay: 'Replay',
-    intro: "I'm Amigo Netanya, Netanya Municipality's smart assistant for helping new immigrants claim their rights. I'm here to explain the rights and benefits you are entitled to – from the absorption basket, housing and arnona (property tax) discounts to employment, education, health, taxes and municipal services – all in your language.\n\nWhat would you like to know more about?",
+    intro: "I'm Amigo Netanya, Netanya Municipality's digital assistant for helping new immigrants claim their rights. I'm here to explain the rights and benefits you are entitled to – from the absorption basket, housing and arnona (property tax) discounts to employment, education, health, taxes and municipal services – all in your language.\n\nWhat would you like to know more about?",
   },
   fr: {
     dir: 'ltr', name: 'Français', mic: 'Question à voix haute', micStop: 'Arrêter', newChat: 'Nouvelle conversation',
@@ -77,7 +77,7 @@ export const T: Record<Lang, Strings> = {
     anyLang: 'Parlez dans n’importe quelle langue – je la reconnaîtrai', tapToTalk: 'Touchez et parlez',
     states: { welcoming: 'Amigo Netanya est là pour vous', listening: 'J’écoute…', thinking: 'Je réfléchis…', speaking: 'Je parle…', completed: 'Prête', clarify: 'Il me faut une précision' },
     stopSpeaking: 'Arrêter la lecture', replay: 'Réécouter',
-    intro: "Je suis Amigo Netanya, l'assistante intelligente de la mairie de Netanya pour aider les nouveaux immigrants à faire valoir leurs droits. Je suis là pour vous expliquer les droits et avantages auxquels vous avez droit – du panier d'intégration, du logement et des réductions d'arnona (taxe d'habitation) jusqu'à l'emploi, l'éducation, la santé, la fiscalité et les services municipaux – le tout dans votre langue.\n\nSur quel sujet souhaitez-vous en savoir plus ?",
+    intro: "Je suis Amigo Netanya, l'assistante numérique de la mairie de Netanya pour aider les nouveaux immigrants à faire valoir leurs droits. Je suis là pour vous expliquer les droits et avantages auxquels vous avez droit – du panier d'intégration, du logement et des réductions d'arnona (taxe d'habitation) jusqu'à l'emploi, l'éducation, la santé, la fiscalité et les services municipaux – le tout dans votre langue.\n\nSur quel sujet souhaitez-vous en savoir plus ?",
   },
   es: {
     dir: 'ltr', name: 'Español', mic: 'Preguntar con la voz', micStop: 'Detener', newChat: 'Nueva conversación',
@@ -91,7 +91,7 @@ export const T: Record<Lang, Strings> = {
     anyLang: 'Habla en cualquier idioma: lo reconoceré', tapToTalk: 'Toca y empieza a hablar',
     states: { welcoming: 'Amigo Netanya está aquí para ti', listening: 'Escuchando…', thinking: 'Pensando…', speaking: 'Hablando…', completed: 'Lista', clarify: 'Necesito un dato más' },
     stopSpeaking: 'Detener la voz', replay: 'Repetir',
-    intro: "Soy Amigo Netanya, la asistente inteligente de la Municipalidad de Netanya para ayudar a los nuevos inmigrantes a ejercer sus derechos. Estoy aquí para explicarles los derechos y beneficios que les corresponden: desde la canasta de absorción, la vivienda y los descuentos en la arnona (impuesto municipal) hasta el empleo, la educación, la salud, los impuestos y los servicios municipales, todo en su idioma.\n\n¿Sobre qué les gustaría saber más?",
+    intro: "Soy Amigo Netanya, la asistente digital de la Municipalidad de Netanya para ayudar a los nuevos inmigrantes a ejercer sus derechos. Estoy aquí para explicarles los derechos y beneficios que les corresponden: desde la canasta de absorción, la vivienda y los descuentos en la arnona (impuesto municipal) hasta el empleo, la educación, la salud, los impuestos y los servicios municipales, todo en su idioma.\n\n¿Sobre qué les gustaría saber más?",
   },
   am: {
     dir: 'ltr', name: 'አማርኛ', mic: 'በድምፅ ይጠይቁ', micStop: 'መቅዳት አቁም', newChat: 'አዲስ ውይይት',
@@ -105,7 +105,7 @@ export const T: Record<Lang, Strings> = {
     anyLang: 'በማንኛውም ቋንቋ ይናገሩ – እለየዋለሁ', tapToTalk: 'ይንኩና መናገር ይጀምሩ',
     states: { welcoming: 'አሚጎ ናታንያ ለእርስዎ እዚህ ነው', listening: 'እያዳመጥኩ ነው…', thinking: 'እያሰብኩ ነው…', speaking: 'እየተናገርኩ ነው…', completed: 'ዝግጁ', clarify: 'አንድ ተጨማሪ መረጃ ያስፈልጋል' },
     stopSpeaking: 'ንባቡን አቁም', replay: 'እንደገና አጫውት',
-    intro: "እኔ አሚጎ ናታንያ ነኝ፣ አዲስ ገቢዎች መብቶቻቸውን እንዲያገኙ የሚረዳ የናታንያ ማዘጋጃ ቤት ብልህ ረዳት። ከመቋቋሚያ ድጋፍ (ሳል ክሊታ)፣ ከመኖሪያ ቤትና ከአርኖና ቅናሽ ጀምሮ እስከ ሥራ፣ ትምህርት፣ ጤና፣ ግብርና የማዘጋጃ ቤት አገልግሎቶች ድረስ ስለሚገቡዎት መብቶችና ጥቅሞች ለማብራራት እዚህ ነኝ – ሁሉንም በቋንቋዎ።\n\nስለ ምን የበለጠ ማወቅ ይፈልጋሉ?",
+    intro: "እኔ አሚጎ ናታንያ ነኝ፣ አዲስ ገቢዎች መብቶቻቸውን እንዲያገኙ የሚረዳ የናታንያ ማዘጋጃ ቤት ዲጂታል ረዳት። ከመቋቋሚያ ድጋፍ (ሳል ክሊታ)፣ ከመኖሪያ ቤትና ከአርኖና ቅናሽ ጀምሮ እስከ ሥራ፣ ትምህርት፣ ጤና፣ ግብርና የማዘጋጃ ቤት አገልግሎቶች ድረስ ስለሚገቡዎት መብቶችና ጥቅሞች ለማብራራት እዚህ ነኝ – ሁሉንም በቋንቋዎ።\n\nስለ ምን የበለጠ ማወቅ ይፈልጋሉ?",
   },
   ru: {
     dir: 'ltr', name: 'Русский', mic: 'Спросить голосом', micStop: 'Остановить запись', newChat: 'Новый чат',
@@ -119,7 +119,7 @@ export const T: Record<Lang, Strings> = {
     anyLang: 'Говорите на любом языке – я его узнаю', tapToTalk: 'Нажмите и говорите',
     states: { welcoming: 'Амиго Нетания рядом', listening: 'Слушаю…', thinking: 'Думаю…', speaking: 'Говорю…', completed: 'Готово', clarify: 'Нужна ещё деталь' },
     stopSpeaking: 'Остановить озвучку', replay: 'Повторить',
-    intro: "Я Амиго Нетания, умная помощница мэрии Нетании, которая помогает репатриантам получить положенные им права. Я расскажу вам о правах и льготах, которые вам положены, – от корзины абсорбции, жилья и скидок на арнону (муниципальный налог) до работы, образования, здравоохранения, налогов и городских услуг – и всё это на вашем языке.\n\nО чём вы хотели бы узнать подробнее?",
+    intro: "Я Амиго Нетания, цифровая помощница мэрии Нетании, которая помогает репатриантам получить положенные им права. Я расскажу вам о правах и льготах, которые вам положены, – от корзины абсорбции, жилья и скидок на арнону (муниципальный налог) до работы, образования, здравоохранения, налогов и городских услуг – и всё это на вашем языке.\n\nО чём вы хотели бы узнать подробнее?",
   },
 };
 

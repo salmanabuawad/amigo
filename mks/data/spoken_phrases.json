@@ -1,6 +1,6 @@
 {
  "he": [
-  "אני אמיגו נתניה, העוזרת החכמה של עיריית נתניה למיצוי זכויות עולים. אני כאן כדי להסביר לכם על הזכויות וההטבות המגיעות לכם, החל מסל קליטה, דיור והנחות בארנונה ועד לתעסוקה, חינוך, בריאות, מיסוי ושירותים עירוניים – והכול בשפה שלכם. על מה תרצו לדעת יותר?",
+  "אני אמיגו נתניה, העוזרת הדיגיטלית של עיריית נתניה למיצוי זכויות עולים. אני כאן כדי להסביר לכם על הזכויות וההטבות המגיעות לכם, החל מסל קליטה, דיור והנחות בארנונה ועד לתעסוקה, חינוך, בריאות, מיסוי ושירותים עירוניים – והכול בשפה שלכם. על מה תרצו לדעת יותר?",
   "לא מצאתי תשובה מדויקת. תוכלו לחדד את השאלה? למשל, באיזה תחום מדובר ומה המצב שלכם.",
   "השירות אינו זמין כרגע. נסו שוב בעוד כמה דקות.",
   "יותר מדי שאלות בזמן קצר. נסו שוב בעוד כמה דקות.",
@@ -9,7 +9,7 @@
   "בשמחה! אם יש עוד שאלה, אני כאן."
  ],
  "en": [
-  "I'm Amigo Netanya, Netanya Municipality's smart assistant for helping new immigrants claim their rights.",
+  "I'm Amigo Netanya, Netanya Municipality's digital assistant for helping new immigrants claim their rights.",
   "I'm here to explain the rights and benefits you are entitled to – from the absorption basket, housing and arnona (property tax) discounts to employment, education, health, taxes and municipal services – all in your language.",
   "What would you like to know more about?",
   "I couldn't find an exact answer. Could you make your question more specific? For example, which topic it is about and what your situation is.",
@@ -20,7 +20,7 @@
   "You're welcome! I'm here if you have another question."
  ],
  "fr": [
-  "Je suis Amigo Netanya, l'assistante intelligente de la mairie de Netanya pour aider les nouveaux immigrants à faire valoir leurs droits.",
+  "Je suis Amigo Netanya, l'assistante numérique de la mairie de Netanya pour aider les nouveaux immigrants à faire valoir leurs droits.",
   "Je suis là pour vous expliquer les droits et avantages auxquels vous avez droit – du panier d'intégration, du logement et des réductions d'arnona (taxe d'habitation) jusqu'à l'emploi, l'éducation, la santé, la fiscalité et les services municipaux – le tout dans votre langue.",
   "Sur quel sujet souhaitez-vous en savoir plus ?",
   "Je n’ai pas trouvé de réponse précise. Pouvez-vous préciser votre question ? Par exemple, le domaine concerné et votre situation.",
@@ -31,7 +31,7 @@
   "Avec plaisir ! Je suis là si vous avez une autre question."
  ],
  "es": [
-  "Soy Amigo Netanya, la asistente inteligente de la Municipalidad de Netanya para ayudar a los nuevos inmigrantes a ejercer sus derechos. Estoy aquí para explicarles los derechos y beneficios que les corresponden:",
+  "Soy Amigo Netanya, la asistente digital de la Municipalidad de Netanya para ayudar a los nuevos inmigrantes a ejercer sus derechos. Estoy aquí para explicarles los derechos y beneficios que les corresponden:",
   "desde la canasta de absorción, la vivienda y los descuentos en la arnona (impuesto municipal) hasta el empleo, la educación, la salud, los impuestos y los servicios municipales, todo en su idioma. ¿Sobre qué les gustaría saber más?",
   "No encontré una respuesta precisa. ¿Puede precisar su pregunta? Por ejemplo, de qué tema se trata y cuál es su situación.",
   "El servicio no está disponible ahora. Inténtalo en unos minutos.",
@@ -41,7 +41,7 @@
   "¡Con gusto! Aquí estoy si tienes otra pregunta."
  ],
  "am": [
-  "እኔ አሚጎ ናታንያ ነኝ፣ አዲስ ገቢዎች መብቶቻቸውን እንዲያገኙ የሚረዳ የናታንያ ማዘጋጃ ቤት ብልህ ረዳት። ከመቋቋሚያ ድጋፍ (ሳል ክሊታ)፣ ከመኖሪያ ቤትና ከአርኖና ቅናሽ ጀምሮ እስከ ሥራ፣ ትምህርት፣ ጤና፣ ግብርና የማዘጋጃ ቤት አገልግሎቶች ድረስ ስለሚገቡዎት መብቶችና ጥቅሞች ለማብራራት እዚህ ነኝ – ሁሉንም በቋንቋዎ። ስለ ምን የበለጠ ማወቅ ይፈልጋሉ?",
+  "እኔ አሚጎ ናታንያ ነኝ፣ አዲስ ገቢዎች መብቶቻቸውን እንዲያገኙ የሚረዳ የናታንያ ማዘጋጃ ቤት ዲጂታል ረዳት። ከመቋቋሚያ ድጋፍ (ሳል ክሊታ)፣ ከመኖሪያ ቤትና ከአርኖና ቅናሽ ጀምሮ እስከ ሥራ፣ ትምህርት፣ ጤና፣ ግብርና የማዘጋጃ ቤት አገልግሎቶች ድረስ ስለሚገቡዎት መብቶችና ጥቅሞች ለማብራራት እዚህ ነኝ – ሁሉንም በቋንቋዎ። ስለ ምን የበለጠ ማወቅ ይፈልጋሉ?",
   "ትክክለኛ መልስ አላገኘሁም። ጥያቄዎን ትንሽ ማብራራት ይችላሉ? ለምሳሌ ስለ የትኛው ጉዳይ እንደሆነና ሁኔታዎ ምን እንደሆነ።",
   "አገልግሎቱ አሁን አይገኝም። ከጥቂት ደቂቃዎች በኋላ ይሞክሩ።",
   "በአጭር ጊዜ ብዙ ጥያቄዎች። ጥቂት ደቂቃዎች ይጠብቁ።",
@@ -50,7 +50,7 @@
   "ምንም አይደለም! ሌላ ጥያቄ ካለዎት እዚህ ነኝ።"
  ],
  "ru": [
-  "Я Амиго Нетания, умная помощница мэрии Нетании, которая помогает репатриантам получить положенные им права.",
+  "Я Амиго Нетания, цифровая помощница мэрии Нетании, которая помогает репатриантам получить положенные им права.",
   "Я расскажу вам о правах и льготах, которые вам положены, – от корзины абсорбции, жилья и скидок на арнону (муниципальный налог) до работы, образования, здравоохранения, налогов и городских услуг – и всё это на вашем языке. О чём вы хотели бы узнать подробнее?",
   "Я не нашла точного ответа. Можете уточнить вопрос? Например, о какой теме речь и какова ваша ситуация.",
   "Сервис сейчас недоступен. Попробуйте через несколько минут.",

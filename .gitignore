@@ -25,3 +25,4 @@ web/resident/node_modules/
 # fair KB research: downloaded official PDFs go into the release ZIP, not git; translations are committed when complete
 knowledge/fair-2026-complete/sources/docs/
 knowledge/fair-2026-complete/out/multilingual/
+.voice-samples/
