@@ -984,3 +984,8 @@ body.typing-mode .tabbar { display: none; }
 }
 @keyframes rpmScanRing { 0% { opacity: 0; stroke: #00c8ff; stroke-width: 3px; } 3%, 12% { opacity: 1; stroke: #00c8ff; stroke-width: 3px; } 20%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rpm[data-scan="true"] .rpm-scan .akg-dept .body, .rpm[data-scan="true"] .rpm-scan .akg-dept .ring { animation: none; } }
+
+/* the voice screen fits the window exactly: the stage takes the height the flags bar leaves (no vertical scroll) */
+.view:has(> .stage) { display: flex; flex-direction: column; }
+.view > .stage { flex: 1 1 auto; min-height: 0; }
+.view > .voice-langbar { flex: none; }
