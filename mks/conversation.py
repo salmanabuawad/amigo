@@ -6,10 +6,14 @@ generated, rewritten or translated.
 """
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
+from collections import OrderedDict
 from collections.abc import Iterator
+from time import perf_counter
 
+from sqlalchemy import text as sql
 from sqlalchemy.orm import Session
 
 from .language import resolve_language
@@ -41,6 +45,63 @@ _REPLY = {
 }
 
 
+_PARTIAL_NOTICE = {
+    "he": "המידע חלקי; עדיין לא ניתן לקבוע זכאות סופית.",
+    "en": "This information is incomplete; final eligibility has not been established.",
+    "fr": "Ces informations sont partielles ; votre éligibilité reste à confirmer.",
+    "es": "La información es parcial; aún no se ha confirmado su elegibilidad.",
+    "ru": "Информация неполная; окончательное право на льготу не подтверждено.",
+    "am": "መረጃው ሙሉ አይደለም፤ ብቁነትዎ ገና አልተረጋገጠም።",
+}
+
+# ------------------------------------------------------------------ answer cache
+# A first question already answered from the same knowledge base is replayed at once. The key includes the knowledge
+# base's version (its active documents), so any change to the knowledge clears it.
+_answer_cache: "OrderedDict[str, list[dict]]" = OrderedDict()
+_kb_version: tuple[float, str] = (0.0, "")
+CACHE_MAX = 3000
+
+
+def kb_version(db: Session) -> str:
+    global _kb_version
+    now = perf_counter()
+    if now - _kb_version[0] > 30:
+        row = db.execute(sql("select count(*), coalesce(max(updated_at)::text, '') from documents where status = 'active'")).one()
+        _kb_version = (now, f"{row[0]}|{row[1]}")
+    return _kb_version[1]
+
+
+def _cache_key(db: Session, question: str, language: str | None, locked: bool, collections: list[str]) -> str:
+    from .reviewed_answers import norm
+    raw = "|".join([norm(question), language or "", str(locked), ",".join(sorted(collections)), kb_version(db)])
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
+                collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
+    """The answer events, from the answer cache when the same first question was answered before."""
+    key = None
+    if not history and get_settings().answer_cache:
+        try:
+            key = _cache_key(db, question, language, language_locked, collections)
+        except Exception:  # noqa: BLE001 - no cache, the regular path
+            db.rollback()
+    if key and key in _answer_cache:
+        _answer_cache.move_to_end(key)
+        yield from (dict(e) for e in _answer_cache[key])
+        return
+    events = []
+    for ev in _chat_events(db, question, language=language, history=history, collections=collections, caller=caller,
+                           mode=mode, language_locked=language_locked):
+        events.append(ev)
+        yield ev
+    done = events[-1] if events else {}
+    if key and done.get("type") == "done" and done.get("status") in ("answered", "partial") and done.get("answer"):
+        _answer_cache[key] = [e for e in events if e["type"] != "done"] + [{**done, "answer_path": "cache"}]
+        while len(_answer_cache) > CACHE_MAX:
+            _answer_cache.popitem(last=False)
+
+
 def _sources(hits) -> list[dict]:
     out = []
     for i, h in enumerate(hits):
@@ -68,8 +129,8 @@ def search_question(question: str, history: list[dict]) -> str:
     return f"{users[-1]} {question}" if users and len(question) < 60 else question
 
 
-def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
-                collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
+def _chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
+                 collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
     """Events: {"type": "language"} → {"type": "sources", ...} → {"type": "delta", "text"} → {"type": "done", ...}."""
     language = resolve_language(question, language, locked=language_locked)
     hist = _clean_history(history)
@@ -128,8 +189,10 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs),
            "query": query, "language": language}
     answer = extract_answer(shown)
-    yield {"type": "delta", "text": answer}
     partial = any(getattr(h, "verification_status", None) == "partial" for h in shown)
+    if partial:
+        answer += "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])
+    yield {"type": "delta", "text": answer}
     yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer, "language": language,
            "answer_path": "quoted"}
 

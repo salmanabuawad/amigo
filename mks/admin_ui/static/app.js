@@ -1458,7 +1458,24 @@ function translationsCard(d) {
     { label: 'Freshness', render: (t) => (t.stale ? chip('stale — original changed', 'warn') : chip('up to date', 'ok')) },
     { label: '', render: (t) => link(`#/documents/${t.id}`, 'Open') },
   ], items) : emptyState('No translations', d.original_id ? 'This document is itself a translation.' : undefined);
-  return card({ title: 'Translations' }, list);
+  let form = null;
+  if (can('sources.write') && !d.original_id) {
+    const lang = select(Object.entries(languages()).filter(([c]) => c !== d.language).map(([c, n]) => [c, `${n} (${c})`]), '');
+    const text = h('textarea', { dir: 'auto', rows: '8', 'aria-label': 'Translation text' });
+    const submit = btn('Create translation', { variant: 'primary', type: 'submit' });
+    form = h('form', null, h('h3', null, 'Create translation'),
+      h('div', { class: 'fields' }, field('Target language', lang)),
+      field('Translated text', text, 'Paste the translation. It is stored as a new translation document and waits for approval.'), submit);
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      withBusy(submit, async () => {
+        if (!text.value.trim()) throw new ApiError(0, 'Paste the translated text first.');
+        const r = await api.post(`/api/admin/documents/${d.id}/translations`, { language: lang.value, text: text.value });
+        toast('Translation saved.'); navigate(`/documents/${r.translation_document_id}`);
+      });
+    });
+  }
+  return card({ title: 'Translations' }, list, form && h('hr'), form);
 }
 
 /* =========================================================================================== rules (shared) */
