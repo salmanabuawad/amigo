@@ -1,14 +1,13 @@
-// The resident app's calls to the AMIGO server (same request shapes as static/chat.js). Same origin only. Text only:
-// configuration, the mayor's welcome, the knowledge graph, the rights-providers registry and the streamed chat answer.
+// The resident app's calls to the AMIGO server (same request shapes as static/chat.js). Same origin only.
 import type { Lang } from './i18n';
 
 export interface Category {
   id: string; icon?: string; color?: string; enabled?: boolean;
   labels?: Partial<Record<string, string>>; prompts?: Partial<Record<string, string>>;
 }
-export interface PublicConfig { languages?: string[]; categories: Category[] }
+export interface PublicConfig { categories: Category[]; voice_answers_default?: boolean }
+export interface VoiceInfo { stt?: Partial<Record<string, boolean>>; tts?: Partial<Record<string, boolean>>; max_seconds?: number }
 export interface Visemes { url: string; levels: number; cols: number; tile_w: number; tile_h: number; box?: [number, number, number, number] }
-/** the avatar's look; GET /api/public/avatar is gone, so the app always uses its default ({ mode: 'orb' }) */
 export interface AvatarConfig { mode: 'orb' | 'illustrated' | 'video' | string; clips?: Record<string, string>; visemes?: Visemes; aspect?: number }
 export interface WelcomeConfig { enabled?: boolean; languages?: string[]; titles?: Record<string, string>; photo?: string; photo_credit?: string }
 export interface Cue { start: number; end: number; text: string }
@@ -62,6 +61,8 @@ const getJson = <T>(url: string): Promise<T | null> =>
   fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : null)).catch(() => null);
 
 export const getConfig = () => getJson<PublicConfig>('/api/public/config');
+export const getVoiceInfo = () => getJson<VoiceInfo>('/api/public/voice/info');
+export const getAvatar = () => getJson<AvatarConfig>('/api/public/avatar');
 export const getKnowledgeGraph = () => getJson<KnowledgeGraph>('/api/public/knowledge-graph');
 export const getRights = (lang: Lang) => getJson<RightsView>(`/api/public/rights-providers?lang=${lang}`);
 export async function routeRights(question: string, language: string, answer = ''): Promise<RightsRoute | null> {
@@ -75,10 +76,28 @@ export async function routeRights(question: string, language: string, answer = '
 export const getWelcome = () => getJson<WelcomeConfig>('/api/public/welcome');
 export const getWelcomeMessage = (lang: Lang) => getJson<WelcomeMessage>(`/api/public/welcome/${lang}`);
 
-/** POST /api/public/chat/stream and hand each SSE event (`language`, `sources`, `delta`, `done`) to onEvent. Resolves with the
+export async function transcribe(blob: Blob, language: string): Promise<{ text?: string; language?: string }> {
+  const fd = new FormData();
+  fd.append('audio', blob, 'speech' + (String(blob.type).includes('mp4') ? '.m4a' : '.webm'));
+  fd.append('language', language);
+  const r = await fetch('/api/public/voice/transcribe', { method: 'POST', body: fd });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+export async function speak(text: string, language: Lang, format: string): Promise<Response> {
+  return fetch('/api/public/voice/speak', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, language, format, as_url: true }),
+  });
+}
+
+export const waitingUrl = (lang: Lang, fmt: string) => `/api/public/voice/waiting?lang=${lang}&fmt=${fmt}`;
+
+/** POST /api/public/chat/stream and hand each SSE event (`sources`, `delta`, `done`) to onEvent. Resolves with the
  *  HTTP status (0 when there was no readable body). Throws on network failure. */
 export async function streamChat(
-  body: { question: string; language: Lang | null; language_locked?: boolean; history: HistoryTurn[]; mode: 'chat' },
+  body: { question: string; language: Lang | null; language_locked?: boolean; history: HistoryTurn[]; mode: 'voice' | 'chat' },
   onEvent: (ev: StreamEvent) => void,
 ): Promise<{ ok: boolean; status: number }> {
   const r = await fetch('/api/public/chat/stream', {

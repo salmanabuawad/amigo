@@ -6,6 +6,7 @@
 // microphone level. Followers rise fast and fall in ~0.25 s, so motion settles naturally when the sound stops.
 // prefers-reduced-motion: motion runs at a quarter speed and the beam does not pulse.
 import { output, type AudioFeatures } from '../audio/analysis';
+import { onLevel } from '../engine';
 
 export type CoreState = 'idle' | 'waiting' | 'listening' | 'searching' | 'thinking' | 'speaking' | 'error';
 
@@ -15,8 +16,7 @@ export interface CoreAudio {
   /** subscribe to microphone levels (RMS 0..~0.2); returns an unsubscribe */
   onMic: (fn: (rms: number) => void) => () => void;
 }
-// no microphone any more: the mic level never moves
-export const liveAudio: CoreAudio = { output: () => output.features(), onMic: () => () => {} };
+export const liveAudio: CoreAudio = { output: () => output.features(), onMic: onLevel };
 
 export interface Params {
   breath: number; breathRate: number; globeRot: number; inner: number; stream: number; beam: number; beamPulse: number;

@@ -1,8 +1,9 @@
 # Municipal Knowledge Service (Amigo Netanya — Knowledge Source Management)
 
-A standalone, reusable knowledge-management service for municipal applications. **It uses no AI**: no language
-model, no embeddings, no machine translation, no speech recognition or synthetic voices. The mayor's welcome plays
-his own uploaded recordings and videos. Administrators manage the whole
+A standalone, reusable knowledge-management service for municipal applications. No language model, no embeddings
+and no machine translation: answers quote the official passages. The resident app is spoken: speech-to-text and the
+spoken answers run on ElevenLabs (key stored encrypted: `python -m mks.cli set-elevenlabs-key`). The mayor's welcome
+plays his own uploaded recordings and videos. Administrators manage the whole
 knowledge lifecycle from the admin portal; no knowledge source is hard-coded, and nothing needs a redeploy.
 The chatbot (and any future app) reads knowledge through a REST API with its own API key.
 

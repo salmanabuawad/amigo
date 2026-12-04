@@ -1,4 +1,5 @@
-// AMIGO at the centre: breathing at rest, pulsing rings while it searches.
+// AMIGO at the centre: breathing at rest, growing with the resident's voice (--mic), pulsing rings while it searches,
+// glowing with its own voice (--amp).
 export function IntelligenceNode({ x, y, r, label, sub }: { x: number; y: number; r: number; label: string; sub?: string }) {
   return (
     <g className="akg-center" aria-hidden="true">

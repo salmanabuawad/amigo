@@ -3,6 +3,7 @@
 // the audio phrase by phrase. Without a voice for the language, the sentence is shown as timed captions only.
 import { diag, isApple, SILENCE } from './platform';
 import { phrasesOf } from './speech';
+import type { Lips } from './lips';
 import { output } from './analysis';
 
 export type Spoken = { url: string; env: string; fps: number } | string | null;
@@ -26,10 +27,10 @@ export class Player {
   blocked = false;
   unlocked = false;
 
-  constructor(public hooks: PlayerHooks) {
+  constructor(private lips: Lips, public hooks: PlayerHooks) {
     this.el = new Audio(); this.el.preload = 'auto'; this.el.setAttribute('playsinline', ''); this.el.volume = 1;
     try { const s = (navigator as Navigator & { audioSession?: { type: string } }).audioSession; if (s) s.type = 'playback'; } catch { /* Safari 17+: loudspeaker */ }
-    this.el.addEventListener('ended', () => { void this.next(); });
+    this.el.addEventListener('ended', () => { this.lips.stop(); void this.next(); });
     // the sphere moves with this element's sound (Web Audio analyser; the sentence's server envelope as the fallback)
     output.register(this.el, () => (this.current?.env ? { env: this.current.env, fps: this.current.fps || 25 } : null));
     this.el.addEventListener('timeupdate', () => {   // the caption line follows the audio phrase by phrase
@@ -61,6 +62,7 @@ export class Player {
     this.hooks.caption(item.phrases[0] || '');
     try {
       await this.el.play(); this.blocked = false; this.hooks.speaking(); diag('play', 'ok');
+      this.lips.start(this.el, { env: item.env || '', fps: item.fps || 25 });
     } catch (e) {
       const err = e as DOMException | undefined;
       diag('play-fail', `${err && err.name}: ${err && err.message}`);
@@ -80,7 +82,7 @@ export class Player {
   }
   resume() { this.blocked = false; this.unlocked = false; if (!this.playing) void this.next(); }
   stop() {
-    this.gen++; this.queue = []; this.current = null;
+    this.lips.stop(); this.gen++; this.queue = []; this.current = null;
     this.el.pause(); this.el.removeAttribute('src'); this.el.load(); this.playing = false; this.blocked = false;
   }
   get busy() { return this.playing || this.queue.length > 0; }

@@ -19,13 +19,14 @@ export default defineConfig({
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
-        // React in its own chunk (cached across app releases)
-        manualChunks: (id) => (/node_modules\/(react|react-dom|scheduler)\/|vite\/preload-helper|commonjsHelpers/.test(id) ? 'react' : undefined),
+        // React stays with the app; three.js and React Three Fiber load only when the orb is shown (lazy import)
+        manualChunks: (id) => (/node_modules\/(react|react-dom|scheduler)\/|vite\/preload-helper|commonjsHelpers/.test(id) ? 'react'
+          : /node_modules\/(three|@react-three|three-stdlib)\//.test(id) ? 'orb3d' : undefined),
       },
     },
   },
   server: {
-    // `npm run dev`: the API comes from the local server
-    proxy: { '/api': 'http://127.0.0.1:8125' },
+    // `npm run dev`: the API and the shared static files (perlin-noise.png, silence.mp3) come from the local server
+    proxy: { '/api': 'http://127.0.0.1:8125', '/static/perlin-noise.png': 'http://127.0.0.1:8125', '/static/silence.mp3': 'http://127.0.0.1:8125' },
   },
 });

@@ -1,15 +1,20 @@
-// AmigoKnowledgeGraph — a map of the municipal knowledge (organizations, their
+// AmigoKnowledgeGraph — Amigo's avatar on the voice screen: a map of the municipal knowledge (organizations, their
 // services, the official sources) showing how an answer is found. Real events only:
-//   idle            the calm graph, the centre breathing
+//   idle / waiting  the calm graph, the centre breathing
+//   listening       the centre follows the resident's microphone level
 //   searching       question sent: the centre pulses, nothing lit yet
 //   lit             the `sources` event: the organizations and services those sources belong to light up, light travels
 //                   AMIGO → organization → service → source, and the source titles appear (under-review ones marked)
+//   speaking        the light pulses with Amigo's real voice (output analyser, or the server envelope on Apple)
 //   after           the path stays lit until the next question; a card shows the organization and its contact
 //   none            no verified knowledge: nothing is lit
 // Data: /api/public/knowledge-graph only (no external requests). Layout: d3-force, seeded (the same on every visit).
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { AmigoState } from '../../i18n';
 import type { KnowledgeGraph } from '../../api';
 import type { GraphRun } from '../../engine';
+import { onLevel } from '../../engine';
+import { output } from '../../audio/analysis';
 import { layoutGraph } from '../../graph/layout';
 import { contactOf, GENERIC } from '../../graph/mapSource';
 import { AnimatedConnection, type Pt } from './AnimatedConnection';
@@ -33,12 +38,14 @@ const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).trimEnd(
 export interface AmigoKnowledgeGraphProps {
   graph: KnowledgeGraph | null;
   run: GraphRun;
+  state: AmigoState;
+  recording: boolean;
   lang: string;
   dir: 'rtl' | 'ltr';
   className?: string;
 }
 
-export function AmigoKnowledgeGraph({ graph, run, lang, dir, className = '' }: AmigoKnowledgeGraphProps) {
+export function AmigoKnowledgeGraph({ graph, run, state, recording, lang, dir, className = '' }: AmigoKnowledgeGraphProps) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
@@ -48,13 +55,34 @@ export function AmigoKnowledgeGraph({ graph, run, lang, dir, className = '' }: A
     return () => ro.disconnect();
   }, []);
 
+  // the real audio: Amigo's voice (--amp) and the resident's microphone (--mic), eased, written as CSS variables
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    let mic = 0, micAt = 0, amp = 0, m = 0, raf = 0, last = performance.now(), lastA = -1, lastM = -1;
+    const off = onLevel((l) => { mic = Math.min(1, l * 9); micAt = performance.now(); });
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const f = output.features();
+      const tA = f.level, tM = now - micAt < 300 ? mic : 0;
+      amp += (tA - amp) * (1 - Math.exp(-dt / (tA > amp ? 0.05 : 0.25)));
+      m += (tM - m) * (1 - Math.exp(-dt / (tM > m ? 0.06 : 0.3)));
+      if (Math.abs(amp - lastA) > 0.01) { el.style.setProperty('--amp', amp.toFixed(3)); lastA = amp; }
+      if (Math.abs(m - lastM) > 0.01) { el.style.setProperty('--mic', m.toFixed(3)); lastM = m; }
+      (window as unknown as { __amigoGraph?: unknown }).__amigoGraph = { amp, mic: m, level: f.level, source: f.source };
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); off(); };
+  }, []);
+
   const layout = useMemo(() => (graph ? layoutGraph(graph) : null), [graph]);
   const mobile = size.w < 560;
   const t = TXT[lang] || TXT.en;
   const lit = run.phase === 'lit' && !!graph;
   const path = useMemo(() => (graph && lit ? buildPath(graph, run.sources, mobile ? 3 : 6) : null), [graph, lit, run.sources, mobile]);
 
-  const phase = run.phase === 'searching' ? 'searching' : lit ? 'lit' : 'idle';
+  const phase = state === 'listening' || recording ? 'listening' : run.phase === 'searching' ? 'searching'
+    : state === 'speaking' ? 'speaking' : lit ? 'lit' : 'idle';
 
   if (!graph || !layout || !size.w) {
     return <div className={`akg ${className}`} data-phase={phase} role="img" aria-label={t.map}><div ref={box} className="akg-area" /></div>;
