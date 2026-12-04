@@ -6,6 +6,7 @@
     python -m mks.cli create-client chatbot --collections public
     python -m mks.cli gen-key                             # MKS_ENCRYPTION_KEY
     python -m mks.cli verify-audit
+    python -m mks.cli wipe-knowledge                      # reviewed answers, rights registry, graph, answer cache
 """
 from __future__ import annotations
 
@@ -64,6 +65,8 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--collections", default="public")
     sub.add_parser("gen-key")
     sub.add_parser("verify-audit")
+    w = sub.add_parser("wipe-knowledge", help="delete reviewed answers, the rights registry, the graph and cached answers")
+    w.add_argument("--yes", action="store_true", help="delete without asking")
     a = ap.parse_args(argv)
 
     if a.cmd == "improve":
@@ -102,6 +105,34 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "verify-audit":
         with session_scope() as db:
             print(audit.verify_chain(db))
+    elif a.cmd == "wipe-knowledge":
+        print(wipe_knowledge(a.yes))
+
+
+def wipe_knowledge(yes: bool) -> dict:
+    """Delete the answer data seeded from mks/data (reviewed answers, the rights registry, the stored knowledge
+    graph) and every cached answer. Sources are removed separately (deploy/tools/wipe_sources.py); users, API
+    clients, collections, settings other than the graph, and the audit log are kept."""
+    from sqlalchemy import delete, func
+
+    from .appsettings import AppSetting
+    from .models import AnswerCache
+    from .reviewed_answers import ReviewedAnswer, ReviewedTranslation
+    from .rights import RightsDomain, RightsGroup, RightsLink, RightsProvider, RightsTranslation
+    tables = (ReviewedTranslation, ReviewedAnswer, RightsLink, RightsTranslation, RightsProvider, RightsDomain,
+              RightsGroup, AnswerCache)
+    with session_scope() as db:
+        counts = {t.__tablename__: db.scalar(select(func.count()).select_from(t)) for t in tables}
+        counts["app_settings.knowledge_graph"] = db.scalar(
+            select(func.count()).select_from(AppSetting).where(AppSetting.key == "knowledge_graph"))
+        if not yes:
+            if not sys.stdin.isatty() or input(f"{counts}\nType REMOVE to delete these rows: ").strip() != "REMOVE":
+                return {"cancelled": counts}
+        for t in tables:
+            db.execute(delete(t))
+        db.execute(delete(AppSetting).where(AppSetting.key == "knowledge_graph"))
+        audit.record(db, "cli", "knowledge.wiped", "knowledge", "all", **counts)
+    return {"deleted": counts}
 
 
 if __name__ == "__main__":
