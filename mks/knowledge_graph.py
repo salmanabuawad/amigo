@@ -4,7 +4,7 @@ organization actually has approved knowledge records in, links between organizat
 lookup that maps a retrieved source (title, URL, source id) to its organization and service.
 
 Built only from the knowledge itself — no invented departments, services or rules:
-  * knowledge/fair-2026-complete/out/all-records.jsonl (provider, provider_id, category, title, url, contact)
+  * knowledge/fair-2026  * knowledge/fair-2026/amigo-{municipal,national}.jsonl, the active records (provider, provider_id, category, title, url, contact)
   * knowledge/fair-2026/fair-routing.json (the 13 organizations; booth numbers/locations are NOT verified and never used)
   * the knowledge sources registered in the database (name → organization, website sections by host/path)
 The labels in six languages are translations of those names and of the record categories.
@@ -143,6 +143,15 @@ def load_inputs(root: Path) -> tuple[list[dict], dict]:
             recs = [json.loads(x) for x in rec_p.read_text(encoding="utf-8").splitlines() if x.strip()]
             return recs, json.loads(route_p.read_text(encoding="utf-8"))
     raise FileNotFoundError(f"knowledge records not found under {root}")
+
+
+def write_snapshot(records: list[dict], routing: dict, dest: Path = KB_SNAPSHOT) -> Path:
+    """The packaged snapshot that `regenerate` reads: all-records.jsonl + fair-routing.json (git ignores it; it is
+    written by deploy/tools/build_knowledge_graph.py and by deploy/pc/install_pc.sh into the installed app)."""
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "all-records.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
+    (dest / "fair-routing.json").write_text(json.dumps(routing, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return dest
 
 
 def build(records: list[dict], routing: dict, sources: list[dict] | None = None) -> dict:
