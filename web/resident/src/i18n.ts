@@ -29,6 +29,9 @@ export interface Strings {
   underReview: string;
   /** shown while the answer is being looked up */
   searching: string;
+  /** the state line under Amigo: nothing asked / the answer is being written (searching: above) */
+  idle: string;
+  answering: string;
 }
 
 export const T: Record<Lang, Strings> = {
@@ -40,7 +43,7 @@ export const T: Record<Lang, Strings> = {
     error: 'משהו השתבש. נסו שוב.', language: 'שפה',
     anyLang: 'אפשר לכתוב בכל שפה – אזהה אותה',
     intro: "אני אמיגו נתניה, העוזרת החכמה של עיריית נתניה למיצוי זכויות עולים. אני כאן כדי להסביר לכם על הזכויות וההטבות המגיעות לכם, החל מסל קליטה, דיור והנחות בארנונה ועד לתעסוקה, חינוך, בריאות, מיסוי ושירותים עירוניים – והכול בשפה שלכם.\n\nעל מה תרצו לדעת יותר?",
-    placeholder: 'כתבו את השאלה שלכם…', send: 'שליחה', sources: 'מקורות', underReview: 'בבדיקה', searching: 'מחפשת במקורות הרשמיים…',
+    placeholder: 'כתבו את השאלה שלכם…', send: 'שליחה', sources: 'מקורות', underReview: 'בבדיקה', searching: 'מחפשת במקורות הרשמיים…', idle: 'אמיגו נתניה כאן בשבילכם', answering: 'כותבת את התשובה…',
   },
   en: {
     dir: 'ltr', name: 'English', newChat: 'New chat',
@@ -50,7 +53,7 @@ export const T: Record<Lang, Strings> = {
     error: 'Something went wrong. Please try again.', language: 'Language',
     anyLang: "Write in any language – I'll recognise it",
     intro: "I'm Amigo Netanya, Netanya Municipality's smart assistant for helping new immigrants claim their rights. I'm here to explain the rights and benefits you are entitled to – from the absorption basket, housing and arnona (property tax) discounts to employment, education, health, taxes and municipal services – all in your language.\n\nWhat would you like to know more about?",
-    placeholder: 'Type your question…', send: 'Send', sources: 'Sources', underReview: 'under review', searching: 'Searching the official sources…',
+    placeholder: 'Type your question…', send: 'Send', sources: 'Sources', underReview: 'under review', searching: 'Searching the official sources…', idle: 'Amigo Netanya is here for you', answering: 'Writing the answer…',
   },
   fr: {
     dir: 'ltr', name: 'Français', newChat: 'Nouvelle conversation',
@@ -60,7 +63,7 @@ export const T: Record<Lang, Strings> = {
     error: 'Une erreur s’est produite. Réessayez.', language: 'Langue',
     anyLang: 'Écrivez dans n’importe quelle langue – je la reconnaîtrai',
     intro: "Je suis Amigo Netanya, l'assistante intelligente de la mairie de Netanya pour aider les nouveaux immigrants à faire valoir leurs droits. Je suis là pour vous expliquer les droits et avantages auxquels vous avez droit – du panier d'intégration, du logement et des réductions d'arnona (taxe d'habitation) jusqu'à l'emploi, l'éducation, la santé, la fiscalité et les services municipaux – le tout dans votre langue.\n\nSur quel sujet souhaitez-vous en savoir plus ?",
-    placeholder: 'Écrivez votre question…', send: 'Envoyer', sources: 'Sources', underReview: 'en cours de vérification', searching: 'Recherche dans les sources officielles…',
+    placeholder: 'Écrivez votre question…', send: 'Envoyer', sources: 'Sources', underReview: 'en cours de vérification', searching: 'Recherche dans les sources officielles…', idle: 'Amigo Netanya est là pour vous', answering: 'Je rédige la réponse…',
   },
   es: {
     dir: 'ltr', name: 'Español', newChat: 'Nueva conversación',
@@ -70,7 +73,7 @@ export const T: Record<Lang, Strings> = {
     error: 'Algo salió mal. Inténtalo de nuevo.', language: 'Idioma',
     anyLang: 'Escriba en cualquier idioma: lo reconoceré',
     intro: "Soy Amigo Netanya, la asistente inteligente de la Municipalidad de Netanya para ayudar a los nuevos inmigrantes a ejercer sus derechos. Estoy aquí para explicarles los derechos y beneficios que les corresponden: desde la canasta de absorción, la vivienda y los descuentos en la arnona (impuesto municipal) hasta el empleo, la educación, la salud, los impuestos y los servicios municipales, todo en su idioma.\n\n¿Sobre qué les gustaría saber más?",
-    placeholder: 'Escriba su pregunta…', send: 'Enviar', sources: 'Fuentes', underReview: 'en revisión', searching: 'Buscando en las fuentes oficiales…',
+    placeholder: 'Escriba su pregunta…', send: 'Enviar', sources: 'Fuentes', underReview: 'en revisión', searching: 'Buscando en las fuentes oficiales…', idle: 'Amigo Netanya está aquí para ti', answering: 'Escribiendo la respuesta…',
   },
   am: {
     dir: 'ltr', name: 'አማርኛ', newChat: 'አዲስ ውይይት',
@@ -80,7 +83,7 @@ export const T: Record<Lang, Strings> = {
     error: 'የሆነ ችግር ተፈጥሯል። እንደገና ይሞክሩ።', language: 'ቋንቋ',
     anyLang: 'በማንኛውም ቋንቋ ይጻፉ – እለየዋለሁ',
     intro: "እኔ አሚጎ ናታንያ ነኝ፣ አዲስ ገቢዎች መብቶቻቸውን እንዲያገኙ የሚረዳ የናታንያ ማዘጋጃ ቤት ብልህ ረዳት። ከመቋቋሚያ ድጋፍ (ሳል ክሊታ)፣ ከመኖሪያ ቤትና ከአርኖና ቅናሽ ጀምሮ እስከ ሥራ፣ ትምህርት፣ ጤና፣ ግብርና የማዘጋጃ ቤት አገልግሎቶች ድረስ ስለሚገቡዎት መብቶችና ጥቅሞች ለማብራራት እዚህ ነኝ – ሁሉንም በቋንቋዎ።\n\nስለ ምን የበለጠ ማወቅ ይፈልጋሉ?",
-    placeholder: 'ጥያቄዎን ይጻፉ…', send: 'ላክ', sources: 'ምንጮች', underReview: 'በግምገማ ላይ', searching: 'በይፋዊ ምንጮች ውስጥ በመፈለግ ላይ…',
+    placeholder: 'ጥያቄዎን ይጻፉ…', send: 'ላክ', sources: 'ምንጮች', underReview: 'በግምገማ ላይ', searching: 'በይፋዊ ምንጮች ውስጥ በመፈለግ ላይ…', idle: 'አሚጎ ናታንያ ለእርስዎ እዚህ ነው', answering: 'መልሱን በመጻፍ ላይ…',
   },
   ru: {
     dir: 'ltr', name: 'Русский', newChat: 'Новый чат',
@@ -90,7 +93,7 @@ export const T: Record<Lang, Strings> = {
     error: 'Что-то пошло не так. Попробуйте ещё раз.', language: 'Язык',
     anyLang: 'Пишите на любом языке – я его узнаю',
     intro: "Я Амиго Нетания, умная помощница мэрии Нетании, которая помогает репатриантам получить положенные им права. Я расскажу вам о правах и льготах, которые вам положены, – от корзины абсорбции, жилья и скидок на арнону (муниципальный налог) до работы, образования, здравоохранения, налогов и городских услуг – и всё это на вашем языке.\n\nО чём вы хотели бы узнать подробнее?",
-    placeholder: 'Напишите ваш вопрос…', send: 'Отправить', sources: 'Источники', underReview: 'на проверке', searching: 'Ищу в официальных источниках…',
+    placeholder: 'Напишите ваш вопрос…', send: 'Отправить', sources: 'Источники', underReview: 'на проверке', searching: 'Ищу в официальных источниках…', idle: 'Амиго Нетания рядом', answering: 'Пишу ответ…',
   },
 };
 
