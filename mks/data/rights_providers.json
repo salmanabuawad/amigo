@@ -1,17 +1,255 @@
 {
- "schema_version": "1.0",
- "project": "AMIGO Netanya",
- "status": "proposed_unverified",
- "source_note_he": "הרשימה המסוננת שאושרה בשיחה כבסיס עבודה; ללא אימות חיצוני או בדיקה מחודשת של המבנה הארגוני. אין להסיק ממנה זכאות אישית.",
- "languages": [
-  "he",
-  "en",
-  "fr",
-  "es",
-  "ru",
-  "am"
- ],
- "groups": [],
- "providers": [],
- "secondary_entities_he": []
+  "schema_version": "1.0",
+  "project": "AMIGO Netanya",
+  "status": "proposed_unverified",
+  "source_note_he": "הרשימה המסוננת שאושרה בשיחה כבסיס עבודה; ללא אימות חיצוני או בדיקה מחודשת של המבנה הארגוני. אין להסיק ממנה זכאות אישית.",
+  "languages": [
+    "he",
+    "en",
+    "fr",
+    "es",
+    "ru",
+    "am"
+  ],
+  "groups": [
+    {
+      "id": "public",
+      "name_he": "גופים ממשלתיים וציבוריים"
+    },
+    {
+      "id": "netanya",
+      "name_he": "עיריית נתניה"
+    }
+  ],
+  "providers": [
+    {
+      "id": "aliyah",
+      "name_he": "משרד העלייה והקליטה",
+      "services_summary_he": "סל קליטה, סיוע כלכלי, תעסוקה, אולפנים ויזמות",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "housing",
+      "name_he": "משרד הבינוי והשיכון",
+      "services_summary_he": "סיוע בשכר דירה ודיור",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "btl",
+      "name_he": "המוסד לביטוח לאומי",
+      "services_summary_he": "קצבאות, מענקים וביטוח סוציאלי",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "tax",
+      "name_he": "רשות המסים",
+      "services_summary_he": "הטבות מס, נקודות זיכוי ומס רכישה",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "customs",
+      "name_he": "המכס – רשות המסים",
+      "services_summary_he": "הטבות מכס ויבוא אישי",
+      "group": "public",
+      "parent_id": "tax",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "health",
+      "name_he": "משרד הבריאות",
+      "services_summary_he": "שירותי בריאות והכרה במקצועות רפואיים",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "education",
+      "name_he": "משרד החינוך",
+      "services_summary_he": "זכויות תלמידים עולים ושירותי חינוך",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "labor",
+      "name_he": "משרד העבודה",
+      "services_summary_he": "הכשרה מקצועית",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "students",
+      "name_he": "המינהל לסטודנטים עולים",
+      "services_summary_he": "סיוע בשכר לימוד והשכלה גבוהה",
+      "group": "public",
+      "parent_id": "aliyah",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "idf",
+      "name_he": "צה״ל",
+      "services_summary_he": "זכויות והטבות לחיילים עולים",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "legal_aid",
+      "name_he": "הסיוע המשפטי – משרד המשפטים",
+      "services_summary_he": "סיוע וייצוג משפטי בכפוף לזכאות",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null,
+      "parent_name_he": "משרד המשפטים"
+    },
+    {
+      "id": "transport",
+      "name_he": "משרד התחבורה",
+      "services_summary_he": "המרת רישיונות נהיגה",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "employment",
+      "name_he": "שירות התעסוקה",
+      "services_summary_he": "שירותי השמה והכוונה תעסוקתית",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "health_funds",
+      "name_he": "קופות החולים",
+      "services_summary_he": "שירותי בריאות במסגרת ביטוח רפואי",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "national_service",
+      "name_he": "הרשות לשירות לאומי־אזרחי",
+      "services_summary_he": "שירות לאומי וזכויות המשרתים",
+      "group": "public",
+      "parent_id": null,
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "netanya_aliyah",
+      "name_he": "קליטת עלייה",
+      "services_summary_he": "שירותי קליטה ושילוב בקהילה",
+      "group": "netanya",
+      "parent_id": "netanya",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "netanya_arnona",
+      "name_he": "ארנונה",
+      "services_summary_he": "הנחות בארנונה",
+      "group": "netanya",
+      "parent_id": "netanya",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "netanya_education",
+      "name_he": "חינוך",
+      "services_summary_he": "רישום ילדים ושירותי חינוך",
+      "group": "netanya",
+      "parent_id": "netanya",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "netanya_welfare",
+      "name_he": "רווחה ושירותים חברתיים",
+      "services_summary_he": "סיוע למשפחות ולאוכלוסיות הזקוקות לתמיכה",
+      "group": "netanya",
+      "parent_id": "netanya",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "netanya_ulpan",
+      "name_he": "האולפן הבינלאומי",
+      "services_summary_he": "לימוד עברית",
+      "group": "netanya",
+      "parent_id": "netanya",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "netanya_culture",
+      "name_he": "תרבות וקהילה",
+      "services_summary_he": "פעילויות ושילוב חברתי",
+      "group": "netanya",
+      "parent_id": "netanya",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    },
+    {
+      "id": "netanya_seniors",
+      "name_he": "שירותים לאזרחים ותיקים",
+      "services_summary_he": "שירותים ופעילויות לגיל השלישי",
+      "group": "netanya",
+      "parent_id": "netanya",
+      "verification_status": "pending",
+      "official_source_url": null,
+      "verified_at": null
+    }
+  ],
+  "secondary_entities_he": [
+    "נתיב",
+    "רשות האוכלוסין וההגירה",
+    "הסוכנות היהודית",
+    "נפש בנפש",
+    "משרד ראש הממשלה",
+    "נציבות שירות המדינה"
+  ]
 }

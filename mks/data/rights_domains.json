@@ -4,14 +4,1340 @@
  "source": "AMIGO_FULL_CORPUS_REVIEW.zip (amigo_qa/domains.json, received 2026-12-03): the 15 domains, their ids, Hebrew names and question categories are used as given.",
  "note": "Links: which registry providers (AMIGO_RIGHTS_PROVIDERS.json) serve each domain; every entitlement is an exact phrase of the provider's services_summary_he (checked at start-up). organization_codes maps the question bank's responsible/additional organization codes to registry providers; codes not listed (courts, employers, banks, ...) map to nothing — no provider is forced. Keywords route a question only when it matches no question of the bank. Routing is not eligibility.",
  "general_patterns": {
-  "he": [],
-  "en": [],
-  "fr": [],
-  "es": [],
-  "ru": [],
-  "am": []
+  "he": [
+   "אילו זכויות",
+   "איזה זכויות",
+   "מה הזכויות",
+   "מה מגיע לי",
+   "מה מגיע לנו",
+   "למה אני זכאי",
+   "למה אנחנו זכאים",
+   "על מה אני זכאי",
+   "הזכויות שלי",
+   "הזכויות שלנו",
+   "זכויות של עולה",
+   "זכויות עולים",
+   "זכויות לעולים",
+   "מה אני זכאי"
+  ],
+  "en": [
+   "what rights",
+   "which rights",
+   "my rights",
+   "our rights",
+   "what am i entitled",
+   "what are we entitled",
+   "what benefits",
+   "which benefits",
+   "rights of new immigrants",
+   "rights for new immigrants",
+   "immigrant rights",
+   "what can i get"
+  ],
+  "fr": [
+   "quels droits",
+   "mes droits",
+   "nos droits",
+   "à quoi ai-je droit",
+   "a quoi ai-je droit",
+   "quels avantages",
+   "droits des olim",
+   "droits des nouveaux immigrants"
+  ],
+  "es": [
+   "qué derechos",
+   "que derechos",
+   "mis derechos",
+   "nuestros derechos",
+   "a qué tengo derecho",
+   "a que tengo derecho",
+   "qué beneficios",
+   "que beneficios",
+   "derechos de los nuevos inmigrantes"
+  ],
+  "ru": [
+   "какие права",
+   "какие у меня права",
+   "мои права",
+   "наши права",
+   "что мне положено",
+   "что нам положено",
+   "на что я имею право",
+   "какие льготы",
+   "права репатриантов",
+   "права новых репатриантов"
+  ],
+  "am": [
+   "ምን መብቶች",
+   "መብቶቼ",
+   "መብቶቻችን",
+   "ምን ይገባኛል",
+   "ምን ጥቅሞች",
+   "የአዲስ ገቢዎች መብቶች"
+  ]
  },
- "organization_codes": {},
- "organization_overrides": [],
- "domains": []
+ "organization_codes": {
+  "MOAI": "aliyah",
+  "NII": "btl",
+  "ITA": "tax",
+  "MOCH": "housing",
+  "MOE": "education",
+  "MOT": "transport",
+  "HMO": "health_funds",
+  "MOL": "labor",
+  "IDF": "idf",
+  "MOH": "health",
+  "IES": "employment",
+  "NCSA": "national_service",
+  "PIBA": "support_02",
+  "JAFI": "support_03",
+  "NBN": "support_04"
+ },
+ "organization_overrides": [
+  {
+   "code": "ITA",
+   "domain": "11",
+   "provider": "customs"
+  },
+  {
+   "code": "MOJ",
+   "category": "LEG",
+   "provider": "legal_aid"
+  },
+  {
+   "code": "NETANYA",
+   "category": "ARN",
+   "provider": "netanya_arnona"
+  },
+  {
+   "code": "NETANYA",
+   "categories": [
+    "SCH",
+    "YTH",
+    "CHC",
+    "SNC"
+   ],
+   "provider": "netanya_education"
+  },
+  {
+   "code": "NETANYA",
+   "categories": [
+    "WEL",
+    "EMG",
+    "SPF"
+   ],
+   "provider": "netanya_welfare"
+  },
+  {
+   "code": "NETANYA",
+   "category": "HEB",
+   "provider": "netanya_ulpan"
+  },
+  {
+   "code": "NETANYA",
+   "categories": [
+    "CUL",
+    "COM"
+   ],
+   "provider": "netanya_culture"
+  },
+  {
+   "code": "NETANYA",
+   "category": "SEN",
+   "provider": "netanya_seniors"
+  },
+  {
+   "code": "NETANYA",
+   "category": "FST",
+   "provider": "netanya_aliyah"
+  },
+  {
+   "code": "NETANYA",
+   "provider": "g:netanya"
+  }
+ ],
+ "domains": [
+  {
+   "id": "1",
+   "name_he": "סל קליטה וסיוע כלכלי",
+   "question_categories": [
+    "ABS",
+    "FIN",
+    "PRE",
+    "ARR",
+    "FST",
+    "EXP",
+    "DEP",
+    "RET"
+   ],
+   "links": [
+    {
+     "provider": "aliyah",
+     "role": "grants",
+     "entitlements_he": [
+      "סל קליטה",
+      "סיוע כלכלי"
+     ]
+    },
+    {
+     "provider": "btl",
+     "role": "grants",
+     "entitlements_he": [
+      "מענקים"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "סל קליטה",
+     "סל הקליטה",
+     "סיוע כלכלי",
+     "סיוע כספי",
+     "עזרה כספית",
+     "עזרה כלכלית",
+     "מענק",
+     "כסף"
+    ],
+    "en": [
+     "absorption basket",
+     "sal klita",
+     "financial assistance",
+     "financial aid",
+     "financial help",
+     "financial support",
+     "money",
+     "grant",
+     "cash"
+    ],
+    "fr": [
+     "panier d'intégration",
+     "panier d’intégration",
+     "panier d'absorption",
+     "aide financière",
+     "aide financiere",
+     "argent",
+     "subvention",
+     "allocation d'installation"
+    ],
+    "es": [
+     "canasta de absorción",
+     "canasta de absorcion",
+     "ayuda económica",
+     "ayuda economica",
+     "ayuda financiera",
+     "dinero",
+     "subvención",
+     "subvencion"
+    ],
+    "ru": [
+     "корзин",
+     "финансов",
+     "денежн",
+     "деньг",
+     "грант",
+     "материальн"
+    ],
+    "am": [
+     "የመቋቋሚያ",
+     "የገንዘብ ድጋፍ",
+     "የገንዘብ እርዳታ",
+     "ገንዘብ",
+     "ድጎማ"
+    ]
+   }
+  },
+  {
+   "id": "2",
+   "name_he": "דיור וסיוע בשכר דירה",
+   "question_categories": [
+    "HOU",
+    "PHO",
+    "MRT",
+    "UTL"
+   ],
+   "links": [
+    {
+     "provider": "housing",
+     "role": "grants",
+     "entitlements_he": [
+      "סיוע בשכר דירה",
+      "דיור"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "שכר דירה",
+     "שכירות",
+     "דיור",
+     "דירה",
+     "משכנתא",
+     "דיור ציבורי"
+    ],
+    "en": [
+     "rent",
+     "rental",
+     "housing",
+     "apartment",
+     "flat",
+     "mortgage",
+     "public housing"
+    ],
+    "fr": [
+     "loyer",
+     "location",
+     "logement",
+     "appartement",
+     "hypothèque",
+     "hypotheque"
+    ],
+    "es": [
+     "alquiler",
+     "arriendo",
+     "vivienda",
+     "apartamento",
+     "departamento",
+     "hipoteca"
+    ],
+    "ru": [
+     "аренд",
+     "съём",
+     "съем",
+     "жиль",
+     "квартир",
+     "ипотек"
+    ],
+    "am": [
+     "ኪራይ",
+     "መኖሪያ ቤት",
+     "አፓርታማ",
+     "ቤት"
+    ]
+   }
+  },
+  {
+   "id": "3",
+   "name_he": "הנחות בארנונה",
+   "question_categories": [
+    "ARN"
+   ],
+   "links": [
+    {
+     "provider": "netanya_arnona",
+     "role": "grants",
+     "entitlements_he": [
+      "הנחות בארנונה"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "ארנונה",
+     "בארנונה"
+    ],
+    "en": [
+     "arnona",
+     "property tax",
+     "municipal tax",
+     "city tax"
+    ],
+    "fr": [
+     "arnona",
+     "taxe d'habitation",
+     "taxe municipale",
+     "taxe foncière",
+     "taxe fonciere"
+    ],
+    "es": [
+     "arnona",
+     "impuesto municipal",
+     "impuesto a la propiedad"
+    ],
+    "ru": [
+     "арнон",
+     "муниципальн налог",
+     "муниципальный налог"
+    ],
+    "am": [
+     "አርኖና",
+     "የማዘጋጃ ቤት ግብር"
+    ]
+   }
+  },
+  {
+   "id": "4",
+   "name_he": "תעסוקה והכשרה מקצועית",
+   "question_categories": [
+    "EMP",
+    "TRN",
+    "DEG",
+    "LIC",
+    "EMR"
+   ],
+   "links": [
+    {
+     "provider": "aliyah",
+     "role": "grants",
+     "entitlements_he": [
+      "תעסוקה"
+     ]
+    },
+    {
+     "provider": "employment",
+     "role": "grants",
+     "entitlements_he": [
+      "שירותי השמה",
+      "הכוונה תעסוקתית"
+     ]
+    },
+    {
+     "provider": "labor",
+     "role": "grants",
+     "entitlements_he": [
+      "הכשרה מקצועית"
+     ]
+    },
+    {
+     "provider": "health",
+     "role": "grants",
+     "entitlements_he": [
+      "הכרה במקצועות רפואיים"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "עבודה",
+     "תעסוקה",
+     "השמה",
+     "הכשרה מקצועית",
+     "קורס מקצועי",
+     "מובטל",
+     "חיפוש עבודה",
+     "קריירה",
+     "רישיון רופא",
+     "רישיון לעסוק",
+     "הכרה במקצוע",
+     "רישוי רפואי",
+     "רוקח",
+     "רופא שיניים",
+     "מקצועות רפואיים",
+     "מקצועות הבריאות",
+     "סיעוד"
+    ],
+    "en": [
+     "job",
+     "work",
+     "employment",
+     "career",
+     "vocational training",
+     "professional training",
+     "unemployed",
+     "medical license",
+     "medical licence",
+     "license to practice",
+     "licence to practise",
+     "nurse",
+     "nursing",
+     "pharmacist",
+     "dentist",
+     "recognition of",
+     "medical profession"
+    ],
+    "fr": [
+     "emploi",
+     "travail",
+     "formation professionnelle",
+     "chômage",
+     "chomage",
+     "carrière",
+     "carriere",
+     "licence médicale",
+     "licence medicale",
+     "reconnaissance",
+     "infirmier",
+     "infirmière",
+     "infirmiere",
+     "pharmacien",
+     "dentiste",
+     "profession médicale"
+    ],
+    "es": [
+     "empleo",
+     "trabajo",
+     "formación profesional",
+     "formacion profesional",
+     "desempleado",
+     "licencia médica",
+     "licencia medica",
+     "reconocimiento",
+     "enfermero",
+     "enfermera",
+     "farmacéutico",
+     "farmaceutico",
+     "dentista",
+     "profesión médica"
+    ],
+    "ru": [
+     "работ",
+     "трудоустрой",
+     "професси",
+     "переподготовк",
+     "безработ",
+     "медицинск лиценз",
+     "лицензи",
+     "подтвержден диплом",
+     "признан",
+     "медсестр",
+     "фармацевт",
+     "стоматолог"
+    ],
+    "am": [
+     "ሥራ",
+     "ስራ",
+     "ሙያ ስልጠና",
+     "የሕክምና ፈቃድ",
+     "ነርስ",
+     "ፋርማሲስት",
+     "የሙያ እውቅና"
+    ]
+   }
+  },
+  {
+   "id": "5",
+   "name_he": "חינוך ורישום ילדים",
+   "question_categories": [
+    "CHC",
+    "SCH",
+    "SNC",
+    "YTH"
+   ],
+   "links": [
+    {
+     "provider": "education",
+     "role": "grants",
+     "entitlements_he": [
+      "זכויות תלמידים עולים",
+      "שירותי חינוך"
+     ]
+    },
+    {
+     "provider": "netanya_education",
+     "role": "grants",
+     "entitlements_he": [
+      "רישום ילדים",
+      "שירותי חינוך"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "בית ספר",
+     "בית הספר",
+     "גן ילדים",
+     "רישום ילדים",
+     "רישום לגן",
+     "תלמיד",
+     "חינוך"
+    ],
+    "en": [
+     "school",
+     "kindergarten",
+     "pupil",
+     "student registration",
+     "enrol",
+     "enroll",
+     "education",
+     "children registration"
+    ],
+    "fr": [
+     "école",
+     "ecole",
+     "maternelle",
+     "élève",
+     "eleve",
+     "inscription",
+     "éducation",
+     "education"
+    ],
+    "es": [
+     "escuela",
+     "colegio",
+     "jardín de infantes",
+     "jardin de infantes",
+     "alumno",
+     "inscripción",
+     "inscripcion",
+     "educación",
+     "educacion"
+    ],
+    "ru": [
+     "школ",
+     "детский сад",
+     "детсад",
+     "ученик",
+     "образован"
+    ],
+    "am": [
+     "ትምህርት ቤት",
+     "መዋዕለ ሕፃናት",
+     "ተማሪ",
+     "ትምህርት",
+     "ምዝገባ"
+    ]
+   }
+  },
+  {
+   "id": "6",
+   "name_he": "השכלה גבוהה",
+   "question_categories": [
+    "HED"
+   ],
+   "links": [
+    {
+     "provider": "students",
+     "role": "grants",
+     "entitlements_he": [
+      "סיוע בשכר לימוד",
+      "השכלה גבוהה"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "סטודנט",
+     "אוניברסיטה",
+     "מכללה",
+     "תואר",
+     "שכר לימוד",
+     "השכלה גבוהה",
+     "מכינה"
+    ],
+    "en": [
+     "university",
+     "college",
+     "degree",
+     "tuition",
+     "higher education",
+     "studies",
+     "student authority"
+    ],
+    "fr": [
+     "université",
+     "universite",
+     "études supérieures",
+     "etudes superieures",
+     "frais de scolarité",
+     "diplôme",
+     "étudiant",
+     "etudiant"
+    ],
+    "es": [
+     "universidad",
+     "título",
+     "titulo",
+     "matrícula",
+     "matricula",
+     "estudios superiores",
+     "estudiante universitario",
+     "estudiante"
+    ],
+    "ru": [
+     "студент",
+     "университет",
+     "колледж",
+     "высше",
+     "обучени",
+     "степен"
+    ],
+    "am": [
+     "ዩኒቨርሲቲ",
+     "ኮሌጅ",
+     "ከፍተኛ ትምህርት",
+     "የትምህርት ክፍያ",
+     "ዲግሪ"
+    ]
+   }
+  },
+  {
+   "id": "7",
+   "name_he": "לימוד עברית ואולפנים",
+   "question_categories": [
+    "HEB"
+   ],
+   "links": [
+    {
+     "provider": "aliyah",
+     "role": "grants",
+     "entitlements_he": [
+      "אולפנים"
+     ]
+    },
+    {
+     "provider": "netanya_ulpan",
+     "role": "grants",
+     "entitlements_he": [
+      "לימוד עברית"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "אולפן",
+     "עברית"
+    ],
+    "en": [
+     "ulpan",
+     "hebrew"
+    ],
+    "fr": [
+     "oulpan",
+     "ulpan",
+     "hébreu",
+     "hebreu"
+    ],
+    "es": [
+     "ulpán",
+     "ulpan",
+     "hebreo"
+    ],
+    "ru": [
+     "ульпан",
+     "иврит"
+    ],
+    "am": [
+     "ኡልፓን",
+     "ዕብራይስጥ"
+    ]
+   }
+  },
+  {
+   "id": "8",
+   "name_he": "בריאות וביטוח רפואי",
+   "question_categories": [
+    "HLT",
+    "MED",
+    "PRG",
+    "MHS"
+   ],
+   "links": [
+    {
+     "provider": "health",
+     "role": "grants",
+     "entitlements_he": [
+      "שירותי בריאות"
+     ]
+    },
+    {
+     "provider": "health_funds",
+     "role": "grants",
+     "entitlements_he": [
+      "שירותי בריאות במסגרת ביטוח רפואי"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "קופת חולים",
+     "קופות חולים",
+     "ביטוח בריאות",
+     "ביטוח רפואי",
+     "רופא",
+     "בריאות",
+     "טיפול רפואי"
+    ],
+    "en": [
+     "health fund",
+     "kupat holim",
+     "health insurance",
+     "medical insurance",
+     "doctor",
+     "health",
+     "medical care"
+    ],
+    "fr": [
+     "caisse maladie",
+     "kupat holim",
+     "assurance maladie",
+     "médecin",
+     "medecin",
+     "santé",
+     "sante"
+    ],
+    "es": [
+     "caja de salud",
+     "kupat holim",
+     "seguro médico",
+     "seguro medico",
+     "seguro de salud",
+     "médico",
+     "medico",
+     "salud"
+    ],
+    "ru": [
+     "больничн касс",
+     "больничная касса",
+     "купат холим",
+     "медицинск страхов",
+     "страховк",
+     "врач",
+     "здоров"
+    ],
+    "am": [
+     "የጤና መድን",
+     "ኩፓት ሆሊም",
+     "ሐኪም",
+     "ዶክተር",
+     "ጤና"
+    ]
+   }
+  },
+  {
+   "id": "9",
+   "name_he": "ביטוח לאומי וקצבאות",
+   "question_categories": [
+    "NII",
+    "SEN",
+    "PEN",
+    "DIS",
+    "HSV"
+   ],
+   "links": [
+    {
+     "provider": "btl",
+     "role": "grants",
+     "entitlements_he": [
+      "קצבאות",
+      "ביטוח סוציאלי"
+     ]
+    },
+    {
+     "provider": "netanya_seniors",
+     "role": "grants",
+     "entitlements_he": [
+      "שירותים ופעילויות לגיל השלישי"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "ביטוח לאומי",
+     "קצבה",
+     "קצבת",
+     "קצבאות",
+     "דמי אבטלה",
+     "הבטחת הכנסה",
+     "קצבת ילדים",
+     "קצבת זקנה",
+     "נכות",
+     "דמי לידה",
+     "אזרח ותיק",
+     "אזרחים ותיקים",
+     "קשישים",
+     "גיל השלישי"
+    ],
+    "en": [
+     "national insurance",
+     "bituah leumi",
+     "allowance",
+     "pension",
+     "benefit payment",
+     "unemployment benefit",
+     "income support",
+     "child allowance",
+     "disability",
+     "maternity",
+     "senior",
+     "elderly",
+     "pensioner"
+    ],
+    "fr": [
+     "bituah leumi",
+     "sécurité sociale",
+     "securite sociale",
+     "allocation",
+     "pension",
+     "allocations familiales",
+     "invalidité",
+     "invalidite",
+     "maternité",
+     "senior",
+     "personnes âgées",
+     "personnes agees"
+    ],
+    "es": [
+     "seguro nacional",
+     "bituaj leumí",
+     "bituah leumi",
+     "pensión",
+     "pension",
+     "prestación",
+     "prestacion",
+     "subsidio",
+     "discapacidad",
+     "maternidad",
+     "personas mayores",
+     "tercera edad",
+     "jubilado"
+    ],
+    "ru": [
+     "битуах",
+     "национальн страхов",
+     "национального страхования",
+     "пособи",
+     "пенси",
+     "инвалид",
+     "декрет",
+     "пожил",
+     "пенсионер"
+    ],
+    "am": [
+     "ብሔራዊ ኢንሹራንስ",
+     "ቢቱዋህ ሌኡሚ",
+     "ጡረታ",
+     "አበል",
+     "አካል ጉዳት",
+     "አረጋውያን",
+     "አዛውንት"
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "name_he": "מיסוי",
+   "question_categories": [
+    "TAX"
+   ],
+   "links": [
+    {
+     "provider": "tax",
+     "role": "grants",
+     "entitlements_he": [
+      "הטבות מס",
+      "נקודות זיכוי",
+      "מס רכישה"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "מס הכנסה",
+     "נקודות זיכוי",
+     "נקודת זיכוי",
+     "מס רכישה",
+     "הטבות מס",
+     "הטבת מס",
+     "מיסים"
+    ],
+    "en": [
+     "income tax",
+     "tax credit",
+     "credit points",
+     "purchase tax",
+     "tax benefit",
+     "taxes"
+    ],
+    "fr": [
+     "impôt sur le revenu",
+     "impot sur le revenu",
+     "points de crédit",
+     "points de credit",
+     "taxe d'achat",
+     "avantage fiscal",
+     "impôts",
+     "impots"
+    ],
+    "es": [
+     "impuesto sobre la renta",
+     "puntos de crédito",
+     "puntos de credito",
+     "impuesto de compra",
+     "beneficio fiscal",
+     "impuestos"
+    ],
+    "ru": [
+     "подоходн",
+     "налогов",
+     "налог",
+     "кредитн очк",
+     "налог на покупку"
+    ],
+    "am": [
+     "የገቢ ግብር",
+     "ግብር"
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "name_he": "מכס ויבוא אישי",
+   "question_categories": [
+    "CUS",
+    "VEH"
+   ],
+   "links": [
+    {
+     "provider": "customs",
+     "role": "grants",
+     "entitlements_he": [
+      "הטבות מכס",
+      "יבוא אישי"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "מכס",
+     "יבוא אישי",
+     "פטור ממכס"
+    ],
+    "en": [
+     "customs",
+     "import",
+     "duty free"
+    ],
+    "fr": [
+     "douane",
+     "importation"
+    ],
+    "es": [
+     "aduana",
+     "importación",
+     "importacion"
+    ],
+    "ru": [
+     "тамож",
+     "ввоз",
+     "импорт",
+     "пошлин"
+    ],
+    "am": [
+     "ጉምሩክ",
+     "ከቀረጥ ነፃ",
+     "ማስገባት"
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "name_he": "רווחה ושירותים חברתיים",
+   "question_categories": [
+    "WEL",
+    "SPF",
+    "LEG",
+    "EMG",
+    "CON"
+   ],
+   "links": [
+    {
+     "provider": "netanya_welfare",
+     "role": "grants",
+     "entitlements_he": [
+      "סיוע למשפחות ולאוכלוסיות הזקוקות לתמיכה"
+     ]
+    },
+    {
+     "provider": "legal_aid",
+     "role": "grants",
+     "entitlements_he": [
+      "סיוע וייצוג משפטי בכפוף לזכאות"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "רווחה",
+     "עובדת סוציאלית",
+     "עובד סוציאלי",
+     "משפחה במצוקה",
+     "עורך דין",
+     "עו\"ד",
+     "סיוע משפטי",
+     "ייצוג משפטי",
+     "תביעה",
+     "בית משפט"
+    ],
+    "en": [
+     "welfare",
+     "social worker",
+     "social services",
+     "lawyer",
+     "legal aid",
+     "legal help",
+     "legal representation",
+     "court",
+     "lawsuit",
+     "attorney"
+    ],
+    "fr": [
+     "aide sociale",
+     "assistante sociale",
+     "services sociaux",
+     "avocat",
+     "aide juridique",
+     "aide juridictionnelle",
+     "tribunal",
+     "représentation juridique"
+    ],
+    "es": [
+     "bienestar social",
+     "trabajador social",
+     "trabajadora social",
+     "servicios sociales",
+     "abogado",
+     "asistencia legal",
+     "ayuda legal",
+     "asistencia jurídica",
+     "tribunal",
+     "representación legal"
+    ],
+    "ru": [
+     "соцслужб",
+     "социальн работник",
+     "социальн служб",
+     "адвокат",
+     "юрист",
+     "юридическ",
+     "суд"
+    ],
+    "am": [
+     "ማኅበራዊ ደህንነት",
+     "ማህበራዊ ሰራተኛ",
+     "ጠበቃ",
+     "የሕግ ድጋፍ",
+     "የሕግ እርዳታ",
+     "ፍርድ ቤት"
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "name_he": "יזמות והקמת עסק",
+   "question_categories": [
+    "BUS",
+    "BNK"
+   ],
+   "links": [
+    {
+     "provider": "aliyah",
+     "role": "grants",
+     "entitlements_he": [
+      "יזמות"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "יזמות",
+     "עסק"
+    ],
+    "en": [
+     "business",
+     "entrepreneur"
+    ],
+    "fr": [
+     "entreprise",
+     "entrepreneur"
+    ],
+    "es": [
+     "negocio",
+     "emprendedor",
+     "emprendimiento"
+    ],
+    "ru": [
+     "бизнес",
+     "предпринимат"
+    ],
+    "am": [
+     "ንግድ",
+     "ሥራ ፈጣሪ"
+    ]
+   }
+  },
+  {
+   "id": "14",
+   "name_he": "שירות צבאי",
+   "question_categories": [
+    "MIL"
+   ],
+   "links": [
+    {
+     "provider": "idf",
+     "role": "grants",
+     "entitlements_he": [
+      "זכויות והטבות לחיילים עולים"
+     ]
+    },
+    {
+     "provider": "national_service",
+     "role": "grants",
+     "entitlements_he": [
+      "שירות לאומי וזכויות המשרתים"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "צבא",
+     "צה\"ל",
+     "צה״ל",
+     "חייל",
+     "חיילת",
+     "גיוס",
+     "חייל בודד",
+     "שירות לאומי",
+     "שירות אזרחי"
+    ],
+    "en": [
+     "army",
+     "idf",
+     "soldier",
+     "military",
+     "draft",
+     "lone soldier",
+     "national service",
+     "civil service"
+    ],
+    "fr": [
+     "armée",
+     "armee",
+     "tsahal",
+     "soldat",
+     "militaire",
+     "service national",
+     "service civique"
+    ],
+    "es": [
+     "ejército",
+     "ejercito",
+     "tzahal",
+     "soldado",
+     "militar",
+     "servicio nacional",
+     "servicio civil"
+    ],
+    "ru": [
+     "арми",
+     "цахал",
+     "солдат",
+     "призыв",
+     "военн",
+     "национальн служб"
+    ],
+    "am": [
+     "ሠራዊት",
+     "ወታደር",
+     "የመከላከያ",
+     "ብሔራዊ አገልግሎት"
+    ]
+   }
+  },
+  {
+   "id": "15",
+   "name_he": "שירותים עירוניים בנתניה",
+   "question_categories": [
+    "MUN",
+    "COM",
+    "CUL",
+    "NET",
+    "DRV",
+    "TRP",
+    "CIT",
+    "IDP",
+    "PST",
+    "DIG",
+    "APL"
+   ],
+   "links": [
+    {
+     "provider": "netanya_aliyah",
+     "role": "grants",
+     "entitlements_he": [
+      "שירותי קליטה",
+      "שילוב בקהילה"
+     ]
+    },
+    {
+     "provider": "netanya_culture",
+     "role": "grants",
+     "entitlements_he": [
+      "פעילויות",
+      "שילוב חברתי"
+     ]
+    },
+    {
+     "provider": "transport",
+     "role": "grants",
+     "entitlements_he": [
+      "המרת רישיונות נהיגה"
+     ]
+    }
+   ],
+   "keywords": {
+    "he": [
+     "קהילה",
+     "תרבות",
+     "פעילות",
+     "חוגים",
+     "קליטה עירונית",
+     "אגף הקליטה",
+     "קליטת עלייה",
+     "רישיון נהיגה",
+     "רשיון נהיגה",
+     "המרת רישיון",
+     "נהיגה",
+     "טסט"
+    ],
+    "en": [
+     "community",
+     "culture",
+     "activities",
+     "integration services",
+     "driving licence",
+     "driving license",
+     "driver's license",
+     "drivers license",
+     "license conversion",
+     "driving"
+    ],
+    "fr": [
+     "communauté",
+     "communaute",
+     "culture",
+     "activités",
+     "activites",
+     "permis de conduire",
+     "conversion du permis",
+     "conduite"
+    ],
+    "es": [
+     "comunidad",
+     "cultura",
+     "actividades",
+     "licencia de conducir",
+     "carné de conducir",
+     "carnet de conducir",
+     "conversión de licencia",
+     "conducir"
+    ],
+    "ru": [
+     "общин",
+     "культур",
+     "кружк",
+     "абсорбци",
+     "водительск",
+     "права на вождение",
+     "обмен прав",
+     "вождени"
+    ],
+    "am": [
+     "ማኅበረሰብ",
+     "ባህል",
+     "መንጃ ፈቃድ",
+     "የመንጃ ፈቃድ",
+     "መንዳት"
+    ]
+   }
+  }
+ ]
 }
