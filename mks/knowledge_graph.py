@@ -4,7 +4,7 @@ organization actually has approved knowledge records in, links between organizat
 lookup that maps a retrieved source (title, URL, source id) to its organization and service.
 
 Built only from the knowledge itself — no invented departments, services or rules:
-  * knowledge/fair-2026  * knowledge/fair-2026/amigo-{municipal,national}.jsonl, the active records (provider, provider_id, category, title, url, contact)
+  * knowledge/fair-2026/amigo-{municipal,national}.jsonl, the active records (provider, provider_id, category, title, url, contact)
   * knowledge/fair-2026/fair-routing.json (the 13 organizations; booth numbers/locations are NOT verified and never used)
   * the knowledge sources registered in the database (name → organization, website sections by host/path)
 The labels in six languages are translations of those names and of the record categories.
