@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     llm_base_url: str = "http://127.0.0.1:8080/v1"
     llm_model: str = "local"
     llm_timeout_s: float = 120.0
+    # Ollama's OpenAI-compatible API ignores llama.cpp's enable_thinking switch: a thinking model (Gemma 4) then spends
+    # max_tokens on hidden reasoning and returns an EMPTY answer. "none" turns it off; unset for llama.cpp.
+    llm_reasoning_effort: str | None = None
     llm_enabled: bool = True
     # optional health endpoint of the model server / relay; {"ok": false} or an error = skip LLM work for a while
     llm_health_url: str | None = None
@@ -98,6 +101,11 @@ class Settings(BaseSettings):
     rag_min_score: float = 0.35
     # retrieval benchmark 2026-12-04 (bge-m3, 396 cases): vector search alone over all records beat keyword fusion
     # and the domain filter (hit@1 80.7% vs 51.5%); both stay available for later re-tests
+    # where the layered engine's rights records come from: "files" (the bundled knowledge/fair-2026 records), "sources"
+    # (the admin portal's knowledge sources: crawled pages, uploads), "files+sources", or "none"
+    # (no records: the knowledge base was dropped; every removal is kept in the index's version history)
+    rag_records: str = "files"
+    rag_refresh_s: float = 300.0          # "sources": how often the engine looks for changed source content
     rag_keywords: bool = False
     rag_domain_filter: bool = False
 

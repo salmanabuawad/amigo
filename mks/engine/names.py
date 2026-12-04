@@ -72,6 +72,28 @@ NAMES: list[tuple[str, dict[str, str]]] = [
     (r"שי[״\"]ל", {"en": "Shil (citizens' advice service)", "fr": "Shil (service de conseil aux citoyens)",
                    "es": "Shil (servicio de asesoría ciudadana)", "ru": "Шиль (служба консультаций для граждан)",
                    "am": "ሺል (የዜጎች የምክር አገልግሎት)"}),
+    # Netanya places in the municipal olim pages (the model transliterated them wrongly: "Marim", "Vizman")
+    (r"אצטדיון \"?מרים\"?", {"en": "Miriam Stadium", "fr": "stade Miriam", "es": "estadio Miriam",
+                             "ru": "стадион «Мирьям»", "am": "ሚርያም ስታዲየም"}),
+    (r"רחוב המכביה|המכביה", {"en": "HaMaccabia Street", "fr": "rue HaMaccabia", "es": "calle HaMacabía",
+                            "ru": "улица ха-Маккабия", "am": "ሀማካቢያ መንገድ"}),
+    (r"ויצמן", {"en": "Weizmann", "fr": "Weizmann", "es": "Weizmann", "ru": "Вейцман", "am": "ቫይዝማን"}),
+    (r"דוד המלך", {"en": "David HaMelech", "fr": "David HaMelech", "es": "David HaMélej", "ru": "Давид ха-Мелех",
+                   "am": "ዳቪድ ሀሜሌክ"}),
+    (r"יואל סולומון", {"en": "Yoel Solomon", "fr": "Yoël Solomon", "es": "Yoel Solomon", "ru": "Йоэль Соломон",
+                       "am": "ዮኤል ሰሎሞን"}),
+    (r"(?:הרב )?שמעון ברכה", {"en": "Shimon Bracha", "fr": "Shimon Bracha", "es": "Shimón Brajá",
+                              "ru": "Шимон Браха", "am": "ሺሞን ብራኻ"}),
+    (r"(?:רחוב |רח' )?הרב קוק", {"en": "HaRav Kook Street", "fr": "rue HaRav Kook", "es": "calle HaRav Kook",
+                                 "ru": "улица ха-Рав Кук", "am": "ሀራቭ ኩክ መንገድ"}),
+    (r"נאות הרצל", {"en": "Neot Herzl", "fr": "Neot Herzl", "es": "Neot Herzl", "ru": "Неот Герцль",
+                    "am": "ኔኦት ሄርዝል"}),
+    (r"מתנ[\"״]ס", {"en": "community center (matnas)", "fr": "centre communautaire (matnas)",
+                    "es": "centro comunitario (matnás)", "ru": "общинный центр (матнас)", "am": "የማኅበረሰብ ማዕከል (ማትናስ)"}),
+    (r"האולפן הבינלאומי", {"en": "International Ulpan", "fr": "Oulpan international", "es": "Ulpán Internacional",
+                           "ru": "Международный ульпан", "am": "ዓለም አቀፍ ኡልፓን"}),
+    (r"בית הידידות", {"en": "Beit HaYedidut", "fr": "Beit HaYedidout", "es": "Beit HaYedidut",
+                      "ru": "Бейт ха-Едидут", "am": "ቤት ሀየዲዱት"}),
     (r"נתניה", {"en": "Netanya", "fr": "Netanya", "es": "Netanya", "ru": "Нетания", "am": "ናታንያ"}),
 ]
 _COMPILED = [(re.compile(p), r) for p, r in NAMES]
@@ -113,11 +135,37 @@ _DAY_SPAN = re.compile(r"((?:ב|ל)?(?:ימים|יום)\s+)((?:[אבגדהו]['�
 _DAY_LETTER = re.compile(r"([אבגדהו])['׳]")
 
 
+_WORDS = ("ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי")
+_W = "|".join(_WORDS)
+_WORD_SPAN = re.compile(rf"((?:ב|ל)?(?:ימי|יום|ימים)\s+)((?:{_W})(?:\s*(?:,|-|–|עד|ו-?)\s*(?:{_W}))*)(?![֐-׿])")
+_WORD = re.compile(rf"(?<![֐-׿])(?:ו-?)?({_W})(?![֐-׿])")
+
+
 def localize_days(text: str, language: str) -> str:
-    """Hebrew weekday letters after "יום/ימים" in the resident's language, done in code so the model only copies them:
-    "בימים א'-ה'" -> "בימים Sunday-Thursday". Letters elsewhere ("רמה א'", level A; "כיתה ב'", grade 2) stay."""
+    """Hebrew weekdays after "יום/ימים/ימי" in the resident's language, done in code so the model only copies them:
+    "בימים א'-ה'" -> "בימים Sunday-Thursday", "בימי שלישי וחמישי" -> "בימי Tuesday ו-Thursday" (the model turned
+    חמישי, the fifth day, into Friday). Letters elsewhere ("רמה א'", level A; "כיתה ב'", grade 2) stay."""
     if language not in DAYS:
         return text
     names = DAYS[language].replace("፣", ",").split(", ")
     to_name = lambda m: names["אבגדהו".index(m.group(1))]   # noqa: E731
-    return _DAY_SPAN.sub(lambda m: m.group(1) + _DAY_LETTER.sub(to_name, m.group(2)), text)
+    text = _DAY_SPAN.sub(lambda m: m.group(1) + _DAY_LETTER.sub(to_name, m.group(2)), text)
+    word = lambda m: ("ו-" if m.group(0).startswith("ו") else "") + names[_WORDS.index(m.group(1))]   # noqa: E731
+    return _WORD_SPAN.sub(lambda m: m.group(1) + _WORD.sub(word, m.group(2)), text)
+
+
+# proper names (institutions, places) are rewritten inside the record, as the days are: the model ignored the list
+# ("Marim" for Miriam stadium). Generic terms (rent, public housing, arnona) stay for the model to translate.
+_GENERIC = {"ארנונה", "סל קליטה", "קופת חולים", "דיור ציבורי", "שכר דירה", "השלמת הכנסה", "קצבת זקנה", "אולפן",
+            "תעודת עולה", "תעודת זהות", "נתניה", "מתנ"}
+
+
+def localize_names(text: str, language: str) -> str:
+    """Institutions and places in the resident's language, with the Hebrew kept in parentheses for signs and forms."""
+    if language == "he":
+        return text
+    for rx, renderings in _COMPILED:
+        if language not in renderings or any(g in rx.pattern for g in _GENERIC):
+            continue
+        text = rx.sub(lambda m: f"{renderings[language]} ({m.group(0)})", text)
+    return text

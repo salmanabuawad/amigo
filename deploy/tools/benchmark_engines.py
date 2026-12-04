@@ -291,6 +291,7 @@ def main():
         os.environ.setdefault("MKS_LLM_BASE_URL", "http://127.0.0.1:11434/v1")
         os.environ.setdefault("MKS_LLM_HEALTH_URL", "http://127.0.0.1:11434/")
         os.environ.setdefault("MKS_LLM_MODEL", a.model)
+        os.environ.setdefault("MKS_LLM_REASONING_EFFORT", "none")   # else Gemma 4 answers the current engine with ""
         os.environ.setdefault("MKS_RAG_MODEL", a.model)
     setup_db(a)
     load_current_engine()

@@ -91,6 +91,8 @@ class LocalLLM:
                       "temperature": temperature, "stream": False,
                       # Qwen-style models: no hidden reasoning for extraction tasks
                       "chat_template_kwargs": {"enable_thinking": False}}
+        if get_settings().llm_reasoning_effort:      # Ollama: "none" switches a thinking model's reasoning off
+            body["reasoning_effort"] = get_settings().llm_reasoning_effort
         if json_mode:
             body["response_format"] = {"type": "json_object"}
         try:
@@ -111,6 +113,8 @@ class LocalLLM:
         self._available(interactive=True)
         body = {"model": model or self.model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
                 "stream": True, "chat_template_kwargs": {"enable_thinking": False}}
+        if get_settings().llm_reasoning_effort:
+            body["reasoning_effort"] = get_settings().llm_reasoning_effort
         in_think = False
         try:
             with httpx.stream("POST", f"{self.base_url}/chat/completions", json=body, timeout=self.timeout) as r:

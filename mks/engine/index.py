@@ -37,9 +37,37 @@ class SyncReport:
     removed: int = 0
 
 
+VERSIONS_DDL = """CREATE TABLE IF NOT EXISTS {t}_versions (
+    record_id   text        NOT NULL,
+    version     integer     NOT NULL,
+    change      text        NOT NULL,          -- added | updated | removed
+    content_hash text,
+    content     text,                          -- the record as indexed (what the engine answered from)
+    meta        jsonb,
+    changed_at  timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (record_id, version))"""
+
+
+def record_versions(doc_store, rows: list[tuple[str, str, object]]) -> None:
+    """Version history: one row per added / updated / removed record (its content as indexed), numbered per record.
+    Nothing is ever deleted from it, so every earlier wording of a right stays available to reviewers."""
+    import json
+
+    import psycopg
+    t = doc_store.table_name
+    dsn = doc_store.connection_string.resolve_value()
+    with psycopg.connect(dsn, autocommit=True) as c, c.cursor() as cur:
+        cur.execute(VERSIONS_DDL.format(t=t))
+        for rid, change, doc in rows:
+            cur.execute(f"INSERT INTO {t}_versions (record_id, version, change, content_hash, content, meta) "
+                        f"SELECT %s, COALESCE(MAX(version), 0) + 1, %s, %s, %s, %s FROM {t}_versions WHERE record_id = %s",
+                        [rid, change, doc.meta.get("content_hash") if doc else None, doc.content if doc else None,
+                         json.dumps(doc.meta, ensure_ascii=False, default=str) if doc else None, rid])
+
+
 def sync(records: dict[str, RightsRecord], doc_store, embedder=None) -> SyncReport:
     """Incremental: compare each record's content hash with the stored one; embed and write only new or changed
-    records; delete records that are gone."""
+    records; delete records that are gone. Every change is kept in the version history ({table}_versions)."""
     stored = {d.id: d.meta.get("content_hash") for d in doc_store.filter_documents()}
     docs = to_documents(records)
     changed = [d for d in docs if stored.get(d.id) != d.meta["content_hash"]]
@@ -51,4 +79,24 @@ def sync(records: dict[str, RightsRecord], doc_store, embedder=None) -> SyncRepo
     if gone:
         doc_store.delete_documents(gone)
     rep.removed = len(gone)
+    rows = [(d.id, "updated" if d.id in stored else "added", d) for d in changed] + [(i, "removed", None) for i in gone]
+    try:
+        if rows or not _has_versions(doc_store):
+            # first run on an existing index: every current record becomes version 1
+            rows = rows or [(d.id, "added", d) for d in docs]
+            record_versions(doc_store, rows)
+    except Exception:  # noqa: BLE001 - the index is updated either way; the history is logged as missing
+        import logging
+        logging.getLogger("mks.engine").exception("record version history not written")
     return rep
+
+
+def _has_versions(doc_store) -> bool:
+    import psycopg
+    t = doc_store.table_name
+    with psycopg.connect(doc_store.connection_string.resolve_value()) as c, c.cursor() as cur:
+        cur.execute("SELECT to_regclass(%s)", [f"public.{t}_versions"])
+        if cur.fetchone()[0] is None:
+            return False
+        cur.execute(f"SELECT EXISTS (SELECT 1 FROM {t}_versions)")
+        return bool(cur.fetchone()[0])

@@ -142,6 +142,7 @@ class RightsRecord:
     review_status: str
     domain_status: str = "proposed"
     conditions: list[dict] = field(default_factory=list)   # machine-readable [{field, op, value}]; none yet
+    derived_fields: list[str] = field(default_factory=list)  # filled from the record's own text (pending review)
 
     @property
     def verified(self) -> bool:
@@ -192,7 +193,11 @@ def _text(v) -> str:
     return "; ".join(v) if isinstance(v, list) else v
 
 
-def from_record(rec: dict) -> RightsRecord:
+def from_record(rec: dict, overlay: dict | None = None) -> RightsRecord:
+    """A source record as a RightsRecord. `overlay` (structured-fields.jsonl) fills EMPTY fields only, with values found
+    word for word in the record's own text; they are listed in `derived_fields`."""
+    if overlay:
+        rec = {**rec, **{k: v for k, v in overlay.items() if not rec.get(k)}}
     primary = assign_domain(rec)
     extra = [d for d in _kw_hits(rec.get("title") or "", "he") if d != primary]
     if rec.get("conflict_review"):
@@ -207,16 +212,32 @@ def from_record(rec: dict) -> RightsRecord:
         jurisdiction=rec.get("jurisdiction"), url=rec.get("url"), source_passage=_clean(rec.get("supporting_evidence")),
         verified_on=rec.get("reviewed_at"), effective_date=_clean(rec.get("effective_date")), expires_on=None,
         language=rec.get("language") or "he", verification_status=status,
-        review_status=rec.get("review_status") or "pending")
+        review_status=rec.get("review_status") or "pending", derived_fields=sorted(overlay or {}))
 
 
-def load(root: Path | None = None) -> dict[str, RightsRecord]:
+OVERLAY = "structured-fields.jsonl"      # deploy/tools/extract_fields.py: verbatim structured fields, pending review
+
+
+def _overlay(root: Path) -> dict[str, dict]:
+    for p in (root / "knowledge/fair-2026" / OVERLAY, root / OVERLAY):
+        if p.exists():
+            out = {}
+            for line in p.read_text(encoding="utf-8").splitlines():
+                o = json.loads(line)
+                if o.get("review_status") != "rejected" and o.get("fields"):
+                    out[o["id"]] = o["fields"]
+            return out
+    return {}
+
+
+def load(root: Path | None = None, overlay: bool = True) -> dict[str, RightsRecord]:
     from .knowledge_graph import KB_SNAPSHOT, load_inputs
     if root is None:
         repo = Path(__file__).resolve().parents[1]
         root = repo if (repo / "knowledge/fair-2026").exists() else KB_SNAPSHOT
     records, _ = load_inputs(root)
-    return {r.id: r for r in map(from_record, records)}
+    extra = _overlay(root) if overlay else {}
+    return {r["id"]: from_record(r, extra.get(r["id"])) for r in records}
 
 
 def card(r: RightsRecord, language: str) -> dict:
@@ -280,3 +301,41 @@ def domain_counts(records: dict[str, RightsRecord]) -> dict[int, dict]:
 
 def export(records: dict[str, RightsRecord], path: Path) -> None:
     path.write_text("".join(json.dumps(asdict(r), ensure_ascii=False) + "\n" for r in records.values()), encoding="utf-8")
+
+
+def load_from_sources(dsn: str) -> dict[str, RightsRecord]:
+    """Records from the knowledge sources in the admin portal: one record per ACTIVE chunk of an enabled, public,
+    non-confidential source (the app's own crawl / upload pipeline extracted, de-duplicated and versioned it). The text
+    is the official page's own wording, so it counts as verified against its source as of the day it was read."""
+    import psycopg
+    sql = """
+        SELECT c.id, c.document_id, c.ordinal, c.text, d.title, d.url, d.effective_date, d.expires_at, d.category,
+               s.id, s.name, s.jurisdiction, s.authority_level, v.created_at::date, d.language
+        FROM chunks c
+        JOIN documents d ON d.id = c.document_id
+        JOIN document_versions v ON v.id = c.version_id
+        JOIN knowledge_sources s ON s.id = c.source_id
+        JOIN collections col ON col.id = c.collection_id
+        WHERE c.active AND c.text IS NOT NULL AND s.enabled AND s.removed_at IS NULL AND NOT s.confidential
+          AND (s.valid_until IS NULL OR s.valid_until >= CURRENT_DATE)
+          AND (s.valid_from IS NULL OR s.valid_from <= CURRENT_DATE)
+          AND (d.expires_at IS NULL OR d.expires_at >= CURRENT_DATE)
+          AND col.key = 'public' AND d.duplicate_of_id IS NULL
+        ORDER BY s.id, c.document_id, c.ordinal"""
+    out: dict[str, RightsRecord] = {}
+    with psycopg.connect(dsn.replace("postgresql+psycopg://", "postgresql://")) as conn, conn.cursor() as cur:
+        cur.execute(sql)
+        for (cid, did, ordinal, text, title, url, eff, exp, cat, sid, sname, juris, level, read_on, lang) in cur:
+            rid = f"S{sid}-D{did}-C{ordinal}"
+            title = (title or "").strip() or sname
+            kw = _kw_hits(f"{title} {text[:400]}", "he")
+            out[rid] = RightsRecord(
+                id=rid, domain=kw[0] if kw else 15, domains=kw or [15], subdomain=cat, title=title,
+                description=text.strip(), eligibility=None, not_eligible=None, exceptions=None, amounts=None,
+                deadlines=None, documents=None, procedure=None, contact=None, netanya_specific=None, limitations=None,
+                authority=sname, authority_id=f"source:{sid}", jurisdiction=juris, url=url, source_passage=None,
+                verified_on=read_on.isoformat() if read_on else None,
+                effective_date=eff.isoformat() if eff else None, expires_on=exp.isoformat() if exp else None,
+                language=lang or "he", verification_status="verified_official", review_status="source",
+                domain_status="keywords")
+    return out

@@ -26,6 +26,9 @@ def setup():
     recs = R.load()
     ds = store(1024, DSN, table=TABLE)
     ds.delete_all_documents()
+    import psycopg
+    with psycopg.connect(DSN, autocommit=True) as c:
+        c.execute(f"DROP TABLE IF EXISTS {TABLE}_versions")
     rep = sync(recs, ds, emb)
     retr = HybridRetriever(ds, DSN, embedder=emb, top_k=3, table=TABLE)
     return recs, ds, emb, retr, rep
@@ -46,6 +49,13 @@ def test_incremental_sync(setup):
     rep = sync(recs, ds, emb)                       # back to the original
     assert (rep.added, rep.updated, rep.removed) == (1, 1, 0)
     assert ds.count_documents() == 375
+    import psycopg                                  # every change is in the version history, nothing lost
+    with psycopg.connect(DSN) as c, c.cursor() as cur:
+        cur.execute(f"SELECT version, change FROM {TABLE}_versions WHERE record_id = 'FAIR-033' ORDER BY version")
+        assert [c for _, c in cur.fetchall()] == ["added", "updated", "updated"]
+        cur.execute(f"SELECT version, change, content FROM {TABLE}_versions WHERE record_id = 'FAIR-034' ORDER BY version")
+        hist = cur.fetchall()
+        assert [h[1] for h in hist] == ["added", "removed", "added"] and hist[1][2] is None
 
 
 def test_keyword_search_finds_record(setup):
@@ -160,3 +170,59 @@ def test_weekday_letters_localized_only_after_day_words():
     assert localize_days("בימים ג' ו-ה' בשעות 9", "en") == "בימים Tuesday ו-Thursday בשעות 9"
     assert localize_days("מי שסיים עברית ברמה א'", "en") == "מי שסיים עברית ברמה א'"
     assert localize_days("בימים א'-ה'", "he") == "בימים א'-ה'"
+
+
+def test_general_question_gets_the_domain_menu(setup):
+    from mks.engine.menu import NAMES, is_general
+    for q in ("מה הזכויות שלי?", "What are my rights?", "Quels sont mes droits ?", "¿Cuáles son mis derechos?",
+              "Какие у меня права?", "መብቶቼ ምንድን ናቸው?", "What can you help me with?"):
+        assert is_general(q), q
+    for q in ("What are my rights as a lone soldier?", "מה הזכויות שלי בארנונה?", "How much is the arnona discount?"):
+        assert not is_general(q), q
+    assert all(len(v) == 15 for v in NAMES.values())
+    recs, _, _, retr, _ = setup
+    ev = list(A.Engine(retr, recs).events(None, "Какие у меня права?", language="ru", language_locked=True))
+    assert ev[-1]["kind"] == "domain_menu" and "Скидки на арнону" in ev[-1]["answer"]
+
+
+def test_direct_path_and_cache(setup, monkeypatch):
+    recs, _, emb, retr, _ = setup
+    eng = A.Engine(retr, recs)
+    eng.index_titles()
+    r = recs["FAIR-032"]
+    m = eng.direct_match(r.title)                       # the record's own question: the record, no model
+    assert m and m[0].id == "FAIR-032"
+    calls = []
+    monkeypatch.setattr(A, "_stream_llm", lambda *a, **k: calls.append(1))
+    t = A.Trace()
+    ev = list(eng.events(None, r.title, language="he", language_locked=True, trace=t))
+    assert t.layer == "B:direct" and not calls and r.description in ev[-1]["answer"]
+    t2 = A.Trace()                                      # the same question again: from the cache
+    ev2 = list(eng.events(None, r.title, language="he", language_locked=True, trace=t2))
+    assert t2.layer == "cache" and ev2[-1]["answer"] == ev[-1]["answer"] and ev2[0]["type"] == "language"
+    assert eng.direct_match("something entirely different about the weather") is None
+
+
+def test_empty_knowledge_base_answers_nothing_and_keeps_history(setup):
+    recs, ds, emb, retr, _ = setup
+    rep = sync({}, ds, emb)                                  # the knowledge base dropped
+    assert rep.removed == 375 and ds.count_documents() == 0
+    eng = A.Engine(retr, {})
+    eng.index_titles()
+    ev = list(eng.events(None, "כמה הנחת ארנונה מגיעה לעולה חדש?", language="he", language_locked=True))
+    assert ev[-1]["status"] == "no_knowledge"
+    import psycopg
+    with psycopg.connect(DSN) as c, c.cursor() as cur:
+        cur.execute(f"SELECT count(*) FROM {TABLE}_versions WHERE change = 'removed' AND record_id = 'FAIR-032'")
+        assert cur.fetchone()[0] >= 1                        # the removal is in the history, the text before it too
+    sync(recs, ds, emb)                                      # (restore for any later test)
+
+
+def test_weekday_words_and_place_names_localized():
+    from mks.engine.names import localize_days, localize_names
+    assert localize_days("נתניה בימי שלישי וחמישי בין השעות 9:00", "ru") == "נתניה בימי вторник ו-четверг בין השעות 9:00"
+    assert localize_days("ביום ראשון עד חמישי", "en") == "ביום Sunday עד Thursday"
+    assert localize_days("בפעם השנייה", "en") == "בפעם השנייה"            # "שני" outside a day phrase stays
+    out = localize_names('אצטדיון "מרים", רחוב המכביה, הביטוח הלאומי, ארנונה', "en")
+    assert "Miriam Stadium" in out and "HaMaccabia Street" in out and "National Insurance" in out and "ארנונה" in out
+    assert localize_names("אצטדיון \"מרים\"", "he") == "אצטדיון \"מרים\""
