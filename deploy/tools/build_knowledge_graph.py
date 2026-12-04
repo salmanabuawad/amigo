@@ -1,6 +1,6 @@
 """Build the resident app's municipal knowledge graph from the approved knowledge base.
 
-Inputs: knowledge/fair-2026-complete/out/all-records.jsonl, knowledge/fair-2026/fair-routing.json and (optional) the
+Inputs: the active records knowledge/fair-2026/amigo-{municipal,national}.jsonl, knowledge/fair-2026/fair-routing.json and (optional) the
 knowledge sources registered on the server (GET /api/admin/sources). Output: mks/data/knowledge_graph_seed.json (the
 default of the "knowledge_graph" app setting) and a snapshot of the two input files in mks/data/fair_kb/ (used by the
 admin portal's "Regenerate from knowledge base"). --upload also stores the result in the setting on the server.
@@ -11,7 +11,6 @@ import argparse
 import getpass
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
@@ -41,10 +40,7 @@ def main():
     graph = KG.build(records, routing, sources)
     out = ROOT / 'mks/data/knowledge_graph_seed.json'
     out.write_text(json.dumps(graph, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    snap = ROOT / 'mks/data/fair_kb'
-    snap.mkdir(parents=True, exist_ok=True)
-    (snap / 'all-records.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in records), encoding='utf-8')
-    shutil.copyfile(ROOT / 'knowledge/fair-2026/fair-routing.json', snap / 'fair-routing.json')
+    KG.write_snapshot(records, routing)
     st = graph['stats']
     print(f"wrote {out.relative_to(ROOT)}: {len(graph['departments'])} organizations, {st['services']} services, {st['links']} links")
     print(f"coverage: {st['mapped_records']}/{st['records']} records mapped to an organization; "
