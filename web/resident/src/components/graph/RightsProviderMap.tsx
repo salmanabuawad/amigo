@@ -1,18 +1,14 @@
-// RightsProviderMap — the voice screen's picture: AMIGO NETANYA in the centre and, around it, the major rights providers
+// RightsProviderMap — the chat screen's picture: AMIGO NETANYA in the centre and, around it, the major rights providers
 // of the registry (AMIGO_RIGHTS_PROVIDERS.json): every top-level government or public body, and the Netanya
 // municipality as one node. A question lights the way AMIGO → provider → entitlement:
 //   * the providers the question is about light up, the others dim;
 //   * a municipal department (e.g. Arnona) or a body under another one (e.g. Customs under the Tax Authority) branches
 //     out of its parent's node, so the 22 providers are never all drawn at once;
-//   * under each lit provider, the entitlement quoted from the registry;
-//   * the light follows Amigo's real voice (--amp) and the resident's microphone (--mic).
+//   * under each lit provider, the entitlement quoted from the registry.
 // Routing is not eligibility, and nothing here is verified yet: the card under the drawing says so.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { AmigoState } from '../../i18n';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { RightsView, RpProvider, RpRouted } from '../../api';
 import type { GraphRun, RightsRun } from '../../engine';
-import { onLevel } from '../../engine';
-import { output } from '../../audio/analysis';
 import { AnimatedConnection, type Pt } from './AnimatedConnection';
 import { DepartmentNode } from './DepartmentNode';
 import { GraphIcon } from './GraphIcon';
@@ -78,11 +74,11 @@ export function leavesOf(v: RightsView, routed: RpRouted[]): Leaf[] {
 }
 
 export interface RightsProviderMapProps {
-  rights: RightsView | null; run: RightsRun; graph: GraphRun; state: AmigoState; recording: boolean; busy?: boolean;
+  rights: RightsView | null; run: RightsRun; graph: GraphRun; busy?: boolean;
   lang: string; dir: 'rtl' | 'ltr'; className?: string;
 }
 
-export function RightsProviderMap({ rights, run, graph, state, recording, busy = false, lang, className = '' }: RightsProviderMapProps) {
+export function RightsProviderMap({ rights, run, graph, busy = false, lang, className = '' }: RightsProviderMapProps) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
@@ -91,34 +87,16 @@ export function RightsProviderMap({ rights, run, graph, state, recording, busy =
     ro.observe(el); setSize({ w: el.clientWidth, h: el.clientHeight });
     return () => ro.disconnect();
   }, []);
-  // the real audio: Amigo's voice (--amp) and the resident's microphone (--mic), eased, written as CSS variables
-  useEffect(() => {
-    const el = box.current?.parentElement; if (!el) return;
-    let mic = 0, micAt = 0, amp = 0, m = 0, raf = 0, last = performance.now(), lastA = -1, lastM = -1;
-    const off = onLevel((l) => { mic = Math.min(1, l * 9); micAt = performance.now(); });
-    const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      const tA = output.features().level, tM = now - micAt < 300 ? mic : 0;
-      amp += (tA - amp) * (1 - Math.exp(-dt / (tA > amp ? 0.05 : 0.25)));
-      m += (tM - m) * (1 - Math.exp(-dt / (tM > m ? 0.06 : 0.3)));
-      if (Math.abs(amp - lastA) > 0.01) { el.style.setProperty('--amp', amp.toFixed(3)); lastA = amp; }
-      if (Math.abs(m - lastM) > 0.01) { el.style.setProperty('--mic', m.toFixed(3)); lastM = m; }
-    };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); off(); };
-  }, []);
 
   const t = TXT[lang] || TXT.en;
   const ring = useMemo(() => (rights ? ringNodes(rights) : []), [rights]);
   const leaves = useMemo(() => (rights && run.kind === 'domains' && run.lit ? leavesOf(rights, run.providers) : []), [rights, run]);
   const lit = leaves.length > 0;
-  const phase = state === 'listening' || recording ? 'listening' : graph.phase === 'searching' && !run.lit ? 'searching'
-    : state === 'speaking' ? 'speaking' : lit ? 'lit' : 'idle';
+  const phase = graph.phase === 'searching' && !run.lit ? 'searching' : lit ? 'lit' : 'idle';
   const mobile = size.w < 560;
-  // thinking (transcribing, searching, waiting for the answer): the providers light up one after another, round the
-  // circle, until the answer's providers are known — those keep the colour
-  const scanning = !lit && !recording && (busy || state === 'thinking' || graph.phase === 'searching');
+  // searching (waiting for the answer): the providers light up one after another, round the circle, until the
+  // answer's providers are known — those keep the colour
+  const scanning = !lit && (busy || graph.phase === 'searching');
 
   if (!rights || !size.w) {
     return <div className={`akg rpm ${className}`} data-phase={phase} role="img" aria-label={t.map}><div ref={box} className="akg-area" /></div>;

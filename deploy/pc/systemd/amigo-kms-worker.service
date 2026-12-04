@@ -7,13 +7,11 @@ Requires=amigo-kms-db.service
 Type=exec
 WorkingDirectory=%h/.local/share/amigo-kms
 EnvironmentFile=%h/.config/amigo-kms/kms.env
-Environment=PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
-# documents are embedded by the API's bge-m3 on the GPU (one copy of the model on the card)
-Environment=MKS_EMBED_VIA_API=http://127.0.0.1:8125
+Environment=PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 ExecStart=%h/.local/share/amigo-kms/venv/bin/python -m mks.worker
 Restart=on-failure
 RestartSec=10
-# throttled: knowledge processing must never slow residents' answers (the GPU model also runs partly on the CPU)
+# throttled: knowledge processing must never slow residents' answers
 Nice=19
 CPUQuota=400%
 IOSchedulingClass=idle

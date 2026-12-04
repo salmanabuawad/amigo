@@ -1,5 +1,4 @@
-"""Test fixtures: a real PostgreSQL + pgvector (bundled with `pgserver`, or MKS_TEST_DATABASE_URL), the deterministic
-hash embedder and a scripted local LLM."""
+"""Test fixtures: a real PostgreSQL (bundled with `pgserver`, or MKS_TEST_DATABASE_URL). No AI anywhere."""
 from __future__ import annotations
 
 import atexit
@@ -14,15 +13,10 @@ _tmp = tempfile.mkdtemp(prefix="mks-test-")
 atexit.register(shutil.rmtree, _tmp, ignore_errors=True)
 os.environ.update({
     "MKS_ENVIRONMENT": "test",
-    "MKS_EMBEDDING_MODEL": "hash",
-    "MKS_EMBEDDING_DIM": "1024",
     "MKS_STORAGE_DIR": os.path.join(_tmp, "storage"),
     "MKS_JWT_SECRET": "test-secret-test-secret-test-secret-42",
     "MKS_ENCRYPTION_KEY": Fernet.generate_key().decode(),
-    "MKS_LLM_BASE_URL": "http://127.0.0.1:9/v1",
     "MKS_CRAWL_DELAY_S": "0",
-    "MKS_RETRIEVAL_MIN_SCORE": "0.05",
-    "MKS_CONFLICT_LLM_CONFIRM": "true",
     "MKS_ANSWER_CACHE": "false",
 })
 
@@ -39,58 +33,12 @@ import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
-from mks.ai import local as local_ai  # noqa: E402
 from mks.cli import bootstrap  # noqa: E402
 from mks.db import Base, SessionLocal, get_engine  # noqa: E402
 from mks.models import Role, User  # noqa: E402
 from mks.security.auth import hash_password  # noqa: E402
 
 PASSWORD = "Test-Passw0rd-123!"
-
-
-class FakeLLM:
-    """Scripted local model: answers from the context; JSON tasks return empty results unless scripted."""
-
-    enabled = True
-
-    def __init__(self):
-        self.calls: list[list[dict]] = []
-        self.json_replies: list = []
-        self.down = False
-
-    def chat(self, messages, **kw):
-        if self.down:
-            raise local_ai.LLMUnavailable("down")
-        self.calls.append(messages)
-        user = messages[-1]["content"]
-        if "Return ONLY JSON" in messages[0]["content"] and "supporting sentence" in messages[0]["content"]:
-            import json
-            quote = "Residential parking permits are issued by the parking department. Bring your car registration and ID card."
-            return json.dumps({"status":"answered", "claims":[{"text":quote,"source":1,"quote":quote}],"question":""})
-        if "strict evidence auditor" in messages[0]["content"]:
-            return '{"claims":[{"n":1,"supported":true}]}'
-        if "standalone search question" in messages[0]["content"]:
-            return "What documents are needed for a parking permit?"
-        if "Translate" in messages[0]["content"]:
-            return "[translated] " + user
-        return "ANSWER based on: " + user[:200]
-
-    def stream(self, messages, **kw):
-        if self.down:
-            raise local_ai.LLMUnavailable("down")
-        text = self.chat(messages)
-        for i in range(0, len(text), 20):
-            yield text[i:i + 20]
-
-    def chat_json(self, messages, **kw):
-        if self.down:
-            raise local_ai.LLMUnavailable("down")
-        self.calls.append(messages)
-        if self.json_replies:
-            return self.json_replies.pop(0)
-        if "contradict" in messages[0]["content"]:
-            return {"contradiction": True, "description": "different figures"}
-        raise local_ai.LLMUnavailable("not scripted")
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -106,14 +54,6 @@ def clean(schema):
     with get_engine().begin() as c:
         c.execute(text("TRUNCATE " + ", ".join(tables) + " RESTART IDENTITY CASCADE"))
     yield
-
-
-@pytest.fixture
-def llm():
-    f = FakeLLM()
-    local_ai.set_llm(f)
-    yield f
-    local_ai.set_llm(None)
 
 
 @pytest.fixture
@@ -133,7 +73,7 @@ def make_user(role: Role, name: str | None = None) -> User:
 
 
 @pytest.fixture
-def client(llm):
+def client():
     from mks.api.app import create_app
 
     return TestClient(create_app())
@@ -149,3 +89,102 @@ def login(client: TestClient, role: Role) -> dict:
 @pytest.fixture
 def admin(client):
     return login(client, Role.admin)
+
+
+# ------------------------------------------------------------------------------------------ small rights / answers data
+# The shipped mks/data files are empty while the knowledge base is rebuilt: the registry, question-bank and
+# reviewed-answer tests use this small, self-contained data set instead.
+KB_PROVIDERS = {
+    "schema_version": "1.0", "status": "proposed_unverified", "languages": ["he", "en", "fr", "es", "ru", "am"],
+    "groups": [{"id": "public", "name_he": "גופים ציבוריים"}, {"id": "netanya", "name_he": "עיריית נתניה"}],
+    "providers": [
+        {"id": "aliyah", "name_he": "משרד העלייה והקליטה", "services_summary_he": "סל קליטה, סיוע בשכר דירה, מענקים",
+         "group": "public", "verification_status": "pending", "official_source_url": None, "verified_at": None},
+        {"id": "housing", "name_he": "משרד הבינוי והשיכון", "services_summary_he": "סיוע בשכר דירה, דיור ציבורי",
+         "group": "public", "verification_status": "pending", "official_source_url": None, "verified_at": None},
+        {"id": "btl", "name_he": "ביטוח לאומי", "services_summary_he": "קצבאות, דמי אבטלה",
+         "group": "public", "verification_status": "pending", "official_source_url": None, "verified_at": None},
+        {"id": "tax", "name_he": "רשות המסים", "services_summary_he": "נקודות זיכוי במס הכנסה",
+         "group": "public", "verification_status": "pending", "official_source_url": None, "verified_at": None},
+        {"id": "netanya_arnona", "name_he": "מחלקת ארנונה", "services_summary_he": "הנחות בארנונה", "group": "netanya",
+         "parent_id": "netanya", "verification_status": "pending", "official_source_url": None, "verified_at": None},
+    ],
+    "secondary_entities_he": ["רשות האוכלוסין וההגירה", "עמותת מעוף"],
+}
+KB_DOMAINS = {
+    "schema_version": "2.0", "status": "proposed_unverified",
+    "general_patterns": {"he": ["אילו זכויות"], "en": ["what rights"], "fr": ["quels droits"], "es": ["qué derechos"],
+                         "ru": ["какие у меня права"], "am": ["ምን መብቶች"]},
+    "organization_codes": {"MOIA": "aliyah", "PIBA": "support_01"},
+    "organization_overrides": [],
+    "domains": [
+        {"id": "1", "name_he": "סיוע כספי", "keywords": {"en": ["financial assistance", "grant"], "he": ["מענק"]},
+         "links": [{"provider": "aliyah", "role": "grants", "entitlements_he": ["מענקים"]},
+                   {"provider": "btl", "role": "grants", "entitlements_he": ["קצבאות"]}]},
+        {"id": "2", "name_he": "דיור", "keywords": {"en": ["rent", "housing"], "he": ["שכר דירה", "דיור"],
+                                                     "ru": ["аренд"], "es": ["alquiler"]},
+         "links": [{"provider": "housing", "role": "grants", "entitlements_he": ["סיוע בשכר דירה"]},
+                   {"provider": "aliyah", "role": "assists", "entitlements_he": ["סיוע בשכר דירה"]}]},
+        {"id": "3", "name_he": "ארנונה", "keywords": {"en": ["arnona", "municipal tax"], "he": ["ארנונה"],
+                                                       "ru": ["арнон", "муниципальный налог"]},
+         "links": [{"provider": "netanya_arnona", "role": "grants", "entitlements_he": ["הנחות בארנונה"]}]},
+        {"id": "8", "name_he": "בריאות", "keywords": {"en": ["health fund"]},
+         "links": [{"provider": "btl", "role": "assists", "entitlements_he": []}]},
+        {"id": "10", "name_he": "מיסים", "keywords": {"en": ["tax"], "ru": ["налог"], "he": ["מס הכנסה"]},
+         "links": [{"provider": "tax", "role": "grants", "entitlements_he": ["נקודות זיכוי במס הכנסה"]}]},
+    ],
+}
+KB_QUESTIONS = {
+    "domains": [{"id": d["id"], "name_he": d["name_he"]} for d in KB_DOMAINS["domains"]],
+    "questions": [
+        {"id": "ABS-0001", "domain": "1", "category": "ABS",
+         "texts": {"he": ["מי זכאי לסל קליטה כעולה חדש?"],
+                   "en": ["Who is entitled to the absorption basket as a new immigrant?"]},
+         "organization": {"code": "MOIA", "status": "verified"},
+         "service": {"he": "סל קליטה", "en": "Absorption basket", "verified_in_research": True},
+         "references": [{"url": "https://www.gov.il/he/service/absorption-basket"}], "independent_verification_date": None},
+        {"id": "IDC-0001", "domain": "1", "category": "IDC", "texts": {"he": ["איך מוציאים תעודת זהות לעולה חדש?"]},
+         "organization": {"code": "PIBA", "status": "verified"}, "references": [], "independent_verification_date": None},
+        {"id": "ARN-0001", "domain": "3", "category": "ARN",
+         "texts": {"ru": ["Положена ли мне скидка на арнону как новому репатрианту?"]},
+         "organization": {"code": "NETANYA", "status": "verified"}, "references": [], "independent_verification_date": None},
+        {"id": "PRO-0001", "domain": None, "category": "PRO", "texts": {"he": ["מה מגיע לי כעולה חדש בנתניה?"]},
+         "organization": {}, "references": [], "independent_verification_date": None},
+    ],
+}
+KB_ANSWERS = {
+    "answers": [
+        {"id": "A-ARN-0001", "question_he": "האם עולה חדש זכאי להנחה בארנונה?",
+         "answer_he": "עולים חדשים בנתניה זכאים להנחה בארנונה בשנה הראשונה.",
+         "source_refs": [{"url": "https://www.netanya.muni.il/arnona", "downloaded_at": "2026-12-03"}],
+         "question_ids": ["ARN-0001"], "domain_id": 3, "independent_verification_date": None},
+        {"id": "A-HEB-0002", "question_he": "איפה אפשר ללמוד עברית באולפן?",
+         "answer_he": "אולפנים פועלים במרכז הקליטה של נתניה.",
+         "source_refs": [{"url": "https://www.gov.il/he/service/ulpan", "downloaded_at": "2026-12-03"}],
+         "question_ids": [], "domain_id": None, "independent_verification_date": None},
+    ],
+    "aliases": [{"lang": "en", "answer_id": "A-ARN-0001", "text": "do new immigrants get an arnona discount"},
+                {"lang": "he", "answer_id": "A-ARN-0001", "text": "הנחה בארנונה לעולים חדשים"}],
+}
+
+
+@pytest.fixture
+def kb_files(tmp_path, monkeypatch):
+    """Point the registry, the question bank and the reviewed answers at the small data set above."""
+    import json
+
+    from mks import reviewed_answers as RA
+    from mks import rights as R
+    files = {}
+    for name, data in (("providers", KB_PROVIDERS), ("domains", KB_DOMAINS), ("questions", KB_QUESTIONS),
+                       ("answers", KB_ANSWERS)):
+        files[name] = tmp_path / f"{name}.json"
+        files[name].write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(R, "PROVIDERS_FILE", files["providers"])
+    monkeypatch.setattr(R, "DOMAINS_FILE", files["domains"])
+    monkeypatch.setattr(R, "QUESTIONS_FILE", files["questions"])
+    monkeypatch.setattr(R, "_bank", None)
+    monkeypatch.setattr(RA, "DATA_FILE", files["answers"])
+    monkeypatch.setattr(RA, "_alias_index", None)
+    monkeypatch.setattr(RA, "_qtext_index", None)
+    return files

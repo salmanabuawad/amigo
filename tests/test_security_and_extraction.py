@@ -4,8 +4,7 @@ import io
 
 import pytest
 
-from mks.ai.language import detect
-from mks.ai.local import ExternalAIRefused, ensure_local
+from mks.language import detect
 from mks.connectors import web
 from mks.connectors.base import SyncContext
 from mks.extract import by_filename, chunk_text, from_html
@@ -27,12 +26,6 @@ def test_internal_allowlist(monkeypatch):
     from mks.config import get_settings
     monkeypatch.setattr(get_settings(), "internal_hosts_allowlist", ["localhost"])
     assert validate_url("http://localhost:8000/docs")[1] in ("127.0.0.1", "::1")
-
-
-def test_ai_must_be_local():
-    assert ensure_local("http://127.0.0.1:8080/v1")
-    with pytest.raises(ExternalAIRefused):
-        ensure_local("https://api.openai.com/v1")
 
 
 def test_language_detection():

@@ -1,4 +1,4 @@
-// The row of round flags along the bottom of the welcome and talking screens; the language name is written under each
+// The row of round flags along the bottom of the welcome and chat screens; the language name is written under each
 // (flag emoji are not drawn on Windows, so the flags are inline SVG).
 import { LANG_ORDER, T, type Lang } from '../i18n';
 

@@ -10,7 +10,6 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ... import audit, retrieval
-from ...ai.local import LLMUnavailable, get_llm
 from ...config import get_settings
 from ...db import get_db
 from ...models import (
@@ -196,27 +195,9 @@ def jobs(status: str | None = None, kind: str | None = None, source_id: int | No
 @router.get("/api/admin/health")
 def health(db: Session = Depends(get_db), p: Principal = Depends(require("dashboard.read"))):
     s = get_settings()
-    llm = "disabled"
-    if s.llm_enabled:
-        try:
-            get_llm().chat([{"role": "user", "content": "ping"}], max_tokens=1)
-            llm = "ok"
-        except LLMUnavailable as e:
-            llm = f"unavailable: {e}"[:300]
-    from ...ai.embeddings import get_embedder
-    try:
-        get_embedder().embed(["ping"])
-        emb = "ok"
-    except Exception as e:  # noqa: BLE001
-        emb = f"unavailable: {e}"[:300]
     from ...security.crypto import encryption_available
     last_job = db.scalar(select(func.max(Job.finished_at)))
-    import time as _t
-
-    from ...ai.local import LocalLLM
-    backoff = max(0, round(LocalLLM._down_until - _t.monotonic()))
-    return {"database": "ok", "llm": llm, "llm_background_backoff_s": backoff, "llm_endpoint": s.llm_base_url, "embeddings": emb,
-            "embedding_model": s.embedding_model, "encryption": encryption_available(),
+    return {"database": "ok", "encryption": encryption_available(),
             "antivirus": "clamav" if s.clamd_host else "builtin checks only", "last_job_finished": last_job}
 
 
@@ -464,10 +445,9 @@ def put_setting(key: str, body: dict, db: Session = Depends(get_db),
     from ... import appsettings
     if key not in appsettings.DEFAULTS:
         raise HTTPException(404, "unknown setting")
-    from ...ai.local import ExternalAIRefused
     try:
         value = appsettings.put(db, key, body, p.actor)
-    except (ValueError, KeyError, ExternalAIRefused) as e:
+    except (ValueError, KeyError) as e:
         raise HTTPException(422, str(e)) from e
     value = appsettings.public_view(key, value)
     audit.record(db, p.actor, "settings.updated", "setting", key, value=value)
@@ -484,167 +464,6 @@ def reset_setting(key: str, db: Session = Depends(get_db), p: Principal = Depend
     audit.record(db, p.actor, "settings.reset", "setting", key)
     db.commit()
     return {"key": key, "value": appsettings.public_view(key, value)}
-
-
-@router.get("/api/admin/ai/models")
-def ai_models(p: Principal = Depends(require("dashboard.read"))):
-    """Models the local model server offers (OpenAI-compatible /v1/models), and what Amigo uses now."""
-    import httpx
-
-    from ...ai.local import get_llm
-    s = get_settings()
-    llm = get_llm()
-    out = {"active": {"base_url": llm.base_url, "model": llm.model}, "defaults": {"base_url": s.llm_base_url,
-           "model": s.llm_model}, "embedding": {"model": s.embedding_model, "dim": s.embedding_dim},
-           "available": [], "error": None}
-    try:
-        r = httpx.get(f"{llm.base_url}/models", timeout=5)
-        r.raise_for_status()
-        out["available"] = [{"id": m.get("id"), "status": (m.get("status") or {}).get("value")}
-                            for m in r.json().get("data", [])]
-    except (httpx.HTTPError, ValueError) as e:
-        out["error"] = str(e)[:300]
-    return out
-
-
-@router.get("/api/admin/voice/status")
-def voice_status(p: Principal = Depends(require("dashboard.read"))):
-    """Which voice speaks each language now (first in the chain), and the ElevenLabs configuration (no key)."""
-    from ... import speech
-    from ...speech.tts import eleven_config
-
-    c = eleven_config()
-    return {"active": {lang: [x.name for x in speech.tts_chain(lang)] for lang in speech.LANGUAGES},
-            "elevenlabs": {"enabled": c["enabled"], "key_set": bool(c["api_key"]), "model": c["model"],
-                           "voice_id": c["voice_id"], "languages": c["languages"]}}
-
-
-@router.post("/api/admin/voice/test")
-def voice_test(body: dict, p: Principal = Depends(require("collections.manage"))):
-    """Synthesize a short sentence with ElevenLabs only (no fallback) to check the key, model and voice."""
-    import time as _t
-
-    from ...speech import SpeechError
-    from ...speech.tts import ElevenLabsTTS
-
-    lang = body.get("language") if body.get("language") in LANGUAGES else "en"
-    text = {"he": "שלום, אני אמיגו.", "en": "Hi, I'm Amigo.", "fr": "Bonjour, je suis Amigo.",
-            "es": "Hola, soy Amigo.", "ru": "Привет, я Амиго.", "am": "ሰላም፣ እኔ አሚጎ ነኝ።"}[lang]
-    t = ElevenLabsTTS()
-    ok, why = t.available()
-    if not ok:
-        return {"ok": False, "language": lang, "error": why}
-    start = _t.monotonic()
-    try:
-        audio = t.synthesize(text, lang)
-    except SpeechError as e:
-        return {"ok": False, "language": lang, "error": str(e)[:300]}
-    return {"ok": True, "language": lang, "bytes": len(audio), "seconds": round(_t.monotonic() - start, 2)}
-
-
-PERSONA_PROMPT = """You configure the voice of AMIGO, the friendly voice assistant of Netanya municipality for new immigrants.
-The administrator describes the avatar's character. Choose the best matching voice from the list (by its labels and
-description) and ElevenLabs voice settings:
-- stability 0-1 (lower = more expressive and emotional, higher = calmer and more consistent),
-- similarity_boost 0-1 (how closely to keep the original voice; 0.6-0.85 is usual),
-- style 0-1 (style exaggeration; keep 0-0.4 for clear speech),
-- speed 0.7-1.2 (1 = normal; immigrants learning the language often need 0.9-1.0).
-The voice will speak Hebrew, English, French, Spanish, Russian and Amharic, so prefer multilingual-friendly voices
-with a neutral accent unless the description asks otherwise. Never choose a voice that imitates a real person.
-Answer with JSON only: {"voice_id": "...", "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": 1.0,
-"use_speaker_boost": true, "reason": "one sentence in English"}"""
-
-
-_TRAITS = {
-    "gender": {"female": r"\b(female|woman|women|lady|girl|she|her)\b|אישה|נשי|בחורה|ילדה|женщ|девуш|femme|mujer",
-               "male": r"\b(male|man|men|gentleman|guy|boy|he|his)\b|גבר|גברי|בחור|мужч|парень|homme|hombre"},
-    "age": {"middle_aged": r"middle[- ]?aged?|\b(4\d|5\d)s?\b|mature|בגיל העמידה|מבוגרת?|среднего возраста|d'âge mûr|mediana edad",
-            "old": r"\b(old|elderly|senior|grand(mother|father|ma|pa))\b|\b(6\d|7\d)s?\b|קשיש|סבתא|סבא|пожил",
-            "young": r"\b(young|youthful|teen|20s|twenties|30s)\b|צעיר|молод|jeune|joven"},
-}
-
-
-def _filter_voices(voices: list[dict], desc: str) -> list[dict]:
-    """Keep the voices whose labels match the gender and age the description asks for (when any match): the local
-    model reads labels unreliably, so the hard traits are filtered here and the model only chooses among them."""
-    import re as _re
-    d = desc.lower()
-    out = voices
-    for trait, options in _TRAITS.items():
-        wanted = [k for k, rx in options.items() if _re.search(rx, d)]
-        if len(wanted) == 1:
-            match = [v for v in out if (v["labels"].get(trait) or "").replace("-", "_") == wanted[0]]
-            if match:
-                out = match
-    return out
-
-
-@router.post("/api/admin/voice/persona")
-def voice_persona(body: dict, p: Principal = Depends(require("collections.manage"))):
-    """The local AI turns the avatar's described character into an ElevenLabs voice and voice settings (a proposal;
-    the administrator previews it and saves)."""
-    import json as _json
-
-    from ... import appsettings
-    from ...ai.local import LLMUnavailable, get_llm
-    from ...speech import SpeechError
-    from ...speech.tts import eleven_voices
-
-    desc = str(body.get("description") or "").strip()
-    if not 10 <= len(desc) <= 1500:
-        raise HTTPException(422, "describe the avatar in 10-1500 characters")
-    try:
-        voices = eleven_voices()
-    except SpeechError as e:
-        raise HTTPException(409, str(e)) from e
-    if not voices:
-        raise HTTPException(409, "the ElevenLabs account has no voices")
-    voices = _filter_voices(voices, desc)
-    catalog = [{"voice_id": v["voice_id"], "name": v["name"], **v["labels"],
-                **({"about": v["description"]} if v["description"] else {})} for v in voices[:80]]
-    try:
-        out = get_llm().chat_json([{"role": "system", "content": PERSONA_PROMPT},
-                                   {"role": "user", "content": f"Avatar character:\n{desc}\n\nVoices:\n"
-                                    + _json.dumps(catalog, ensure_ascii=False)}],
-                                  max_tokens=300, temperature=0.0, interactive=True)
-    except LLMUnavailable as e:
-        raise HTTPException(503, f"local AI unavailable: {e}") from e
-    if not isinstance(out, dict):
-        raise HTTPException(502, "the local AI did not return a proposal")
-    ids = {v["voice_id"]: v for v in voices}
-    vid = out.get("voice_id") if out.get("voice_id") in ids else None
-    if vid is None:  # the model invented an id: fall back to the closest name match, else the first voice
-        name = str(out.get("voice_id") or out.get("name") or "").lower()
-        vid = next((v["voice_id"] for v in voices if v["name"] and v["name"].lower() in name), voices[0]["voice_id"])
-    return {"voice_id": vid, "voice": ids[vid], "voice_settings": appsettings.clean_voice_settings(out),
-            "reason": str(out.get("reason") or "")[:600], "persona": desc}
-
-
-@router.post("/api/admin/voice/preview")
-def voice_preview(body: dict, p: Principal = Depends(require("collections.manage"))):
-    """A short sample in a proposed ElevenLabs voice and settings (OGG), before saving."""
-    from ... import appsettings
-    from ...speech import SpeechError
-    from ...speech.tts import ElevenLabsTTS, eleven_config
-
-    lang = body.get("language") if body.get("language") in LANGUAGES else "he"
-    text = {"he": "שלום! אני אמיגו, ואני כאן כדי לעזור לכם בכל שאלה על החיים בנתניה.",
-            "en": "Hi! I'm Amigo, and I'm here to help you with anything about life in Netanya.",
-            "fr": "Bonjour ! Je suis Amigo, et je suis là pour vous aider pour tout ce qui concerne la vie à Netanya.",
-            "es": "¡Hola! Soy Amigo y estoy aquí para ayudarte con todo sobre la vida en Netanya.",
-            "ru": "Привет! Я Амиго, и я помогу вам во всём, что касается жизни в Нетании.",
-            "am": "ሰላም! እኔ አሚጎ ነኝ፣ ስለ ናታንያ ኑሮ ማንኛውንም ነገር ልረዳችሁ እዚህ ነኝ።"}[lang]
-    vid = str(body.get("voice_id") or "") or eleven_config()["voice_id"]
-    t = ElevenLabsTTS()
-    ok, why = t.available()
-    if not ok:
-        raise HTTPException(409, why)
-    vs = appsettings.clean_voice_settings(body.get("voice_settings") or {})
-    try:
-        audio = t.synthesize_with(text, lang, vid, vs or None)
-    except SpeechError as e:
-        raise HTTPException(409, str(e)) from e
-    return Response(audio, media_type="audio/ogg", headers={"Cache-Control": "no-store"})
 
 
 @router.get("/api/admin/knowledge/health")

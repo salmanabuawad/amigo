@@ -1,9 +1,0 @@
-# מינהל רווחה עירוני (provider_id 06): 8 existing records - do NOT duplicate these questions/services
-FAIR-036	welfare	במה עוזר מינהל הרווחה העירוני?	https://www.netanya.muni.il/welfare
-FAIR-037	welfare	איך פונים לעובד סוציאלי?	https://www.gov.il/he/service/apply-for-help-from-the-department-of-social-services
-FAIR-080	welfare	איך מקבלים עזרה דחופה בנושאי רווחה?	https://www.gov.il/he/pages/molsa-118
-FAIR-081	welfare	אני חושש מאלימות בבית, למי אפשר לפנות?	https://www.gov.il/he/pages/molsa-domestic-violence-protection?chapterIndex=1
-FAIR-103	welfare	האם פנייה למחלקת הרווחה כרוכה בתשלום ומה צריך לצרף?	https://www.gov.il/he/service/apply-for-help-from-the-department-of-social-services
-FAIR-128	welfare	איפה בנתניה אפשר לקבל עזרה במילוי טפסים ובמכתבים בשפה שלי?	https://www.netanya.muni.il/Residents/Welfare/Administration/pages/casc.aspx
-FAIR-129	welfare	האם מרכז עוצמה בנתניה יכול לעזור לי בניהול תקציב משפחתי ובתעסוקה?	https://www.netanya.muni.il/Residents/Welfare/Administration/Pages/OtzmaCenter.aspx
-FAIR-130	welfare	מי יכול לקבל ליווי ממחלקת מוגבלויות ושיקום בנתניה?	https://www.netanya.muni.il/Residents/Welfare/Administration/Pages/PDU.aspx

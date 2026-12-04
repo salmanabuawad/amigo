@@ -9,8 +9,8 @@ For every item a source delivers:
  5. extract potential eligibility rules        (always pending approval)
  6. validate: prompt-injection scan, validity dates, conflicts with other sources
  7. submit significant changes for approval    (ApprovalRequest)
- 8. generate embeddings with the local model
- 9. update the RAG index                       (only approved versions are active)
+ 8. build the full-text search entries
+ 9. update the search index                    (only approved versions are active)
 10. record the operation in the audit log
 
 `activate_version` is the single place where knowledge becomes retrievable; approvals call it too.
@@ -25,8 +25,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from . import audit
-from .ai import language, rights, rules as rule_ai
-from .ai.embeddings import get_embedder
+from . import language, rule_cues as rule_ai
 from .config import get_settings
 from .conflicts import detect_for_version, figures
 from .connectors.base import Item, ItemError, SyncContext
@@ -72,12 +71,10 @@ def _change_summary(old: str, new: str, limit: int = 12) -> str:
 def _make_chunks(db: Session, src: KnowledgeSource, doc: Document, ver: DocumentVersion, text: str) -> list[Chunk]:
     s = get_settings()
     pieces = chunk_text(text, s.chunk_chars, s.chunk_overlap) or [text[: s.chunk_chars]]
-    prefix = f"{ver.title}\n" if ver.title else ""
-    vectors = get_embedder().embed([prefix + p for p in pieces])
     chunks = []
-    for i, (p, v) in enumerate(zip(pieces, vectors)):
+    for i, p in enumerate(pieces):
         c = Chunk(document_id=doc.id, version_id=ver.id, source_id=src.id, collection_id=src.collection_id,
-                  ordinal=i, language=language.detect(p) or ver.language, embedding=v, active=False,
+                  ordinal=i, language=language.detect(p) or ver.language, active=False,
                   injection_flagged=bool(injection.scan(p)))
         if src.confidential:
             c.text_encrypted = encrypt_text(p)
@@ -93,16 +90,19 @@ def _make_chunks(db: Session, src: KnowledgeSource, doc: Document, ver: Document
 
 
 def _near_duplicate_of(db: Session, doc: Document, chunks: list[Chunk]) -> int | None:
-    """Another active document whose chunks match ≥ 90 % of this version's chunks."""
-    s = get_settings()
+    """Another active document that has the same text (ignoring spacing and case) for ≥ 90 % of this version's
+    chunks. Confidential chunks are not compared (their text is encrypted)."""
     if not chunks:
         return None
+    norm = lambda col: func.md5(func.lower(func.regexp_replace(col, r"\s+", " ", "g")))  # noqa: E731
     hits: dict[int, int] = {}
     for c in chunks:
-        row = db.execute(select(Chunk.document_id, (1 - Chunk.embedding.cosine_distance(c.embedding)).label("sim"))
-                         .where(Chunk.active, Chunk.document_id != doc.id)
-                         .order_by(Chunk.embedding.cosine_distance(c.embedding)).limit(1)).first()
-        if row and row.sim >= s.duplicate_similarity:
+        if not c.text:
+            continue
+        row = db.execute(select(Chunk.document_id)
+                         .where(Chunk.active, Chunk.document_id != doc.id, Chunk.text.is_not(None),
+                                norm(Chunk.text) == norm(func.cast(c.text, Chunk.text.type))).limit(1)).first()
+        if row:
             hits[row.document_id] = hits.get(row.document_id, 0) + 1
     if not hits:
         return None
@@ -233,28 +233,16 @@ def process_item(db: Session, src: KnowledgeSource, item: Item, run: SyncRun, ac
     set_version_text(ver, text, src.confidential)
     db.add(ver)
     db.flush()
-    # 8. embeddings (stored inactive until approved)
+    # 8. search entries (stored inactive until approved)
     chunks = _make_chunks(db, src, doc, ver, text)
     near_dup = None if exact_dup else _near_duplicate_of(db, doc, chunks)
     dup = exact_dup.id if exact_dup else near_dup
     # 5. eligibility rules (never active without approval)
-    rules_cfg = src.config.get("rules_extraction") or "llm"
-    if rules_cfg == "card" and rights.CUES.search(f"{ver.title} {text[:3000]}"):
-        # one structured rights card per benefit page (see ai/rights.py), grounded in the page, pending approval
-        card = rights.extract_card(text, ver.title)
-        if card:
-            eff = rights.parse_date(card.get("effective_date", "")) or doc.effective_date
-            card.update(effective_date=eff.isoformat() if eff else "", source_url=doc.url)
-            rule = EligibilityRule(source_id=src.id, document_id=doc.id, version_id=ver.id, depends_on_source_ids=[],
-                                   benefit=card["benefit"][:400], rule_text=card["quote"][:2000], conditions=card,
-                                   language=lang, extraction_method="card", status=RuleStatus.pending_approval,
-                                   status_reason="")
-            db.add(rule)
-            db.flush()
-            request_approval(db, ApprovalKind.eligibility_rule, rule.id, source_id=src.id, document_id=doc.id,
-                             title=f"Rights card: {card['benefit'][:120]}", reasons=[f"rights card from {doc.title}"])
-    for r in ([] if rules_cfg == "card" else rule_ai.extract_rules(
-            text, ver.title, mode=rules_cfg, limit=int(src.config.get("rules_max_per_document") or 25))):
+    rules_cfg = src.config.get("rules_extraction") or "heuristic"
+    if rules_cfg not in ("heuristic", "off"):        # older sources: "llm" / "card" (AI) became the patterns
+        rules_cfg = "heuristic"
+    for r in rule_ai.extract_rules(text, ver.title, mode=rules_cfg,
+                                   limit=int(src.config.get("rules_max_per_document") or 25)):
         rule = EligibilityRule(source_id=src.id, document_id=doc.id, version_id=ver.id, benefit=r["benefit"],
                                rule_text=r["rule_text"], conditions=r["conditions"], language=lang,
                                extraction_method=r["method"], status=RuleStatus.pending_approval)
@@ -405,29 +393,15 @@ def expire_sweep(db: Session) -> int:
 
 
 def reindex_source(db: Session, source_id: int, actor: str = "system") -> dict:
-    """Recompute the embeddings and full-text entries of a source's chunks (e.g. after an embedding-model change)."""
-    from .content import chunk_text as read_chunk
-
+    """Rebuild the full-text search entries of a source's chunks."""
     src = db.get(KnowledgeSource, source_id)
     if src is None or src.removed_at is not None:
         raise ValueError(f"source {source_id} does not exist")
-    emb = get_embedder()
-    ids = list(db.scalars(select(Chunk.id).where(Chunk.source_id == src.id).order_by(Chunk.id)))
     done = 0
-    for i in range(0, len(ids), 32):
-        batch = list(db.scalars(select(Chunk).where(Chunk.id.in_(ids[i:i + 32])).order_by(Chunk.id)))
-        titles = dict(db.execute(select(DocumentVersion.id, DocumentVersion.title)
-                                 .where(DocumentVersion.id.in_({c.version_id for c in batch}))).all())
-        vectors = emb.embed([(f"{titles.get(c.version_id)}\n" if titles.get(c.version_id) else "") + read_chunk(c)
-                             for c in batch])
-        for c, v in zip(batch, vectors):
-            c.embedding = v
-        if not src.confidential:
-            db.execute(update(Chunk).where(Chunk.id.in_([c.id for c in batch]))
-                       .values(tsv=func.to_tsvector("simple", func.coalesce(Chunk.text, ""))))
-        db.commit()
-        done += len(batch)
+    if not src.confidential:
+        done = db.execute(update(Chunk).where(Chunk.source_id == src.id)
+                          .values(tsv=func.to_tsvector("simple", func.coalesce(Chunk.text, "")))).rowcount or 0
     invalidate_cache(db, source_ids=[src.id])
-    audit.record(db, actor, "source.reindexed", "source", src.id, chunks=done, embedder=emb.name)
+    audit.record(db, actor, "source.reindexed", "source", src.id, chunks=done)
     db.commit()
-    return {"chunks": done, "embedder": emb.name}
+    return {"chunks": done}

@@ -1,6 +1,6 @@
 """Amigo's knowledge for new immigrants (olim): creates / updates the sources through the admin API (idempotent).
 
-    python deploy/tools/olim_sources.py --url http://127.0.0.1:8125 --user admin --password ... [--replace]
+    python deploy/tools/olim_sources.py --url http://127.0.0.1:8125 --user admin [--replace]      # password prompted (or MKS_ADMIN_PASSWORD)
 
 The source list is AMIGO_NETANYA_Knowledge_Base_v2 (28 public sources, 2026-12-01). The package's seed summaries and
 service-scope notes are discovery notes / product requirements, not evidence, and are not indexed.
@@ -21,6 +21,8 @@ for olim, Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx).
 from __future__ import annotations
 
 import argparse
+import getpass
+import os
 import json
 import sys
 from pathlib import Path
@@ -35,7 +37,7 @@ CRAWL = {"exclude_patterns": [r"/News/", r"/City/Events/", r"Search\.aspx", r"/P
 
 
 def _netanya(name: str, sections: list[str], *, categories: list[str], depth: int, pages: int, languages=("he",),
-             description: str, cards: bool = False) -> dict:
+             description: str) -> dict:
     return {"name": name, "type": "website_section", "authority_level": 4, "jurisdiction": "municipal:netanya",
             "categories": categories, "languages": list(languages), "sync_interval_minutes": DAY,
             "description": description,
@@ -45,8 +47,7 @@ def _netanya(name: str, sections: list[str], *, categories: list[str], depth: in
                            "/" + (s.lower() if s.startswith("Pages/") else
                                   "/".join(p for p in s.split("/")[:2] if p != "Pages").lower() + "/")
                            for s in sections)),
-                       "max_depth": depth, "max_pages": pages, **CRAWL, **RULES,
-                       **({"rules_extraction": "card"} if cards else {})}}
+                       "max_depth": depth, "max_pages": pages, **CRAWL, **RULES}}
 
 GOV_MANUAL = {
     "AMG-001": "https://www.gov.il/he/pages/basic_assistance_rules",
@@ -140,19 +141,19 @@ SOURCES = [
          "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/EAIYC.aspx",
      ], **RULES}},
     _netanya("עיריית נתניה – אתר: קליטת עלייה", ["Residents/AliyahandIntegration/Pages/default.aspx"],
-             categories=["עולים", "עיריית נתניה", "קליטת עלייה", "תעסוקה", "דיור"], depth=4, pages=300, cards=True,
+             categories=["עולים", "עיריית נתניה", "קליטת עלייה", "תעסוקה", "דיור"], depth=4, pages=300,
              description="Crawl of the aliyah and integration department: information center, rights, employment, "
                          "housing, ulpan, youth."),
     _netanya("עיריית נתניה – אתר: ארנונה", ["Residents/Arnona/CSRC/RPTD/Pages/default.aspx",   # discounts first
                                            "Residents/Arnona/Pages/default.aspx"],
-             categories=["ארנונה", "הנחות", "עיריית נתניה"], depth=4, pages=300, cards=True,
+             categories=["ארנונה", "הנחות", "עיריית נתניה"], depth=4, pages=300,
              description="Crawl of the arnona (municipal property tax) section: discounts (incl. olim), payment, "
                          "tax order, forms."),
     _netanya("עיריית נתניה – אתר: חינוך", ["Residents/Education/Pages/default.aspx"],
              categories=["חינוך", "גני ילדים", "בתי ספר", "עיריית נתניה"], depth=3, pages=500,
              description="Crawl of the education section: registration, kindergartens, schools, immigrant pupils."),
     _netanya("עיריית נתניה – אתר: רווחה", ["Residents/Welfare/Pages/default.aspx"],
-             categories=["רווחה", "סיוע", "עיריית נתניה"], depth=3, pages=300, cards=True,
+             categories=["רווחה", "סיוע", "עיריית נתניה"], depth=3, pages=300,
              description="Crawl of the welfare and social security section."),
     _netanya("עיריית נתניה – אתר: שירותים עירוניים",
              ["Pages/Services.aspx", "CityHall/ServicesInnovation/Pages/default.aspx",
@@ -177,11 +178,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8125")
     ap.add_argument("--user", default="admin")
-    ap.add_argument("--password", required=True)
+    ap.add_argument("--password", help="prefer the prompt or MKS_ADMIN_PASSWORD: a flag ends up in shell history")
     ap.add_argument("--files-dir", default=".", help="where olim-netanya.jsonl is")
     ap.add_argument("--policy", default="significant", choices=["all", "significant", "none"], help="approval policy; review significant changes")
     ap.add_argument("--replace", action="store_true", help="remove every source that is not in this list")
     a = ap.parse_args()
+    a.password = a.password or os.environ.get("MKS_ADMIN_PASSWORD") or getpass.getpass(f"{a.user} password: ")
     c = httpx.Client(base_url=a.url, timeout=120)
     tok = c.post("/api/auth/login", json={"username": a.user, "password": a.password}).raise_for_status().json()["token"]
     c.headers["Authorization"] = f"Bearer {tok}"

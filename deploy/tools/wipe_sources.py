@@ -4,7 +4,7 @@
     python deploy/tools/wipe_sources.py --url http://127.0.0.1:8125 --yes      # removes without asking
 
 The admin password is prompted (or read from MKS_ADMIN_PASSWORD). Removal is the portal's own "remove": the source's
-index entries and embeddings are deleted, cached answers citing it are invalidated, its queued syncs cancelled and
+search index entries are deleted, cached answers citing it are invalidated, its queued syncs cancelled and
 dependent rules sent to revalidation. Documents, versions and the audit trail are archived, not deleted.
 """
 from __future__ import annotations

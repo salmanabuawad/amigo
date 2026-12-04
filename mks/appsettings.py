@@ -1,5 +1,5 @@
 """Runtime settings that administrators change in the portal (no redeploy): the resident app's categories and their
-translations, and the local AI model configuration. Stored as JSON rows (`app_settings`), validated here."""
+translations, the mayor's welcome, and the knowledge graph. Stored as JSON rows (`app_settings`), validated here."""
 from __future__ import annotations
 
 import copy
@@ -60,46 +60,14 @@ DEFAULT_CATEGORIES = [
          {"he": "איזה סיוע ברווחה יש לעולים חדשים (קשישים, משפחות, הורים עצמאיים, מצבי משבר) ולמי פונים?", "en": "What social-welfare support is there for new immigrants (seniors, families, single parents, crisis situations) and whom do I contact?", "fr": "Quelle aide sociale pour les nouveaux immigrants (seniors, familles, parents isolés, situations de crise) et qui contacter ?", "es": "¿Qué apoyo social hay para nuevos inmigrantes (mayores, familias, padres solos, situaciones de crisis) y a quién acudo?", "am": "ለአዲስ ስደተኞች ምን የማኅበራዊ ድጋፍ አለ (አረጋውያን፣ ቤተሰቦች፣ ብቸኛ ወላጆች፣ የችግር ጊዜ) እና ማንን ላነጋግር?", "ru": "Какая социальная поддержка есть для новых репатриантов (пожилые, семьи, родители-одиночки, кризисные ситуации) и куда обращаться?"}),
 ]
 
-DEFAULT_AI = {"llm_model": None, "llm_model_by_language": {}, "llm_base_url": None, "answer_max_tokens": 450, "retrieval_k": 5,
-              "voice_answers_default": True}
-
-# ElevenLabs voice (cloud). enabled None = follow the environment (MKS_TTS_PROVIDER / MKS_VOICE_LOCAL_ONLY).
-# The API key is stored Fernet-encrypted ("api_key_enc") and never returned: the portal only sees "api_key_set".
-DEFAULT_ELEVEN = {"enabled": None, "model": "", "voice_id": "", "voices": {}, "languages": [], "api_key_enc": "",
-                  # the avatar's character as the administrator describes it, and the voice settings the local AI
-                  # derived from it (ElevenLabs voice_settings: stability, similarity_boost, style, speed)
-                  "persona": "", "voice_settings": {}, "persona_reason": "",
-                  # a model per language where the default model cannot speak it (eleven_v3 has no Amharic)
-                  "models": {"am": "eleven_v4_turbo"}}
-
 # The mayor's welcome: off until an administrator switches it on (and published recordings exist).
 # spoken: "he" = the mayor speaks Hebrew and other languages get subtitles; "each" = a recording per language
-DEFAULT_WELCOME = {"enabled": False, "show_photo": True, "engine": "local", "spoken": "he",
-                   # the ElevenLabs voice for welcome recordings (a generic voice, never a clone of the mayor)
-                   "voice_id": "", "voice_settings": {}}
-WELCOME_ENGINES = ("local", "elevenlabs", "elevenlabs_clone")
+DEFAULT_WELCOME = {"enabled": False, "show_photo": True, "spoken": "he"}
 
-DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "ai.models": DEFAULT_AI,
-            "voice.elevenlabs": DEFAULT_ELEVEN, "welcome": DEFAULT_WELCOME,
-            # Amigo's look: the animated orb (ElevenLabs UI style), the illustrated character, or the realistic avatar video clips (see mks/avatar.py)
-            "avatar": {"mode": "orb"},
+DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
             # the resident app's municipal knowledge graph (mks/knowledge_graph.py; generator deploy/tools/build_knowledge_graph.py)
             "knowledge_graph": _graph_seed()}
-SECRET_FIELDS = {"voice.elevenlabs": ("api_key_enc",)}
-
-
-def clean_voice_settings(vs: dict) -> dict:
-    """ElevenLabs voice_settings within their documented ranges."""
-    out = {}
-    for k, lo, hi in (("stability", 0, 1), ("similarity_boost", 0, 1), ("style", 0, 1), ("speed", 0.7, 1.2)):
-        if isinstance(vs, dict) and vs.get(k) is not None:
-            try:
-                out[k] = round(min(hi, max(lo, float(vs[k]))), 2)
-            except (TypeError, ValueError):
-                pass
-    if isinstance(vs, dict) and "use_speaker_boost" in vs:
-        out["use_speaker_boost"] = bool(vs["use_speaker_boost"])
-    return out
+SECRET_FIELDS: dict[str, tuple[str, ...]] = {}
 
 
 def public_view(key: str, value: dict) -> dict:
@@ -165,85 +133,16 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
             out.append({"id": cid, "icon": c["icon"], "color": c["color"], "enabled": bool(c.get("enabled", True)),
                         "labels": labels, "prompts": prompts})
         return {"categories": out}
-    if key == "ai.models":
-        from .ai.local import ensure_local
-
-        v = {**DEFAULT_AI, **{k: value.get(k) for k in DEFAULT_AI if k in value}}
-        if v["llm_base_url"]:
-            ensure_local(str(v["llm_base_url"]))  # raises for any non-local endpoint
-        if v["llm_model"] is not None and not str(v["llm_model"]).strip():
-            v["llm_model"] = None
-        v["answer_max_tokens"] = max(150, min(int(v["answer_max_tokens"] or 450), 1500))
-        v["retrieval_k"] = max(2, min(int(v["retrieval_k"] or 5), 10))
-        v["voice_answers_default"] = bool(v["voice_answers_default"])
-        by = v.get("llm_model_by_language") or {}
-        if not isinstance(by, dict):
-            raise ValueError("llm_model_by_language must map a language code to a model name")
-        v["llm_model_by_language"] = {k: str(m).strip() for k, m in by.items() if k in LANGUAGES and str(m or "").strip()}
+    if key == "welcome":
+        v = {**DEFAULT_WELCOME, **{k: (previous or {})[k] for k in DEFAULT_WELCOME if k in (previous or {})},
+             **{k: value[k] for k in DEFAULT_WELCOME if k in value}}
+        v["enabled"], v["show_photo"] = bool(v["enabled"]), bool(v["show_photo"])
+        if v["spoken"] not in ("he", "each"):
+            raise ValueError("spoken must be 'he' or 'each'")
         return v
     if key == "knowledge_graph":
         from .knowledge_graph import validate as validate_graph
         return validate_graph(value)
-    if key == "avatar":
-        mode = value.get("mode", "orb")
-        if mode not in ("orb", "illustrated", "video"):
-            raise ValueError("mode must be 'orb', 'illustrated' or 'video'")
-        return {"mode": mode}
-    if key == "welcome":
-        v = {**DEFAULT_WELCOME, **(previous or {}), **{k: value[k] for k in DEFAULT_WELCOME if k in value}}
-        if v["engine"] not in WELCOME_ENGINES:
-            raise ValueError(f"engine must be one of {', '.join(WELCOME_ENGINES)}")
-        v["enabled"], v["show_photo"] = bool(v["enabled"]), bool(v["show_photo"])
-        if v["spoken"] not in ("he", "each"):
-            raise ValueError("spoken must be 'he' or 'each'")
-        v["voice_id"] = str(v.get("voice_id") or "").strip()
-        if v["voice_id"] and not re.fullmatch(r"[A-Za-z0-9]{8,64}", v["voice_id"]):
-            raise ValueError("voice_id must be an ElevenLabs voice ID")
-        v["voice_settings"] = clean_voice_settings(v.get("voice_settings") or {})
-        return v
-    if key == "voice.elevenlabs":
-
-        from .security.crypto import encrypt_text
-
-        prev = previous or {}
-        en = value.get("enabled", prev.get("enabled"))
-        v = {"enabled": None if en is None else bool(en)}
-        v["model"] = str(value.get("model") or "").strip()[:80]
-        ids = re.compile(r"^[A-Za-z0-9]{8,64}$")
-        vid = str(value.get("voice_id") or "").strip()
-        if vid and not ids.match(vid):
-            raise ValueError("voice_id must be an ElevenLabs voice ID (letters and digits)")
-        v["voice_id"] = vid
-        voices = value.get("voices") or {}
-        if not isinstance(voices, dict):
-            raise ValueError("voices must map a language code to a voice ID")
-        v["voices"] = {}
-        for k, x in voices.items():
-            x = str(x or "").strip()
-            if k in LANGUAGES and x:
-                if not ids.match(x):
-                    raise ValueError(f"voice for {k} must be an ElevenLabs voice ID")
-                v["voices"][k] = x
-        langs = value.get("languages") or []
-        v["languages"] = [c for c in LANGUAGES if c in set(langs)] if isinstance(langs, list) else []
-        models = value.get("models", prev.get("models", DEFAULT_ELEVEN["models"])) or {}
-        if not isinstance(models, dict):
-            raise ValueError("models must map a language code to an ElevenLabs model id")
-        v["models"] = {k: str(m).strip()[:80] for k, m in models.items()
-                       if k in LANGUAGES and re.fullmatch(r"[a-z0-9_]{3,80}", str(m or "").strip())}
-        v["persona"] = str(value.get("persona", prev.get("persona", "")) or "").strip()[:1500]
-        v["persona_reason"] = str(value.get("persona_reason", prev.get("persona_reason", "")) or "").strip()[:600]
-        v["voice_settings"] = clean_voice_settings(value.get("voice_settings", prev.get("voice_settings")) or {})
-        new_key = str(value.get("api_key") or "").strip()
-        if value.get("clear_api_key"):
-            v["api_key_enc"] = ""
-        elif new_key:
-            if len(new_key) < 20 or not re.fullmatch(r"[A-Za-z0-9_\-]+", new_key):
-                raise ValueError("that does not look like an ElevenLabs API key (it usually starts with sk_)")
-            v["api_key_enc"] = encrypt_text(new_key).decode()
-        else:
-            v["api_key_enc"] = prev.get("api_key_enc", "")
-        return v
     raise KeyError(key)
 
 

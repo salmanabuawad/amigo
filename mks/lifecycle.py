@@ -3,12 +3,10 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import delete, or_, select, update
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.orm import Session
 
 from . import audit
-from .ai.embeddings import get_embedder
-from .ai.translate import translate
 from .config import get_settings
 from .content import content_hash, invalidate_cache, set_version_text, version_text
 from .models import (
@@ -53,7 +51,7 @@ def take_offline(db: Session, src: KnowledgeSource, actor: str, *, remove: bool)
     src.enabled = False
     # 2. invalidate cached answers that used it
     n_cache = invalidate_cache(db, source_ids=[src.id])
-    # 3. embeddings: removal deletes them, disabling only deactivates (re-enable restores without re-embedding)
+    # 3. search entries: removal deletes them, disabling only deactivates (re-enable restores them)
     n_deleted = 0
     if remove:
         n_deleted = db.execute(delete(Chunk).where(Chunk.source_id == src.id)).rowcount or 0
@@ -82,7 +80,7 @@ def take_offline(db: Session, src: KnowledgeSource, actor: str, *, remove: bool)
         enqueue(db, "revalidate_rules", {"rule_ids": [r.id for r in affected], "reason_source_id": src.id},
                 requested_by=actor)
     # 5. audit (history is preserved: documents and versions are archived, never deleted)
-    result = {"chunks_deactivated": n_chunks, "embeddings_deleted": n_deleted, "cache_invalidated": n_cache,
+    result = {"chunks_deactivated": n_chunks, "chunks_deleted": n_deleted, "cache_invalidated": n_cache,
               "rules_to_revalidate": len(affected)}
     audit.record(db, actor, "source.removed" if remove else "source.disabled", "source", src.id, name=src.name,
                  **result)
@@ -112,19 +110,25 @@ def revalidate_rules(db: Session, rule_ids: list[int], actor: str = "system") ->
     """Look for other active evidence for each affected rule. Supported rules go back to a reviewer with the new
     evidence; unsupported rules are retired (they stay in history)."""
     out = {"supported": 0, "retired": 0}
-    emb = get_embedder()
+    from .conflicts import overlap, words
+    from .content import chunk_text
     for r in db.scalars(select(EligibilityRule).where(EligibilityRule.id.in_(rule_ids))):
         if r.status != RuleStatus.needs_revalidation:
             continue
-        v = emb.embed_query(r.rule_text)
-        row = db.execute(select(Chunk, (1 - Chunk.embedding.cosine_distance(v)).label("sim"))
-                         .where(Chunk.active, Chunk.source_id != r.source_id)
-                         .order_by(Chunk.embedding.cosine_distance(v)).limit(1)).first()
-        if row and row.sim >= get_settings().rule_support_similarity:
-            r.depends_on_source_ids = sorted(set(r.depends_on_source_ids or []) | {row.Chunk.source_id})
-            r.status_reason += f"; possible support in source {row.Chunk.source_id} (similarity {row.sim:.2f})"
-            request_approval(db, ApprovalKind.rule_revalidation, r.id, source_id=row.Chunk.source_id,
-                             document_id=row.Chunk.document_id, title=f"Revalidate rule: {r.benefit or r.rule_text[:80]}",
+        rw = words(r.rule_text)
+        best, best_sim = None, 0.0
+        if rw:
+            tsq = func.to_tsquery("simple", " | ".join(sorted(rw, key=len, reverse=True)[:16]))
+            for c in db.scalars(select(Chunk).where(Chunk.active, Chunk.source_id != r.source_id, Chunk.tsv.op("@@")(tsq))
+                                .order_by(func.ts_rank(Chunk.tsv, tsq).desc()).limit(5)):
+                sim = overlap(rw, words(chunk_text(c)))
+                if sim > best_sim:
+                    best, best_sim = c, sim
+        if best is not None and best_sim >= get_settings().rule_support_similarity:
+            r.depends_on_source_ids = sorted(set(r.depends_on_source_ids or []) | {best.source_id})
+            r.status_reason += f"; possible support in source {best.source_id} (word overlap {best_sim:.2f})"
+            request_approval(db, ApprovalKind.rule_revalidation, r.id, source_id=best.source_id,
+                             document_id=best.document_id, title=f"Revalidate rule: {r.benefit or r.rule_text[:80]}",
                              reasons=["original source offline; supporting evidence found elsewhere"])
             out["supported"] += 1
         else:
@@ -172,11 +176,8 @@ def decide(db: Session, ar: ApprovalRequest, approve: bool, actor: str, note: st
         r.status_reason = note or r.status_reason
     elif ar.kind == ApprovalKind.translation_update:
         t = db.get(Document, ar.ref_id)
-        if approve:
-            enqueue(db, "translate", {"original_id": t.original_id, "language": t.language}, source_id=t.source_id,
-                    requested_by=actor)
-        else:
-            t.translation_stale = True  # acknowledged, kept as is
+        # the original changed: the translation is hidden until a person writes the new one (no machine translation)
+        t.translation_stale = True
     ar.status = ApprovalStatus.approved if approve else ApprovalStatus.rejected
     ar.decided_by, ar.decided_at, ar.note = actor, now, note
     audit.record(db, actor, f"approval.{ar.status.value}", ar.kind.value, ar.ref_id, approval_id=ar.id, note=note)
@@ -222,8 +223,8 @@ def restore_version(db: Session, doc: Document, version_no: int, actor: str) -> 
 # ------------------------------------------------------------------------------------------------ translations
 
 
-def make_translation(db: Session, original_id: int, lang: str, actor: str, text: str | None = None) -> Document:
-    """Machine-translate (locally) or store a human translation. Translations always go through approval."""
+def make_translation(db: Session, original_id: int, lang: str, actor: str, text: str) -> Document:
+    """Store a translation written by a person. Translations always go through approval."""
     orig = db.get(Document, original_id)
     if orig is None or orig.original_id is not None:
         raise ValueError("translations are made from an original document")
@@ -233,9 +234,9 @@ def make_translation(db: Session, original_id: int, lang: str, actor: str, text:
     cur = db.get(DocumentVersion, orig.current_version_id)
     if cur is None:
         raise ValueError("original has no approved version yet")
-    method = "human" if text else "local-llm"
-    if text is None:
-        text = translate(version_text(cur), orig.language, lang)
+    if not (text or "").strip():
+        raise ValueError("a translation needs its text")
+    method = "human"
     ext = f"{orig.external_id}#translation:{lang}"
     t = db.scalar(select(Document).where(Document.source_id == src.id, Document.external_id == ext))
     if t is None:

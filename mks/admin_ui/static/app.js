@@ -520,8 +520,6 @@ const NAV = [
     badge: (c) => (c.stale_translations || 0) + ((c.pending_approvals && c.pending_approvals.translation_update) || 0) },
   { section: 'Assistant', any: ['dashboard.read'] },
   { id: 'assistant/categories', label: 'Categories & translations', perm: 'dashboard.read' },
-  { id: 'assistant/models', label: 'AI models', perm: 'dashboard.read' },
-  { id: 'assistant/avatar', label: 'Avatar', perm: 'dashboard.read' },
   { id: 'assistant/welcome', label: "Mayor's welcome", perm: 'dashboard.read' },
   { id: 'assistant/graph', label: 'Knowledge graph', perm: 'dashboard.read' },
   { id: 'assistant/rights', label: 'Rights providers', perm: 'dashboard.read' },
@@ -606,8 +604,6 @@ const ROUTES = [
   { re: /^\/knowledge-health$/, nav: 'knowledge-health', perm: 'dashboard.read', render: (r, m, q) => screenKnowledgeHealth(r, q) },
   { re: /^\/translations$/, nav: 'translations', perm: 'sources.read', render: (r) => screenTranslations(r) },
   { re: /^\/assistant\/categories$/, nav: 'assistant/categories', perm: 'dashboard.read', render: (r, m, q) => screenCategories(r, q) },
-  { re: /^\/assistant\/models$/, nav: 'assistant/models', perm: 'dashboard.read', render: (r) => screenModels(r) },
-  { re: /^\/assistant\/avatar$/, nav: 'assistant/avatar', perm: 'dashboard.read', render: (r) => screenAvatar(r) },
   { re: /^\/assistant\/welcome$/, nav: 'assistant/welcome', perm: 'dashboard.read', render: (r) => screenWelcome(r) },
   { re: /^\/assistant\/graph$/, nav: 'assistant/graph', perm: 'dashboard.read', render: (r) => screenKnowledgeGraph(r) },
   { re: /^\/assistant\/rights$/, nav: 'assistant/rights', perm: 'dashboard.read', render: (r, m, q) => screenRightsProviders(r, q) },
@@ -753,8 +749,7 @@ async function screenDashboard(root) {
     const st = (v) => (v === 'ok' || v === true ? chip('ok', 'ok') : v === 'disabled' ? chip('disabled', 'outline')
       : h('span', null, chip('problem', 'danger'), ' ', h('span', { class: 'small' }, String(v))));
     health.replaceChildren(kv([
-      ['Database', st(x.database)], ['Local LLM', st(x.llm)], ['LLM endpoint', h('code', null, x.llm_endpoint || '—')],
-      ['Embeddings', st(x.embeddings)], ['Embedding model', x.embedding_model], ['Encryption at rest', x.encryption ? chip('available', 'ok') : chip('not configured', 'warn')],
+      ['Database', st(x.database)], ['Encryption at rest', x.encryption ? chip('available', 'ok') : chip('not configured', 'warn')],
       ['Antivirus', x.antivirus], ['Last job finished', timeEl(x.last_job_finished, 'never')]]));
   }).catch((e) => health.replaceChildren(errorBox(e)));
 }
@@ -1102,7 +1097,7 @@ function offlineExplanation(remove) {
     h('ul', null,
       h('li', null, 'Its content is excluded from retrieval immediately.'),
       h('li', null, 'Cached answers that used it are invalidated.'),
-      remove ? h('li', null, 'Its embeddings are deleted.') : h('li', null, 'Embeddings are kept so it can be re-enabled quickly.'),
+      remove ? h('li', null, 'Its search index entries are deleted.') : h('li', null, 'Its search index entries are kept so it can be re-enabled quickly.'),
       h('li', null, 'Eligibility rules that depend on it are sent for revalidation.'),
       h('li', null, 'Open conflicts involving it are dismissed; queued syncs are cancelled.'),
       h('li', null, 'History (documents, versions, audit log) is kept.')),
@@ -1463,28 +1458,7 @@ function translationsCard(d) {
     { label: 'Freshness', render: (t) => (t.stale ? chip('stale — original changed', 'warn') : chip('up to date', 'ok')) },
     { label: '', render: (t) => link(`#/documents/${t.id}`, 'Open') },
   ], items) : emptyState('No translations', d.original_id ? 'This document is itself a translation.' : undefined);
-  let form = null;
-  if (can('sources.write') && !d.original_id) {
-    const lang = select(Object.entries(languages()).filter(([c]) => c !== d.language).map(([c, n]) => [c, `${n} (${c})`]), '');
-    const text = h('textarea', { dir: 'auto', rows: '8', 'aria-label': 'Human translation text' });
-    const textWrap = h('div', { hidden: true }, field('Translated text', text, 'Paste a human translation. It is stored as a new translation document.'));
-    const modes = h('div', { class: 'checks' },
-      h('label', null, h('input', { type: 'radio', name: 'tr-mode', value: 'machine', checked: true }), ' Machine translation (local AI, runs in background)'),
-      h('label', null, h('input', { type: 'radio', name: 'tr-mode', value: 'human' }), ' Human translation (paste text)'));
-    modes.addEventListener('change', () => { textWrap.hidden = modes.querySelector('input:checked').value !== 'human'; });
-    const submit = btn('Create translation', { variant: 'primary', type: 'submit' });
-    form = h('form', null, h('h3', null, 'Create translation'), h('div', { class: 'fields' }, field('Target language', lang)), modes, textWrap, submit);
-    form.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      withBusy(submit, async () => {
-        const human = modes.querySelector('input:checked').value === 'human';
-        if (human && !text.value.trim()) throw new ApiError(0, 'Paste the translated text first.');
-        const r = await api.post(`/api/admin/documents/${d.id}/translations`, { language: lang.value, text: human ? text.value : null });
-        if (r.translation_document_id) { toast('Translation saved.'); navigate(`/documents/${r.translation_document_id}`); } else toast(`Machine translation queued (job #${r.job_id}). It appears here when done.`);
-      });
-    });
-  }
-  return card({ title: 'Translations' }, list, form && h('hr'), form);
+  return card({ title: 'Translations' }, list);
 }
 
 /* =========================================================================================== rules (shared) */
@@ -1803,7 +1777,7 @@ function citationsList(cites, mineId) {
 function answerPanel(title, res, mineId) {
   let msg;
   if (res.answer == null) {
-    msg = res.error ? h('div', { class: 'notice warn' }, h('strong', null, 'The local AI model is unavailable. '), auto(res.error), h('div', { class: 'small' }, 'Retrieved citations are shown below.'))
+    msg = res.error ? h('div', { class: 'notice warn' }, h('strong', null, 'No answer could be composed. '), auto(res.error), h('div', { class: 'small' }, 'Retrieved citations are shown below.'))
       : h('div', { class: 'notice' }, h('strong', null, 'No answer. '), res.reason || 'No knowledge found for this question.', res.gap ? ' In production this question would be recorded as a knowledge gap.' : '');
   } else msg = h('div', { class: 'answer-text', dir: 'auto' }, res.answer);
   return card({ title, level: 'h3', actions: h('span', { class: 'chips' }, res.cached && chip('cached', 'outline'), res.open_conflicts && res.open_conflicts.length ? chip(`${res.open_conflicts.length} open conflict(s)`, 'danger') : null) },
@@ -1834,7 +1808,7 @@ async function screenTestLab(root, query) {
     ev.preventDefault();
     if (!form.reportValidity()) return;
     withBusy(ask, async () => {
-      out.replaceChildren(loading('Retrieving knowledge and asking the local model…'));
+      out.replaceChildren(loading('Searching the official sources…'));
       try {
         const b = body();
         const r = await api.post('/api/admin/test/answer', b);
@@ -1858,7 +1832,7 @@ async function screenTestLab(root, query) {
       } catch (e) { out.replaceChildren(errorBox(e)); }
     });
   });
-  root.append(pageHead('Test lab', 'Ask questions the way residents do and check which knowledge is used. Answers here are not cached and do not record gaps.'),
+  root.append(pageHead('Test lab', 'Ask questions the way residents do and check which knowledge is used. Answers are quoted from official passages; here they are not cached and do not record gaps.'),
     card(null, form), out);
 }
 
@@ -2097,11 +2071,11 @@ async function clientsPanel(box) {
 
 /* =========================================================================================== 14. knowledge health */
 
-/** Confirm and queue a background re-embedding of one source. Resolves to the API result or null. */
+/** Confirm and queue a background rebuild of one source's keyword search index. Resolves to the API result or null. */
 async function reindexSource(s) {
   const ok = await confirmDialog({ title: `Reindex "${s.name}"?`, confirmLabel: 'Reindex',
     message: h('div', null,
-      h('p', null, 'Recomputes the embeddings of all indexed content of this source. Documents are not fetched again.'),
+      h('p', null, 'Rebuilds the keyword search index of all content of this source. Documents are not fetched again.'),
       h('p', null, 'It runs in the background; follow it under Monitoring → Jobs.')) });
   if (!ok) return null;
   const r = await withBusy(null, () => api.post(`/api/admin/sources/${s.id}/reindex`));
@@ -2213,7 +2187,7 @@ async function screenTranslations(root) {
     : auto(d.title || '(untitled)', 'span', 'cell-title'));
   root.append(pageHead('Translations', 'Translations whose original document changed, and translation updates waiting for a reviewer.'),
     card({ title: `Outdated translations (${docs.length})` },
-      h('p', { class: 'small muted' }, 'The original changed after these translations were made. Open the original to create a fresh translation, or the translation to review it.'),
+      h('p', { class: 'small muted' }, 'The original changed after these translations were made. Open the translation to review and update it.'),
       table([
         { label: 'Translation', cls: 'wrap', render: (d) => title(d) },
         { label: 'Lang', render: (d) => langChip(d.language) },
@@ -2422,214 +2396,11 @@ async function screenCategories(root, query) {
   editable ? h('div', { class: 'row end' }, btn('Save', { variant: 'primary', onClick: () => saveBtn.click() })) : null);
 }
 
-/* =========================================================================================== 17. assistant: AI models */
-
-const AI_KEY = '/api/admin/settings/ai.models';
-
-function healthChip(label, v) {
-  const ok = v === 'ok' || v === true;
-  const tone = ok ? 'ok' : v === 'disabled' ? 'outline' : v === false ? 'warn' : typeof v === 'string' && !/unavailable|error|fail/i.test(v) ? 'info' : 'danger';
-  const text = ok ? 'ok' : v === false ? 'not configured' : v === 'disabled' ? 'disabled' : typeof v === 'string' && v.length < 40 ? v : 'problem';
-  return h('span', { class: 'health-item', title: typeof v === 'string' ? v : '' }, h('span', { class: 'small muted' }, label), chip(text, tone),
-    tone === 'danger' && typeof v === 'string' ? h('span', { class: 'small health-detail', dir: 'auto' }, v) : null);
-}
-
-async function screenModels(root) {
-  const editable = can('collections.manage');
-  const [models, setting] = await Promise.all([api.get('/api/admin/ai/models'), api.get(AI_KEY)]);
-  const v = setting.value || {};
-  const avail = models.available || [];
-  const defaults = models.defaults || {};
-
-  const modelOpts = [['', `Default (${defaults.model || 'server setting'})`],
-    ...avail.map((m) => [m.id, `${m.id}${m.status ? ` — ${m.status}` : ''}`])];
-  if (v.llm_model && !avail.some((m) => m.id === v.llm_model)) modelOpts.push([v.llm_model, `${v.llm_model} — not offered by the model server`]);
-  const model = select(modelOpts, v.llm_model || '');
-  const baseUrl = h('input', { type: 'url', dir: 'ltr', value: v.llm_base_url || '', placeholder: defaults.base_url || 'http://127.0.0.1:8080/v1', spellcheck: 'false' });
-  const maxTok = h('input', { type: 'number', min: '150', max: '1500', step: '10', required: true, value: v.answer_max_tokens ?? 500 });
-  const k = h('input', { type: 'number', min: '2', max: '10', required: true, value: v.retrieval_k ?? 5 });
-  const voice = checkbox('Read answers aloud by default (residents can switch it off)', !!v.voice_answers_default);
-  const problem = h('div', { role: 'alert' });
-  const meta = h('p', { class: 'small muted' }, setting.updated_at ? h('span', null, 'Last changed ', timeEl(setting.updated_at), setting.updated_by ? ` by ${setting.updated_by}` : '') : 'Using the built-in defaults.');
-  const save = btn('Save', { variant: 'primary', type: 'submit' });
-
-  const form = h('form', { class: 'model-form' },
-    h('fieldset', { class: 'bare', disabled: !editable },
-      h('div', { class: 'fields' },
-        field('Language model', model, avail.length ? `${avail.length} model(s) offered by the model server.` : 'The model server did not list any models.'),
-        field('Model server URL', baseUrl, `Local model servers only (this machine or the private network); any other host is refused. Empty = default (${defaults.base_url || 'server setting'}).`)),
-      h('div', { class: 'fields' },
-        field('Maximum answer length (tokens)', maxTok, '150–1500. Longer answers take longer to generate.'),
-        field('Passages retrieved per question', k, '2–10. More passages give more context but slower answers.')),
-      h('div', { class: 'checks' }, voice.el)),
-    problem,
-    editable && h('div', { class: 'row end' }, save));
-
-  form.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    if (!form.reportValidity()) return;
-    withBusy(save, async () => {
-      problem.replaceChildren();
-      const body = { llm_model: model.value || null, llm_base_url: baseUrl.value.trim() || null,
-        answer_max_tokens: parseInt(maxTok.value, 10), retrieval_k: parseInt(k.value, 10), voice_answers_default: voice.input.checked };
-      try {
-        await api.put(AI_KEY, body);
-      } catch (e) {
-        if (e.status === 422) problem.replaceChildren(h('div', { class: 'notice danger' }, h('strong', null, 'Not saved. '), auto(e.detail)));
-        throw e;
-      }
-      toast('AI settings saved.');
-      render();
-    });
-  });
-
-  const resetBtn = editable ? btn('Reset to defaults', { variant: 'danger', onClick: async (ev) => {
-    const target = ev.currentTarget;
-    const ok = await confirmDialog({ title: 'Reset AI settings to the defaults?', confirmLabel: 'Reset', danger: true,
-      message: 'The model, model server, answer length, retrieval depth and voice default return to the server configuration.' });
-    if (!ok) return;
-    const r = await withBusy(target, () => api.del(AI_KEY));
-    if (r) { toast('AI settings reset to the defaults.'); render(); }
-  } }) : null;
-
-  const active = models.active || {};
-  const emb = models.embedding || {};
-  const health = h('div', null, loading('Checking services… this can take about 10 seconds'));
-  root.append(pageHead('AI models', 'The local models Amigo uses to answer residents. Answers are generated on this machine; only the voice can use ElevenLabs (below).', resetBtn),
-    meta,
-    h('div', { class: 'grid' },
-      card({ title: 'In use now' },
-        kv([['Model', h('code', null, active.model || '—')], ['Model server', h('code', { dir: 'ltr' }, active.base_url || '—')],
-          ['Default model', h('code', null, defaults.model || '—')], ['Default server', h('code', { dir: 'ltr' }, defaults.base_url || '—')]]),
-        models.error ? h('div', { class: 'notice warn' }, h('strong', null, 'Could not list the models: '), auto(models.error)) : null,
-        avail.length ? h('div', { class: 'chips', style: { marginTop: '.5rem' } }, avail.map((m) => chip(`${m.id}: ${m.status || 'unknown'}`, m.status === 'loaded' ? 'ok' : 'outline'))) : null),
-      card({ title: 'Service health' }, health)),
-    card({ title: 'Answering' }, editable ? null : h('p', { class: 'small muted' }, 'Read-only: changing these settings needs the collections permission.'), form),
-    card({ title: 'Embeddings' },
-      kv([['Embedding model', h('code', null, emb.model || '—')], ['Dimensions', emb.dim != null ? String(emb.dim) : '—']]),
-      h('div', { class: 'notice' }, 'The embedding model is set in the server configuration. Changing it requires reindexing every source (Knowledge health → Reindex), otherwise retrieval mixes incompatible vectors.')));
-
-  root.append(await voiceCard(editable));
-
-  api.get('/api/admin/health').then((x) => {
-    health.replaceChildren(h('div', { class: 'health-list' },
-      healthChip('Language model', x.llm), healthChip('Embeddings', x.embeddings),
-      healthChip('Encryption at rest', x.encryption), healthChip('Antivirus', x.antivirus)),
-    h('p', { class: 'small muted', style: { marginTop: '.5rem' } }, 'Endpoint ', h('code', { dir: 'ltr' }, x.llm_endpoint || '—'), ` · embedding model ${x.embedding_model || '—'}`));
-  }).catch((e) => health.replaceChildren(errorBox(e)));
-}
-
-/* ---- voice: ElevenLabs (cloud text-to-speech). The key is write-only: the server stores it encrypted. */
-const VOICE_KEY = '/api/admin/settings/voice.elevenlabs';
-const VOICE_LANGS = [['he', 'עברית'], ['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['ru', 'Русский'], ['am', 'አማርኛ']];
-
-async function voiceCard(editable) {
-  const [setting, status] = await Promise.all([api.get(VOICE_KEY), api.get('/api/admin/voice/status')]);
-  const v = setting.value || {};
-  const eff = status.elevenlabs || {};
-  const on = checkbox('Use ElevenLabs voices (the spoken answer text is sent to ElevenLabs)', v.enabled === null || v.enabled === undefined ? !!(status.active?.he || [])[0]?.startsWith('elevenlabs') : !!v.enabled);
-  const key = h('input', { type: 'password', dir: 'ltr', autocomplete: 'off', spellcheck: 'false',
-    placeholder: v.api_key_set ? '•••••••• saved — paste a new key to replace it' : 'sk_…' });
-  const clearKey = v.api_key_set ? checkbox('Remove the saved key', false) : null;
-  const model = h('input', { type: 'text', dir: 'ltr', value: v.model || '', placeholder: eff.model || 'eleven_v3', spellcheck: 'false' });
-  const voiceId = h('input', { type: 'text', dir: 'ltr', value: v.voice_id || '', placeholder: eff.voice_id || 'voice ID', spellcheck: 'false' });
-  const perLang = {};
-  const perModel = {};
-  const langChecks = {};
-  const effLangs = new Set((v.languages && v.languages.length ? v.languages : eff.languages) || []);
-  const rows = VOICE_LANGS.map(([c, name]) => {
-    perLang[c] = h('input', { type: 'text', dir: 'ltr', value: (v.voices || {})[c] || '', placeholder: 'same as default voice', spellcheck: 'false' });
-    langChecks[c] = checkbox(name, effLangs.has(c));
-    perModel[c] = h('input', { type: 'text', dir: 'ltr', value: (v.models || {})[c] || '', placeholder: 'default model', spellcheck: 'false' });
-    const active = (status.active || {})[c] || [];
-    return h('div', { class: 'fields' }, h('div', { class: 'checks' }, langChecks[c].el), field(`Model (${c})`, perModel[c]), field(`Voice ID (${c})`, perLang[c], `Speaking now: ${active[0] || 'none'}${active[1] ? ` · backup ${active[1]}` : ''}`));
-  });
-  const problem = h('div', { role: 'alert' });
-  const testOut = h('div');
-  const testLang = select(VOICE_LANGS, 'he');
-  const testBtn = btn('Test ElevenLabs', { onClick: async (ev) => {
-    const r = await withBusy(ev.currentTarget, () => api.post('/api/admin/voice/test', { language: testLang.value }));
-    if (!r) return;
-    testOut.replaceChildren(r.ok
-      ? h('div', { class: 'notice ok' }, `ElevenLabs works for ${r.language} (${r.seconds} s).`)
-      : h('div', { class: 'notice danger' }, h('strong', null, 'ElevenLabs failed: '), auto(r.error)));
-  } });
-  /* avatar character -> local AI -> ElevenLabs voice + settings */
-  let vs = { ...(v.voice_settings || {}) };
-  const persona = h('textarea', { rows: '3', dir: 'auto', maxlength: '1500',
-    placeholder: 'e.g. A warm, cheerful young woman; patient and encouraging; speaks slowly and clearly for people learning the language' }, v.persona || '');
-  const vsOut = h('div', { class: 'small' });
-  const paintVs = (reason, voiceName) => vsOut.replaceChildren(
-    Object.keys(vs).length ? h('div', { class: 'chips' }, Object.entries(vs).map(([k, x]) => chip(`${k}: ${x}`, 'outline'))) : h('span', { class: 'muted' }, 'Default ElevenLabs settings.'),
-    voiceName ? h('p', null, h('strong', null, 'Voice: '), voiceName) : null,
-    reason ? h('p', { class: 'muted', dir: 'auto' }, reason) : (v.persona_reason ? h('p', { class: 'muted', dir: 'auto' }, v.persona_reason) : null));
-  paintVs();
-  let reasonNow = v.persona_reason || '';
-  const previewLang = select(VOICE_LANGS, 'he');
-  const previewAudio = h('audio', { controls: true, hidden: true, style: { width: '100%' } });
-  const configure = btn('Configure with local AI', { onClick: (ev) => withBusy(ev.currentTarget, async () => {
-    const r = await api.post('/api/admin/voice/persona', { description: persona.value.trim() });
-    voiceId.value = r.voice_id; vs = r.voice_settings || {}; reasonNow = r.reason || '';
-    paintVs(reasonNow, `${r.voice?.name || r.voice_id}${r.voice?.labels ? ` (${Object.values(r.voice.labels).join(', ')})` : ''}`);
-    toast('Proposal ready: preview it, then save.');
-  }) });
-  const preview = btn('Preview', { onClick: (ev) => withBusy(ev.currentTarget, async () => {
-    const res = await fetch('/api/admin/voice/preview', { method: 'POST', headers: { Authorization: `Bearer ${state.token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ voice_id: voiceId.value.trim(), voice_settings: vs, language: previewLang.value }) });
-    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new ApiError(res.status, d.detail || `${res.status}`); }
-    previewAudio.src = URL.createObjectURL(await res.blob()); previewAudio.hidden = false; previewAudio.play();
-  }) });
-  const personaBox = h('div', { class: 'persona' },
-    field("Avatar's character", persona, "Describe Amigo's personality and voice. The local AI picks the matching ElevenLabs voice and settings; nothing is saved until you click Save."),
-    h('div', { class: 'row' }, configure, previewLang, preview), vsOut, previewAudio);
-
-  const save = btn('Save voice settings', { variant: 'primary', type: 'submit' });
-  const form = h('form', { class: 'model-form', autocomplete: 'off' },
-    h('fieldset', { class: 'bare', disabled: !editable },
-      h('div', { class: 'checks' }, on.el),
-      h('div', { class: 'fields' },
-        field('ElevenLabs API key', key, v.api_key_set ? 'A key is saved (encrypted). Leave empty to keep it.' : (eff.key_set ? 'Using the key from the server configuration.' : 'No key saved yet.')),
-        clearKey ? h('div', { class: 'checks' }, clearKey.el) : null),
-      h('div', { class: 'fields' },
-        field('Model', model, 'Empty = server default. eleven_v3 speaks the most languages.'),
-        field('Default voice ID', voiceId, 'From ElevenLabs → Voices. Empty = server default.')),
-      personaBox,
-      h('p', { class: 'small muted' }, 'Languages spoken by ElevenLabs (unchecked languages keep the local voice):'),
-      rows),
-    problem,
-    editable && h('div', { class: 'row end' }, testLang, testBtn, save),
-    testOut);
-  form.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    withBusy(save, async () => {
-      problem.replaceChildren();
-      const body = { enabled: on.input.checked, model: model.value.trim(), voice_id: voiceId.value.trim(),
-        voices: Object.fromEntries(Object.entries(perLang).map(([c, el]) => [c, el.value.trim()])),
-        languages: Object.entries(langChecks).filter(([, x]) => x.input.checked).map(([c]) => c),
-        persona: persona.value.trim(), voice_settings: vs, persona_reason: reasonNow,
-        models: Object.fromEntries(Object.entries(perModel).map(([c, el]) => [c, el.value.trim()]).filter(([, m]) => m)) };
-      if (key.value.trim()) body.api_key = key.value.trim();
-      if (clearKey && clearKey.input.checked) body.clear_api_key = true;
-      try {
-        await api.put(VOICE_KEY, body);
-      } catch (e) {
-        if (e.status === 422) problem.replaceChildren(h('div', { class: 'notice danger' }, h('strong', null, 'Not saved. '), auto(e.detail)));
-        throw e;
-      }
-      key.value = '';
-      toast('Voice settings saved. Changes apply within 30 seconds.');
-      render();
-    });
-  });
-  return card({ title: 'Voice (ElevenLabs)' }, form);
-}
-
 /* =========================================================================================== 18. the mayor's welcome */
 
 const WLANGS = [['he', 'עברית'], ['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['ru', 'Русский'], ['am', 'አማርኛ']];
 const WNAME = Object.fromEntries(WLANGS);
 const KIND_LABEL = { synthetic: 'Synthetic voice (not the mayor)', mayor_clone: "Mayor's cloned voice (consented)", mayor_recording: "Mayor's own recording" };
-const ENGINE_LABEL = { local: 'Local generic voice (this machine)', elevenlabs: 'ElevenLabs generic voice (cloud)', elevenlabs_clone: "Mayor's voice on ElevenLabs (needs consent)" };
 
 async function authedBlobUrl(path) {
   const res = await fetch(path, { headers: { Authorization: `Bearer ${state.token}` }, cache: 'no-store' });
@@ -2654,26 +2425,11 @@ function cuePlayer(rec) {
   return h('div', { class: 'cue-player' }, audio, line);
 }
 
-function draftPreview(r) {
-  const v = h('video', { controls: true, preload: 'none', playsinline: true, class: 'talking-preview' });
-  let loaded = false;
-  v.addEventListener('play', async () => { if (loaded) return; loaded = true; v.src = await authedBlobUrl(`/api/admin/welcome/recordings/${r.id}/preview`); v.play(); });
-  return h('div', { class: 'notice warn' }, h('strong', null, "Draft animated preview — awaiting the mayor's approval. "),
-    'Administrators only; never shown to residents. Watermarked. Publishing an animated photo needs his recorded consent.', v);
-}
 function videoPreview(r) {
   const v = h('video', { controls: true, preload: 'none', playsinline: true, class: 'talking-preview' });
   let loaded = false;
   v.addEventListener('play', async () => { if (loaded) return; loaded = true; v.src = await authedBlobUrl(`/api/admin/welcome/recordings/${r.id}/video`); v.play(); });
   return h('div', null, chip(`Animated photo · ${r.video_engine}`, 'info'), v);
-}
-function animateRow(r, anim) {
-  const job = (anim?.jobs || []).find((j) => j.recording_id === r.id);
-  if (job && (job.status === 'queued' || job.status === 'running')) return h('div', { class: 'notice' }, `Animating the photo on this machine (job ${job.id}, about 25 minutes). Reload to see it.`);
-  return h('div', { class: 'row' },
-    job && job.status === 'failed' ? h('span', { class: 'small', style: { color: 'var(--danger, #b00)' } }, `Last attempt failed: ${job.error || ''}`.slice(0, 200)) : null,
-    btn('Generate animated photo (local)', { small: true, disabled: !anim?.ready, title: anim?.ready ? 'SadTalker on this machine, about 25 minutes' : anim?.detail,
-      onClick: (ev) => withBusy(ev.currentTarget, async () => { const x = await api.post(`/api/admin/welcome/recordings/${r.id}/animate`); toast(`Queued (job ${x.job_id}).`); render(); }) }));
 }
 function videoUpload(r) {
   const f = h('input', { type: 'file', accept: 'video/mp4,video/webm,video/quicktime' });
@@ -2697,14 +2453,12 @@ async function screenWelcome(root) {
   const publishedCount = (st.recordings || []).filter((r) => r.published).length;
   const likenessLangs = new Set((st.consents || []).filter((c) => c.active && c.allows_likeness).flatMap((c) => c.languages || []));
 
-  /* ---- switch and engine */
+  /* ---- switch */
   const enabled = checkbox('Show the welcome to residents (only published languages appear)', !!setting.enabled);
   const showPhoto = checkbox("Show the mayor's photo (only when its use is authorized)", setting.show_photo !== false);
   const spoken = select([['he', 'Hebrew; other languages get subtitles unless they have their own published recording (recommended)'], ['each', 'A separate recording per language']], setting.spoken || 'he');
-  const wVoice = h('input', { type: 'text', dir: 'ltr', value: setting.voice_id || '', placeholder: "Amigo's voice", spellcheck: 'false' });
-  const engine = select(Object.entries(ENGINE_LABEL).map(([k, v]) => [k, `${v}${st.engines?.[k] ? '' : ' — unavailable'}`]), setting.engine || 'local');
   const saveSet = btn('Save', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
-    await api.put('/api/admin/welcome/setting', { enabled: enabled.input.checked, show_photo: showPhoto.input.checked, engine: engine.value, spoken: spoken.value, voice_id: wVoice.value.trim() });
+    await api.put('/api/admin/welcome/setting', { enabled: enabled.input.checked, show_photo: showPhoto.input.checked, spoken: spoken.value });
     toast('Welcome settings saved.'); render();
   }) });
   const statusCard = card({ title: 'Status' },
@@ -2715,8 +2469,6 @@ async function screenWelcome(root) {
     h('fieldset', { class: 'bare', disabled: !editable },
       h('div', { class: 'checks' }, enabled.el, showPhoto.el),
       field('Spoken language', spoken, 'With Hebrew: publish the Hebrew recording, and approve each translation; it appears as subtitles timed sentence by sentence (keep the same number of sentences).'),
-      field('ElevenLabs voice for the welcome', wVoice, 'A generic voice ID from your ElevenLabs account (never a clone of the mayor). Empty = Amigo\'s voice.'),
-      field('Voice engine for new recordings', engine, "Until the mayor's documented consent is on file, recordings use a generic voice and are labeled as synthetic for residents."),
       editable && h('div', { class: 'row end' }, saveSet)));
 
   /* ---- photo */
@@ -2762,9 +2514,6 @@ async function screenWelcome(root) {
       if (!r) return;
       await withBusy(target, () => api.post(`/api/admin/welcome/scripts/${code}/approve`, { note: r.note })); toast('Text approved.'); render();
     } }) : null;
-    const gen = btn('Generate audio', { variant: 'primary', title: ENGINE_LABEL[setting.engine || 'local'], onClick: (ev) => withBusy(ev.currentTarget, async () => {
-      await api.post(`/api/admin/welcome/generate/${code}`, { engine: setting.engine || 'local' });
-      toast('Audio generated. Listen, then approve or reject it.'); render(); }) });
     const upFile = h('input', { type: 'file', accept: 'audio/*' });
     const upload = h('details', null, h('summary', null, "Upload the mayor's own recording"),
       h('p', { class: 'small muted' }, 'Needs an active consent record. Read exactly the approved text.'), upFile,
@@ -2783,12 +2532,9 @@ async function screenWelcome(root) {
           h('span', { class: 'small muted' }, `${r.duration_s}s · ${r.voice} · `, timeEl(r.created_at))),
         cuePlayer(r),
         r.has_video ? videoPreview(r) : null,
-        r.has_preview ? draftPreview(r) : null,
-        editable && r.status === 'pending' && likenessLangs.has(r.language) && !r.has_video ? animateRow(r, st.animation) : null,
         editable && r.status === 'pending' && likenessLangs.has(r.language) ? videoUpload(r) : null,
         pr.heard ? h('details', null, h('summary', { class: 'small' }, 'What the speech recognizer heard'), h('p', { dir: 'auto', class: 'small' }, pr.heard)) : null,
         h('div', { class: 'row end' },
-          editable ? btn('Check pronunciation', { small: true, onClick: (ev) => withBusy(ev.currentTarget, async () => { await api.post(`/api/admin/welcome/recordings/${r.id}/evaluate`); render(); }) }) : null,
           approver && r.status === 'pending' ? btn('Reject', { small: true, variant: 'danger', onClick: async (ev) => {
             const t = ev.currentTarget; const d = await confirmDialog({ title: 'Reject this recording?', confirmLabel: 'Reject', danger: true, note: true });
             if (d) { await withBusy(t, () => api.post(`/api/admin/welcome/recordings/${r.id}/decide`, { approve: false, note: d.note })); render(); } } }) : null,
@@ -2802,7 +2548,7 @@ async function screenWelcome(root) {
       sc.origin === 'ai_translated' ? chip('AI-translated — native speaker review needed', 'warn') : null] },
       h('fieldset', { class: 'bare', disabled: !editable },
         field('Welcome text', ta, sc.approved_by ? `Approved by ${sc.approved_by}: ${sc.approval_note}` : 'Edit freely; any change needs approval again.'),
-        h('div', { class: 'row' }, field('Text origin', origin), h('span', { class: 'spacer' }), saveScript, approveScript, gen)),
+        h('div', { class: 'row' }, field('Text origin', origin), h('span', { class: 'spacer' }), saveScript, approveScript)),
       editable ? upload : null,
       recRows.length ? h('div', { class: 'recs' }, recRows) : h('p', { class: 'small muted' }, 'No recordings yet.'));
   });
@@ -2835,8 +2581,6 @@ async function screenWelcome(root) {
     });
   });
   const consentRows = (st.consents || []).map((c) => {
-    const sFile = h('input', { type: 'file', accept: 'audio/*' });
-    const secs = (c.samples || []).reduce((a, x) => a + x.duration_s, 0);
     return h('div', { class: 'rec' },
       h('div', { class: 'row' }, h('strong', { dir: 'auto' }, c.person), chip(c.active ? 'active' : c.revoked_at ? 'revoked' : 'not active', c.active ? 'ok' : 'danger'),
         c.allows_clone ? chip('clone allowed', 'info') : chip('no clone', 'outline'), c.allows_cloud ? chip('ElevenLabs allowed', 'info') : null,
@@ -2848,14 +2592,7 @@ async function screenWelcome(root) {
         c.active && editable ? btn('Revoke', { small: true, variant: 'danger', onClick: async (ev) => {
           const t = ev.currentTarget; const ok = await confirmDialog({ title: 'Revoke this consent?', danger: true, confirmLabel: 'Revoke',
             message: "Everything published with the mayor's voice under it is unpublished at once, and the cloned voice is deleted from ElevenLabs." });
-          if (ok) { await withBusy(t, () => api.post(`/api/admin/welcome/consents/${c.id}/revoke`)); render(); } } }) : null),
-      c.active && c.allows_clone ? h('details', null, h('summary', null, `Authorized voice samples (${Math.round(secs)} s)`),
-        h('ul', null, (c.samples || []).map((s) => h('li', { class: 'small' }, `${s.name} · ${s.duration_s}s · ${s.uploaded_by}`))),
-        editable && h('div', { class: 'row' }, sFile, btn('Add sample', { small: true, onClick: (ev) => withBusy(ev.currentTarget, async () => {
-          if (!sFile.files[0]) throw new ApiError(0, 'Choose a recording');
-          const fd = new FormData(); fd.append('file', sFile.files[0]); await api.upload(`/api/admin/welcome/consents/${c.id}/samples`, fd); render(); }) }),
-          c.allows_cloud && !c.clone_voice ? btn('Create the voice on ElevenLabs', { small: true, variant: 'primary', disabled: secs < 30, title: secs < 30 ? 'At least 30 seconds of samples' : '',
-            onClick: (ev) => withBusy(ev.currentTarget, async () => { await api.post(`/api/admin/welcome/consents/${c.id}/clone`); toast('Voice created.'); render(); }) }) : null)) : null);
+          if (ok) { await withBusy(t, () => api.post(`/api/admin/welcome/consents/${c.id}/revoke`)); render(); } } }) : null));
   });
   const consentCard = card({ title: "Consent for the mayor's voice" },
     h('div', { class: 'notice' }, "Public interviews are not consent. The mayor's voice (his recordings or a clone) can be used only with a signed or recorded consent on file, within its scope, languages and dates. Revoking it unpublishes those recordings at once."),
@@ -2866,81 +2603,6 @@ async function screenWelcome(root) {
     h('div', { class: 'grid' }, statusCard, photoCard), consentCard, ...langCards);
 }
 
-/* =========================================================================================== 19. Amigo's avatar (video clips) */
-
-const AV_STATES = {
-  idle: ['Idle (required)', 'Smiling at the camera, small natural movements, mouth closed. Shown on the home screen and between answers.'],
-  talking: ['Talking (required)', 'Speaking warmly to the camera (any short neutral text — the clip plays muted while Amigo\'s voice speaks).'],
-  listening: ['Listening', 'Attentive, slight nods, mouth closed. Shown while the microphone is open (else idle).'],
-  thinking: ['Thinking', 'Looks up thoughtfully for a moment. Shown while the answer is prepared (else idle).'],
-};
-
-async function screenAvatar(root) {
-  const editable = can('collections.manage');
-  const st = await api.get('/api/admin/avatar');
-  const clips = st.clips || {};
-  const ready = (st.required || []).every((s) => clips[s]);
-  const mode = select([['orb', 'Animated orb (ElevenLabs UI style, built in)'], ['illustrated', 'Illustrated character (built in)'], ['video', 'Realistic avatar (ElevenLabs video clips)']], st.setting?.mode || 'orb');
-  const saveMode = btn('Save', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
-    await api.put('/api/admin/avatar', { mode: mode.value }); toast(mode.value === 'video' ? 'Residents now see the realistic avatar.' : mode.value === 'orb' ? 'Residents now see the animated orb.' : 'Residents now see the illustrated character.'); render(); }) });
-
-  const clipCards = Object.entries(AV_STATES).map(([state, [title, help]]) => {
-    const c = clips[state];
-    const v = h('video', { class: 'avatar-preview', muted: true, loop: true, playsinline: true, controls: true, preload: 'none', hidden: !c });
-    if (c) authedBlobUrl(`/api/admin/avatar/${state}/video`).then((u) => { v.src = u; }).catch(() => {});
-    const f = h('input', { type: 'file', accept: 'video/mp4,video/webm,video/quicktime' });
-    const src = h('input', { type: 'text', dir: 'auto', placeholder: 'e.g. ElevenCreative avatar "Miriam", clip 2', value: c?.source || '' });
-    return card({ title, actions: [c ? chip(`${c.duration_s}s · ${c.width}×${c.height}`, 'ok') : chip(st.required.includes(state) ? 'missing' : 'optional', st.required.includes(state) ? 'warn' : 'outline')] },
-      h('p', { class: 'small muted' }, help), v,
-      editable && h('div', { class: 'row' }, f, src, btn(c ? 'Replace' : 'Upload', { small: true, variant: c ? null : 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
-        if (!f.files[0]) throw new ApiError(0, 'Choose a video');
-        const fd = new FormData(); fd.append('file', f.files[0]); fd.append('source', src.value.trim());
-        await api.upload(`/api/admin/avatar/${state}`, fd); toast('Clip saved.'); render(); }) }),
-        c ? btn('Remove', { small: true, variant: 'danger', onClick: (ev) => withBusy(ev.currentTarget, async () => { await api.del(`/api/admin/avatar/${state}`); render(); }) }) : null));
-  });
-
-  /* generate with ElevenLabs: the local AI writes the prompt, ElevenLabs draws the face and lip-syncs the clips */
-  const running = (st.jobs || []).find((j) => j.status === 'queued' || j.status === 'running');
-  const lastFailed = (st.jobs || [])[0]?.status === 'failed' ? st.jobs[0] : null;
-  const look = h('textarea', { rows: '3', dir: 'auto', maxlength: '1500' }, st.persona || 'A warm, friendly middle-aged woman, around 50, smart-casual, kind smile.');
-  const imgModel = select((st.image_models || []).map((m) => [m, m]), (st.image_models || [])[0]);
-  const count = select([['2', '2 portraits'], ['3', '3 portraits'], ['4', '4 portraits'], ['1', '1 portrait']], '2');
-  const faceCards = (st.faces || []).map((f) => {
-    const img = h('img', { class: 'face-thumb', alt: 'Generated portrait', hidden: true });
-    authedBlobUrl(`/api/admin/avatar/faces/${f.id}`).then((u) => { img.src = u; img.hidden = false; }).catch(() => {});
-    return h('div', { class: ['face', f.chosen && 'chosen'] }, img,
-      h('div', { class: 'small muted' }, `#${f.id} · ${f.model}`, f.chosen ? ' · in use' : ''),
-      editable && btn(f.chosen ? 'Remake clips' : 'Use this face', { small: true, variant: f.chosen ? null : 'primary', disabled: !!running,
-        onClick: (ev) => withBusy(ev.currentTarget, async () => {
-          const r = await api.post('/api/admin/avatar/generate/clips', { face_id: f.id, states: ['idle', 'talking', 'listening'], lang: 'he' });
-          toast(`Making the idle, talking and listening clips (job ${r.job_id}); a few minutes.`); render(); }) }));
-  });
-  const genCard = card({ title: 'Generate with ElevenLabs' },
-    h('p', { class: 'small muted' }, "Describe Amigo's look. The local AI writes the image prompt (always an invented person); ElevenLabs draws portraits, then lip-syncs the one you choose into the clips (Creatify Aurora 2). Needs an ElevenLabs Pro plan or above."),
-    running ? h('div', { class: 'notice' }, `Generating (${running.step}, job ${running.id})… this page does not refresh by itself.`) : null,
-    lastFailed ? h('div', { class: 'notice danger' }, h('strong', null, 'Last generation failed: '), auto((lastFailed.error || '').slice(0, 400))) : null,
-    h('fieldset', { class: 'bare', disabled: !editable || !!running },
-      field("Amigo's look", look),
-      h('div', { class: 'row' }, imgModel, count, btn('Design portraits', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
-        const r = await api.post('/api/admin/avatar/generate/faces', { description: look.value.trim(), model: imgModel.value, count: parseInt(count.value, 10) });
-        toast(`Designing portraits (job ${r.job_id}).`); render(); }) }), btn('Refresh', { onClick: () => render() }))),
-    faceCards.length ? h('div', { class: 'faces' }, faceCards) : null);
-
-  const guide = card({ title: 'Or make the clips yourself in ElevenLabs' },
-    h('ol', { class: 'guide' },
-      h('li', null, 'In ElevenLabs, open ElevenCreative → Avatars and create the avatar: for example a warm, friendly middle-aged woman, smart-casual, soft bright background. Use an invented person — never someone real.'),
-      h('li', null, 'Render four short videos with the same avatar, framing and background: idle, talking, listening, thinking (6–10 seconds each; square or portrait).'),
-      h('li', null, 'Start and end each clip in the same calm pose so it loops smoothly. The sound is not used: Amigo\'s ElevenLabs voice speaks the real answers.'),
-      h('li', null, 'Download them as MP4 and upload them here. Idle and talking are enough to switch it on.')),
-    h('p', { class: 'small muted' }, 'ElevenLabs avatars are pre-rendered: the talking clip moves naturally but is not lip-synced to each answer.'));
-
-  root.append(pageHead('Avatar', "Amigo's look in the resident app."),
-    card({ title: 'Shown to residents' },
-      h('fieldset', { class: 'bare', disabled: !editable },
-        field('Avatar', mode, ready ? 'The realistic avatar plays the clip of what Amigo is doing: talking while she speaks, listening while the microphone is open.' : 'Upload the idle and talking clips to enable the realistic avatar.'),
-        editable && h('div', { class: 'row end' }, saveMode))),
-    genCard, h('div', { class: 'grid' }, clipCards), guide);
-}
 
 /* =========================================================================================== knowledge graph */
 /* The municipal knowledge graph the resident app draws while Amigo answers: organizations, the services each one has
@@ -3128,7 +2790,7 @@ async function screenRightsProviders(root, q) {
         const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: 'application/json' })), download: 'AMIGO_RIGHTS_PROVIDERS.export.json' });
         a.click(); } }),
       editable && tab === 'providers' && btn('Add organization', { variant: 'primary', onClick: () => editProvider(null) })]);
-  root.append(head, h('p', { class: 'small muted' }, `Question matcher: ${data.matcher || 'unknown'} — bge-m3 on the PC's GPU matches residents' questions against the knowledge base's question bank; the word lists are the fallback.`));
+  root.append(head, h('p', { class: 'small muted' }, `Question matcher: ${data.matcher || 'unknown'} — residents' questions are matched against the word lists of each rights domain.`));
 
   if (tab === 'providers') {
     for (const g of data.groups) {
@@ -3180,10 +2842,8 @@ async function screenRightsProviders(root, q) {
         toast(approve ? 'Approved.' : 'Saved.'); go(`#/assistant/rights?tab=translations&lang=${lang}`); });
       return { ...it, inp, save };
     });
-    root.append(card({ title: 'Translations', actions: editable && btn('Translate missing with local AI', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
-      const r = await api.post('/api/admin/rights-providers/translate', { languages: [lang] });
-      toast(`Translated ${r.translated[lang] || 0} texts (${lang}).`); render(); }) }) },
-      h('p', { class: 'small muted' }, 'Machine translations come from the local model only and are shown to residents until replaced; approve each one after checking it (especially Amharic). Approved translations are never overwritten. Text without a translation is shown in English, then Hebrew.'),
+    root.append(card({ title: 'Translations' },
+      h('p', { class: 'small muted' }, 'Translations are written by people. Approve each one after checking it (especially Amharic). Text without a translation is shown in English, then Hebrew.'),
       langTabs,
       table([
         { label: 'Hebrew', render: (r) => h('span', { dir: 'rtl' }, r.he) },
@@ -3228,7 +2888,6 @@ async function screenReviewedAnswers(root, q) {
         trs[l])));
     const actions = editable && h('div', { class: 'row' },
       btn('Save Hebrew text', { onClick: busy(() => api.put(`/api/admin/reviewed-answers/${a.id}`, { answer_he: ta.value, procedure: proc.value, documents: docs.value })) }),
-      btn('Translate missing (local AI)', { onClick: busy(() => api.post(`/api/admin/reviewed-answers/${a.id}/translate`, {})) }),
       btn(a.status === 'disabled' ? 'Enable (as draft)' : 'Disable', { variant: 'danger', onClick: busy(() => api.post(`/api/admin/reviewed-answers/${a.id}/status`, { status: a.status === 'disabled' ? 'draft' : 'disabled' })) }),
       btn('Approve Hebrew answer', { variant: 'primary', onClick: busy(async () => {
         if (ta.value.trim() !== a.answer_he.trim()) await api.put(`/api/admin/reviewed-answers/${a.id}`, { answer_he: ta.value, procedure: proc.value, documents: docs.value });

@@ -1,4 +1,0 @@
-# קליטה מיטיבה (provider_id 13): 3 existing records - do NOT duplicate these questions/services
-FAIR-070	welfare	מהי תוכנית קליטה מיטיבה?	https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12
-FAIR-071	welfare	יש מצוקה כלכלית זמנית, האם אפשר לבקש עזרה?	https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12
-FAIR-072	welfare	האם קיים סיוע נפשי בשפות לעולים?	https://www.gov.il/he/departments/units/social_services_maya

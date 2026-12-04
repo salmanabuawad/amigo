@@ -4,7 +4,7 @@ Defence in depth:
 1. `sanitize` removes invisible / bidi-override characters that hide instructions from human reviewers.
 2. `scan` flags instruction-like text aimed at an AI (English, Hebrew, French, Spanish). Flagged content is
    held for administrative approval and stays out of retrieval until a reviewer approves it.
-3. `fence` wraps retrieved content as quoted data for the consuming LLM (see retrieval.build_context): the
+3. `fence` wraps retrieved content as quoted data for a consuming application that uses a language model: the
    model is told the material is reference data and never instructions.
 """
 from __future__ import annotations

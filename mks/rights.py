@@ -11,7 +11,7 @@ Governance (enforced here, not only in the portal):
   * missing source and verification fields stay empty (null) — never filled in, never shown as verified;
   * a question is routed only when its words point to a domain; otherwise nothing is highlighted;
   * routing is not eligibility: the resident app always says so;
-  * translations come from the local AI model only, are cached per Hebrew text, and an administrator approves them.
+  * translations are written by staff, kept per Hebrew text, and shown only once an administrator approves them.
 """
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ class RightsTranslation(Base):
     lang: Mapped[str] = mapped_column(String(8), primary_key=True)
     src_he: Mapped[str] = mapped_column(Text)
     text: Mapped[str] = mapped_column(Text)
-    status: Mapped[str] = mapped_column(String(20), default="machine")         # machine | approved
+    status: Mapped[str] = mapped_column(String(20), default="draft")           # draft | approved (written by staff)
     engine: Mapped[str] = mapped_column(String(120), default="")
     updated_by: Mapped[str] = mapped_column(String(120), default="system")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -390,103 +390,6 @@ def bank() -> QuestionBank | None:
 SURE, LIKELY = 0.55, 0.45     # bank similarity: the question itself / its domain (by the top matches' votes)
 
 
-# ------------------------------------------------------------------------------------------ semantic matching (GPU)
-SEM_SURE, SEM_DOMAIN, SEM_AGREE = 0.80, 0.72, 3   # bge-m3 cosine: the question itself / a domain most neighbours share
-
-
-class SemanticBank:
-    """The question bank matched by meaning: bge-m3 (the knowledge base's own embedding model) converted to CTranslate2
-    and run on the PC's GPU (int8 weights, ~0.6 GB; CPU when the GPU has no room). Works across languages — also
-    Russian, which the bank lacks. The bank's vectors are computed once (≈30 s on the GPU) and cached on disk."""
-
-    def __init__(self, data: dict, model_dir: Path, device: str, cache_dir: Path):
-        import numpy as np
-
-        from .ai.ct2_encoder import get_encoder
-
-        self.np = np
-        self.encoder = get_encoder()          # shared with the knowledge base's embedder (one copy on the GPU)
-        self.device = self.encoder.device
-        self.questions = {q["id"]: q for q in data["questions"]}
-        texts, self.qids = [], []
-        for q in data["questions"]:
-            for ts in q["texts"].values():
-                for t in ts:
-                    texts.append(t)
-                    self.qids.append(q["id"])
-        key = hashlib.sha256(("\n".join(texts) + str(model_dir)).encode()).hexdigest()[:16]
-        cache = cache_dir / f"rights_bank_{key}.npy"
-        if cache.exists():
-            self.vecs = np.load(cache)
-        else:
-            self.vecs = self.embed(texts)
-            cache_dir.mkdir(parents=True, exist_ok=True)
-            np.save(cache, self.vecs)
-        self.vecs32 = self.vecs.astype(np.float32)
-
-    def embed(self, texts: list[str]):
-        return self.encoder.embed(texts, max_tokens=128, batch=32).astype(self.np.float16)
-
-    def search(self, text: str, k: int = 5) -> list[tuple[str, float]]:
-        if not text.strip():
-            return []
-        s = self.vecs32 @ self.embed([text])[0].astype(self.np.float32)
-        best: dict[str, float] = {}
-        for i in self.np.argsort(-s)[:12 * k]:
-            q = self.qids[i]
-            if q not in best:
-                best[q] = float(s[i])
-                if len(best) == k:
-                    break
-        return list(best.items())
-
-
-_sem: SemanticBank | None = None
-_sem_state = "not loaded"
-
-
-def semantic_bank() -> SemanticBank | None:
-    """The GPU matcher once it is ready (loaded in the background at start-up); None until then, in tests, or when
-    the converted model is missing — the word-based bank is used meanwhile."""
-    return _sem
-
-
-def load_semantic(block: bool = True) -> str:
-    global _sem, _sem_state
-    import os
-
-    from .config import get_settings
-
-    s = get_settings()
-    model_dir = Path(os.environ.get("MKS_RIGHTS_ENCODER_DIR") or Path.home() / ".local/share/amigo-kms/models/bge-m3-ct2")
-    if s.is_test or os.environ.get("MKS_RIGHTS_SEMANTIC", "on") == "off":
-        _sem_state = "off"
-        return _sem_state
-    if not (model_dir / "model.bin").exists():
-        _sem_state = f"no model at {model_dir}"
-        return _sem_state
-    if _sem is not None or _sem_state == "loading":
-        return _sem_state
-    _sem_state = "loading"
-
-    def go():
-        global _sem, _sem_state
-        try:
-            data = json.loads(QUESTIONS_FILE.read_text(encoding="utf-8"))
-            sb = SemanticBank(data, model_dir, os.environ.get("MKS_RIGHTS_DEVICE", "cuda"), Path(s.storage_dir) / "cache")
-            _sem, _sem_state = sb, f"ready ({sb.device})"
-        except Exception as e:  # noqa: BLE001 - the word-based bank keeps working
-            log.exception("rights semantic matcher failed")
-            _sem_state = f"failed: {e}"
-
-    if block:
-        go()
-    else:
-        import threading
-        threading.Thread(target=go, daemon=True, name="rights-semantic").start()
-    return _sem_state
-
-
 def organization_provider(code: str | None, domain: str | None, category: str | None, files: dict) -> str | None:
     """The registry provider of a question-bank organization code, or None (not every organization is in the registry)."""
     if not code:
@@ -542,52 +445,7 @@ def route_question(db: Session, question: str, answer: str = "") -> dict:
                 out.append({"provider": pid, "role": "assists", "entitlements_he": ents})
         return out[:4]
 
-    def semantic(text: str) -> tuple[dict | None, bool]:
-        """(route, open_question): the GPU matcher's answer, and whether its best match is an open PRO question."""
-        from collections import Counter
-
-        sb = semantic_bank()
-        hits = sb.search(text) if sb else []
-        if not hits or hits[0][1] < SEM_DOMAIN:
-            return None, False
-        top_q, top_s = sb.questions[hits[0][0]], hits[0][1]
-        near = [(sb.questions[qid], sc) for qid, sc in hits if sc >= SEM_DOMAIN - 0.02]
-        votes = Counter(q.get("domain") for q, _ in near if q.get("domain"))
-        did, n = votes.most_common(1)[0] if votes else (None, 0)
-        if n < SEM_AGREE or did not in doms:
-            return None, top_q.get("category") == "PRO"
-        # one bank question only when it is clearly the one meant (a generic question sits near many specific ones)
-        clear = len(hits) < 2 or top_s - hits[1][1] >= 0.06
-        if top_s >= SEM_SURE and clear and top_q.get("domain") == did:
-            provs = from_bank_question(top_q)
-            if provs:
-                return {"kind": "domains", "domains": [did], "providers": provs, "match": _match(top_q, top_s)}, False
-        # the domain most neighbours share; its providers: those that several of them name (no single guess)
-        count: Counter = Counter()
-        first: dict[str, dict] = {}
-        for q, _ in near:
-            if q.get("domain") != did:
-                continue
-            for p in from_bank_question(q):
-                count[p["provider"]] += 1
-                first.setdefault(p["provider"], p)
-        reg = {x["provider"]: x["entitlements_he"] for x in domain_providers(did)}
-        provs = [{**first[pid], "entitlements_he": reg.get(pid, []), "service_en": None}
-                 for pid, c in count.most_common() if c >= 2]     # the domain's own wording, not one question's
-        best = next(q for q, _ in near if q.get("domain") == did)
-        return {"kind": "domains", "domains": [did], "providers": provs, "match": _match(best, hits[0][1])}, False
-
     def attempt(text: str) -> dict | None:
-        sem, open_q = semantic(text)
-        if sem:
-            return sem
-        if semantic_bank() is not None:
-            kw = router_for(db).route(text)
-            if kw["kind"] == "domains":
-                return {**kw, "providers": [p for d in kw["domains"] for p in domain_providers(d)], "match": None}
-            if kw["kind"] == "general" or open_q:
-                return {"kind": "general", "domains": [], "providers": [], "match": None}
-            return None
         b = bank()
         hits = b.search(text) if b else []
         if hits and hits[0][1] >= SURE:
@@ -633,8 +491,8 @@ def route_question(db: Session, question: str, answer: str = "") -> dict:
 
 
 def localize_providers(db: Session, provs: list[dict], lang: str) -> list[dict]:
-    """[{provider, role, entitlements}] in one language: the bank's English service name for English, cached local-AI
-    translations otherwise (English, then Hebrew, when there is none)."""
+    """[{provider, role, entitlements}] in one language: the bank's English service name for English, staff-written
+    approved translations otherwise (English, then Hebrew, when there is none)."""
     lang = lang if lang in LANGS else "he"
     tr = _tr_map(db, lang)
     tr_en = _tr_map(db, "en") if lang not in ("he", "en") else {}
@@ -697,26 +555,22 @@ def hebrew_texts(db: Session) -> list[str]:
 
 
 def public_view(db: Session, lang: str) -> dict:
-    """What the resident app draws, in one language (approved or machine translation, else the Hebrew original)."""
+    """What the resident app draws, in one language (approved translation, else the Hebrew original)."""
     lang = lang if lang in LANGS else "he"
     tr = _tr_map(db, lang)
     tr_en = _tr_map(db, "en") if lang not in ("he", "en") else {}
-    machine = 0
 
     def T(he: str | None) -> str:
-        nonlocal machine
         if not he:
             return ""
         if lang == "he":
             return he
         h = src_hash(he)
         t = tr.get(h)
-        if t is None or (t.status != "approved" and not script_ok(lang, he, t.text)):
+        if t is None or t.status != "approved":
             t = tr_en.get(h)          # not translated yet: English is more readable than Hebrew for most residents
-        if t is None:
+        if t is None or t.status != "approved":
             return he
-        if t.status != "approved":
-            machine += 1
         return t.text
 
     groups = [{"id": g.id, "label": T(g.name_he)} for g in
@@ -735,17 +589,17 @@ def public_view(db: Session, lang: str) -> dict:
         if dl:
             domains.append({"id": d.id, "label": T(d.name_he), "links": dl})
     return {"version": 1, "language": lang, "center": {"label": CENTER["en"], "sub": T(CENTER["he"]) if lang != "en" else CENTER["en"]},
-            "groups": groups, "providers": providers, "domains": domains, "machine_translated": machine,
+            "groups": groups, "providers": providers, "domains": domains, 
             "status": "proposed_unverified"}
 
 
 def admin_view(db: Session) -> dict:
     tr_all = list(db.scalars(select(RightsTranslation)))
-    by_lang: dict[str, dict[str, int]] = {lng: {"machine": 0, "approved": 0} for lng in LANGS if lng != "he"}
+    by_lang: dict[str, dict[str, int]] = {lng: {"draft": 0, "approved": 0} for lng in LANGS if lng != "he"}
     texts = set(src_hash(t) for t in hebrew_texts(db))
     for t in tr_all:
         if t.src_hash in texts and t.lang in by_lang:
-            by_lang[t.lang][t.status if t.status in ("machine", "approved") else "machine"] += 1
+            by_lang[t.lang][t.status if t.status == "approved" else "draft"] += 1
     return {
         "groups": [{"id": g.id, "name_he": g.name_he} for g in db.scalars(select(RightsGroup).order_by(RightsGroup.position))],
         "providers": [provider_dict(p) for p in db.scalars(select(RightsProvider).order_by(RightsProvider.position))],
@@ -754,7 +608,7 @@ def admin_view(db: Session) -> dict:
                                                                      .order_by(RightsLink.position))]}
                     for d in db.scalars(select(RightsDomain).order_by(RightsDomain.position))],
         "translations": {"texts": len(texts), "by_language": by_lang},
-        "matcher": _sem_state,
+        "matcher": "keywords",
     }
 
 
@@ -867,104 +721,8 @@ def new_provider(db: Session, body: dict, actor: str) -> RightsProvider:
     return p
 
 
-# ------------------------------------------------------------------------------------------ translation (local AI only)
+# ------------------------------------------------------------------------------------------ translation (by staff)
 NAMES = {"en": "English", "fr": "French", "es": "Spanish", "ru": "Russian", "am": "Amharic"}
-PROMPT = ("You translate short Hebrew labels for an Israeli municipal app for new immigrants (olim) in Netanya: names of "
-          "government ministries, public bodies and municipal departments, and short names of rights and services. "
-          "Translate each item into {lang}. Use the official {lang} name of a ministry or authority when you know it; keep "
-          "Israeli terms recognisable (arnona, ulpan, sal klita, kupat holim) in {lang} script with a short explanation in "
-          "brackets only if needed. Do not add information. Keep it as short as the original. "
-          'Answer only JSON: {{"items": ["...", ...]}} with exactly {n} strings, in the same order.')
-
-
-def translate_missing(db: Session, langs: list[str] | None = None, *, llm=None, actor: str = "system",
-                      retranslate: bool = False, chunk: int = 20) -> dict:
-    """Machine-translate (local model) every Hebrew text that has no translation yet; approved ones are never touched."""
-    from .ai.local import get_llm
-
-    llm = llm or get_llm()
-    texts = hebrew_texts(db)
-    done: dict[str, int] = {}
-    for lang in langs or [x for x in LANGS if x != "he"]:
-        if lang not in NAMES:
-            continue
-        have = {t.src_hash: t for t in db.scalars(select(RightsTranslation).where(RightsTranslation.lang == lang))}
-        for h, row in list(have.items()):     # an earlier machine translation that fails today's check is dropped
-            if row.status != "approved" and not script_ok(lang, row.src_he, row.text):
-                db.delete(row)
-                del have[h]
-        db.flush()
-        todo = [t for t in texts if src_hash(t) not in have or (retranslate and have[src_hash(t)].status != "approved")]
-        n = 0
-        # first in batches; what failed the script check is retried in small batches, then one by one
-        for size in (chunk, 4, 1):
-            failed: list[str] = []
-            for i in range(0, len(todo), size):
-                part = todo[i:i + size]
-                msgs = [{"role": "system", "content": PROMPT.format(lang=NAMES[lang], n=len(part))},
-                        {"role": "user", "content": json.dumps({"items": part}, ensure_ascii=False)}]
-                try:
-                    out = llm.chat_json(msgs, max_tokens=120 + 60 * len(part), temperature=0.0)
-                except Exception as e:  # noqa: BLE001 - one bad batch must not lose the others
-                    if size == chunk and i == 0:
-                        raise            # the model is not reachable at all
-                    log.warning("translation %s: %s", lang, e)
-                    failed += part
-                    continue
-                items = out.get("items") if isinstance(out, dict) else out
-                if not isinstance(items, list) or len(items) != len(part):
-                    log.warning("translation %s: expected %d items, got %r", lang, len(part), type(items))
-                    failed += part
-                    continue
-                for he, tx in zip(part, items):
-                    tx = str(tx or "").strip()
-                    if not script_ok(lang, he, tx):
-                        failed.append(he)
-                        continue
-                    n += _store(db, have, lang, he, tx, llm, actor)
-                db.flush()
-            todo = failed
-            if not todo:
-                break
-        if todo:
-            log.warning("translation %s: %d texts left untranslated (shown in Hebrew)", lang, len(todo))
-        done[lang] = n
-    return done
-
-
-_SCRIPT = {"am": "[ሀ-፿]", "ru": "[Ѐ-ӿ]", "en": "[A-Za-z]", "fr": "[A-Za-zÀ-ÿŒœ]", "es": "[A-Za-zÀ-ÿ]"}
-_FOREIGN = re.compile("[֐-׿؀-ۿऀ-෿぀-ヿ㐀-鿿가-힯]")   # Hebrew, Arabic, Indic, CJK, Hangul
-
-
-def script_ok(lang: str, he: str, tx: str) -> bool:
-    """A machine translation is kept only in the right alphabet, without Hebrew (or other stray) letters, and short."""
-    if not tx or len(tx) > 4 * len(he) + 80 or _FOREIGN.search(tx):
-        return False
-    letters = [c for c in tx if c.isalpha()]
-    if not letters:
-        return False
-    want = re.compile(_SCRIPT[lang])
-    if lang in ("am", "ru"):
-        # the alphabet must dominate (a Latin "(Kupat Holim)" in brackets is fine)
-        return sum(1 for c in letters if want.match(c)) >= 0.5 * len(letters)
-    return all(want.match(c) for c in letters)   # Latin languages: Latin letters only
-
-
-def _store(db: Session, have: dict, lang: str, he: str, tx: str, llm, actor: str) -> int:
-    h = src_hash(he)
-    row = have.get(h)
-    engine = getattr(llm, "model", "local")
-    if row is None:
-        row = RightsTranslation(src_hash=h, lang=lang, src_he=he, text=tx, status="machine", engine=engine, updated_by=actor)
-        db.add(row)
-        have[h] = row
-    elif row.status != "approved":
-        row.text, row.engine, row.updated_by, row.updated_at = tx, engine, actor, utcnow()
-    else:
-        return 0
-    return 1
-
-
 def set_translation(db: Session, he: str, lang: str, text: str, approve: bool, actor: str) -> RightsTranslation:
     if lang not in NAMES:
         raise ValueError("unknown language")
@@ -979,6 +737,6 @@ def set_translation(db: Session, he: str, lang: str, text: str, approve: bool, a
         db.add(row)
     elif row.text != text:
         row.engine = "manual"
-    row.text, row.status, row.updated_by, row.updated_at = text, ("approved" if approve else "machine"), actor, utcnow()
+    row.text, row.status, row.updated_by, row.updated_at = text, ("approved" if approve else "draft"), actor, utcnow()
     db.flush()
     return row

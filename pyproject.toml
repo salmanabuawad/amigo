@@ -1,14 +1,13 @@
 [project]
 name = "municipal-knowledge-service"
 version = "0.1.0"
-description = "Knowledge Source Management service: configurable, local-AI knowledge lifecycle for municipal AI applications"
+description = "Knowledge Source Management service: configurable knowledge lifecycle and full-text search for municipal applications (no AI)"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "sqlalchemy>=2.0",
     "psycopg[binary]>=3.2",
-    "pgvector>=0.3",
     "pydantic>=2.8",
     "pydantic-settings>=2.4",
     "pyjwt>=2.9",
@@ -22,19 +21,10 @@ dependencies = [
     "cryptography>=42",
     "numpy>=1.26",
     "pillow>=10.0",
+    "av>=14,<16",            # the mayor's welcome recordings and videos (FFmpeg)
 ]
 
 [project.optional-dependencies]
-# Local embedding model (BAAI/bge-m3, multilingual incl. Hebrew and Amharic). Without it the service runs with the
-# deterministic `hash` embedder, which is only meant for tests and development.
-embeddings = ["sentence-transformers>=3.0", "torch>=2.3"]
-# multilingual-e5-small as ONNX on the CPU (production on a host without GPU)
-e5 = ["onnxruntime>=1.18", "tokenizers>=0.19"]
-# local voice on the AI PC (mks.speech, from MuniFlow): Whisper STT; Piper / phonikud (Hebrew) / MMS (Amharic) voices
-voice = ["faster-whisper>=1.0", "av>=14,<16", "soundfile>=0.12", "piper-tts>=1.3", "phonikud>=0.4",
-         "phonikud-onnx>=1.0", "piper-onnx>=1.0", "uroman>=1.3", "transformers>=4.44"]
-# the layered answer engine (mks/engine): Haystack 3.x with its Ollama and pgvector integrations
-rag = ["haystack-ai>=3.5,<4", "ollama-haystack>=7.2,<8", "pgvector-haystack>=8.2,<9"]
 dev = ["pytest>=8", "pgserver>=0.1.4"]
 
 [project.scripts]

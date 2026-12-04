@@ -9,10 +9,8 @@ Governance (enforced here, not only in the portal):
   * every recording says how it was made (synthetic voice / cloned voice / real recording, AI-translated text);
   * recordings, consent documents, voice samples and the photo are stored encrypted (Fernet) in the database.
 
-Voice engines for the welcome (configurable in the portal):
-  local             generic local voices (Piper / phonikud / MMS) — the default, nothing leaves this machine
-  elevenlabs        a generic ElevenLabs voice (cloud; only when the ElevenLabs key is set)
-  elevenlabs_clone  the mayor's cloned voice on ElevenLabs — only with active consent and authorized samples
+Recordings are the mayor's own (uploaded by an administrator); videos are uploaded too. Nothing is generated here:
+no synthetic or cloned voice and no animated photo (earlier versions had them; those recordings keep their labels).
 """
 from __future__ import annotations
 
@@ -274,54 +272,9 @@ def proportional_cues(text: str, duration: float) -> list[dict]:
     return out
 
 
-# ------------------------------------------------------------------------------------------ voice engines
+# ------------------------------------------------------------------------------------------ recordings
 class WelcomeError(Exception):
     pass
-
-
-def _local_chain(lang: str) -> list:
-    """The local voices of a language (never a cloud engine)."""
-    from . import speech
-    names = speech._LOCAL_TTS.get(lang, ())
-    return [speech.TTS[n] for n in names if speech._permitted(speech.TTS[n])[0] and not speech.TTS[n].cloud]
-
-
-def _synth_sentence(text: str, lang: str, engine: str, consent: VoiceConsent | None) -> tuple[bytes, str]:
-    """OGG of one sentence and the voice that said it."""
-    from .speech.tts import ElevenLabsTTS, prepare
-
-    said = prepare(text, lang)
-    if engine == "local":
-        err = None
-        for p in _local_chain(lang):
-            try:
-                return p.synthesize(said, lang), f"{p.name}:{p.voice(lang)}"
-            except Exception as e:  # noqa: BLE001
-                err = e
-        raise WelcomeError(f"no local voice could say {lang}: {err}")
-    el = ElevenLabsTTS()
-    ok, why = el.available()
-    if not ok:
-        raise WelcomeError(why)
-    if engine == "elevenlabs":
-        from . import appsettings
-        w = appsettings.get("welcome")
-        vid = w.get("voice_id") or el.voice(lang)
-        if consent is None and _is_clone_voice(vid):
-            raise WelcomeError("the welcome voice is a clone: use the consented clone engine")
-        return el.synthesize_with(said, lang, vid, w.get("voice_settings") or None), f"elevenlabs:{vid}"
-    if engine == "elevenlabs_clone":
-        if consent is None or not consent.clone_voice_id:
-            raise WelcomeError("no consented clone voice")
-        return el.synthesize_with(said, lang, consent.clone_voice_id), f"elevenlabs:{consent.clone_voice_id}"
-    raise WelcomeError(f"unknown engine {engine!r}")
-
-
-def _is_clone_voice(voice_id: str) -> bool:
-    """A voice created by create_clone_voice (stored on a consent record) is never used as a generic voice."""
-    from .db import SessionLocal
-    with SessionLocal() as db:
-        return db.scalar(select(VoiceConsent.id).where(VoiceConsent.clone_voice_id == voice_id)) is not None
 
 
 def active_consent(db: Session, *, clone: bool = False, cloud: bool = False) -> VoiceConsent | None:
@@ -331,55 +284,10 @@ def active_consent(db: Session, *, clone: bool = False, cloud: bool = False) -> 
     return None
 
 
-def generate(db: Session, lang: str, engine: str, actor: str) -> WelcomeRecording:
-    """Synthesize the language's current script sentence by sentence (exact subtitle timing), as a pending recording."""
-    import numpy as np
-
-    from .speech.audio import ogg_opus
-
-    if lang not in WELCOME_LANGS:
-        raise WelcomeError("unsupported language")
-    seed_scripts(db)
-    db.flush()
-    script = db.get(WelcomeScript, lang)
-    if script is None or not script.text.strip():
-        raise WelcomeError("this language has no welcome script")
-    consent = None
-    kind = RecKind.synthetic
-    if engine == "elevenlabs_clone":
-        consent = active_consent(db, clone=True, cloud=True)
-        if consent is None:
-            raise WelcomeError("the mayor's voice needs an active consent record that allows cloning by ElevenLabs")
-        if lang not in (consent.languages or []):
-            raise WelcomeError(f"the consent does not cover {lang}")
-        if not consent.clone_voice_id:
-            raise WelcomeError("create the mayor's voice from authorized samples first")
-        kind = RecKind.mayor_clone
-    gap = np.zeros(int(48000 * 0.45), dtype="float32")
-    waves, cues, t, voice = [], [], 0.0, ""
-    for s in sentences(script.text):
-        ogg, voice = _synth_sentence(s, lang, engine, consent)
-        w = _pcm48(ogg)
-        d = len(w) / 48000
-        cues.append({"start": round(t, 2), "end": round(t + d, 2), "text": s})
-        waves += [w, gap]
-        t += d + len(gap) / 48000
-    if not waves:
-        raise WelcomeError("the script is empty")
-    audio = ogg_opus(np.concatenate(waves[:-1]), 48000)
-    rec = WelcomeRecording(language=lang, kind=kind, engine=engine, voice=voice, script_text=script.text,
-                           script_hash=text_hash(script.text), ai_translated=script.origin == "ai_translated",
-                           audio_enc=_enc(audio), duration_s=round(t - len(gap) / 48000, 2), cues=cues,
-                           consent_id=consent.id if consent else None, created_by=actor)
-    db.add(rec)
-    db.flush()
-    return rec
-
-
 def upload_recording(db: Session, lang: str, data: bytes, filename: str, actor: str) -> WelcomeRecording:
     """The mayor's own reading of the script (a real recording)."""
     from .security.malware import scan
-    from .speech.audio import ogg_opus
+    from .audio import ogg_opus
 
     if lang not in WELCOME_LANGS:
         raise WelcomeError("unsupported language")
@@ -411,32 +319,6 @@ def upload_recording(db: Session, lang: str, data: bytes, filename: str, actor: 
     db.add(rec)
     db.flush()
     return rec
-
-
-def evaluate_pronunciation(db: Session, rec: WelcomeRecording) -> dict:
-    """Listen back with the local speech recognizer: character error rate of what it heard against the script."""
-    from . import speech
-    from .speech.audio import decode
-
-    audio = decode(_dec(rec.audio_enc))
-    chain = speech.stt_chain(rec.language)
-    if not chain:
-        raise WelcomeError(f"no speech recognizer for {rec.language}")
-    heard = chain[0].transcribe(audio, rec.language)
-
-    def norm(s: str) -> str:
-        return re.sub(r"[\W_]+", "", s.lower(), flags=re.UNICODE)
-
-    a, b = norm(rec.script_text), norm(heard)
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i]
-        for j, cb in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-        prev = cur
-    cer = round(prev[-1] / max(1, len(a)), 3)
-    rec.pronunciation = {"cer": cer, "heard": heard[:1500], "engine": chain[0].name, "at": utcnow().isoformat()}
-    return rec.pronunciation
 
 
 def decide(db: Session, rec: WelcomeRecording, approve: bool, actor: str, note: str = "") -> None:
@@ -496,73 +378,11 @@ def attach_video(db: Session, rec: WelcomeRecording, data: bytes, filename: str,
     rec.video_enc, rec.video_engine, rec.likeness_consent_id = _enc(data), engine[:80] or "uploaded", consent.id
 
 
-TALKING_DIR = __import__("pathlib").Path.home() / ".local/share/amigo-kms/talking"
 
 
 def likeness_consent(db: Session, lang: str) -> VoiceConsent | None:
     return next((c for c in db.scalars(select(VoiceConsent).order_by(VoiceConsent.id.desc()))
                  if c.active() and c.allows_likeness and lang in (c.languages or [])), None)
-
-
-def animation_ready() -> tuple[bool, str]:
-    sad = TALKING_DIR / "SadTalker"
-    if not (TALKING_DIR / "venv/bin/ffmpeg").exists():
-        return False, "ffmpeg is missing in the talking-photo environment"
-    if not (TALKING_DIR / "venv/bin/python").exists() or not (sad / "checkpoints/SadTalker_V0.0.2_256.safetensors").exists():
-        return False, "the local talking-photo generator (SadTalker) is not installed"
-    return True, ""
-
-
-def check_can_animate(db: Session, rec: WelcomeRecording) -> VoiceConsent:
-    ok, why = animation_ready()
-    if not ok:
-        raise WelcomeError(why)
-    if rec.status != RecStatus.pending:
-        raise WelcomeError("animate a recording that is still waiting for approval")
-    consent = likeness_consent(db, rec.language)
-    if consent is None:
-        raise WelcomeError("an animated photo of the mayor needs an active consent that allows it for this language")
-    photo = db.get(WelcomePhoto, 1)
-    if photo is None or not photo.authorized:
-        raise WelcomeError("the mayor's photo must be uploaded and its use authorized first")
-    return consent
-
-
-def generate_video(db: Session, rec_id: int, actor: str) -> dict:
-    """Animate the mayor's authorized photo to this recording with SadTalker, on this machine (CPU, low priority).
-    Runs in the background worker: about 1.3 minutes of computing per second of speech."""
-    import os
-    import subprocess
-    import tempfile
-    import time
-    from pathlib import Path
-
-    import soundfile as sf
-
-    rec = db.get(WelcomeRecording, rec_id)
-    if rec is None:
-        raise WelcomeError("recording not found")
-    check_can_animate(db, rec)
-    photo = db.get(WelcomePhoto, 1)
-    start = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="amigo-talk-") as tmp:
-        t = Path(tmp)
-        (t / "face.jpg").write_bytes(_dec(photo.image_enc))
-        sf.write(t / "voice.wav", _pcm48(audio_bytes(rec)), 48000)
-        env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": "6", "PYTHONWARNINGS": "ignore",
-               # SadTalker calls `ffmpeg` to add the sound: the one bundled in its environment (venv/bin/ffmpeg)
-               "PATH": f"{TALKING_DIR / 'venv/bin'}:{os.environ.get('PATH', '/usr/bin:/bin')}"}
-        cmd = ["nice", "-n", "19", str(TALKING_DIR / "venv/bin/python"), "inference.py", "--driven_audio",
-               str(t / "voice.wav"), "--source_image", str(t / "face.jpg"), "--result_dir", str(t / "out"),
-               "--still", "--preprocess", "full", "--size", "256", "--cpu"]
-        res = subprocess.run(cmd, cwd=TALKING_DIR / "SadTalker", env=env, capture_output=True, text=True,
-                             timeout=3 * 3600)
-        videos = [v for v in sorted((t / "out").rglob("*.mp4")) if not v.name.startswith("temp_")]
-        if res.returncode != 0 or not videos:
-            raise WelcomeError(f"SadTalker failed: {(res.stderr or res.stdout)[-400:]}")
-        data = videos[-1].read_bytes()
-    attach_video(db, rec, data, "talk.mp4", "SadTalker 0.0.2 (local)", actor)
-    return {"recording": rec.id, "bytes": len(data), "seconds": round(time.monotonic() - start)}
 
 
 def revoke_consent(db: Session, consent: VoiceConsent, actor: str) -> int:
@@ -576,68 +396,6 @@ def revoke_consent(db: Session, consent: VoiceConsent, actor: str) -> int:
         r.published, r.status = False, RecStatus.retired
         n += 1
     return n
-
-
-def create_clone_voice(db: Session, consent: VoiceConsent) -> str:
-    """Create the mayor's voice on ElevenLabs (Instant Voice Cloning) from the samples authorized under the consent."""
-    import httpx
-
-    from .speech.tts import eleven_config
-
-    if not consent.active() or not consent.allows_clone or not consent.allows_cloud:
-        raise WelcomeError("the consent must be active and allow cloning by ElevenLabs")
-    samples = list(db.scalars(select(VoiceSample).where(VoiceSample.consent_id == consent.id)))
-    if sum(s.duration_s for s in samples) < 30:
-        raise WelcomeError("upload at least 30 seconds of authorized recordings of the mayor first")
-    key = eleven_config()["api_key"]
-    if not key:
-        raise WelcomeError("no ElevenLabs API key")
-    files = [("files", (f"sample-{s.id}.ogg", _dec(s.audio_enc), "audio/ogg")) for s in samples]
-    r = httpx.post("https://api.elevenlabs.io/v1/voices/add", headers={"xi-api-key": key},
-                   data={"name": f"Amigo Netanya - {consent.person} (consent #{consent.id})",
-                         "description": "Restricted: approved Amigo Netanya welcome messages only."},
-                   files=files, timeout=120)
-    if r.status_code != 200:
-        raise WelcomeError(f"ElevenLabs refused the voice: {r.status_code} {r.text[:200]}")
-    consent.clone_voice_id = r.json().get("voice_id", "")
-    return consent.clone_voice_id
-
-
-def delete_clone_voice(consent: VoiceConsent) -> None:
-    import httpx
-
-    from .speech.tts import eleven_config
-
-    if not consent.clone_voice_id:
-        return
-    key = eleven_config()["api_key"]
-    if key:
-        try:
-            httpx.delete(f"https://api.elevenlabs.io/v1/voices/{consent.clone_voice_id}", headers={"xi-api-key": key},
-                         timeout=30)
-        except httpx.HTTPError:
-            log.warning("could not delete the ElevenLabs voice of consent %s", consent.id)
-    consent.clone_voice_id = ""
-
-
-def add_sample(db: Session, consent: VoiceConsent, data: bytes, filename: str, actor: str) -> VoiceSample:
-    from .security.malware import scan
-    from .speech.audio import ogg_opus
-
-    if not consent.active():
-        raise WelcomeError("the consent is not active")
-    res = scan(filename, data, media=True)
-    if not res.accepted:
-        raise WelcomeError(f"file refused: {res.detail}")
-    try:
-        w = _pcm48(data)
-    except Exception as e:  # noqa: BLE001
-        raise WelcomeError(f"not a readable audio file: {type(e).__name__}") from e
-    s = VoiceSample(consent_id=consent.id, name=filename[:300], audio_enc=_enc(ogg_opus(w, 48000)),
-                    duration_s=round(len(w) / 48000, 1), uploaded_by=actor)
-    db.add(s)
-    db.flush()
-    return s
 
 
 def set_photo(db: Session, data: bytes, mime: str, actor: str, *, source: str = "", credit: str = "",

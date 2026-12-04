@@ -1,7 +1,0 @@
-# שירות התעסוקה (provider_id 10): 6 existing records - do NOT duplicate these questions/services
-FAIR-054	employment	איך נרשמים כמחפשי עבודה?	https://www.gov.il/he/service/register_to_israel_employment_service_website
-FAIR-055	employment	האם יש קורסים והכוונה מקצועית לעולים?	https://www.gov.il/he/pages/employment_absorption
-FAIR-056	employment	איך מכירים בתואר שקיבלתי בחו״ל?	https://www.gov.il/he/service/foreign-degree-evaluation-for-new-olim
-FAIR-057	employment	אני בעל מקצוע מוסדר, האם מספיק התואר הזר?	https://www.gov.il/he/pages/regulated_professions
-FAIR-100	employment	אני עובד בחלקיות משרה או לא במקצוע שלי. האם מרכזי התעסוקה לעולים יכולים לעזור?	https://www.gov.il/he/pages/employment_centers
-FAIR-120	employment	האם משרד הקליטה משתתף בעלות הכשרה מקצועית באמצעות שובר?	https://www.gov.il/es/pages/koronavacherim

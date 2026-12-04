@@ -71,7 +71,7 @@ def read_approvals(path: str | None) -> dict:
 
 
 def approved_source(db, e: dict) -> dict | None:
-    """One indexed canonical-record query + conflict check; no embedding or LLM.
+    """One indexed canonical-record query + conflict check; no AI.
     Fail closed on changes, withdrawn sources, expired records, ambiguous active copies,
     or an open/losing conflict even against a document outside the retrieval set.
     """

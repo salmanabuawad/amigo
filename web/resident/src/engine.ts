@@ -1,24 +1,20 @@
-// The resident app's behaviour, ported from static/chat.js: the conversation loop (listen → transcribe → ask → speak →
-// listen again), the mayor's welcome hand-over, language handling and local storage. It runs outside React — timing,
-// the audio queue and the microphone are imperative — and publishes a small immutable snapshot (UiState) that the
-// React screens render. Function names follow chat.js so the two can be compared side by side.
+// The resident app's behaviour, ported from static/chat.js: the opening screens (the language tiles and the mayor's
+// welcome), then the text conversation (type a question → stream the answer and its official sources), language
+// handling and local storage. It runs outside React and publishes a small
+// immutable snapshot (UiState) that the React screen renders. Function names follow chat.js where they still exist.
 import { useSyncExternalStore } from 'react';
 import { T, isLang, type AmigoState, type Lang, type Strings } from './i18n';
 import * as api from './api';
-import type { AvatarConfig, KnowledgeGraph, PublicConfig, RightsView, VoiceInfo, WelcomeConfig, WelcomeMessage, Source } from './api';
+import type { AvatarConfig, PublicConfig, RightsView, Source, WelcomeConfig, WelcomeMessage } from './api';
+import { Player } from './audio/player';
+import { output } from './audio/analysis';
 
+/** the rights providers a question is about: routed from the question's words (the answer's, when the question had
+ *  none); `lit` once the answer starts, so the drawing follows the text */
+export interface RightsRun { id: number; kind: 'none' | 'domains' | 'general'; domains: string[]; providers: api.RpRouted[]; lit: boolean }
 /** idle: nothing asked yet · searching: question sent, no sources yet · lit: sources retrieved (verified = the cited ones)
  *  · none: no verified knowledge (no_knowledge / error) */
-/** the rights providers a question is about: routed from the question's words (the answer's, when the question had
- *  none); `lit` once the answer starts, so the drawing follows the voice and text */
-export interface RightsRun { id: number; kind: 'none' | 'domains' | 'general'; domains: string[]; providers: api.RpRouted[]; lit: boolean }
 export interface GraphRun { id: number; phase: 'idle' | 'searching' | 'lit' | 'none'; sources: Source[]; verified: boolean }
-import { audioFmt, diag, isApple } from './audio/platform';
-import { createLips } from './audio/lips';
-import { Player, type Spoken } from './audio/player';
-import { endsWithQuestion, speakableChunks, StreamSpeaker } from './audio/speech';
-import { MicRecorder } from './mic';
-import { output } from './audio/analysis';
 
 // ------------------------------------------------------------------ local storage (same keys as chat.js)
 export const store = {
@@ -28,35 +24,32 @@ export const store = {
 };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-interface Message { role: 'user' | 'assistant'; content: string; via?: string; sources?: Source[]; status?: string; under_review?: boolean; followups?: string[] }
+export interface Message {
+  role: 'user' | 'assistant'; content: string; sources?: Source[]; status?: string; under_review?: boolean; followups?: string[];
+  /** the answer is still streaming */
+  pending?: boolean;
+}
 interface Conversation { id: string; title: string; lang: Lang; updated: number; messages: Message[] }
-interface Settings { voice?: boolean; keep?: boolean; large?: boolean }
+interface Settings { large?: boolean }
 
 // ------------------------------------------------------------------ the snapshot React renders
-export type Screen = 'boot' | 'welcome-langs' | 'welcome' | 'voice';
+export type Screen = 'boot' | 'welcome-langs' | 'welcome' | 'chat';
 export interface UiState {
   screen: Screen;
   lang: Lang;
+  /** Amigo's state, for the wave pill on the opening screens */
   amigo: AmigoState;
-  caption: { text: string; muted: boolean };
-  note: string;
-  recording: boolean;
-  speaking: boolean;
+  /** the current conversation, the last message possibly still streaming */
+  messages: Message[];
   busy: boolean;
-  lastAnswer: string;
-  /** the question was sent and the knowledge base search (sources) has not answered yet — for the avatar */
-  searching: boolean;
   /** the knowledge graph's current answer path: the question's phase and the sources actually retrieved */
   graph: GraphRun;
-  knowledge: KnowledgeGraph | null;
   /** the rights-providers registry in the current language, and the current question's providers */
   rights: RightsView | null;
   rightsRun: RightsRun;
-  /** a failed request or recording just happened — for the avatar's error look (cleared on the next try) */
-  fault: boolean;
   toast: { id: number; text: string } | null;
+  /** the avatar's look: always the default (GET /api/public/avatar is gone) */
   avatar: AvatarConfig;
-  voice: VoiceInfo | null;
   config: PublicConfig;
   welcome: WelcomeConfig | null;
   welcomeMsg: WelcomeMessage | null;
@@ -66,9 +59,10 @@ export interface UiState {
 }
 
 let ui: UiState = {
-  screen: 'boot', lang: 'he', amigo: 'welcoming', caption: { text: '', muted: false }, note: '',
-  recording: false, speaking: false, busy: false, lastAnswer: '', searching: false, graph: { id: 0, phase: 'idle', sources: [], verified: false }, knowledge: null, rights: null, rightsRun: { id: 0, kind: 'none', domains: [], providers: [], lit: false }, fault: false, toast: null,
-  avatar: { mode: 'orb' }, voice: null, config: { categories: [] }, welcome: null,
+  screen: 'boot', lang: 'he', amigo: 'welcoming', messages: [], busy: false,
+  graph: { id: 0, phase: 'idle', sources: [], verified: false },
+  rights: null, rightsRun: { id: 0, kind: 'none', domains: [], providers: [], lit: false },
+  toast: null, avatar: { mode: 'orb' }, config: { categories: [] }, welcome: null,
   welcomeMsg: null, welcomeAutoplay: false, welcomeKey: 0,
 };
 const listeners = new Set<() => void>();
@@ -77,36 +71,17 @@ const subscribe = (l: () => void) => { listeners.add(l); return () => { listener
 export const getUi = () => ui;
 export const useUi = () => useSyncExternalStore(subscribe, getUi);
 
-// the microphone level (≈16 times a second while listening) goes to the wave and the orb without a React render
-const levelListeners = new Set<(l: number) => void>();
-export function onLevel(fn: (l: number) => void) { levelListeners.add(fn); return () => { levelListeners.delete(fn); }; }
-function setLevel(l: number) { levelListeners.forEach((fn) => fn(l)); }
-
 // ------------------------------------------------------------------ state (module-level, as in chat.js)
 let lang: Lang = 'he';
-let tab: 'home' | 'welcome' | 'voice' = 'home';
+let tab: 'home' | 'welcome' | 'chat' = 'home';
 let conv: Conversation | null = null;
 let busy = false;
-let handsFree = false, usedWaiting = false;
-let lastAnswer = '';
-let lastClarify = false;
-let paused = false, idleCycles = 0;   // continuous listening on the avatar screen
-let amigoState: AmigoState = 'welcoming', settleTimer = 0;
-let unwatch: () => void = () => {};
 const settings: Settings = store.get<Settings>('amigo.settings', {});
 const t = (): Strings => T[lang];
 
-export const lips = createLips(() => ui.avatar);
-export const mic = new MicRecorder();
-export const player = new Player(lips, {
-  caption: (text) => caption(text),
-  speaking: () => { setAmigo('speaking'); paintTalk(); },
-  idle: () => onPlayerIdle(),
-  blocked: () => onPlayerBlocked(),
-});
-
-export const canSpeak = () => !!ui.voice?.tts?.[lang];
-export const canListen = () => !!ui.voice?.stt?.[lang] && MicRecorder.supported();
+/** plays nothing by itself any more (no spoken answers): the mayor's welcome uses its unlock() — the tap that allows
+ *  sound on iPhones — and stop() */
+export const player = new Player({ caption: () => {}, speaking: () => {}, idle: () => {}, blocked: () => {} });
 
 function conversations(): Conversation[] { return store.get<Conversation[]>('amigo.conversations', []); }
 function saveConv() {
@@ -117,6 +92,12 @@ function saveConv() {
   store.set('amigo.conversations', all.slice(0, 50));
   store.set('amigo.current', conv.id);
 }
+/** publish the conversation's messages (copied, so React sees a new array) */
+function paintMessages(extra?: Message) {
+  const list = conv ? conv.messages.slice() : [];
+  if (extra) list.push({ ...extra });
+  set({ messages: list, busy });
+}
 
 // ------------------------------------------------------------------ small UI pieces
 let toastTimer = 0;
@@ -125,226 +106,85 @@ function toast(text: string) {
   set({ toast: { id: Date.now(), text } });
   toastTimer = window.setTimeout(() => set({ toast: null }), 1800);
 }
-function caption(text: string, muted = false) {
-  const c = ui.caption;
-  if (c.text !== (text || '')) set({ caption: { text: text || '', muted: !!muted } });
-}
-function setStatus(s: string) {
-  if (s && s === t().tapToTalk) s = '';      // no "tap and start talking" line: the big talk button says it
-  set({ note: s || '' });
-}
-function paintTalk() {
-  set({ recording: !!mic.recording, speaking: player.busy, busy, lastAnswer });
-}
-function setAmigo(state: AmigoState) {
-  amigoState = state;
-  clearTimeout(settleTimer);
-  set({ amigo: state });
-  if (state === 'completed') settleTimer = window.setTimeout(() => setAmigo('welcoming'), 5000);
-}
 
-// ------------------------------------------------------------------ speaking
-async function ttsUrl(text: string): Promise<Spoken> {
-  // the server synthesizes the sentence and answers with a real HTTPS address for it: iPhone browsers refuse to play
-  // blob: addresses
-  const r = await api.speak(text, lang, audioFmt);
-  if (!r.ok) { diag('speak-http', r.status); return null; }
-  const { url, env, fps } = await r.json();
-  diag('speak-url', url && String(url).slice(-8));
-  return url ? { url, env: env || '', fps: fps || 25 } : null;
-}
-function speakText(text: string) {
-  for (const c of speakableChunks(text, lang)) player.enqueue(() => (canSpeak() ? ttsUrl(c) : Promise.resolve(null)), c);
-}
-
-function onPlayerIdle() {
-  if (amigoState === 'speaking') setAmigo(busy ? 'thinking' : (lastClarify ? 'clarify' : 'completed'));
-  paintTalk();
-  if (busy) return;
-  unwatch();
-  if (handsFree && !paused && tab === 'voice') {
-    setTimeout(() => { if (handsFree && !paused && tab === 'voice' && !busy && !player.busy) void listen(); }, 350);
-  }
-}
-// the browser refused to play without a recent tap: no button for it, the next tap anywhere plays the answer
-function onPlayerBlocked() {
-  const resume = () => { removeEventListener('pointerdown', resume, true); if (player.blocked) player.resume(); };
-  removeEventListener('pointerdown', resume, true);
-  addEventListener('pointerdown', resume, { capture: true, once: true });
-  // a hands-free conversation must not stall on audio the browser refused: the text is on screen, listen again
-  if (handsFree && !paused && tab === 'voice') {
-    setTimeout(() => {
-      if (!player.blocked || busy || !handsFree || paused || tab !== 'voice') return;
-      removeEventListener('pointerdown', resume, true);
-      player.stop(); setAmigo('welcoming'); paintTalk();
-      void listen();
-    }, 1500);
-  }
-}
-function watchBargeIn() {
-  if (!handsFree || !mic.stream || isApple) return;
-  unwatch();
-  // the microphone must be clearly louder than what the loudspeaker plays (mic.ts: learned echo ratio)
-  unwatch = mic.watch(() => { diag('barge-in', JSON.stringify(mic.lastGate)); player.stop(); void listen(); }, 0.06, 350, () => output.features().rms);
-}
-function setHands(on: boolean) {
-  handsFree = !!on && canListen();
-  // iPhone: the microphone stays open for the visit — every reopen makes Safari ask for permission again
-  if (handsFree) { if (!busy && !player.busy) void listen(); } else { unwatch(); mic.finish(); if (!KEEP_MIC) mic.close(); }
-}
-
-// ------------------------------------------------------------------ listening
+// ------------------------------------------------------------------ the answer language
 let langLocked = (() => { try { return sessionStorage.getItem('amigo.langLocked') === '1'; } catch { return false; } })();
-// a flag tapped by the resident = the answer language from now on (this visit); speech detection no longer switches it
+// a flag tapped by the resident = the answer language from now on (this visit); the server no longer switches it
 export function lockLang() { langLocked = true; try { sessionStorage.setItem('amigo.langLocked', '1'); } catch { /* */ } }
+function unlockLang() { langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } }
 
-// The spoken language: a flag the resident tapped is respected (no automatic switching); otherwise it is detected on
-// every question with a small Whisper model (about 1 s), and the server only switches on strong evidence. A flag
-// tapped by one visitor is released after a pause long enough that the next person at the kiosk is someone else.
+// A flag tapped by one visitor is released after a pause long enough that the next person at the kiosk is someone else;
+// otherwise the server detects the language of each question and only switches on strong evidence.
 const NEW_VISITOR_MS = 2 * 60 * 1000;
 let lastTurnAt = 0;
-function shouldDetect(): boolean {
+function releaseStaleLock() {
   const now = Date.now();
-  if (lastTurnAt && now - lastTurnAt > NEW_VISITOR_MS && langLocked) {
-    langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ }
-  }
+  if (lastTurnAt && now - lastTurnAt > NEW_VISITOR_MS && langLocked) unlockLang();
   lastTurnAt = now;
-  return !langLocked;
-}
-
-// iPhone: Safari shows its "Microphone access allowed" bar every time the page opens the microphone, so on Apple
-// devices the microphone stays open for the whole visit (released when the page is hidden or closed) instead of per
-// question. ?micrelease=1 restores per-question release (if answers turn out too quiet on a device).
-const KEEP_MIC = isApple && !new URLSearchParams(location.search).has('micrelease');
-if (KEEP_MIC) {
-  const release = () => { try { mic.finish(); mic.close(); } catch { /* */ } };
-  // released only when the page goes away: closing it when the phone locks or another app opens made Safari ask for
-  // permission again on return. iOS pauses the open microphone in the background by itself.
-  addEventListener('pagehide', release);
-}
-
-async function listen() {
-  if (busy || mic.recording) return;
-  player.stop(); unwatch();
-  try { await mic.open(); } catch { setStatus(t().micDenied); setHands(false); toast(t().micDenied); set({ fault: true }); return; }
-  if (tab !== 'voice') openVoice();
-  set({ fault: false });
-  setStatus(t().listening); setAmigo('listening');
-  const recording = mic.record({
-    maxSeconds: Math.min(ui.voice?.max_seconds || 45, 60),
-    onLevel: (l) => { setLevel(l); if (!ui.recording && mic.recording) paintTalk(); },
-  });
-  paintTalk();   // after record() started, so the talk button shows "stop"
-  const blob = await recording;
-  const continuing = handsFree && !paused && tab === 'voice';
-  if (blob) { if (!KEEP_MIC && (isApple || !handsFree)) mic.close(); idleCycles = 0; }
-  if (!blob) {
-    if (continuing && ++idleCycles < 15) {      // nobody spoke yet: keep listening (about 2 minutes), no button needed
-      setStatus(''); paintTalk();
-      setTimeout(() => { if (handsFree && !paused && tab === 'voice' && !busy && !player.busy) void listen(); }, 150);
-      return;
-    }
-    if (!KEEP_MIC) mic.close(); idleCycles = 0;   // iPhone: keep it open (no new permission prompt)
-    setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return;
-  }
-  setStatus(t().transcribing); setAmigo('thinking'); paintTalk();
-  try {
-    // detect the language on the first question of a conversation only (about 6 s with detection vs under 1 s
-    // without); after that the conversation's language - or the flag the resident tapped - is kept
-    const detectNow = shouldDetect();
-    const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
-    setStatus('');
-    if (detectNow && language && isLang(language) && language !== lang) switchTo(language);
-    if (text && text.trim()) void ask(text.trim(), { via: 'voice' });
-    else { setStatus(t().noSpeech); setAmigo('welcoming'); paintTalk(); if (handsFree) setHands(false); }   // not left on "thinking"
-  } catch { setStatus(t().voiceErr); set({ fault: true }); setAmigo('welcoming'); if (handsFree) setHands(false); }
 }
 
 // ------------------------------------------------------------------ asking
-export async function ask(text: string, { via, label }: { via?: string; label?: string } = {}) {
+export async function ask(text: string, { label }: { label?: string } = {}) {
   text = (text || '').trim();
   if (!text || busy) return;
   const tt = t();
+  releaseStaleLock();
   if (!conv) newConversation();
-  if (tab !== 'voice') openVoice();
+  if (tab !== 'chat') openChat();
   busy = true;
-  player.stop(); unwatch();
   const c = conv!;
   if (!c.title) c.title = (label || text).slice(0, 80);
   const history = c.messages.slice(-12).map(({ role, content }) => ({ role, content: String(content || '').slice(0, 1500) }));
-  c.messages.push({ role: 'user', content: text, via });
-  caption(`🎤 ${text}`, true);
+  c.messages.push({ role: 'user', content: text });
   const rid = rightsStart(text);
-  set({ searching: true, fault: false, graph: { id: ui.graph.id + 1, phase: 'searching', sources: [], verified: false } });
-  setAmigo('thinking'); paintTalk();
-  let started = false;
-  const waitTimer = !usedWaiting ? setTimeout(() => {
-    if (!started) { usedWaiting = true; player.enqueue(async () => api.waitingUrl(lang, audioFmt)); }
-  }, 900) : 0;
-  const result: Message & { status: string; content: string } = { role: 'assistant', content: '', sources: [], status: 'error', under_review: false, followups: [] };
-  const speaker = new StreamSpeaker(speakText);
-  watchBargeIn();
+  const result: Message & { status: string; content: string } = { role: 'assistant', content: '', sources: [], status: 'error', under_review: false, followups: [], pending: true };
+  set({ graph: { id: ui.graph.id + 1, phase: 'searching', sources: [], verified: false } });
+  paintMessages(result);
   try {
     const r = await api.streamChat(
-      { question: text, language: lang, language_locked: langLocked, history, mode: 'voice' },
+      { question: text, language: lang, language_locked: langLocked, history, mode: 'chat' },
       (ev) => {
         if (ev.type === 'language') {
           if (!langLocked && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
         } else if (ev.type === 'sources') {
-          if (ui.searching) set({ searching: false });
           // the first event: what retrieval found; the second (after the evidence check): the sources the answer cites
           const verified = ev.verified === true;
           set({ graph: { id: ui.graph.id, phase: 'lit', verified, sources: (ev.sources || []).map((x) => ({ ...x, under_review: x.under_review || !!ev.under_review })) } });
           result.sources = ev.sources || []; result.under_review = !!ev.under_review;
           if (!langLocked && ev.language && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);
+          paintMessages(result);
         } else if (ev.type === 'delta') {
-          started = true; rightsLight(rid);
-          result.content += ev.text; speaker.push(ev.text);
+          rightsLight(rid);
+          result.content += ev.text;
+          paintMessages(result);
         } else if (ev.type === 'done') {
           result.status = ev.status; if (ev.answer) result.content = ev.answer; result.followups = ev.followups || [];
         }
       });
-    if (!r.ok) { result.content = r.status === 429 ? tt.slow : r.status === 503 ? tt.down : tt.error; set({ fault: true }); }
-  } catch { result.content = tt.down; set({ fault: true }); }
-  if (ui.searching) set({ searching: false });
-  clearTimeout(waitTimer);
-  started = true;
+    if (!r.ok) result.content = r.status === 429 ? tt.slow : r.status === 503 ? tt.down : tt.error;
+  } catch { result.content = tt.down; }
   // the graph keeps the verified path of an answer (also a partial answer or a clarifying question, which cite sources);
   // nothing stays lit without verified knowledge (no_knowledge, errors)
   const cited = result.status === 'answered' || result.status === 'partial' || result.status === 'clarify';
   if (!cited) set({ graph: { ...ui.graph, phase: result.status === 'smalltalk' ? 'idle' : 'none', sources: [], verified: false } });
-  lastClarify = result.status === 'clarify' || endsWithQuestion(result.content);
-  if (!player.busy) setAmigo(result.status === 'answered' || result.status === 'smalltalk' ? (lastClarify ? 'clarify' : 'completed') : 'welcoming');
-  if (result.status === 'answered' || result.status === 'smalltalk' || result.status === 'partial' || result.status === 'clarify') { speaker.flush(); lastAnswer = result.content; }
-  else if (result.status === 'no_knowledge') {   // no verified answer: ask the resident to sharpen the question
-    const msg = noneMessage();
-    speakText(msg); lastAnswer = msg; lastClarify = true; caption(msg);
-    if (!player.busy) setAmigo('clarify');
+  if (result.status === 'no_knowledge') {   // no verified answer: ask the resident to sharpen the question
+    result.content = noneMessage(); result.sources = [];
+  } else if (!cited && result.status !== 'smalltalk') {
+    result.content = result.status === 'ai_offline' ? tt.down : (result.content || tt.error);
+    result.sources = [];
   }
-  else { const msg = result.status === 'ai_offline' ? tt.down : (result.content || tt.error); speakText(msg); lastAnswer = msg; if (!cited) set({ fault: true }); }
-  rightsAfter(rid, text, result.status === 'answered' || result.status === 'partial' || result.status === 'clarify' ? result.content : '');
+  rightsAfter(rid, text, cited ? result.content : '');
+  delete result.pending;
   c.messages.push(result);
   saveConv();
-  busy = false; paintTalk();
-  if (!player.busy && handsFree) onPlayerIdle();
+  busy = false;
+  paintMessages();
 }
 
-// ------------------------------------------------------------------ conversation and screens
+// ------------------------------------------------------------------ conversation
 function newConversation() {
-  player.stop(); usedWaiting = false; lastAnswer = ''; lastClarify = false;
   conv = { id: uid(), title: '', lang, updated: Date.now(), messages: [] };
   store.set('amigo.current', conv.id);
-}
-/** what chat.js's renderVoice() reset: an empty caption line and the "speak in any language" note on a new conversation */
-function renderVoice() {
-  set({ screen: 'voice', caption: { text: '', muted: false }, note: conv && conv.messages.length ? '' : t().anyLang });
-  paintTalk();
-}
-function openVoice() {
-  if (!conv) newConversation();
-  tab = 'voice'; renderVoice();
-  paused = false;
-  if (handsFree && canListen()) setTimeout(() => { if (tab === 'voice' && !busy && !player.busy && !mic.recording) void listen(); }, 300);
 }
 
 function switchTo(code: Lang) {
@@ -358,7 +198,6 @@ export function applyLang(code: string) {
   document.documentElement.lang = lang; document.documentElement.dir = tt.dir;
   store.set('amigo.lang', lang);
   loadRights();
-  if (!canListen() && handsFree) setHands(false);
   set({ lang });
 }
 
@@ -387,7 +226,7 @@ function rightsAfter(id: number, question: string, answer: string) {
   });
 }
 
-/** "no exact answer" — naming the bodies the map lit for this question, so the voice matches the drawing */
+/** "no exact answer" — naming the bodies the map lit for this question, so the text matches the drawing */
 function noneMessage(): string {
   const tt = t(), v = ui.rights, run = ui.rightsRun;
   if (!v || run.kind !== 'domains') return tt.none;
@@ -404,37 +243,20 @@ function noneMessage(): string {
   return tt.noneProviders.replace('{orgs}', orgs);
 }
 
-// ------------------------------------------------------------------ voice screen actions
-export function talkClick() {
-  player.unlock(); if (ui.fault) set({ fault: false });
-  // audio the browser blocked (or still loading, not audible yet): the tap means "I want to talk", not "stop" —
-  // otherwise the tap that resumes the blocked audio is the same tap that stops it, and nothing happens
-  if (player.blocked || (player.busy && !ui.speaking)) {
-    player.stop(); paused = false; idleCycles = 0; paintTalk();
-    if (!busy) void listen();
-    return;
-  }
-  if (player.busy) { player.stop(); setAmigo(lastClarify ? 'clarify' : 'completed'); paintTalk(); return; }
-  if (mic.recording) { paused = true; mic.finish(); if (!KEEP_MIC) mic.close(); setStatus(t().tapToTalk); setAmigo('welcoming'); paintTalk(); return; }
-  paused = false; idleCycles = 0;
-  if (!busy) void listen();
-}
-export function replayClick() { player.unlock(); player.stop(); speakText(lastAnswer); paintTalk(); }
+// ------------------------------------------------------------------ screen actions
 export function newChatClick() {
-  player.stop(); mic.finish(); langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ } newConversation(); lastAnswer = ''; caption(''); set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false }, rightsRun: { id: ui.rightsRun.id + 1, kind: 'none', domains: [], providers: [], lit: false } }); setStatus(t().anyLang); setAmigo('welcoming'); paintTalk();
+  if (busy) return;
+  unlockLang(); newConversation();
+  set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false }, rightsRun: { id: ui.rightsRun.id + 1, kind: 'none', domains: [], providers: [], lit: false } });
+  paintMessages();
 }
-/** a flag on the talking screen: that language from now on, and the tap that turns the microphone on */
-export function voiceLangPick(code: Lang) {
+/** a flag: that language from now on (this visit) */
+export function langPick(code: Lang) {
   lockLang();
-  player.unlock(); player.stop(); try { mic.finish(); } catch { /* */ }
-  if (code !== lang) { switchTo(code); renderVoice(); }
-  paused = false; idleCycles = 0; handsFree = canListen();
-  setAmigo('welcoming'); setStatus('');
-  const go = () => { if (tab !== 'voice' || busy || player.busy) return; if (mic.recording) { setTimeout(go, 80); return; } void listen(); };
-  go();
+  if (code !== lang) switchTo(code);
 }
-/** without a microphone (or speech recognition for the language), the topics from /api/public/config can be asked */
-export function askCategory(prompt: string, label: string) { player.unlock(); newConversation(); openVoice(); void ask(prompt, { label }); }
+/** a topic from /api/public/config (or a rights domain): asked as a new question */
+export function askCategory(prompt: string, label: string) { void ask(prompt, { label }); }
 
 // ------------------------------------------------------------------ the mayor's welcome
 export function showWelcomeLangs() {
@@ -452,23 +274,22 @@ export async function showWelcomeMessage({ autoplay = true }: { autoplay?: boole
 }
 export const welcomeHas = (code: string) => (ui.welcome?.languages || []).includes(code);
 export const isWelcomeTab = () => tab === 'welcome';
+/** after the mayor: a new conversation on the chat screen, which opens with Amigo's introduction */
 export function finishWelcome() {
   store.set('amigo.welcomed', 1);
   applyLang(lang);
-  // chat.js opened its home page when the browser cannot record; this app has only the voice screen, which then
-  // offers the topics instead of the talk button
-  if (canListen()) player.unlock();
   newConversation();
-  // Amigo's official opening, right after the mayor: shown and spoken; hands-free listening starts when it ends
-  const intro = t().intro;
-  if (canSpeak()) { speakText(intro); setAmigo('speaking'); }
-  openVoice();
-  caption(intro);
+  openChat();
+}
+function openChat() {
+  if (!conv) newConversation();
+  tab = 'chat';
+  set({ screen: 'chat' });
+  paintMessages();
 }
 
 // ------------------------------------------------------------------ boot
 export async function boot() {
-  diag('boot', `ogg=${new Audio().canPlayType('audio/ogg; codecs="opus"')} mp4=${new Audio().canPlayType('audio/mp4')} fmt=${audioFmt}`);
   if (settings.large) document.documentElement.dataset.size = 'large';
   const params = new URLSearchParams(location.search);
   const urlLang = params.get('lang');
@@ -477,24 +298,25 @@ export async function boot() {
   lang = isLang(urlLang) ? urlLang : (isLang(saved) ? saved : (isLang(browserLang) ? browserLang : 'he'));
   const currentId = store.get<string | null>('amigo.current', null);
   conv = conversations().find((c) => c.id === currentId) || null;
+  // a conversation saved by an earlier version may hold an unfinished answer: keep only finished messages
+  if (conv) conv.messages = conv.messages.filter((m) => !m.pending);
   applyLang(lang);
-  loadRights();   // the rights-providers registry (the old knowledge graph is no longer drawn)
-  const [c, v, av] = await Promise.all([api.getConfig(), api.getVoiceInfo(), api.getAvatar()]);
-  set({ avatar: av || ui.avatar, config: c || ui.config, voice: v });
-  handsFree = settings.keep !== false && canListen();   // a voice conversation: listen again after each answer
-  applyLang(lang);
+  paintMessages();
+  const c = await api.getConfig();
+  if (c) set({ config: { ...c, categories: c.categories || [] } });
   const welcome = await api.getWelcome();
   set({ welcome });
   const forced = params.has('welcome');
-  // the landing page is the mayor's welcome (every visit); ?home (chat.js's home page, not ported) opens the voice screen
+  // the landing page is the mayor's welcome (every visit); ?welcome on a first visit opens the language tiles first;
+  // ?home opens the chat directly
   if (welcome?.enabled && !params.has('home')) {
     if (forced && !saved) showWelcomeLangs(); else await showWelcomeMessage({ autoplay: false });
   } else {
-    openVoice();
+    openChat();
   }
 }
 
 // ------------------------------------------------------------------ development hook (not in production builds)
 if (import.meta.env.DEV || new URLSearchParams(location.search).has('debug')) {
-  (window as unknown as { amigo: unknown }).amigo = { ask, getUi, player, mic, output, finishWelcome };
+  (window as unknown as { amigo: unknown }).amigo = { ask, getUi, player, output, finishWelcome };
 }

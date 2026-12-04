@@ -20,7 +20,7 @@ from sqlalchemy import select, text, update
 from . import audit
 from .config import get_settings
 from .db import SessionLocal
-from .lifecycle import enqueue, make_translation, revalidate_rules
+from .lifecycle import enqueue, revalidate_rules
 from .models import Job, JobStatus, KnowledgeSource, SourceStatus
 from .pipeline import expire_sweep, reindex_source, sync_source
 
@@ -89,37 +89,10 @@ def run_job(db, job: Job) -> dict:
         res = revalidate_rules(db, p["rule_ids"], job.requested_by)
         db.commit()
         return res
-    if job.kind == "translate":
-        t = make_translation(db, p["original_id"], p["language"], job.requested_by)
-        db.commit()
-        return {"translation_document_id": t.id}
     if job.kind == "expire_sweep":
         n = expire_sweep(db)
         db.commit()
         return {"expired": n}
-    if job.kind == "avatar_generate":
-        from . import avatar_gen
-        try:
-            if p.get("step") == "faces":
-                out = {"faces": avatar_gen.generate_faces(db, p["description"], p["model"], p.get("count", 2),
-                                                          job.requested_by)}
-            else:
-                out = {"clips": avatar_gen.generate_clips(db, p["face_id"], p["states"], job.requested_by,
-                                                          p.get("lang", "he"))}
-        except avatar_gen.GenError as e:
-            if "Pro plan" in str(e) or "no ElevenLabs API key" in str(e) or "not found" in str(e):
-                raise PermanentJobError(str(e)) from e
-            raise RuntimeError(str(e)) from e
-        audit.record(db, job.requested_by, f"avatar.generated_{p.get('step')}", "avatar", None, **out)
-        db.commit()
-        return out
-    if job.kind == "welcome_video":
-        from . import welcome
-        out = welcome.generate_video(db, p["recording_id"], job.requested_by)
-        audit.record(db, job.requested_by, "welcome.video_generated", "welcome_recording", p["recording_id"],
-                     seconds=out["seconds"])
-        db.commit()
-        return out
     if job.kind == "audit_retention":
         n = audit.apply_retention(db)
         db.commit()

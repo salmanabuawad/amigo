@@ -13,10 +13,10 @@ from .web import UrlConnector
 
 
 def _rules_cfg(config: dict) -> dict:
-    """Per-source eligibility-rule extraction: llm (default) | heuristic (bulk sources) | off, and a per-document cap."""
-    mode = config.get("rules_extraction") or "llm"
-    if mode not in ("llm", "heuristic", "off"):
-        raise ConfigError("rules_extraction must be llm, heuristic or off")
+    """Per-source eligibility-rule extraction: heuristic (cue patterns, the default) | off, and a per-document cap."""
+    mode = config.get("rules_extraction") or "heuristic"
+    if mode not in ("heuristic", "off"):
+        raise ConfigError("rules_extraction must be heuristic or off")
     out = {"rules_extraction": mode}
     if config.get("rules_max_per_document"):
         out["rules_max_per_document"] = max(1, min(int(config["rules_max_per_document"]), 50))

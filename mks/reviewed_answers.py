@@ -1,5 +1,5 @@
 """Reviewed answers: answers to the most common questions, written from the official sources and approved by staff,
-returned as they are (no model judgment), so a resident gets the same answer every time, at once, in any language.
+returned as they are (no AI), so a resident gets the same answer every time, at once, in any language.
 
 Source: AMIGO_COMPACT_KB (fast.sqlite) — 48 draft answers grounded in the official snapshot of 2026-12-03, with their
 question phrasings in five languages — shipped as mks/data/reviewed_answers.json (deploy/tools/build_reviewed_answers.py).
@@ -7,10 +7,9 @@ question phrasings in five languages — shipped as mks/data/reviewed_answers.js
 Governance (enforced here):
   * a draft is never served: an answer is served only after staff approve it, and only while its text and sources are
     exactly what was approved (any edit sends it back to draft);
-  * in another language, only an approved translation of the current Hebrew text is served (local AI drafts it);
-  * a question gets a reviewed answer only on a clear match: an exact phrasing, or a close meaning match (bge-m3 on the
-    PC's GPU) to a bank question the answer covers, with no different answer nearly as close; a follow-up in a
-    conversation goes to the regular answer pipeline;
+  * in another language, only an approved translation of the current Hebrew text is served (staff write it);
+  * a question gets a reviewed answer only on an exact phrasing of its question or one of its aliases; a follow-up in
+    a conversation goes to the regular answer pipeline;
   * the answer carries its official sources and their snapshot date, and never confirms personal eligibility.
 """
 from __future__ import annotations
@@ -34,8 +33,6 @@ DATA_FILE = Path(__file__).resolve().parent / "data" / "reviewed_answers.json"
 LANGS = ("he", "en", "fr", "es", "ru", "am")
 NAMES = {"en": "English", "fr": "French", "es": "Spanish", "ru": "Russian", "am": "Amharic"}
 _J = JSONB().with_variant(JSON(), "sqlite")
-SEM_MATCH, SEM_MARGIN = 0.86, 0.03     # bge-m3 cosine to a covered bank question; lead over a different answer
-SEM_SURE_ALONE = 0.90                  # this close, an uncovered neighbouring question does not block the match
 
 
 def utcnow() -> datetime:
@@ -68,7 +65,7 @@ class ReviewedTranslation(Base):
     lang: Mapped[str] = mapped_column(String(8), primary_key=True)
     text: Mapped[str] = mapped_column(Text)
     src_hash: Mapped[str] = mapped_column(String(64))                 # the Hebrew text it translates
-    status: Mapped[str] = mapped_column(String(20), default="machine")  # machine | approved
+    status: Mapped[str] = mapped_column(String(20), default="draft")  # draft | approved (written by staff)
     engine: Mapped[str] = mapped_column(String(120), default="")
     updated_by: Mapped[str] = mapped_column(String(120), default="system")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -134,7 +131,7 @@ def _indexes() -> tuple[dict[str, str], dict[str, set[str]]]:
 
 
 def find(db: Session, question: str) -> tuple[ReviewedAnswer | None, str]:
-    """(answer, how) for a resident's question: an exact phrasing, or a clear meaning match on the GPU."""
+    """(answer, how) for a resident's question: an exact phrasing of the answer's question or one of its aliases."""
     answers = {a.id: a for a in db.scalars(select(ReviewedAnswer).where(ReviewedAnswer.status != "disabled"))}
     if not answers:
         return None, ""
@@ -152,22 +149,7 @@ def find(db: Session, question: str) -> tuple[ReviewedAnswer | None, str]:
     for qid in qtexts.get(n, ()):
         if qid in by_q:
             return answers[by_q[qid]], "exact"
-    from .rights import semantic_bank
-    sb = semantic_bank()
-    if sb is None:
-        return None, ""
-    hits = sb.search(question, k=5)
-    if not hits or hits[0][1] < SEM_MATCH:
-        return None, ""
-    aid = by_q.get(hits[0][0])
-    if not aid:
-        return None, ""
-    # no different (or unanswered) bank question nearly as close: otherwise the intent is not clear
-    for qid, s in hits[1:]:
-        other = by_q.get(qid)
-        if s >= hits[0][1] - SEM_MARGIN and other != aid and (other is not None or hits[0][1] < SEM_SURE_ALONE):
-            return None, ""     # a different card nearly as close (or, for a weaker match, an uncovered question)
-    return answers[aid], f"meaning {hits[0][1]:.2f}"
+    return None, ""
 
 
 def served_text(db: Session, a: ReviewedAnswer, lang: str) -> str | None:
@@ -242,40 +224,6 @@ def approve(a: ReviewedAnswer, actor: str) -> None:
     a.updated_by, a.updated_at = actor, utcnow()
 
 
-PROMPT = ("Translate this answer of a municipal information service for new immigrants in Netanya from Hebrew into "
-          "{lang}. Keep every fact, number, date, condition and office name exactly; do not add or drop anything; keep "
-          "Israeli terms recognisable (arnona, sal klita, ulpan, kupat holim). Address the resident politely. "
-          "Output only the translation.")
-
-
-def translate(db: Session, a: ReviewedAnswer, langs: list[str], *, llm=None, actor: str = "system") -> dict:
-    """Local-model drafts for the languages without a current translation (approved ones are kept)."""
-    from .ai.local import get_llm
-    from .rights import script_ok
-
-    llm = llm or get_llm()
-    done = {}
-    for lang in langs:
-        if lang not in NAMES:
-            continue
-        t = db.get(ReviewedTranslation, (a.id, lang))
-        if t is not None and t.src_hash == _h(a.answer_he) and t.status == "approved":
-            continue
-        out = llm.chat([{"role": "system", "content": PROMPT.format(lang=NAMES[lang])},
-                        {"role": "user", "content": a.answer_he}], max_tokens=700, temperature=0.0)
-        out = (out or "").strip()
-        if not out or not script_ok(lang, a.answer_he, out):
-            done[lang] = "failed"
-            continue
-        if t is None:
-            t = ReviewedTranslation(answer_id=a.id, lang=lang, text=out, src_hash=_h(a.answer_he))
-            db.add(t)
-        t.text, t.src_hash, t.status, t.engine = out, _h(a.answer_he), "machine", getattr(llm, "model", "local")
-        t.updated_by, t.updated_at = actor, utcnow()
-        done[lang] = "ok"
-    db.flush()
-    return done
-
 
 def set_translation(db: Session, a: ReviewedAnswer, lang: str, text: str, approve_it: bool, actor: str) -> ReviewedTranslation:
     if lang not in NAMES:
@@ -289,7 +237,7 @@ def set_translation(db: Session, a: ReviewedAnswer, lang: str, text: str, approv
         db.add(t)
     elif t.text != text:
         t.engine = "manual"
-    t.text, t.src_hash, t.status = text, _h(a.answer_he), ("approved" if approve_it else "machine")
+    t.text, t.src_hash, t.status = text, _h(a.answer_he), ("approved" if approve_it else "draft")
     t.updated_by, t.updated_at = actor, utcnow()
     db.flush()
     return t

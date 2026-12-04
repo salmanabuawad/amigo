@@ -205,19 +205,3 @@ def put_translation(body: dict, db: Session = Depends(get_db), p: Principal = De
                  status=row.status, he=row.src_he, text=row.text)
     db.commit()
     return {"he": row.src_he, "lang": row.lang, "text": row.text, "status": row.status}
-
-
-@router.post("/api/admin/rights-providers/translate")
-def machine_translate(body: dict | None = None, db: Session = Depends(get_db), p: Principal = Depends(require("collections.manage"))):
-    """Translate the missing texts with the local model (approved translations are never changed)."""
-    from ...ai.local import LLMUnavailable
-
-    langs = (body or {}).get("languages") or None
-    try:
-        done = R.translate_missing(db, langs, actor=p.actor, retranslate=bool((body or {}).get("retranslate")))
-    except LLMUnavailable as e:
-        db.rollback()
-        raise HTTPException(503, f"the local AI model is not available: {e}") from e
-    audit.record(db, p.actor, "rights.translated", "rights", "registry", translated=done)
-    db.commit()
-    return {"translated": done}

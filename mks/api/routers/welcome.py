@@ -4,7 +4,6 @@ The public side serves published recordings only — there is no public way to m
 mayor's, say something else."""
 from __future__ import annotations
 
-import threading
 from datetime import date
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
@@ -18,7 +17,6 @@ from ...db import get_db
 from ...security.auth import Principal, require
 
 router = APIRouter(tags=["welcome"])
-_lock = threading.Lock()          # one synthesis at a time (shares the CPU with the resident voice)
 _mp3: dict[tuple[int, str], bytes] = {}
 _env: dict[int, str] = {}         # loudness track per recording (the ring around the photo pulses with the voice)
 
@@ -49,19 +47,15 @@ def _consent_out(c: W.VoiceConsent, db: Session) -> dict:
 
 
 # ================================================================================================ admin
-from ...models import Job  # noqa: E402
 
 
 @router.get("/api/admin/welcome")
 def state(db: Session = Depends(get_db), p: Principal = Depends(require("dashboard.read"))):
     if W.seed_scripts(db):
         db.commit()
-    from ...speech.tts import ElevenLabsTTS
     photo = db.get(W.WelcomePhoto, 1)
     return {
         "setting": appsettings.get("welcome", db),
-        "engines": {"local": True, "elevenlabs": ElevenLabsTTS().available()[0],
-                    "elevenlabs_clone": bool(W.active_consent(db, clone=True, cloud=True))},
         "scripts": [{"language": s.language, "title": s.title, "text": s.text, "origin": s.origin,
                      "status": s.status.value, "approved_by": s.approved_by, "approved_at": s.approved_at,
                      "approval_note": s.approval_note, "updated_by": s.updated_by, "updated_at": s.updated_at}
@@ -70,11 +64,6 @@ def state(db: Session = Depends(get_db), p: Principal = Depends(require("dashboa
                                                         .where(W.WelcomeRecording.status != W.RecStatus.retired)
                                                         .order_by(W.WelcomeRecording.id.desc()).limit(60))],
         "consents": [_consent_out(c, db) for c in db.scalars(select(W.VoiceConsent).order_by(W.VoiceConsent.id.desc()))],
-        "animation": {"ready": W.animation_ready()[0], "detail": W.animation_ready()[1],
-                      "jobs": [{"id": j.id, "status": getattr(j.status, "value", j.status),
-                                "recording_id": (j.payload or {}).get("recording_id"), "error": j.error}
-                               for j in db.scalars(select(Job).where(Job.kind == "welcome_video")
-                                                   .order_by(Job.id.desc()).limit(5))]},
         "photo": None if photo is None else {"source": photo.source, "credit": photo.credit,
                                              "authorized": photo.authorized, "note": photo.authorization_note,
                                              "updated_by": photo.updated_by, "updated_at": photo.updated_at},
@@ -128,57 +117,18 @@ def approve_script(lang: str, body: dict, db: Session = Depends(get_db), p: Prin
     return {"ok": True}
 
 
-@router.post("/api/admin/welcome/generate/{lang}")
-def generate(lang: str, body: dict | None = None, db: Session = Depends(get_db),
-             p: Principal = Depends(require("collections.manage"))):
-    engine = (body or {}).get("engine") or appsettings.get("welcome", db).get("engine", "local")
-    if engine not in appsettings.WELCOME_ENGINES:
-        raise HTTPException(422, "unknown engine")
-    try:
-        with _lock:
-            rec = W.generate(db, lang, engine, p.actor)
-            try:
-                W.evaluate_pronunciation(db, rec)
-            except Exception as e:  # noqa: BLE001 - the recording stands; the check can be repeated
-                rec.pronunciation = {"error": str(e)[:200]}
-    except (W.WelcomeError, Exception) as e:  # noqa: BLE001
-        db.rollback()
-        raise _err(e) from e
-    audit.record(db, p.actor, "welcome.generated", "welcome_recording", rec.id, language=lang, engine=engine,
-                 kind=rec.kind.value)
-    db.commit()
-    return _rec_out(rec)
-
-
 @router.post("/api/admin/welcome/recordings/{lang}/upload")
 async def upload(lang: str, file: UploadFile = File(...), db: Session = Depends(get_db),
                  p: Principal = Depends(require("collections.manage"))):
     data = await file.read(25 * 1024 * 1024 + 1)
     try:
         rec = W.upload_recording(db, lang, data, file.filename or "recording", p.actor)
-        try:
-            with _lock:
-                W.evaluate_pronunciation(db, rec)
-        except Exception as e:  # noqa: BLE001
-            rec.pronunciation = {"error": str(e)[:200]}
     except W.WelcomeError as e:
         db.rollback()
         raise _err(e) from e
     audit.record(db, p.actor, "welcome.recording_uploaded", "welcome_recording", rec.id, language=lang)
     db.commit()
     return _rec_out(rec)
-
-
-@router.post("/api/admin/welcome/recordings/{rid}/evaluate")
-def evaluate(rid: int, db: Session = Depends(get_db), p: Principal = Depends(require("collections.manage"))):
-    rec = db.get(W.WelcomeRecording, rid) or _404()
-    try:
-        with _lock:
-            out = W.evaluate_pronunciation(db, rec)
-    except Exception as e:  # noqa: BLE001
-        raise _err(e) from e
-    db.commit()
-    return out
 
 
 @router.post("/api/admin/welcome/recordings/{rid}/decide")
@@ -226,25 +176,6 @@ async def add_video(rid: int, file: UploadFile = File(...), engine: str = Form("
     return _rec_out(rec)
 
 
-@router.post("/api/admin/welcome/recordings/{rid}/animate")
-def animate(rid: int, db: Session = Depends(get_db), p: Principal = Depends(require("collections.manage"))):
-    """Queue a talking-photo video for this recording (background worker, about 25 minutes)."""
-    from ...lifecycle import enqueue
-    from ...models import Job
-    rec = db.get(W.WelcomeRecording, rid) or _404()
-    try:
-        W.check_can_animate(db, rec)
-    except W.WelcomeError as e:
-        raise _err(e) from e
-    busy = db.scalar(select(Job).where(Job.kind == "welcome_video", Job.status.in_(["queued", "running"])))
-    if busy is not None:
-        raise HTTPException(409, f"another animation is in progress (job {busy.id})")
-    job = enqueue(db, "welcome_video", {"recording_id": rid}, requested_by=p.actor)
-    audit.record(db, p.actor, "welcome.video_requested", "welcome_recording", rid, job=job.id)
-    db.commit()
-    return {"job_id": job.id}
-
-
 @router.get("/api/admin/welcome/recordings/{rid}/video")
 def admin_video(rid: int, request: Request, db: Session = Depends(get_db), p: Principal = Depends(require("dashboard.read"))):
     from .public import _ranged
@@ -252,35 +183,6 @@ def admin_video(rid: int, request: Request, db: Session = Depends(get_db), p: Pr
     if not rec.video_enc:
         _404()
     return _ranged(W._dec(rec.video_enc), "video/mp4", request, "no-store")
-
-
-@router.post("/api/admin/welcome/recordings/{rid}/preview")
-async def add_preview(rid: int, file: UploadFile = File(...), db: Session = Depends(get_db),
-                      p: Principal = Depends(require("collections.manage"))):
-    """A watermarked draft (awaiting the mayor's approval) for the mayor's office: administrators only."""
-    from ...security.malware import scan
-    rec = db.get(W.WelcomeRecording, rid) or _404()
-    data = await file.read(60 * 1024 * 1024 + 1)
-    if not data or len(data) > 60 * 1024 * 1024:
-        raise HTTPException(422, "60 MB at most")
-    res = scan(file.filename or "preview.mp4", data, media=True)
-    if not res.accepted:
-        raise HTTPException(422, f"file refused: {res.detail}")
-    rec.preview_enc = W._enc(data)
-    audit.record(db, p.actor, "welcome.preview_attached", "welcome_recording", rid, bytes=len(data))
-    db.commit()
-    return _rec_out(rec)
-
-
-@router.get("/api/admin/welcome/recordings/{rid}/preview")
-def get_preview(rid: int, request: Request, db: Session = Depends(get_db), p: Principal = Depends(require("dashboard.read"))):
-    from .public import _ranged
-    rec = db.get(W.WelcomeRecording, rid) or _404()
-    if not rec.preview_enc:
-        _404()
-    audit.record(db, p.actor, "welcome.preview_viewed", "welcome_recording", rid)
-    db.commit()
-    return _ranged(W._dec(rec.preview_enc), "video/mp4", request, "no-store")
 
 
 @router.post("/api/admin/welcome/consents")
@@ -326,37 +228,10 @@ def revoke(cid: int, db: Session = Depends(get_db), p: Principal = Depends(requi
     if c.revoked_at:
         raise HTTPException(409, "already revoked")
     n = W.revoke_consent(db, c, p.actor)
-    W.delete_clone_voice(c)
     audit.record(db, p.actor, "welcome.consent_revoked", "voice_consent", cid, unpublished=n)
     db.commit()
     _mp3.clear()
     return {"ok": True, "unpublished": n}
-
-
-@router.post("/api/admin/welcome/consents/{cid}/samples")
-async def add_sample(cid: int, file: UploadFile = File(...), db: Session = Depends(get_db),
-                     p: Principal = Depends(require("collections.manage"))):
-    c = db.get(W.VoiceConsent, cid) or _404()
-    data = await file.read(25 * 1024 * 1024 + 1)
-    try:
-        s = W.add_sample(db, c, data, file.filename or "sample", p.actor)
-    except W.WelcomeError as e:
-        raise _err(e) from e
-    audit.record(db, p.actor, "welcome.voice_sample_added", "voice_consent", cid, sample=s.id, seconds=s.duration_s)
-    db.commit()
-    return _consent_out(c, db)
-
-
-@router.post("/api/admin/welcome/consents/{cid}/clone")
-def clone(cid: int, db: Session = Depends(get_db), p: Principal = Depends(require("collections.manage"))):
-    c = db.get(W.VoiceConsent, cid) or _404()
-    try:
-        W.create_clone_voice(db, c)
-    except W.WelcomeError as e:
-        raise _err(e) from e
-    audit.record(db, p.actor, "welcome.clone_voice_created", "voice_consent", cid)
-    db.commit()
-    return _consent_out(c, db)
 
 
 @router.post("/api/admin/welcome/photo")
@@ -419,7 +294,7 @@ def public_message(lang: str, db: Session = Depends(get_db)):
         _404()
     rec, cues, translated = found
     if rec.id not in _env:
-        from .public import loudness_track
+        from ...audio import loudness_track
         _env[rec.id] = loudness_track(W.audio_bytes(rec))
     return {"language": lang, "spoken": rec.language, "title": W.TITLE.get(lang, ""),
             "env": _env[rec.id], "fps": 25,
@@ -454,7 +329,7 @@ def public_audio(name: str, request: Request, db: Session = Depends(get_db)):
     if ext == "mp3":
         key = (rec.id, "mp3")
         if key not in _mp3:
-            from ...speech.audio import mp3_from_ogg
+            from ...audio import mp3_from_ogg
             _mp3[key] = mp3_from_ogg(data)
         data = _mp3[key]
     return _ranged(data, "audio/ogg" if ext == "ogg" else "audio/mpeg", request, "public, max-age=600")

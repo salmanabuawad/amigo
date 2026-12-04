@@ -1,4 +1,4 @@
-"""Reviewed answers: staff review, translate (local AI) and approve the answers residents get as they are."""
+"""Reviewed answers: staff review, translate (by hand) and approve the answers residents get as they are."""
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -75,23 +75,6 @@ def set_status(aid: str, body: dict, db: Session = Depends(get_db), p: Principal
     audit.record(db, p.actor, f"reviewed_answer.{st}", "reviewed_answer", aid)
     db.commit()
     return RA.answer_dict(db, a)
-
-
-@router.post("/{aid}/translate")
-def translate_answer(aid: str, body: dict | None = None, db: Session = Depends(get_db),
-                     p: Principal = Depends(require("collections.manage"))):
-    from ...ai.local import LLMUnavailable
-
-    a = _get(db, aid)
-    langs = (body or {}).get("languages") or list(RA.NAMES)
-    try:
-        done = RA.translate(db, a, langs, actor=p.actor)
-    except LLMUnavailable as e:
-        db.rollback()
-        raise HTTPException(503, f"the local AI model is not available: {e}") from e
-    audit.record(db, p.actor, "reviewed_answer.translated", "reviewed_answer", aid, result=done)
-    db.commit()
-    return {"result": done, "answer": RA.answer_dict(db, a)}
 
 
 @router.put("/{aid}/translations/{lang}")

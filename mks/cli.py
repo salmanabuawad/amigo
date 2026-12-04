@@ -7,6 +7,7 @@
     python -m mks.cli gen-key                             # MKS_ENCRYPTION_KEY
     python -m mks.cli verify-audit
     python -m mks.cli wipe-knowledge                      # reviewed answers, rights registry, graph, answer cache
+    python -m mks.cli purge-knowledge                     # everything above plus all sources and their history
 """
 from __future__ import annotations
 
@@ -67,6 +68,8 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("verify-audit")
     w = sub.add_parser("wipe-knowledge", help="delete reviewed answers, the rights registry, the graph and cached answers")
     w.add_argument("--yes", action="store_true", help="delete without asking")
+    pg = sub.add_parser("purge-knowledge", help="permanently delete all sources, documents and their history")
+    pg.add_argument("--yes", action="store_true", help="delete without asking")
     a = ap.parse_args(argv)
 
     if a.cmd == "improve":
@@ -107,6 +110,53 @@ def main(argv: list[str] | None = None) -> None:
             print(audit.verify_chain(db))
     elif a.cmd == "wipe-knowledge":
         print(wipe_knowledge(a.yes))
+    elif a.cmd == "purge-knowledge":
+        print(purge_knowledge(a.yes))
+
+
+# Every table that holds knowledge or its history, children first. Users, API clients, collections, settings,
+# the welcome / avatar / voice tables and the audit log are not in it.
+PURGE_TABLES = ("chunks", "conflicts", "eligibility_rules", "approval_requests", "processing_errors", "sync_runs",
+                "document_versions", "documents", "stored_files", "knowledge_sources", "jobs", "answer_cache",
+                "knowledge_gaps", "reviewed_answer_translations", "reviewed_answers", "rights_links",
+                "rights_translations", "rights_providers", "rights_domains", "rights_groups")
+ENGINE_TABLES = ("amigo_rights", "amigo_rights_versions")      # the layered engine's index and its version history
+PURGE_DIRS = ("files", "tts-cache", "reports")                  # under MKS_STORAGE_DIR
+
+
+def purge_knowledge(yes: bool) -> dict:
+    """Permanently delete every knowledge source and all of its history: documents, versions, chunks, stored files,
+    rules, approvals, conflicts, sync runs, jobs, errors, knowledge gaps, cached answers (and spoken ones), reviewed
+    answers, the rights registry, the stored graph and the engine's index with its versions. Ids restart at 1.
+    Stop the worker first. The audit log is kept and records the purge."""
+    import shutil
+    from pathlib import Path
+
+    from sqlalchemy import delete, func, text
+
+    from .appsettings import AppSetting
+    from .config import get_settings
+    storage = Path(get_settings().storage_dir)
+    with session_scope() as db:
+        present = set(db.scalars(text("select tablename from pg_tables where schemaname = current_schema()")))
+        tables = [t for t in PURGE_TABLES + ENGINE_TABLES if t in present]
+        counts = {t: db.scalar(text(f'select count(*) from "{t}"')) for t in tables}
+        counts["app_settings.knowledge_graph"] = db.scalar(
+            select(func.count()).select_from(AppSetting).where(AppSetting.key == "knowledge_graph"))
+        dirs = [storage / d for d in PURGE_DIRS if (storage / d).exists()]
+        counts["files on disk"] = sum(1 for d in dirs for p in d.rglob("*") if p.is_file())
+        if not yes:
+            if not sys.stdin.isatty() or input(
+                    f"{counts}\nThis cannot be undone. Type PURGE to delete all of it: ").strip() != "PURGE":
+                return {"cancelled": counts}
+        if tables:
+            db.execute(text("SET LOCAL lock_timeout = '30s'"))   # a busy API / worker: fail, never hang
+            db.execute(text("TRUNCATE " + ", ".join(f'"{t}"' for t in tables) + " RESTART IDENTITY"))
+        db.execute(delete(AppSetting).where(AppSetting.key == "knowledge_graph"))
+        audit.record(db, "cli", "knowledge.purged", "knowledge", "all", **counts)
+    for d in dirs:
+        shutil.rmtree(d)
+    return {"deleted": counts}
 
 
 def wipe_knowledge(yes: bool) -> dict:

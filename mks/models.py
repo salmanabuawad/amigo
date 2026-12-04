@@ -1,8 +1,8 @@
-"""Database schema (PostgreSQL + pgvector).
+"""Database schema (PostgreSQL).
 
 Lifecycle in one picture:
 
-    KnowledgeSource ──< Document ──< DocumentVersion ──< Chunk (embedding, active flag)
+    KnowledgeSource ──< Document ──< DocumentVersion ──< Chunk (full-text entry, active flag)
           │               │  └── translations (Document.original_id → original)
           │               └──< EligibilityRule (never active without approval)
           ├──< SyncRun, ProcessingError, Job
@@ -13,7 +13,6 @@ from __future__ import annotations
 import enum
 from datetime import date, datetime, timezone
 
-from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger, Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, LargeBinary, String, Text,
     UniqueConstraint, Index,
@@ -283,7 +282,6 @@ class Chunk(Base):
     text: Mapped[str | None] = mapped_column(Text, nullable=True)
     text_encrypted: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
     language: Mapped[str | None] = mapped_column(String(8), nullable=True)
-    embedding = mapped_column(Vector(get_settings().embedding_dim))
     tsv = mapped_column(TSVECTOR, nullable=True)  # not stored for confidential chunks
     active: Mapped[bool] = mapped_column(Boolean, default=False)  # only active chunks are retrievable
     injection_flagged: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -302,7 +300,7 @@ class EligibilityRule(Base):
     rule_text: Mapped[str] = mapped_column(Text)          # evidence sentence(s) from the source
     conditions: Mapped[list] = mapped_column(JSONB, default=list)  # [{field, op, value}]
     language: Mapped[str | None] = mapped_column(String(8), nullable=True)
-    extraction_method: Mapped[str] = mapped_column(String(20), default="heuristic")  # heuristic | llm
+    extraction_method: Mapped[str] = mapped_column(String(20), default="heuristic")  # heuristic (older rows: llm / card)
     status: Mapped[RuleStatus] = mapped_column(_enum(RuleStatus, "rule_status"), default=RuleStatus.pending_approval)
     status_reason: Mapped[str] = mapped_column(Text, default="")
     decided_by: Mapped[str | None] = mapped_column(String(120), nullable=True)

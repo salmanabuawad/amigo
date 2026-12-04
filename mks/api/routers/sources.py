@@ -11,8 +11,8 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ... import audit
-from ...ai import language as lang_ai
-from ...ai.rules import candidate_sentences
+from ... import language as lang_ai
+from ...rule_cues import candidate_sentences
 from ...config import get_settings
 from ...connectors.base import ConfigError, Item, ItemError, SyncContext
 from ...connectors.registry import get_connector
@@ -119,7 +119,7 @@ def _collection(db: Session, key: str) -> Collection:
 
 
 # settings every source type has, read by the ingestion pipeline rather than by the connector
-PIPELINE_KEYS = {"rules_extraction": ("llm", "heuristic", "card", "off"), "rules_max_per_document": None}
+PIPELINE_KEYS = {"rules_extraction": ("heuristic", "off"), "rules_max_per_document": None}
 
 
 def _validate_config(t: SourceType, config: dict) -> dict:
@@ -278,7 +278,7 @@ def sync_now(sid: int, db: Session = Depends(get_db), p: Principal = Depends(req
 
 @router.post("/{sid}/reindex")
 def reindex(sid: int, db: Session = Depends(get_db), p: Principal = Depends(require("sources.sync"))):
-    """Recompute embeddings for the source's indexed content (background job)."""
+    """Rebuild the full-text search entries of the source's content (background job)."""
     s = _get(db, sid, p)
     if s.removed_at:
         raise HTTPException(409, "source was removed")

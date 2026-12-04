@@ -1,5 +1,5 @@
-// An edge of the graph: a quiet line at rest; when active, cyan and violet light travels along it (CSS dash animation,
-// its width and brightness follow Amigo's real voice through --amp). Reduced motion: a plain highlighted line.
+// An edge of the graph: a quiet line at rest; when active, cyan and violet light travels along it (CSS dash animation).
+// Reduced motion: a plain highlighted line.
 export interface Pt { x: number; y: number }
 
 export function edgePath(a: Pt, b: Pt, bend = 0.12) {

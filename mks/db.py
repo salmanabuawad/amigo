@@ -50,24 +50,16 @@ def get_db() -> Iterator[Session]:
 
 
 def create_schema() -> None:
-    """Create the pgvector extension and all tables (idempotent)."""
-    from . import appsettings, avatar, avatar_gen, models, reviewed_answers, rights, welcome  # noqa: F401 - register models
+    """Create all tables (idempotent) and remove what the AI features left behind."""
+    from . import appsettings, models, reviewed_answers, rights, welcome  # noqa: F401 - register models
 
     eng = get_engine()
-    with eng.begin() as c:
-        c.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(eng)
     with eng.begin() as c:
-        # approximate-nearest-neighbour index on active chunks; full-text index for hybrid retrieval
-        c.execute(text("CREATE INDEX IF NOT EXISTS ix_chunks_embedding ON chunks "
-                       "USING hnsw (embedding vector_cosine_ops)"))
+        # no AI: no embeddings (vector search), no answer-engine index; full-text search only
+        c.execute(text("DROP INDEX IF EXISTS ix_chunks_embedding"))
+        c.execute(text("ALTER TABLE chunks DROP COLUMN IF EXISTS embedding"))
+        c.execute(text("DROP TABLE IF EXISTS amigo_rights, amigo_rights_versions"))
+        c.execute(text("DELETE FROM app_settings WHERE key IN ('ai.models', 'voice.elevenlabs', 'avatar')"))
         c.execute(text("CREATE INDEX IF NOT EXISTS ix_chunks_tsv ON chunks USING gin (tsv)"))
         c.execute(text("CREATE INDEX IF NOT EXISTS ix_documents_external_id ON documents (external_id)"))
-        # columns added after the first release (create_all does not alter existing tables)
-        c.execute(text("ALTER TABLE welcome_recordings ADD COLUMN IF NOT EXISTS video_enc bytea"))
-        c.execute(text("ALTER TABLE welcome_recordings ADD COLUMN IF NOT EXISTS video_engine varchar(80) DEFAULT ''"))
-        c.execute(text("ALTER TABLE welcome_recordings ADD COLUMN IF NOT EXISTS likeness_consent_id integer "
-                       "REFERENCES voice_consents(id)"))
-        c.execute(text("ALTER TABLE voice_consents ADD COLUMN IF NOT EXISTS allows_likeness boolean DEFAULT false"))
-        c.execute(text("ALTER TABLE avatar_clips ADD COLUMN IF NOT EXISTS meta jsonb DEFAULT '{}'::jsonb"))
-        c.execute(text("ALTER TABLE welcome_recordings ADD COLUMN IF NOT EXISTS preview_enc bytea"))

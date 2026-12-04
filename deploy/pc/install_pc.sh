@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install / update the knowledge + AI node on this PC (no root needed; systemd user services, linger on).
+# Install / update the knowledge node on this PC (no root needed; systemd user services, linger on).
 #
 #   bash deploy/pc/install_pc.sh            # from the project folder
 #   TUNNEL=off bash deploy/pc/install_pc.sh # a local / test node: never connects to the web server (its tunnel stays off)
@@ -23,13 +23,17 @@ chmod 700 $HOME_DIR $CFG
 rm -rf $HOME_DIR/app.new && mkdir -p $HOME_DIR/app.new
 tar -C "$SRC" --exclude=__pycache__ --exclude=.git -cf - pyproject.toml README.md mks deploy | tar -C $HOME_DIR/app.new -xf -
 # the knowledge-base snapshot behind the admin portal's "Regenerate from knowledge base" (not in git: built from knowledge/)
-(cd "$SRC" && python3 -c 'import sys; from pathlib import Path; from mks import knowledge_graph as K; r, g = K.load_inputs(Path(".")); print(len(r), "records ->", K.write_snapshot(r, g, Path(sys.argv[1])))' "$HOME_DIR/app.new/mks/data/fair_kb")
+(cd "$SRC" && python3 -c 'import sys; from pathlib import Path; from mks import knowledge_graph as K; r, g = K.load_inputs(Path(".")); print(len(r), "records ->", K.write_snapshot(r, g, Path(sys.argv[1])))' "$HOME_DIR/app.new/mks/data/fair_kb") \
+  || echo "   no knowledge records in the project: the graph snapshot is skipped"
 rm -rf $HOME_DIR/app.old; [ -d $HOME_DIR/app ] && mv $HOME_DIR/app $HOME_DIR/app.old; mv $HOME_DIR/app.new $HOME_DIR/app
 
 echo "== virtualenv"
 [ -x $HOME_DIR/venv/bin/python ] || uv venv -q --python 3.12 $HOME_DIR/venv
-uv pip install -q --python $HOME_DIR/venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
-uv pip install -q --python $HOME_DIR/venv/bin/python "$HOME_DIR/app[embeddings,voice,rag]" "pgserver>=0.1.4" nvidia-cublas-cu12 "nvidia-cudnn-cu12>=9,<10"
+uv pip install -q --python $HOME_DIR/venv/bin/python "$HOME_DIR/app" "pgserver>=0.1.4"
+# no AI: the model, embedding, voice and answer-engine packages of earlier versions go (pgserver stays: it runs the database)
+uv pip uninstall -q --python $HOME_DIR/venv/bin/python torch sentence-transformers transformers huggingface-hub \
+  onnxruntime tokenizers ctranslate2 faster-whisper piper-tts phonikud phonikud-onnx piper-onnx uroman \
+  haystack-ai ollama-haystack ollama pgvector-haystack pgvector nvidia-cublas-cu12 nvidia-cudnn-cu12 2>/dev/null || true
 ln -sfn "$($HOME_DIR/venv/bin/python -c 'import pgserver,pathlib;print(pathlib.Path(pgserver.__file__).parent/"pginstall/bin")')" $HOME_DIR/pgbin
 
 echo "== database cluster"
@@ -55,7 +59,7 @@ elif [ ! -s $HOME_DIR/pgdata/PG_VERSION ]; then
 fi
 
 echo "== systemd user units"
-cp $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.service $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.timer $UNITS/
+cp $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.service $UNITS/
 systemctl --user daemon-reload
 systemctl --user enable -q --now amigo-kms-db
 for i in $(seq 1 30); do $HOME_DIR/pgbin/pg_isready -q -h $HOME_DIR/run -p 5435 && break; sleep 1; done
@@ -64,9 +68,10 @@ if [ -n "${NEW_CLUSTER:-}" ]; then
   $PSQL -c "CREATE ROLE amigo_kms LOGIN PASSWORD '$NEW_CLUSTER'"
   $PSQL -c "CREATE DATABASE amigo_kms OWNER amigo_kms"
 fi
-$PSQL -d amigo_kms -c "CREATE EXTENSION IF NOT EXISTS vector"
 if [ -n "$RESTORE" ] && [ -n "${NEW_CLUSTER:-}" ]; then
   echo "== restoring the database and files from $RESTORE"
+  # a backup made before the AI removal still has the pgvector column (dropped again by "migrate" below)
+  $PSQL -d amigo_kms -c "CREATE EXTENSION IF NOT EXISTS vector"
   LIST=$(mktemp); $HOME_DIR/pgbin/pg_restore -l "$RESTORE/db.dump" | grep -v " EXTENSION " > $LIST
   $HOME_DIR/pgbin/pg_restore -h $HOME_DIR/run -p 5435 -U postgres -d amigo_kms --no-owner --role=amigo_kms -L $LIST "$RESTORE/db.dump"
   rm -f $LIST
@@ -74,17 +79,20 @@ if [ -n "$RESTORE" ] && [ -n "${NEW_CLUSTER:-}" ]; then
   cp -a "$RESTORE/storage/." $HOME_DIR/storage/
 fi
 
-echo "== the rights map's question matcher (bge-m3 for CTranslate2, run on the GPU)"
-if [ ! -s $HOME_DIR/models/bge-m3-ct2/model.bin ]; then
-  mkdir -p $HOME_DIR/models
-  # offline: converted from the bge-m3 already in the Hugging Face cache (the knowledge base's embedding model)
-  HF_HUB_OFFLINE=1 $HOME_DIR/venv/bin/ct2-transformers-converter --model BAAI/bge-m3 --output_dir $HOME_DIR/models/bge-m3-ct2 \
-    --quantization float16 --copy_files tokenizer.json tokenizer_config.json special_tokens_map.json sentencepiece.bpe.model \
-    >/dev/null 2>&1 || echo "   conversion failed: the map uses the word-based matcher"
+echo "== no AI: retire the model services and settings of earlier versions"
+for u in amigo-kms-llm.service amigo-kms-improve.service amigo-kms-improve.timer; do
+  systemctl --user disable -q --now $u 2>/dev/null || true; rm -f $UNITS/$u
+done
+systemctl --user daemon-reload
+# the language-model, embedding, voice and answer-engine settings (and the ElevenLabs key) are no longer read;
+# the similarity thresholds now mean word overlap, so the old embedding values are dropped too
+if grep -qE '^MKS_(LLM|EMBEDDING|WHISPER|VOICE|ELEVENLABS|TTS|RAG|ANSWER_ENGINE|RIGHTS|RETRIEVAL_MIN_SCORE|CONFLICT_SIMILARITY|DUPLICATE_SIMILARITY|RULE_SUPPORT_SIMILARITY|CONFLICT_LLM)' $CFG/kms.env; then
+  sed -i -E '/^MKS_(LLM|EMBEDDING|WHISPER|VOICE|ELEVENLABS|TTS|RAG|ANSWER_ENGINE|RIGHTS|RETRIEVAL_MIN_SCORE|CONFLICT_SIMILARITY|DUPLICATE_SIMILARITY|RULE_SUPPORT_SIMILARITY|CONFLICT_LLM)[A-Z_]*=/d' $CFG/kms.env
+  echo "   AI settings removed from kms.env"
 fi
 
 echo "== schema and bootstrap"
-run() { (set -a; . $CFG/kms.env; set +a; cd $HOME_DIR; HF_HUB_OFFLINE=1 $HOME_DIR/venv/bin/python -m mks.cli "$@"); }
+run() { (set -a; . $CFG/kms.env; set +a; cd $HOME_DIR; $HOME_DIR/venv/bin/python -m mks.cli "$@"); }
 run migrate
 OUT=$(run bootstrap --admin admin)
 if echo "$OUT" | grep -q "one-time password"; then
@@ -93,16 +101,10 @@ if echo "$OUT" | grep -q "one-time password"; then
 fi
 
 echo "== services"
-# the language model: Amigo's own llama.cpp server when its binary is installed (docs/MIGRATION.md); on the first
-# AI PC the shared MuniFlow router on :8081 served it instead
-if [ -x $HOME_DIR/llama/llama-server ] && [ -s $HOME_DIR/models/gemma-4-E4B_q4_0-it.gguf ]; then
-  systemctl --user enable -q --now amigo-kms-llm
-fi
 systemctl --user enable -q amigo-kms-api
 # the tunnel takes over the web server's port 18125 from whichever PC holds it: only on the node that serves the site
 if [ "$TUNNEL" = on ]; then systemctl --user enable -q amigo-kms-tunnel
 else systemctl --user disable -q --now amigo-kms-tunnel 2>/dev/null || true; echo "   tunnel off (TUNNEL=$TUNNEL)"; fi
-systemctl --user enable -q --now amigo-kms-improve.timer   # nightly self-improvement (drafts only, never publishes)
 # workers: restarted only if they were running (an administrator may have paused ingestion)
 WORKERS=""
 for w in amigo-kms-worker amigo-kms-worker2; do systemctl --user is-active -q $w && WORKERS="$WORKERS $w"; done

@@ -156,7 +156,7 @@ def restore(did: int, no: int, db: Session = Depends(get_db), p: Principal = Dep
 
 class TranslationIn(BaseModel):
     language: str
-    text: str | None = None  # human translation; omitted = local machine translation (background job)
+    text: str  # written by a person (there is no machine translation)
 
 
 @router.post("/documents/{did}/translations")
@@ -165,17 +165,12 @@ def translation(did: int, body: TranslationIn, db: Session = Depends(get_db),
     d = _doc(db, did, p)
     if body.language not in LANGUAGES:
         raise HTTPException(422, "unsupported language")
-    if body.text:
-        try:
-            t = make_translation(db, d.id, body.language, p.actor, text=body.text)
-        except ValueError as e:
-            raise HTTPException(409, str(e)) from e
-        db.commit()
-        return {"translation_document_id": t.id}
-    job = enqueue(db, "translate", {"original_id": d.id, "language": body.language}, source_id=d.source_id,
-                  requested_by=p.actor)
+    try:
+        t = make_translation(db, d.id, body.language, p.actor, text=body.text)
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from e
     db.commit()
-    return {"job_id": job.id}
+    return {"translation_document_id": t.id}
 
 
 # ------------------------------------------------------------------------------------------------ approvals

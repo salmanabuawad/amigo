@@ -1,5 +1,5 @@
-"""Throwaway local stack for UI work: PostgreSQL + pgvector (pgserver) in a temp folder, schema, admin user,
-a few sample sources, and the API on a port of your choice. Hash embedder, LLM off: nothing touches production.
+"""Throwaway local stack for UI work: PostgreSQL (pgserver) in a temp folder, schema, admin user,
+a few sample sources, and the API on a port of your choice. No AI; nothing touches production.
 
     ~/.local/share/amigo-kms/venv/bin/python deploy/tools/dev_stack.py --port 8766      # Ctrl+C stops everything
 Login: admin / dev-admin-123
@@ -26,9 +26,8 @@ def main() -> None:
     pg.psql("CREATE DATABASE mks;")
     os.environ.update({
         "MKS_DATABASE_URL": pg.get_uri("mks").replace("postgresql://", "postgresql+psycopg://", 1),
-        "MKS_STORAGE_DIR": os.path.join(tmp, "storage"), "MKS_EMBEDDING_MODEL": "hash", "MKS_LLM_ENABLED": "false",
+        "MKS_STORAGE_DIR": os.path.join(tmp, "storage"),
         "MKS_JWT_SECRET": "dev-secret-dev-secret-dev-secret-0001", "MKS_ENVIRONMENT": "test",
-        "MKS_RETRIEVAL_MIN_SCORE": "0.05",
     })
     from cryptography.fernet import Fernet
     os.environ["MKS_ENCRYPTION_KEY"] = Fernet.generate_key().decode()

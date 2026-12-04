@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from pathlib import Path
 
+import pytest
 from sqlalchemy import select, text
 
 from mks.db import SessionLocal
@@ -96,7 +97,7 @@ def test_changes_versions_and_restore(client, admin):
     assert "online" not in hit["text"] and "Permits are free" not in hit["text"]
 
 
-def test_conflict_resolved_by_authority(client, admin, llm):
+def test_conflict_resolved_by_authority(client, admin):
     law = manual(client, admin, "Arnona regulations", [{"title": "Arnona senior discount", "text": ARNONA_LAW}],
                  authority_level=1, jurisdiction="national", approval_policy="none")
     muni = manual(client, admin, "Municipal site", [{"title": "Arnona senior discount", "text": ARNONA}],
@@ -113,7 +114,7 @@ def test_conflict_resolved_by_authority(client, admin, llm):
     assert muni["id"]
 
 
-def test_unresolved_conflict_is_flagged_and_held(client, admin, llm):
+def test_unresolved_conflict_is_flagged_and_held(client, admin):
     manual(client, admin, "Site A", [{"title": "Arnona senior discount", "text": ARNONA_LAW}],
            approval_policy="none")
     manual(client, admin, "Site B", [{"title": "Arnona senior discount", "text": ARNONA}], approval_policy="none")
@@ -145,7 +146,7 @@ def test_eligibility_rules_need_approval(client, admin):
     assert active and "67" in active[0]["rule_text"]
 
 
-def test_disable_enable_remove(client, admin, llm):
+def test_disable_enable_remove(client, admin):
     src = manual(client, admin, "Benefits", [{"title": "Arnona senior discount", "text": ARNONA}],
                  approval_policy="none")
     approve_all(client, admin, "eligibility_rule")
@@ -167,7 +168,7 @@ def test_disable_enable_remove(client, admin, llm):
     assert retrieve(client, key, "arnona discount")
 
     r = client.delete(f"/api/admin/sources/{src['id']}", headers=admin).json()
-    assert r["embeddings_deleted"] >= 1
+    assert r["chunks_deleted"] >= 1
     with SessionLocal() as s:
         assert s.scalar(select(Chunk).where(Chunk.source_id == src["id"])) is None
         assert s.scalar(select(DocumentVersion)) is not None  # history kept
@@ -215,19 +216,33 @@ def test_uploads_malware_and_encryption(client, admin):
     assert retrieve(client, public_key, "arnona appeals") == []
     assert client.post("/api/v1/retrieve", json={"query": "x", "collections": ["restricted"]},
                        headers=public_key).status_code == 403
-    hits = retrieve(client, staff_key, "arnona appeals finance")
-    assert hits and "finance team" in hits[0]["text"]
+    assert client.post("/api/v1/retrieve", json={"query": "x", "collections": ["restricted"]},
+                       headers=staff_key).status_code == 200
     errors = client.get("/api/admin/errors?stage=security", headers=admin).json()
     assert len(errors) == 2
 
 
-def test_translations_follow_the_original(client, admin, llm):
+def test_confidential_uploads_are_stored_but_never_searched(client, admin):
+    sid = client.post("/api/admin/sources", json={"name": "Internal procedures", "type": "internal_documents",
+                                                  "config": {}, "collection": "restricted", "confidential": True,
+                                                  "approval_policy": "none"}, headers=admin).json()["id"]
+    client.post(f"/api/admin/sources/{sid}/files", headers=admin, files=[(
+        "files", ("procedure.txt", b"Internal procedure for handling arnona appeals by the finance team.", "text/plain"))])
+    drain()
+    docs = client.get(f"/api/admin/sources/{sid}/documents", headers=admin).json()
+    assert docs                                       # stored (encrypted) ...
+    assert retrieve(client, api_key(client, admin, ("restricted",)), "arnona appeals finance") == []   # ... not searched
+
+
+def test_translations_follow_the_original(client, admin):
     src = manual(client, admin, "FAQ", [{"id": "p", "title": "Parking", "text": PARKING}], approval_policy="none")
     key = api_key(client, admin)
     doc_id = retrieve(client, key, "parking")[0]["document_id"]
-    r = client.post(f"/api/admin/documents/{doc_id}/translations", json={"language": "fr"}, headers=admin)
-    assert "job_id" in r.json()
-    drain()
+    assert client.post(f"/api/admin/documents/{doc_id}/translations", json={"language": "fr", "text": ""},
+                       headers=admin).status_code == 409          # no machine translation: a person writes the text
+    fr = "Les permis de stationnement résidentiel sont délivrés par le service du stationnement."
+    r = client.post(f"/api/admin/documents/{doc_id}/translations", json={"language": "fr", "text": fr}, headers=admin)
+    assert r.status_code == 200 and r.json()["translation_document_id"]
     doc = client.get(f"/api/admin/documents/{doc_id}", headers=admin).json()
     assert doc["translations"][0]["language"] == "fr" and doc["translations"][0]["status"] == "pending_review"
     approve_all(client, admin)
@@ -299,7 +314,7 @@ def test_duplicates_are_not_indexed_twice(client, admin):
     assert Conflict and EligibilityRule
 
 
-def test_resident_chat_reads_only_public_approved_knowledge(client, admin, llm):
+def test_resident_chat_reads_only_public_approved_knowledge(client, admin):
     manual(client, admin, "FAQ", [{"title": "Parking", "text": PARKING}], approval_policy="none")
     manual(client, admin, "Staff notes", [{"title": "Parking internal", "text": "Internal parking escalation desk "
                                            "handles permit disputes for staff only."}],
@@ -307,11 +322,8 @@ def test_resident_chat_reads_only_public_approved_knowledge(client, admin, llm):
     r = client.post("/api/public/chat", json={"question": "parking permit", "language": "en"}).json()
     assert r["status"] == "answered" and r["answer"]
     assert {s["title"] for s in r["sources"]} == {"Parking"}
-    assert any("Answer in English" in c[0]["content"] for c in llm.calls)
-    llm.down = True
-    r = client.post("/api/public/chat", json={"question": "residential parking permits issued", "language": "he"}).json()
-    # only audited sources are returned (Smart FAQ release): with the model offline nothing is audited
-    assert r["status"] == "ai_offline" and r["sources"] == []
+    # the answer is the approved official passage itself, quoted with its source number
+    assert r["answer"].startswith("[1] Parking") and PARKING in r["answer"] and r["answer_path"] == "quoted"
     r = client.post("/api/public/chat", json={"question": "zzqx unknown topic", "language": "he"}).json()
     assert r["status"] == "no_knowledge"
     assert client.get("/api/admin/gaps", headers=admin).json()[0]["reported_by"] == "resident-web"
@@ -345,18 +357,15 @@ def test_jsonl_records_become_documents(client, admin):
     assert st == {"record:a": "active", "record:b": "archived"}
 
 
-def test_resident_conversation_follow_up_smalltalk_and_stream(client, admin, llm):
+def test_resident_conversation_follow_up_smalltalk_and_stream(client, admin):
     manual(client, admin, "FAQ", [{"title": "Parking", "text": PARKING}], approval_policy="none")
     r = client.post("/api/public/chat", json={"question": "תודה רבה!", "language": "he"}).json()
     assert r["status"] == "smalltalk" and "בשמחה" in r["answer"]
-    llm.json_replies = []
     hist = [{"role": "user", "content": "How do I get a parking permit?"},
             {"role": "assistant", "content": "Bring your car registration."}]
     r = client.post("/api/public/chat", json={"question": "and what do I bring?", "language": "en",
                                               "history": hist}).json()
-    assert r["status"] == "answered"
-    rewrite_call = next(c for c in llm.calls if "standalone" in c[0]["content"])
-    assert "parking permit" in rewrite_call[-1]["content"]
+    assert r["status"] == "answered" and PARKING in r["answer"]     # searched together with the previous question
     with client.stream("POST", "/api/public/chat/stream", json={"question": "parking permit", "language": "en"}) as resp:
         events = [__import__("json").loads(l[5:]) for l in resp.iter_lines() if l.startswith("data:")]
     kinds = [e["type"] for e in events]
@@ -377,13 +386,10 @@ def test_settings_config_rights_health_reindex(client, admin):
     appsettings._cache.clear()
     cfg = client.get("/api/public/config").json()
     assert cfg["categories"][0]["labels"]["en"] == "Start here" and len(cfg["categories"]) == 7
-    bad = client.put("/api/admin/settings/ai.models", json={"llm_base_url": "https://api.openai.com/v1"}, headers=admin)
-    assert bad.status_code == 422
-    ok = client.put("/api/admin/settings/ai.models", json={"llm_model": "ministral-3-3b", "answer_max_tokens": 400},
-                    headers=admin).json()
-    assert ok["value"]["llm_model"] == "ministral-3-3b"
+    assert client.get("/api/admin/settings/ai.models", headers=admin).status_code == 404     # no AI settings
     viewer = login(client, Role.viewer)
-    assert client.put("/api/admin/settings/ai.models", json={}, headers=viewer).status_code == 403
+    assert client.put("/api/admin/settings/assistant.categories", json={"categories": cats},
+                      headers=viewer).status_code == 403
     src = manual(client, admin, "Rights portal", [{"title": "Absorption basket", "text": ARNONA}],
                  approval_policy="none", categories=["זכויות"], authority_level=5)
     groups = client.get("/api/public/rights").json()["groups"]
@@ -393,24 +399,4 @@ def test_settings_config_rights_health_reindex(client, admin):
     job = client.post(f"/api/admin/sources/{src['id']}/reindex", headers=admin).json()["job_id"]
     drain()
     assert next(j for j in client.get("/api/admin/jobs", headers=admin).json() if j["id"] == job)["status"] == "done"
-    from mks.conversation import split_followups
-    a, f = split_followups("Answer text.\n⚠️ depends\nFOLLOWUPS: How much? | Where? | When?")
-    assert a.endswith("depends") and f == ["How much?", "Where?", "When?"]
 
-
-def test_voice_answers_are_two_grounded_sentences():
-    from mks.conversation import _clean_spoken, _grounded, split_followups
-    ctx = "Call the ulpan at 09-8844999 or the ministry at *2994. Email info@netanya.muni.il"
-    assert _grounded("Call 09-8844999 today.", ctx)
-    assert not _grounded("Call 09-765-5555 today.", ctx)
-    assert _grounded("Dial *2994.", ctx) and not _grounded("Dial *3333.", ctx)
-    assert not _grounded("Write to ulpan@netanya.muni.il", ctx)
-    assert _clean_spoken("**Good news** [1]: you get it ⚠️") == "Good news: you get it"
-
-
-def test_voice_sentences_in_another_script_are_dropped():
-    from mks.conversation import _wrong_script
-    assert _wrong_script("סל הקליטה כולל דמי מחיה לשישה חודשים", "ru")
-    assert not _wrong_script("Корзина абсорбции (סל קליטה) включает пособие", "ru")
-    assert not _wrong_script("סל הקליטה כולל דמי מחיה לשישה חודשים", "he")
-    assert _wrong_script("Корзина абсорбции включает пособие на жизнь", "en")
