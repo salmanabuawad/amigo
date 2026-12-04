@@ -65,7 +65,7 @@ DEFAULT_CATEGORIES = [
 DEFAULT_WELCOME = {"enabled": False, "show_photo": True, "spoken": "he"}
 
 # The ElevenLabs API key (stored Fernet-encrypted as "api_key_enc"; never returned: the API shows "api_key_set").
-DEFAULT_ELEVENLABS = {"api_key_enc": ""}
+DEFAULT_ELEVENLABS = {"api_key_enc": "", "voice_id": "", "voices": {}}   # voices: a voice per language
 
 DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
             "elevenlabs": DEFAULT_ELEVENLABS,
@@ -139,14 +139,23 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
         return {"categories": out}
     if key == "elevenlabs":
         from .security.crypto import encrypt_text
+        prev = previous or {}
+        ids = re.compile(r"^[A-Za-z0-9]{8,64}$")
+        vid = str(value.get("voice_id", prev.get("voice_id", "")) or "").strip()
+        if vid and not ids.match(vid):
+            raise ValueError("voice_id must be an ElevenLabs voice ID")
+        voices = value.get("voices", prev.get("voices", {})) or {}
+        if not isinstance(voices, dict) or any(k not in LANGUAGES or not ids.match(str(x)) for k, x in voices.items()):
+            raise ValueError("voices must map a language code to an ElevenLabs voice ID")
+        out = {"voice_id": vid, "voices": {k: str(x) for k, x in voices.items()}}
         new_key = str(value.get("api_key") or "").strip()
         if value.get("clear_api_key"):
-            return {"api_key_enc": ""}
+            return {**out, "api_key_enc": ""}
         if not new_key:
-            return {"api_key_enc": (previous or {}).get("api_key_enc", "")}
+            return {**out, "api_key_enc": prev.get("api_key_enc", "")}
         if len(new_key) < 20 or not re.fullmatch(r"[A-Za-z0-9_\-]+", new_key):
             raise ValueError("that does not look like an ElevenLabs API key (it usually starts with sk_)")
-        return {"api_key_enc": encrypt_text(new_key).decode()}
+        return {**out, "api_key_enc": encrypt_text(new_key).decode()}
     if key == "welcome":
         v = {**DEFAULT_WELCOME, **{k: (previous or {})[k] for k in DEFAULT_WELCOME if k in (previous or {})},
              **{k: value[k] for k in DEFAULT_WELCOME if k in value}}

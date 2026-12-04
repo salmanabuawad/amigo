@@ -116,9 +116,9 @@ def test_elevenlabs_key_is_stored_encrypted_and_never_shown(client, admin, db):
     from mks.appsettings import AppSetting
     key = "sk_" + "a1b2c3d4" * 6
     r = client.put("/api/admin/settings/elevenlabs", headers=admin, json={"api_key": key})
-    assert r.status_code == 200 and r.json()["value"] == {"api_key_set": True}
+    assert r.status_code == 200 and r.json()["value"]["api_key_set"] is True
     assert key not in str(db.get(AppSetting, "elevenlabs").value)
     appsettings._cache.pop("elevenlabs", None)
     assert appsettings.secret("elevenlabs", "api_key") == key
-    assert client.get("/api/admin/settings/elevenlabs", headers=admin).json()["value"] == {"api_key_set": True}
+    assert client.get("/api/admin/settings/elevenlabs", headers=admin).json()["value"]["api_key_set"] is True
     assert client.put("/api/admin/settings/elevenlabs", headers=admin, json={"api_key": "x"}).status_code == 422

@@ -138,6 +138,7 @@ def eleven_config() -> dict:
         from mks import appsettings  # noqa: PLC0415
 
         key = appsettings.secret("elevenlabs", "api_key")
+        db = appsettings.get("elevenlabs")
     except Exception:  # noqa: BLE001 - no database (tests, tools): environment only
         pass
     env_langs = [c.strip() for c in s.elevenlabs_languages.split(",") if c.strip()]
