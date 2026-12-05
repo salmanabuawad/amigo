@@ -528,6 +528,7 @@ const NAV = [
   { section: 'Operations' },
   { id: 'monitoring', label: 'Monitoring', perm: 'sources.read', badge: (c) => c.open_errors },
   { id: 'test', label: 'Test lab', perm: 'test.answer' },
+  { id: 'kiosks', label: 'Kiosks', perm: 'kiosks.read' },
   { section: 'Administration', any: ['audit.read', 'users.manage', 'collections.manage', 'clients.manage'] },
   { id: 'audit', label: 'Audit log', perm: 'audit.read' },
   { id: 'settings', label: 'Settings', anyPerm: ['users.manage', 'collections.manage', 'clients.manage'] },
@@ -610,6 +611,10 @@ const ROUTES = [
   { re: /^\/assistant\/graph$/, nav: 'assistant/graph', perm: 'dashboard.read', render: (r) => screenKnowledgeGraph(r) },
   { re: /^\/assistant\/rights$/, nav: 'assistant/rights', perm: 'dashboard.read', render: (r, m, q) => screenRightsProviders(r, q) },
   { re: /^\/assistant\/reviewed$/, nav: 'assistant/reviewed', perm: 'dashboard.read', render: (r, m, q) => screenReviewedAnswers(r, q) },
+  { re: /^\/kiosks$/, nav: 'kiosks', perm: 'kiosks.read', render: (r) => screenKiosks(r) },
+  { re: /^\/kiosks\/enrollments$/, nav: 'kiosks', perm: 'kiosks.manage', render: (r) => screenKioskEnrollments(r) },
+  { re: /^\/kiosks\/releases$/, nav: 'kiosks', perm: 'kiosks.read', render: (r) => screenKioskReleases(r) },
+  { re: /^\/kiosks\/(k-[0-9a-f]+)$/, nav: 'kiosks', perm: 'kiosks.read', render: (r, m) => screenKioskDetail(r, m[1]) },
   { re: /^\/audit$/, nav: 'audit', perm: 'audit.read', render: (r, m, q) => screenAudit(r, q) },
   { re: /^\/settings$/, nav: 'settings', anyPerm: ['users.manage', 'collections.manage', 'clients.manage'], render: (r, m, q) => screenSettings(r, q) },
 ];
@@ -2986,4 +2991,194 @@ async function screenVoiceSessions(root) {
       cam.el, field('…after this many seconds with nobody in front of the camera', camSec),
       h('p', { class: 'muted' }, 'No biometrics: Amigo never compares voices or faces to tell one resident from another.')),
     editable ? h('div', { class: 'row' }, save) : h('p', { class: 'muted' }, 'You can view these settings; changing them needs the collections.manage permission.'));
+}
+
+
+/* =========================================================================================== KortexD kiosks */
+const KIOSK_STATE_TONE = { IDLE: 'ok', ACTIVE_SESSION: 'info', USER_DETECTED: 'info', SESSION_RESET: 'info',
+  STARTING: 'outline', CONNECTING: 'outline', UPDATING: 'warn', MAINTENANCE: 'warn', OFFLINE: 'danger', ERROR: 'danger' };
+const fmtUptime = (s) => (s == null ? '—' : s < 3600 ? `${Math.floor(s / 60)} min` : s < 86400 ? `${Math.floor(s / 3600)} h`
+  : `${Math.floor(s / 86400)} d ${Math.floor((s % 86400) / 3600)} h`);
+
+async function screenKiosks(root) {
+  const data = await api.get('/api/admin/kiosks');
+  const manage = can('kiosks.manage');
+  const rows = data.kiosks || [];
+  const newCode = btn('New enrollment code', { variant: 'primary', onClick: () => kioskEnrollDialog() });
+  root.append(pageHead('Kiosks', 'KortexD Kiosk computers: status, configuration, commands and software versions. '
+      + 'A new kiosk is installed from https://amigo.kortexd.com/kiosk/download with a one-time enrollment code.',
+      manage ? [newCode, linkBtn('#/kiosks/releases', 'Releases'), linkBtn('#/kiosks/enrollments', 'Enrollment codes')]
+        : [linkBtn('#/kiosks/releases', 'Releases')]),
+    card({ title: `${rows.length} kiosks · latest release ${data.latest_version || '—'}` }, table([
+      { label: 'Kiosk', render: (k) => h('span', null, link(`#/kiosks/${k.id}`, k.name || k.id), h('div', { class: 'small muted' }, k.id)) },
+      { label: 'Location', render: (k) => auto(`${k.municipality || ''}${k.municipality && k.location ? ' · ' : ''}${k.location || ''}`) },
+      { label: 'Status', render: (k) => h('span', null, chip(k.online ? 'online' : 'offline', k.online ? 'ok' : 'danger'), ' ',
+        k.enabled ? '' : chip('disabled', 'danger'), k.maintenance ? chip('maintenance', 'warn') : '',
+        k.online ? chip(k.state, KIOSK_STATE_TONE[k.state] || 'outline') : '') },
+      { label: 'Version', render: (k) => h('span', null, k.installed_version || '—',
+        k.available_version && k.available_version !== k.installed_version ? h('div', { class: 'small muted' }, `→ ${k.available_version}`) : '') },
+      { label: 'Screen', render: (k) => (k.screen && k.screen.width ? `${k.screen.width}×${k.screen.height} ${k.screen.orientation || ''}` : '—') },
+      { label: 'Last heartbeat', render: (k) => timeEl(k.last_heartbeat, 'never') },
+      { label: 'Last error', render: (k) => (k.last_error ? h('span', { class: 'small' }, k.last_error.slice(0, 80)) : '—') },
+    ], rows, { empty: 'No kiosk enrolled yet. Create an enrollment code, then run the installer on the kiosk computer.' })));
+  const t = setInterval(async () => { if (location.hash === '#/kiosks') { clearInterval(t); render(); } }, 30000);
+  onLeave(() => clearInterval(t));
+}
+
+async function kioskEnrollDialog() {
+  const name = h('input', { type: 'text', maxlength: '120' });
+  const muni = h('input', { type: 'text', maxlength: '120', value: 'Netanya' });
+  const loc = h('input', { type: 'text', maxlength: '200' });
+  const hours = h('input', { type: 'number', min: '1', max: '336', value: '48' });
+  const res = await modal({ title: 'New kiosk enrollment code', submitLabel: 'Create code',
+    content: h('div', null, field('Kiosk name', name), field('Municipality', muni), field('Physical location', loc),
+      field('Valid for (hours)', hours, 'The code can be used once, by one kiosk, within this time.')),
+    onSubmit: () => api.post('/api/admin/kiosk-enrollments', { label: name.value, name: name.value, municipality: muni.value,
+      location: loc.value, valid_hours: Number(hours.value) }) });
+  if (res) {
+    await infoDialog('Enrollment code', h('div', null, h('p', null, 'Enter this code in the installer on the kiosk computer. It is shown only now.'),
+      h('p', { class: 'mono', style: 'font-size:2rem;letter-spacing:.1em' }, res.code),
+      h('p', { class: 'muted' }, `Valid until ${new Date(res.expires_at).toLocaleString()}.`)), false);
+    render();
+  }
+}
+
+async function screenKioskEnrollments(root) {
+  const data = await api.get('/api/admin/kiosk-enrollments');
+  root.append(pageHead('Enrollment codes', 'One-time codes that let a new kiosk register. The codes themselves are never stored (only a keyed hash).',
+      [btn('New enrollment code', { variant: 'primary', onClick: () => kioskEnrollDialog() })], link('#/kiosks', '← Kiosks')),
+    card({}, table([
+      { label: 'Label', render: (e) => auto(e.label || '—') },
+      { label: 'Status', render: (e) => chip(e.status, { open: 'ok', used: 'info', expired: 'outline', revoked: 'danger' }[e.status]) },
+      { label: 'Kiosk', render: (e) => (e.kiosk_id ? link(`#/kiosks/${e.kiosk_id}`, e.kiosk_id) : '—') },
+      { label: 'Created', render: (e) => h('span', null, timeEl(e.created_at), h('div', { class: 'small muted' }, e.created_by)) },
+      { label: 'Expires', render: (e) => timeEl(e.expires_at) },
+      { label: '', render: (e) => (e.status === 'open' ? btn('Revoke', { small: true, onClick: async () => {
+        if (await confirmDialog({ title: 'Revoke code?', message: 'The code can no longer be used.', danger: true, confirmLabel: 'Revoke' })) {
+          await api.del(`/api/admin/kiosk-enrollments/${e.id}`); toast('Revoked.'); render(); } } }) : '') },
+    ], data.enrollments)));
+}
+
+async function screenKioskReleases(root) {
+  const data = await api.get('/api/admin/kiosk-releases');
+  const manage = can('kiosks.manage');
+  root.append(pageHead('Kiosk releases', 'Signed KortexD Kiosk versions. Kiosks install the latest active release of their channel '
+      + '(or the version pinned for them) when no visitor is using them. Withdrawing a release rolls kiosks back to the previous one.',
+      null, link('#/kiosks', '← Kiosks')),
+    card({}, table([
+      { label: 'Version', render: (r) => h('b', null, r.version) },
+      { label: 'Channel', render: (r) => chip(r.channel, 'outline') },
+      { label: 'Status', render: (r) => chip(r.status, r.status === 'active' ? 'ok' : 'danger') },
+      { label: 'Published', render: (r) => h('span', null, timeEl(r.published_at), h('div', { class: 'small muted' }, r.published_by)) },
+      { label: 'Files', render: (r) => h('div', { class: 'small' }, Object.entries(r.files).map(([k, f]) =>
+        h('div', null, `${f.name} · ${fmtBytes(f.size)} · SHA-256 ${f.sha256.slice(0, 16)}…`))) },
+      { label: 'Notes', render: (r) => auto(r.notes || '') },
+      { label: '', render: (r) => (!manage ? '' : btn(r.status === 'active' ? 'Withdraw (roll back)' : 'Reactivate', { small: true,
+        onClick: async () => {
+          const withdraw = r.status === 'active';
+          if (!(await confirmDialog({ title: `${withdraw ? 'Withdraw' : 'Reactivate'} ${r.version}?`, danger: withdraw,
+            message: withdraw ? 'Kiosks running this version return to the previous active release.' : 'Kiosks may update to this version again.',
+            confirmLabel: withdraw ? 'Withdraw' : 'Reactivate' }))) return;
+          await api.post(`/api/admin/kiosk-releases/${r.version}/status`, { status: withdraw ? 'withdrawn' : 'active' });
+          toast('Saved.'); render();
+        } })) },
+    ], data.releases, { empty: 'No release published yet.' })));
+}
+
+async function screenKioskDetail(root, kid) {
+  const [{ kiosk: k, commands }, { logs }, rel] = await Promise.all([api.get(`/api/admin/kiosks/${kid}`),
+    api.get(`/api/admin/kiosks/${kid}/logs?limit=200`), api.get('/api/admin/kiosk-releases')]);
+  const manage = can('kiosks.manage');
+  const c = k.config;
+  const dis = manage ? {} : { disabled: true };
+  const inp = (v, attrs = {}) => h('input', { type: 'text', value: v ?? '', ...dis, ...attrs });
+  const num = (v, min, max) => h('input', { type: 'number', min: String(min), max: String(max), value: String(v), ...dis });
+  const name = inp(k.name, { maxlength: '120' }); const muni = inp(k.municipality); const loc = inp(k.location);
+  const url = inp(k.app_url, { maxlength: '300' });
+  const orient = select([['auto', 'Automatic (follow the screen)'], ['portrait', 'Portrait (1080×1920)'], ['landscape', 'Landscape (1920×1080)'],
+    ['portrait-flipped', 'Portrait, flipped'], ['landscape-flipped', 'Landscape, flipped']], c.orientation, dis);
+  const vol = num(c.volume, 0, 100); const idle = num(c.inactivity_seconds, 15, 3600);
+  const presence = checkbox('Presence detection with the camera (local motion only: no recognition, nothing recorded or sent)', c.presence_detection, dis);
+  const oh = c.operating_hours || {};
+  const ohOn = checkbox('Operating hours (outside them the kiosk shows the closed screen)', oh.enabled, dis);
+  const ohOpen = inp(oh.open, { type: 'time' }); const ohClose = inp(oh.close, { type: 'time' });
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const days = dayNames.map((d, i) => checkbox(d, (oh.days || []).includes(i), dis));
+  const mic = inp(c.preferred_microphone); const cam = inp(c.preferred_camera); const spk = inp(c.preferred_speaker);
+  const uw = c.update_window || {};
+  const uwStart = inp(uw.start, { type: 'time' }); const uwEnd = inp(uw.end, { type: 'time' });
+  const channel = select([['stable', 'Stable'], ['pilot', 'Pilot']], k.channel, dis);
+  const versions = (rel.releases || []).filter((r) => r.status === 'active');
+  const pin = select([['', `Follow the channel (latest: ${k.available_version || '—'})`], ...versions.map((r) => [r.version, `Pin to ${r.version}`])],
+    k.pinned_version || '', dis);
+  const enabled = checkbox('Kiosk enabled (a disabled kiosk shows the out-of-service screen)', k.enabled, dis);
+  const maint = checkbox('Maintenance mode', k.maintenance, dis);
+  const pinIn = h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]{6,12}', autocomplete: 'new-password',
+    placeholder: k.admin_pin_set ? '(set — leave empty to keep)' : '(not set)', ...dis });
+  const save = btn('Save', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
+    await api.patch(`/api/admin/kiosks/${kid}`, { name: name.value, municipality: muni.value, location: loc.value,
+      app_url: url.value, channel: channel.value, enabled: enabled.input.checked, maintenance: maint.input.checked,
+      ...(pin.value ? { pinned_version: pin.value } : { unpin: true }),
+      ...(pinIn.value ? { admin_pin: pinIn.value } : {}),
+      config: { orientation: orient.value, volume: Number(vol.value), inactivity_seconds: Number(idle.value),
+        presence_detection: presence.input.checked, preferred_microphone: mic.value, preferred_camera: cam.value,
+        preferred_speaker: spk.value, update_window: { start: uwStart.value, end: uwEnd.value },
+        operating_hours: { enabled: ohOn.input.checked, open: ohOpen.value, close: ohClose.value,
+          days: days.map((d, i) => (d.input.checked ? i : -1)).filter((i) => i >= 0) } } });
+    toast('Saved. The kiosk applies it within a minute.'); render();
+  }) });
+  const cmdBtn = (cmd, label, opts = {}) => btn(label, { small: true, variant: opts.danger ? 'danger' : '', disabled: !manage || (opts.power && !can('kiosks.power')),
+    title: opts.power && !can('kiosks.power') ? 'Needs the kiosks.power permission' : '', onClick: async () => {
+      let notBefore = null;
+      if (opts.schedule) {
+        const when = h('input', { type: 'datetime-local' });
+        const r = await modal({ title: label, submitLabel: 'Schedule', content: h('div', null, field('When (empty = now)', when)), onSubmit: () => ({ when: when.value }) });
+        if (!r) return;
+        notBefore = r.when ? new Date(r.when).toISOString() : null;
+      } else if (!(await confirmDialog({ title: `${label}?`, message: `Send “${label}” to ${k.name || k.id}. It is recorded in the audit log.`,
+        danger: !!opts.danger, confirmLabel: 'Send' }))) return;
+      await api.post(`/api/admin/kiosks/${kid}/commands`, { command: cmd, not_before: notBefore });
+      toast('Command sent.'); render();
+    } });
+  const dev = k.devices || {};
+  const list = (xs) => (xs && xs.length ? xs.join(', ') : '—');
+  const decommission = btn('Decommission', { variant: 'danger', disabled: !manage, onClick: async () => {
+    if (!(await confirmDialog({ title: `Decommission ${k.name || k.id}?`, danger: true, confirmLabel: 'Decommission',
+      message: 'Its credential stops working at once and its logs are deleted. To use the computer again, run setup with a new enrollment code.' }))) return;
+    await api.del(`/api/admin/kiosks/${kid}`); toast('Decommissioned.'); navigate('/kiosks');
+  } });
+  root.append(pageHead(k.name || k.id, `${k.id} · ${k.hostname || ''}`, manage ? [decommission] : null, link('#/kiosks', '← Kiosks')),
+    card({ title: 'Status' }, h('dl', { class: 'kv' },
+      ...[['Online', chip(k.online ? 'online' : 'offline', k.online ? 'ok' : 'danger')], ['State', chip(k.state, KIOSK_STATE_TONE[k.state] || 'outline')],
+        ['Installed version', `${k.installed_version || '—'}${k.previous_version ? ` (previous ${k.previous_version})` : ''}`],
+        ['Available version', k.available_version || '—'], ['Last heartbeat', timeEl(k.last_heartbeat, 'never')],
+        ['Uptime', fmtUptime(k.uptime_s)], ['Operating system', k.os_version || '—'],
+        ['Screen', k.screen && k.screen.width ? `${k.screen.width}×${k.screen.height}, ${k.screen.orientation || ''}, scale ${k.screen.scale || 1}` : '—'],
+        ['Cameras', list(dev.cameras)], ['Microphones', list(dev.microphones)], ['Audio outputs', list(dev.speakers)],
+        ['Touch', dev.touch ? `${dev.touch} touch points` : '—'],
+        ['Application health', Object.entries(k.health || {}).map(([a, b]) => `${a}: ${b}`).join(' · ') || '—'],
+        ['Server connectivity', k.server_connectivity || '—'], ['Last error', k.last_error || '—'], ['Address', k.last_ip || '—']]
+        .flatMap(([a, b]) => [h('dt', null, a), h('dd', null, b)]))),
+    card({ title: 'Commands' }, h('div', { class: 'row' }, cmdBtn('restart_app', 'Restart application'), cmdBtn('reset_session', 'End visitor session'),
+      cmdBtn('reload_config', 'Reload configuration'), cmdBtn('update_now', 'Update', { schedule: true }), cmdBtn('rollback', 'Roll back to previous version', { danger: true }),
+      cmdBtn('maintenance_on', 'Maintenance on'), cmdBtn('maintenance_off', 'Maintenance off'), cmdBtn('reboot', 'Restart computer', { danger: true, power: true })),
+      table([{ label: 'Command', render: (x) => x.command }, { label: 'Status', render: (x) => statusChip(x.status) },
+        { label: 'Result', render: (x) => x.result || '' }, { label: 'By', render: (x) => x.created_by },
+        { label: 'Sent', render: (x) => timeEl(x.created_at) }, { label: 'Scheduled', render: (x) => (x.not_before ? timeEl(x.not_before) : '—') }],
+      commands, { empty: 'No commands yet.' })),
+    card({ title: 'Assignment' }, field('Device name', name), field('Municipality', muni), field('Physical location', loc),
+      field('Application URL', url, 'Only approved HTTPS origins are accepted.'), enabled.el, maint.el,
+      field('Local administrator PIN (6–12 digits)', pinIn, 'Opens the hidden administrator mode on the kiosk (long press in the top-left corner). Stored only as a hash.')),
+    card({ title: 'Display and devices' }, field('Screen orientation', orient), field('Audio volume (0–100)', vol),
+      field('Preferred microphone (part of the device name; empty = Windows default)', mic), field('Preferred camera', cam), field('Preferred speaker', spk)),
+    card({ title: 'Sessions and hours' }, field('Reset the visitor session after this many seconds without touch or sound', idle), presence.el,
+      ohOn.el, h('div', { class: 'row' }, field('Opens', ohOpen), field('Closes', ohClose)), h('div', { class: 'row' }, ...days.map((d) => d.el))),
+    card({ title: 'Software updates' }, field('Channel', channel), field('Version', pin, 'Pinning to an earlier version rolls the kiosk back to it.'),
+      h('div', { class: 'row' }, field('Preferred update window from', uwStart), field('to', uwEnd))),
+    manage ? h('div', { class: 'row' }, save) : h('p', { class: 'muted' }, 'Changing kiosks needs the kiosks.manage permission.'),
+    card({ title: `Operational logs (${logs.length})` }, table([
+      { label: 'Time', render: (l) => timeEl(l.ts) }, { label: 'Level', render: (l) => chip(l.level, { error: 'danger', warn: 'warn' }[l.level] || 'outline') },
+      { label: 'Event', render: (l) => l.event }, { label: 'Message', render: (l) => auto(l.message) },
+      { label: 'Data', render: (l) => h('span', { class: 'small mono' }, Object.keys(l.data || {}).length ? JSON.stringify(l.data) : '') },
+    ], logs, { empty: 'No logs yet. Visitor conversations are never logged.' })));
 }

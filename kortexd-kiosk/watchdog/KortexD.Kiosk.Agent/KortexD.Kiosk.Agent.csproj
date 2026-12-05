@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- KortexD.Kiosk.Agent.exe: "-service" = the Windows service (SYSTEM): server communication, updates, watchdog of
+       the launcher; "-launcher" (default) = the kiosk user's launcher and application watchdog. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>KortexD.Kiosk.Agent</RootNamespace>
+    <AssemblyName>KortexD.Kiosk.Agent</AssemblyName>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <ApplicationIcon>..\..\desktop\KortexD.Kiosk\kiosk.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+    <ProjectReference Include="..\..\shared\KortexD.Kiosk.Core\KortexD.Kiosk.Core.csproj" />
+    <ProjectReference Include="..\..\updater\KortexD.Kiosk.Updater\KortexD.Kiosk.Updater.csproj" />
+    <ProjectReference Include="..\..\launcher\KortexD.Kiosk.Launcher\KortexD.Kiosk.Launcher.csproj" />
+  </ItemGroup>
+</Project>

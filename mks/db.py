@@ -51,7 +51,7 @@ def get_db() -> Iterator[Session]:
 
 def create_schema() -> None:
     """Create all tables (idempotent) and remove what the AI features left behind."""
-    from . import appsettings, models, reviewed_answers, rights, welcome  # noqa: F401 - register models
+    from . import appsettings, kiosk, models, reviewed_answers, rights, welcome  # noqa: F401 - register models
 
     eng = get_engine()
     Base.metadata.create_all(eng)

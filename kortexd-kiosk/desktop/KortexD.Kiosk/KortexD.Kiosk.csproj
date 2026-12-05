@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The kiosk application: full-screen WPF window hosting WebView2 (Chromium) on the approved site. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>KortexD.Kiosk</RootNamespace>
+    <AssemblyName>KortexD.Kiosk</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>kiosk.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <StartupObject>KortexD.Kiosk.Program</StartupObject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
+    <ProjectReference Include="..\..\shared\KortexD.Kiosk.Core\KortexD.Kiosk.Core.csproj" />
+    <EmbeddedResource Include="web\bridge.js" LogicalName="bridge.js" />
+    <Content Include="web\admin-tests.html" CopyToOutputDirectory="PreserveNewest" Link="admin\admin-tests.html" />
+  </ItemGroup>
+</Project>

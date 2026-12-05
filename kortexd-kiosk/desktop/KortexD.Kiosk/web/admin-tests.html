@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk hardware tests</title>
+<style>
+  body { font: 18px/1.4 "Segoe UI", system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f6f9; color: #1b2430; }
+  h2 { margin: 0 0 8px; font-size: 20px; }
+  section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  button { font: inherit; padding: 12px 20px; border-radius: 10px; border: 0; background: #115293; color: #fff; margin: 4px 8px 4px 0; min-height: 48px; }
+  select { font: inherit; padding: 8px; min-height: 44px; max-width: 100%; }
+  .meter { height: 24px; background: #e3e8ef; border-radius: 12px; overflow: hidden; margin-top: 8px; }
+  .meter > div { height: 100%; width: 0; background: #2e9e5b; transition: width .08s; }
+  video { width: 100%; max-height: 280px; background: #000; border-radius: 8px; margin-top: 8px; }
+  .muted { color: #5b6573; font-size: 15px; }
+</style>
+</head>
+<body>
+<!-- Local page (never the internet): served by the kiosk host from its own folder; nothing is recorded or sent. -->
+<section>
+  <h2>Microphone</h2>
+  <select id="mic"></select> <button id="micBtn">Start</button>
+  <div class="meter"><div id="level"></div></div>
+  <p class="muted">Speak: the bar moves with your voice. Nothing is recorded.</p>
+</section>
+<section>
+  <h2>Speakers / headphones</h2>
+  <select id="spk"></select> <button id="toneBtn">Play test tone</button>
+</section>
+<section>
+  <h2>Camera</h2>
+  <select id="cam"></select> <button id="camBtn">Start</button> <button id="camStop">Stop</button>
+  <video id="video" autoplay playsinline muted></video>
+  <p class="muted">Live preview only. Nothing is recorded or stored.</p>
+</section>
+<script>
+const $ = (id) => document.getElementById(id);
+let micStream = null, camStream = null, ctx = null;
+async function fill() {
+  try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop()); } catch (e) {}
+  const d = await navigator.mediaDevices.enumerateDevices();
+  const opts = (k, el) => { el.innerHTML = ''; d.filter((x) => x.kind === k).forEach((x, i) => el.add(new Option(x.label || `${k} ${i + 1}`, x.deviceId))); };
+  opts('audioinput', $('mic')); opts('audiooutput', $('spk')); opts('videoinput', $('cam'));
+}
+$('micBtn').onclick = async () => {
+  if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; $('micBtn').textContent = 'Start'; $('level').style.width = '0'; return; }
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: $('mic').value ? { exact: $('mic').value } : undefined } });
+  ctx = ctx || new AudioContext();
+  const an = ctx.createAnalyser(); an.fftSize = 512;
+  ctx.createMediaStreamSource(micStream).connect(an);
+  const buf = new Uint8Array(an.fftSize);
+  $('micBtn').textContent = 'Stop';
+  const tick = () => {
+    if (!micStream) return;
+    an.getByteTimeDomainData(buf);
+    let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+    $('level').style.width = Math.min(100, peak / 128 * 160) + '%';
+    requestAnimationFrame(tick);
+  };
+  tick();
+};
+$('toneBtn').onclick = async () => {
+  const c = new AudioContext();
+  const dest = c.createMediaStreamDestination();
+  const o = c.createOscillator(); o.frequency.value = 440;
+  const g = c.createGain(); g.gain.value = 0.2;
+  o.connect(g).connect(dest);
+  const a = new Audio(); a.srcObject = dest.stream;
+  if (a.setSinkId && $('spk').value) await a.setSinkId($('spk').value);
+  await a.play(); o.start(); setTimeout(() => { o.stop(); a.pause(); c.close(); }, 1500);
+};
+$('camBtn').onclick = async () => {
+  if (camStream) camStream.getTracks().forEach((t) => t.stop());
+  camStream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: $('cam').value ? { exact: $('cam').value } : undefined } });
+  $('video').srcObject = camStream;
+};
+$('camStop').onclick = () => { if (camStream) camStream.getTracks().forEach((t) => t.stop()); camStream = null; $('video').srcObject = null; };
+fill();
+</script>
+</body>
+</html>

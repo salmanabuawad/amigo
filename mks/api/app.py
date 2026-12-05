@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .. import __version__
 from ..config import get_settings
-from .routers import consumer, knowledge, knowledge_graph, ops, public, reviewed, rights, sources, testing, welcome
+from .routers import consumer, kiosk, knowledge, knowledge_graph, ops, public, reviewed, rights, sources, testing, welcome
 
 STATIC = Path(__file__).resolve().parent.parent / "admin_ui" / "static"
 
@@ -18,7 +18,7 @@ def create_app() -> FastAPI:
     s = get_settings()
     app = FastAPI(title="Municipal Knowledge Service", version=__version__,
                   docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
-    for r in (ops.router, sources.router, knowledge.router, consumer.router, welcome.router, knowledge_graph.router, rights.router, reviewed.router, public.router, testing.router):
+    for r in (ops.router, sources.router, knowledge.router, consumer.router, welcome.router, knowledge_graph.router, rights.router, reviewed.router, public.router, testing.router, kiosk.router):
         app.include_router(r)
 
     @app.get("/api/health")

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs in the kiosk user's session: starts the active application version and keeps it running. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>KortexD.Kiosk.Launcher</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\KortexD.Kiosk.Core\KortexD.Kiosk.Core.csproj" />
+  </ItemGroup>
+</Project>

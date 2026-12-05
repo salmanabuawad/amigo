@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Download, verify, stage, activate, health-check and roll back application versions. Used by the service. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>KortexD.Kiosk.Updater</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\KortexD.Kiosk.Core\KortexD.Kiosk.Core.csproj" />
+  </ItemGroup>
+</Project>

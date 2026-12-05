@@ -40,6 +40,9 @@ PERMISSIONS: dict[str, set[Role]] = {
     "users.manage": {Role.admin},
     "collections.manage": {Role.admin},
     "clients.manage": {Role.admin},
+    "kiosks.read": {Role.admin, Role.editor, Role.reviewer, Role.viewer},   # KortexD Kiosk management
+    "kiosks.manage": {Role.admin},
+    "kiosks.power": {Role.admin},                                           # restart a kiosk computer
 }
 
 

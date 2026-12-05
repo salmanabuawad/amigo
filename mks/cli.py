@@ -65,6 +65,17 @@ def main(argv: list[str] | None = None) -> None:
     u.add_argument("--password")
     sp = sub.add_parser("set-password", help="set a user's password (asked for twice, never shown or stored in history)")
     sp.add_argument("username", nargs="?", default="admin")
+    sub.add_parser("kiosk-keygen", help="create the KortexD Kiosk release signing key (once); prints the public key")
+    kr = sub.add_parser("kiosk-release", help="register a signed KortexD Kiosk release (setup.exe + package.zip)")
+    kr.add_argument("version")
+    kr.add_argument("--setup", required=True)
+    kr.add_argument("--package", required=True)
+    kr.add_argument("--channel", default="stable", choices=["stable", "pilot"])
+    kr.add_argument("--notes", default="")
+    kr.add_argument("--base-url", default="https://amigo.kortexd.com/kiosk/releases")
+    ke = sub.add_parser("kiosk-enroll", help="create a one-time kiosk enrollment code")
+    ke.add_argument("--label", default="")
+    ke.add_argument("--hours", type=int, default=48)
     c = sub.add_parser("create-client")
     c.add_argument("name")
     c.add_argument("--collections", default="public")
@@ -116,6 +127,36 @@ def main(argv: list[str] | None = None) -> None:
             usr.active = True
             audit.record(db, "cli", "user.password_changed", "user", usr.id, username=a.username)
         print(f"password of '{a.username}' changed")
+    elif a.cmd == "kiosk-keygen":
+        from . import kiosk
+        print(kiosk.generate_key())
+    elif a.cmd == "kiosk-release":
+        from pathlib import Path as _P
+
+        from . import kiosk
+        files = {"setup": _P(a.setup), "package": _P(a.package)}
+        data = kiosk.build_manifest(a.version, a.channel, files, a.base_url, a.notes)
+        sig = kiosk.sign(data)
+        assert kiosk.verify(data, sig, kiosk.public_pem())
+        with session_scope() as db:
+            if db.get(kiosk.KioskRelease, a.version):
+                sys.exit(f"release {a.version} exists (versions are immutable)")
+            db.add(kiosk.KioskRelease(version=a.version, channel=a.channel, manifest=data.decode(), signature=sig,
+                                      notes=a.notes, published_by="cli"))
+            audit.record(db, "cli", "kiosk.release_published", "kiosk_release", a.version, channel=a.channel)
+        print(data.decode())
+    elif a.cmd == "kiosk-enroll":
+        from datetime import timedelta as _td
+
+        from . import kiosk
+        code = kiosk.new_enrollment_code()
+        with session_scope() as db:
+            e = kiosk.KioskEnrollment(code_hmac=kiosk.code_hmac(code), label=a.label, created_by="cli", defaults={},
+                                      expires_at=kiosk.utcnow() + _td(hours=a.hours))
+            db.add(e)
+            db.flush()
+            audit.record(db, "cli", "kiosk.enrollment_created", "kiosk_enrollment", e.id, label=a.label)
+        print(code)
     elif a.cmd == "create-client":
         full, prefix, hashed = new_api_key()
         with session_scope() as db:

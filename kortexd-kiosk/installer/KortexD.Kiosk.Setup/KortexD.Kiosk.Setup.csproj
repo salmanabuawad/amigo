@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- setup.exe: one file, needs Administrator. The application payload (payload.zip, built by scripts/build.sh) is
+       embedded; nothing else is downloaded except the Microsoft WebView2 runtime when Windows lacks it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>KortexD.Kiosk.Setup</RootNamespace>
+    <AssemblyName>setup</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\desktop\KortexD.Kiosk\kiosk.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <NoWarn>$(NoWarn);SYSLIB0057;CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\KortexD.Kiosk.Core\KortexD.Kiosk.Core.csproj" />
+    <ProjectReference Include="..\..\updater\KortexD.Kiosk.Updater\KortexD.Kiosk.Updater.csproj" />
+    <EmbeddedResource Include="..\..\build\payload.zip" LogicalName="payload.zip" Condition="Exists('..\..\build\payload.zip')" />
+  </ItemGroup>
+</Project>

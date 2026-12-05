@@ -1,0 +1,259 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using KortexD.Kiosk.Core;
+using KortexD.Kiosk.Updater;
+
+namespace KortexD.Kiosk.Agent;
+
+/// <summary>The service's work, every few seconds: configuration, heartbeat, allowlisted commands, log upload, signed
+/// updates (staged while visitors use the kiosk, activated only between sessions, health-checked, rolled back on
+/// failure), and the watchdog of the user-session launcher. Without the server it keeps the last configuration and
+/// the last good version running.</summary>
+public sealed class ServiceLoop
+{
+    readonly VersionManager _versions = new();
+    readonly DateTime _started = DateTime.UtcNow;
+    DateTime _nextServer = DateTime.MinValue, _lastLauncherKick = DateTime.MinValue, _stagedAt = DateTime.MinValue;
+    long _lastRequestSeq = -1;
+    bool _forceUpdate;
+    string _connectivity = "starting", _lastError = "", _updateState = "idle";
+
+    public async Task Run(CancellationToken ct)
+    {
+        OpLog.Component = "service";
+        Paths.EnsureDataFolders();
+        OpLog.Info("service.started", AppInfo.Version);
+        while (!ct.IsCancellationRequested)
+        {
+            try { await Step(ct); }
+            catch (OperationCanceledException) { break; }
+            catch (Exception ex)
+            {
+                _lastError = $"{ex.GetType().Name}: {ex.Message}";
+                OpLog.Error("service.error", _lastError);
+            }
+            try { await Task.Delay(TimeSpan.FromSeconds(5), ct); } catch (OperationCanceledException) { break; }
+        }
+        OpLog.Info("service.stopped");
+    }
+
+    async Task Step(CancellationToken ct)
+    {
+        var app = Json.Read<AppStatus>(Paths.AppStatus);
+        HandleLocalRequest();
+        if (_versions.CheckHealth(app) == HealthResult.RolledBack)
+        {
+            _lastError = "update failed its health check; rolled back";
+            Control("restart_app");
+        }
+        WatchLauncher(app);
+        if (DateTime.UtcNow < _nextServer && !_forceUpdate) return;
+
+        var device = Json.Read<DeviceInfo>(Paths.DeviceFile);
+        var secret = SecretStore.Load();
+        var cfg = Json.Read<KioskConfig>(Paths.ConfigCache);
+        _nextServer = DateTime.UtcNow.AddSeconds(Math.Clamp(cfg?.Settings.HeartbeatSeconds ?? 30, 10, 600));
+        if (device is null || string.IsNullOrEmpty(secret)) { _connectivity = "not enrolled"; return; }
+
+        using var server = new ServerClient(device.Server, device.KioskId, secret);
+        try
+        {
+            var fresh = await server.Config(ct);
+            if (UrlPolicy.Allowed(fresh.AppUrl, fresh.AllowedOrigins))
+            {
+                if (cfg is null || fresh.ConfigVersion != cfg.ConfigVersion || fresh.TargetVersion != cfg.TargetVersion
+                    || fresh.Enabled != cfg.Enabled || fresh.Maintenance != cfg.Maintenance)
+                    OpLog.Info("config.received", $"version {fresh.ConfigVersion}");
+                Json.WriteAtomic(Paths.ConfigCache, fresh);
+                cfg = fresh;
+            }
+            else OpLog.Error("config.rejected", "application URL not allowed");
+            _connectivity = "ok";
+        }
+        catch (ServerException ex) when (ex.Status == 401)
+        {
+            _connectivity = "credential rejected";
+            OpLog.Error("server.credential_rejected");
+            return;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            _connectivity = "unreachable";
+            return;                                    // keep running on the cached configuration
+        }
+
+        if (cfg?.Release is not null && _versions.Wants(cfg.TargetVersion))
+            await Update(cfg, server, app, ct);
+        else _updateState = "idle";
+
+        try
+        {
+            var hb = await server.Heartbeat(Report(app, device), ct);
+            if ((int?)hb["commands_pending"] > 0) await RunCommands(server, ct);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or ServerException)
+        {
+            _connectivity = "unreachable";
+        }
+        await UploadLogs(server, ct);
+        OpLog.Prune();
+    }
+
+    // ------------------------------------------------------------------------------------------ updates
+    async Task Update(KioskConfig cfg, ServerClient server, AppStatus? app, CancellationToken ct)
+    {
+        var target = cfg.TargetVersion!;
+        if (!_versions.Installed(target))
+        {
+            _updateState = "downloading";
+            try
+            {
+                await _versions.Stage(cfg.Release!, server, ct);
+                _stagedAt = DateTime.UtcNow;
+                OpLog.Info("update.staged", target, new { version = target });
+            }
+            catch (UpdateRefused ex)
+            {
+                _lastError = "update refused: " + ex.Message;
+                _updateState = "refused";
+                OpLog.Error("update.refused", ex.Message, new { version = target });
+                return;
+            }
+            catch (Exception ex) when (ex is HttpRequestException or IOException or TaskCanceledException)
+            {
+                _updateState = "download failed";
+                OpLog.Warn("update.download_failed", ex.Message);
+                return;
+            }
+        }
+        if (_stagedAt == DateTime.MinValue) _stagedAt = DateTime.UtcNow;
+        // only between visitors; preferably in the update window; a forced update, a rollback, or a version staged
+        // for a day installs at the next idle moment
+        var inSession = app is not null && (app.SessionActive || app.State == KioskState.ACTIVE_SESSION)
+                        && DateTime.UtcNow - app.Ts < TimeSpan.FromMinutes(1);
+        var rollback = VersionManager.Compare(target, _versions.State.Active) < 0;
+        var due = _forceUpdate || rollback || cfg.Settings.UpdateWindow.Contains(DateTime.Now)
+                  || DateTime.UtcNow - _stagedAt > TimeSpan.FromHours(24);
+        if (inSession || !due) { _updateState = inSession ? "waiting for the session to end" : "staged, waiting for the update window"; return; }
+        _versions.Activate(target);
+        _forceUpdate = false;
+        _updateState = "activated";
+        Control("restart_for_update");
+    }
+
+    // ------------------------------------------------------------------------------------------ commands
+    async Task RunCommands(ServerClient server, CancellationToken ct)
+    {
+        foreach (var (id, cmd) in await server.Commands(ct))
+        {
+            bool ok = true;
+            string msg;
+            if (!Commands.Allowed.Contains(cmd)) { ok = false; msg = "not an allowed command"; }
+            else
+                switch (cmd)
+                {
+                    case "update_now": _forceUpdate = true; _nextServer = DateTime.MinValue; msg = "update check scheduled"; break;
+                    case "rollback":
+                        ok = _versions.RollBack("remote command");
+                        if (ok) Control("restart_app");
+                        msg = ok ? $"rolled back to {_versions.State.Active}" : "no earlier version installed";
+                        break;
+                    case "reboot":
+                        Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "shutdown.exe"),
+                            "/r /t 60 /c \"KortexD Kiosk: restart requested by the administrator\"") { UseShellExecute = false, CreateNoWindow = true });
+                        msg = "restarting in 60 seconds";
+                        break;
+                    default: Control(cmd); msg = "sent to the application"; break;      // restart_app and the app's own
+                }
+            OpLog.Info("command.executed", cmd, new { id, ok });
+            try { await server.CommandResult(id, ok, msg, ct); } catch (Exception) { }
+        }
+    }
+
+    static void Control(string command) =>
+        Json.WriteAtomic(Paths.ControlFile, new ControlMessage { Seq = DateTime.UtcNow.Ticks, Command = command, Ts = DateTime.UtcNow });
+
+    void HandleLocalRequest()
+    {
+        var r = Json.Read<LocalRequest>(Paths.RequestFile);
+        if (r is null || r.Seq <= _lastRequestSeq) return;
+        var first = _lastRequestSeq < 0;
+        _lastRequestSeq = r.Seq;
+        if (first && DateTime.UtcNow - r.Ts > TimeSpan.FromMinutes(2)) return;
+        if (!LocalRequest.Allowed.Contains(r.Request)) { OpLog.Warn("request.refused", r.Request); return; }
+        OpLog.Info("request.local", r.Request);
+        switch (r.Request)
+        {
+            case "update_now": _forceUpdate = true; _nextServer = DateTime.MinValue; break;
+            case "rollback": if (_versions.RollBack("local administrator")) Control("restart_app"); break;
+            case "reload_config": _nextServer = DateTime.MinValue; Control("reload_config"); break;
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------ watchdog of the launcher
+    void WatchLauncher(AppStatus? app)
+    {
+        var stale = app is null || DateTime.UtcNow - app.Ts > TimeSpan.FromMinutes(3);
+        if (!stale || DateTime.UtcNow - _lastLauncherKick < TimeSpan.FromMinutes(5)) return;
+        if (File.Exists(Path.Combine(Paths.Runtime, "admin-exit.json"))) return;            // authorized pause
+        var userLoggedOn = Process.GetProcessesByName("sihost").Length > 0;
+        var launcherRunning = Process.GetProcessesByName("KortexD.Kiosk.Agent").Any(p => p.SessionId != 0);
+        if (!userLoggedOn || launcherRunning) return;
+        _lastLauncherKick = DateTime.UtcNow;
+        OpLog.Warn("watchdog.launcher_restart", "no application status and no launcher in the user session");
+        try
+        {
+            Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "schtasks.exe"),
+                "/Run /TN \"KortexD Kiosk Launcher\"") { UseShellExecute = false, CreateNoWindow = true });
+        }
+        catch (Exception ex) { OpLog.Error("watchdog.kick_failed", ex.Message); }
+    }
+
+    // ------------------------------------------------------------------------------------------ heartbeat & logs
+    object Report(AppStatus? app, DeviceInfo device)
+    {
+        var fresh = app is not null && DateTime.UtcNow - app.Ts < TimeSpan.FromSeconds(60);
+        var v = _versions.State;
+        var state = fresh ? app!.State : (_updateState == "activated" ? KioskState.UPDATING : KioskState.ERROR);
+        var lastError = !fresh ? "the kiosk application is not running" : _lastError is { Length: > 0 } e ? e : app!.LastError;
+        long diskFreeGb = 0;
+        try { diskFreeGb = new DriveInfo(Path.GetPathRoot(Paths.DataRoot)!).AvailableFreeSpace / (1L << 30); } catch (Exception) { }
+        return new
+        {
+            state = state.ToString(),
+            installed_version = v.Active,
+            previous_version = v.Previous,
+            os_version = $"{RuntimeInformation.OSDescription} ({Environment.OSVersion.Version})",
+            hostname = Environment.MachineName,
+            screen = fresh ? app!.Screen : new Dictionary<string, object>(),
+            devices = fresh ? app!.Devices : new Dictionary<string, object>(),
+            uptime_s = Environment.TickCount64 / 1000,
+            health = new Dictionary<string, object>
+            {
+                ["application"] = fresh ? "running" : "not running", ["webview"] = fresh ? app!.WebView : "unknown",
+                ["page_loaded"] = fresh && app!.PageLoaded, ["app_memory_mb"] = fresh ? app!.MemoryMb : 0,
+                ["update"] = _updateState, ["disk_free_gb"] = diskFreeGb,
+                ["bad_versions"] = string.Join(",", v.BadVersions), ["service_version"] = AppInfo.Version,
+                ["service_uptime_s"] = (long)(DateTime.UtcNow - _started).TotalSeconds,
+            },
+            server_connectivity = _connectivity,
+            last_error = lastError.Length > 500 ? lastError[..500] : lastError,
+        };
+    }
+
+    static async Task UploadLogs(ServerClient server, CancellationToken ct)
+    {
+        var (entries, files) = OpLog.Drain();
+        if (files.Count == 0) return;
+        try
+        {
+            if (entries.Count > 0) await server.Logs(entries, ct);
+            foreach (var f in files) File.Delete(f);
+        }
+        catch (Exception)
+        {
+            foreach (var f in files)                                       // try again next time
+                try { File.Move(f, f[..^".sending".Length], overwrite: false); } catch (IOException) { }
+        }
+    }
+}
