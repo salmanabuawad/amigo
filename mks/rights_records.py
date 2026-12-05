@@ -40,6 +40,8 @@ def _words(text: str) -> list[str]:
     for w in re.findall(r"\w+", he_norm(text).lower()):
         if len(w) > 1 and w not in _STOP and w not in _HE_STOP and not w.isdigit():
             out += [x for x in he_roots(w) if len(x) > 1]
+            if len(w) >= 4 and w[0] in "מבלהושכ" and re.match(r"[\u05d0-\u05ea]", w):
+                out += [x for x in he_roots(w[1:]) if len(x) > 2]       # "ממכס" → "מכס", "בארנונה" → "ארנונה"
             out += _SYNONYMS.get(w, []) + _SYNONYMS.get(w[1:], [])   # with or without a prefix letter
     return out
 
@@ -117,6 +119,22 @@ def by_id(rid: str) -> dict | None:
     return next((r for r in records() if r.get("id") == rid), None)
 
 
+# subtopics inside a domain (external QA d11-02: an exemption-period question answered from the vehicle record):
+# (the record's own words in its name, the resident's words in six languages)
+SUBTOPICS = {
+    "vehicle": (r"רכב|מכונית|אופנוע", r"רכב|מכונית|אופנוע|\bcar\b|vehicle|motorcycle|voiture|véhicule|moto\b|coche|auto\b|"
+                                         r"vehículo|машин|автомоб|мотоцикл|መኪና"),
+    "household": (r"חפצי בית|ריהוט|מכשירי חשמל|מטען|משלוח", r"חפצי|ריהוט|מכשיר|משלוח|מטען|household|belongings|furniture|"
+                  r"appliance|shipment|container|affaires|meubles|électroménager|envoi|cosas|muebles|enseres|envío|"
+                  r"вещ|мебел|техник|контейнер|посылк|ዕቃ"),
+    "mortgage": (r"משכנתא", r"משכנתא|mortgage|prêt immobilier|hypoth|hipoteca|ипотек"),
+    "public_housing": (r"דיור ציבורי", r"דיור ציבורי|עמידר|public housing|logement social|vivienda pública|социальн\w* жиль"),
+    "purchase": (r"מס רכישה", r"רכישה|לקנות|קונ(ה|ים)|purchase|buy|achat|acheter|compra|comprar|покупк|купи"),
+    "voucher": (r"שובר|פרטי", r"שובר|וואוצ|פרטי|voucher|private|privé|privado|ваучер|частн"),
+}
+SUBTOPIC_PENALTY, SUBTOPIC_BOOST = 0.45, 1.3
+DEFAULT_SUBTOPICS = {"household"}      # what "customs exemption" means unless a car is named
+
 MIN_COVER = 0.3        # the record must contain this share of the question's (rarity-weighted) words
 MIN_SCORE = 8.0        # and match strongly enough (measured 2026-12-05: every right record ≥ 8.5; "capital of France" 1.4)
 DOMAIN_BOOST = 1.35    # the registry's keywords named the record's domain
@@ -157,6 +175,13 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
         # a record for returning residents answers an oleh's question only when the question says so
         if _for_returning(r) and not returning:           # returning residents' right: not for an oleh's question
             continue
+        # a right about one subtopic (vehicles, mortgage…) answers a question that names it, not a general one
+        for key, (rec_pat, q_pat) in SUBTOPICS.items():
+            if re.search(rec_pat, r.get("name_he") or ""):
+                if re.search(q_pat, query, re.I):
+                    score *= SUBTOPIC_BOOST
+                elif key not in DEFAULT_SUBTOPICS:     # the general right of its domain is not penalized
+                    score *= SUBTOPIC_PENALTY
         if cover >= MIN_COVER and score >= MIN_SCORE:
             scored.append((score, r))
     scored.sort(key=lambda x: -x[0])
@@ -405,6 +430,10 @@ def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
     """The one question that tells which of a right's eligibility variants applies to the resident, when they have
     not said it yet (only for the right asked about; never an identifying detail)."""
     have = known_facts(told)
+    # a question is asked only while it can still tell rules apart: one rule left (after the aliyah date, the
+    # resident's stated situation, an exclusion) needs no question (external QA d02-08)
+    if recs and len(recs[0].get("variants") or []) <= 1:
+        return None
     for r in recs[:1]:
         for v in r.get("variants") or []:
             for key in v.get("clarify") or []:
@@ -555,11 +584,13 @@ def key_facts(rec: dict, intent: str, question: str) -> list[tuple[str, str]]:
     variants = sorted(rec.get("variants") or [], key=rank)[:3]
     out = []
     for v in variants:
-        for k in ("benefit_he", "duration_he"):
-            t = v.get(k)
-            if t and _NUMS.search(t):
+        texts = [v.get("benefit_he"), v.get("duration_he"),
+                 # a condition with a deadline or a period ("בתוך 12 חודשים מיום קבלת מעמד עולה") is a key fact too
+                 *[e for e in (v.get("eligibility_he") or []) if re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e))]]
+        for t in texts:
+            if t and _NUMS.search(str(t)):
                 g = v.get("group_he")
-                out.append((f"{g}: {t}" if g else t, t))
+                out.append((f"{g}: {t}" if g else str(t), str(t)))
     return out
 
 

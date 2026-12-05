@@ -127,6 +127,8 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
     events = []
     for ev in _chat_events(db, question, language=language, history=history, collections=collections, caller=caller,
                            mode=mode, language_locked=language_locked):
+        if ev.get("type") == "done":
+            ev = {**ev, "response_status": response_status(ev)}
         events.append(ev)
         yield ev
     done = events[-1] if events else {}
@@ -279,15 +281,20 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         for i, r in enumerate(list(recs)):
             excl = RR.excluded_variants(r, have)
             if excl:
-                keep = [v for v in r.get("variants") or [] if all(v is not x for x, _ in excl)]
-                recs[i] = {**r, "variants": keep, "_exclusion": excl[0][1]}
+                # only the excluded rule reaches the answer: other groups' rules are not this resident's (external
+                # QA d02-09: military-service eligibility added to a public-housing exclusion)
+                recs[i] = {**r, "variants": [excl[0][0]], "_exclusion": excl[0][1]}
                 meta["exclusion"] = excl[0][1]
                 recs.insert(0, recs.pop(i))
                 break
     if recs:
         applies = RR.applies_to_resident(recs[0], told_texts)
         if applies:
-            recs[0] = {**recs[0], "_applies": applies}
+            # the rules that mention the resident's situation are the ones for them (a single mother: the
+            # single-parent period, not the other groups')
+            mine = [v for v in recs[0].get("variants") or []
+                    if any(a in " ".join(str(v.get(f) or "") for f in ("group_he", "duration_he", "benefit_he")) for a in applies)]
+            recs[0] = {**recs[0], "_applies": applies, **({"variants": mine} if mine else {})}
     # a right for a special group (disability, seniors, soldiers…) is a second reference only when the question says so
     if len(recs) > 1:
         recs = [recs[0]] + [r for r in recs[1:] if not (g := RR.special_group(r)) or RR.mentions_group(told_texts, g)]
@@ -355,7 +362,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             return not routed or bool(doms & {str(x) for x in routed})
         shown = [h for h in shown if same_topic(h)][:2]
     refs = RR.sources(recs) + [{**s, "n": s["n"] + len(recs)} for s in _sources(shown)]
-    conflict = RR.unresolved(recs)
+    # a disputed core fact (amount, period, eligibility) makes the answer partial; a disputed phone number does not
+    conflict = bool(recs) and AB.conflict_notice(recs[0], language) is not None
     yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs),
            "query": query, "language": language}
     partial = conflict or any(getattr(h, "verification_status", None) == "partial" for h in shown)
@@ -370,11 +378,12 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     if llm.available():
         written = []
         timing: dict = {}
+        gen: dict = {}
         try:
             sources_text = "\n".join([question, resolved, RR.text_for_grounding(recs)]
                                      + [f"{h.title}\n{h.text}" for h in shown])
-            for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind),
-                                          sources_text, language, timing=timing):
+            for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind, info=gen),
+                                          sources_text, language, timing=timing, info=gen):
                 if _repeats(sentence, written):          # BUG-008: the same fact said twice
                     continue
                 sentence = RR.transliterate(sentence, language)
@@ -383,6 +392,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         except Exception:  # noqa: BLE001 - the model failed mid-way: the quoted passages follow
             log.warning("answer writing failed; quoting the passages")
         t.add(timing)
+        if gen.get("truncated"):
+            meta["truncated_fragment_dropped"] = True       # the answer ends on its last complete sentence
         if not written:                       # nothing usable (all sentences rejected, or refused): one more try
             try:
                 for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind),
@@ -410,6 +421,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                                              " ".join(written), f"{question} {resolved} {query}")
                 meta["completed_facts"] = max(0, len(missing) - len(remaining))
                 meta["incomplete"] = bool(remaining)        # recorded, and never cached
+                partial = partial or bool(remaining)
             t.add({"completion_ms": round((perf_counter() - c0) * 1000)})
         if written:
             answer = " ".join(written)
@@ -450,7 +462,7 @@ def _repeats(sentence: str, earlier: list[str]) -> bool:
         we = words(e)
         if n and n == nums(e) and w and len(w & we) / len(w | we) >= 0.5:
             return True
-        if w and len(w & we) / len(w | we) >= 0.8:
+        if w and len(w & we) / len(w | we) >= 0.6:
             return True
     return False
 
@@ -475,6 +487,23 @@ class Timer:
         return {**self.ms, "total_ms": round((perf_counter() - self.t0) * 1000, 1)}
 
 
+def response_status(done: dict) -> str:
+    """One status per answer (external QA): answered · partially_answered · clarification_required ·
+    insufficient_knowledge · out_of_scope · error. A clarifying question or a partial answer is never "answered"."""
+    st, intent = done.get("status"), done.get("intent")
+    if st == "error":
+        return "error"
+    if intent == "ambiguous" or done.get("answer_path") == "date_no_match":
+        return "clarification_required" if intent == "ambiguous" else "partially_answered"
+    if st == "no_knowledge":
+        return "out_of_scope" if (intent in (None, "unknown") and not done.get("domains")) else "insufficient_knowledge"
+    if st == "partial" or done.get("incomplete") or done.get("conflict"):
+        return "partially_answered"
+    if done.get("clarification"):
+        return "partially_answered"      # the general rule is given; the resident's own answer needs a detail
+    return "answered"
+
+
 def chat_once(db: Session, question: str, **kw) -> dict:
     """Non-streaming form of chat_events (API clients, tests)."""
     out: dict = {"sources": [], "under_review": False}
@@ -487,5 +516,5 @@ def chat_once(db: Session, question: str, **kw) -> dict:
                        followups=ev.get("followups", []), outcome=ev.get("outcome", "answered"),
                        answer_path=ev.get("answer_path", "standard"),
                        **{k: ev.get(k) for k in ("intent", "domains", "followup", "records", "conflict",
-                                                 "clarification", "timings") if k in ev})
+                                                 "clarification", "timings", "response_status") if k in ev})
     return out

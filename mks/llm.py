@@ -108,7 +108,7 @@ def _context(hits, start: int = 1, limit: int = 2400) -> str:
 
 
 def stream(question: str, language: str, hits, records: list[dict] | None = None,
-           intent: str = "unknown") -> Iterator[str]:
+           intent: str = "unknown", info: dict | None = None) -> Iterator[str]:
     """Text pieces of the answer as the model writes them (Ollama's native chat API, streamed). The structured records
     are the references [1]..[k], the retrieved passages follow them."""
     global _down_until
@@ -132,9 +132,11 @@ def stream(question: str, language: str, hits, records: list[dict] | None = None
         else:
             records.pop()
     refs = refs[:REFS_BUDGET + 1500]
+    if info is not None:
+        info["refs"] = len(records) + len(hits)        # citations above this number are invalid
     task = TASK.get(intent, TASK["unknown"])
     body = {"model": s.llm_model, "stream": True, "think": False, "keep_alive": "24h",
-            "options": {"temperature": 0.2, "num_predict": 360},
+            "options": {"temperature": 0.2, "num_predict": 520},
             "messages": [{"role": "system", "content": SYSTEM.format(language=lang)},
                          {"role": "user", "content": f"{refs}\n\nTask: {task}\nQuestion: {question}"}]}
     base = s.llm_base_url.rstrip("/").removesuffix("/v1")
@@ -151,6 +153,8 @@ def stream(question: str, language: str, hits, records: list[dict] | None = None
                 if piece:
                     yield piece
                 if j.get("done"):
+                    if info is not None:
+                        info["done_reason"] = j.get("done_reason")     # "length" = cut off by the token limit
                     break
     except ValueError as e:      # this request was refused (e.g. too long): the model itself is fine
         log.warning("local model refused the request: %s", e)
@@ -269,8 +273,26 @@ def confirms_eligibility(sentence: str) -> bool:
     return bool(_CONFIRMED.search(sentence)) and not _CONDITIONAL.search(sentence)
 
 
+_COMPLETE = re.compile(r"([.!?։።…]|\[\d+(?:\s*,\s*\d+)*\])[\s\"'”»)]*$")
+
+
+def complete_sentence(s: str) -> bool:
+    """A sentence that ends: closing punctuation (or its citation). A fragment cut off by the token limit does not."""
+    return bool(_COMPLETE.search(s.strip()))
+
+
+def strip_bad_citations(s: str, max_ref: int | None) -> str:
+    """[n] beyond the references the model was given are removed (a source the resident cannot see)."""
+    if not max_ref:
+        return s
+    def fix(m):
+        keep = [n for n in re.findall(r"\d+", m.group(1)) if 1 <= int(n) <= max_ref]
+        return f"[{', '.join(keep)}]" if keep else ""
+    return re.sub(r"\s*\[(\d+(?:\s*,\s*\d+)*)\]", lambda m: (" " if fix(m) else "") + fix(m), s).strip()
+
+
 def sentences(pieces: Iterator[str], sources_text: str, language: str | None = None,
-              timing: dict | None = None) -> Iterator[str]:
+              timing: dict | None = None, info: dict | None = None) -> Iterator[str]:
     """Complete, checked sentences from the model's stream; a sentence with an unsupported number, written partly in
     another script, or confirming the resident's eligibility without a condition, is dropped. `timing` receives the
     model's time to the first sentence, its total time and the time spent checking."""
@@ -293,13 +315,18 @@ def sentences(pieces: Iterator[str], sources_text: str, language: str | None = N
         buf += p
         parts = _SENT_END.split(buf)
         for s in parts[:-1]:
-            s = _citations(s)
+            s = strip_bad_citations(_citations(s), (info or {}).get("refs"))
             if ok(s):
                 first = first or time.perf_counter()
                 yield s
         buf = parts[-1]
-    last = _citations(buf)
-    if ok(last):
+    last = strip_bad_citations(_citations(buf), (info or {}).get("refs"))
+    # the end of the stream: an unfinished fragment (token limit, timeout) is never shown or spoken
+    if last and not complete_sentence(last):
+        log.info("unfinished last sentence dropped (%s)", (info or {}).get("done_reason"))
+        if info is not None:
+            info["truncated"] = True
+    elif ok(last):
         first = first or time.perf_counter()
         yield last
     if timing is not None:
@@ -444,7 +471,7 @@ def complete(answer: str, facts: list[str], language: str, sources_text: str) ->
     s = get_settings()
     lang = LANGUAGES.get(language, "the language of the answer")
     body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
-            "options": {"temperature": 0.1, "num_predict": 180},
+            "options": {"temperature": 0.1, "num_predict": 260},
             "messages": [{"role": "system", "content": COMPLETE.format(language=lang)},
                          {"role": "user", "content": f"Answer so far:\n{answer}\n\nMissing facts (Hebrew):\n"
                                                      + "\n".join(f"- {_days(f)}" for f in facts)}]}
@@ -454,4 +481,4 @@ def complete(answer: str, facts: list[str], language: str, sources_text: str) ->
     except Exception as e:  # noqa: BLE001 - the answer stays as written
         log.warning("answer completion unavailable: %s", e)
         return []
-    return list(sentences(iter([text]), sources_text, language))
+    return list(sentences(iter([text]), sources_text, language, info={"refs": 1}))

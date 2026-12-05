@@ -138,3 +138,13 @@ def test_unclear_speech_is_recognised():
     assert unclear({"words": 6, "mean_logprob": -0.09, "low_share": 0.0, "language_probability": 1.0}) is None
     assert unclear({"words": 11, "mean_logprob": -0.05, "low_share": 0.09, "language_probability": 0.96}) is None
     assert unclear(None) is None
+
+
+def test_unfinished_sentences_are_never_shown():
+    """Regression (external QA, d10-08 / d05-02): a sentence cut off by the token limit is dropped."""
+    from mks.llm import complete_sentence, sentences, strip_bad_citations
+    src = "הנחה של 81% על עד 100 מ\"ר"
+    out = list(sentences(iter(["ההנחה היא 81% [1]. ההנחה חלה על עד 100 מ\"ר ו"]), src, "he"))
+    assert out == ["ההנחה היא 81% [1]."]
+    assert complete_sentence("Готово [1].") and complete_sentence("Готово [1]") and not complete_sentence("Для подачи")
+    assert strip_bad_citations("Факт [3].", 2) == "Факт." and strip_bad_citations("Факт [1, 3].", 2) == "Факт [1]."

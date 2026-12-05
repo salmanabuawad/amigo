@@ -187,7 +187,8 @@ def _run(question: str, language: str | None, hist: list[dict], use_cache: bool 
                 out.update(status=ev["status"], answer=ev.get("answer"), language=ev.get("language"),
                            answer_path=ev.get("answer_path", "standard"),
                            **{k: ev.get(k) for k in ("intent", "domains", "records", "conflict", "clarification",
-                                                     "timings", "followup", "aliyah_date")})
+                                                     "timings", "followup", "aliyah_date", "response_status",
+                                                     "incomplete", "exclusion")})
         out["domain_names"] = _domain_names(db, out.get("domains") or [], out.get("language") or "he")
         return out
     finally:
@@ -279,7 +280,8 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str,
            "clarification_asked": bool(r.get("clarification")), "status": r.get("status") or "error",
            "answer_path": path, "cache_status": "hit" if path == "cache" else ("bypassed" if bypass_cache else "miss"),
            "timings_ms": r.get("timings") or {},
-           "aliyah_date_window": r.get("aliyah_date"),
+           "aliyah_date_window": r.get("aliyah_date"), "response_status": r.get("response_status") or (
+               "insufficient_knowledge" if r.get("status") == "no_knowledge" else "answered"),
            "response_time_ms": round((time.perf_counter() - t0) * 1000)}
     out = stamp(out)
     _remember(sid, question, answer, {"status": out["status"], "language": lang, "ms": out["response_time_ms"],

@@ -105,7 +105,32 @@ def _sentences(ans: str) -> list[str]:
     return [x for x in _SENT.split(ans) if x.strip()]
 
 
-def _bound(ans: str, pattern: str, ref: int | None, path: str | None, n_records: int = 99) -> bool:
+_REC_NAMES: dict[str, str] = {}
+
+
+def _rec_name(rid: str | None) -> str:
+    if not _REC_NAMES:
+        for f in sorted((ROOT / "mks" / "data" / "rights").glob("[0-9]*.json")):
+            for r in json.loads(f.read_text(encoding="utf-8")):
+                _REC_NAMES[r["id"]] = r.get("name_he") or ""
+    return _REC_NAMES.get(rid or "", "")
+
+
+def _other_subtopic(sent: str, expected_record: str | None) -> bool:
+    """The sentence is about another subtopic than the expected right (a vehicle sentence for a household-goods
+    right): its number does not prove the expected fact (external QA: 3 years for cars ≠ 3 years for belongings)."""
+    from mks.rights_records import SUBTOPICS
+    name = _rec_name(expected_record)
+    for rec_pat, q_pat in SUBTOPICS.values():
+        if not re.search(rec_pat, name) and re.search(q_pat, sent, re.I) and re.search(rec_pat, sent):
+            return True
+        if not re.search(rec_pat, name) and re.search(q_pat, sent, re.I) and not re.search(r"[\u0590-\u05FF]", sent):
+            return True
+    return False
+
+
+def _bound(ans: str, pattern: str, ref: int | None, path: str | None, n_records: int = 99,
+           expected_record: str | None = None) -> bool:
     """A critical number counts only in a sentence that cites the expected right's record ([ref]) — or anywhere in a
     deterministic rendering of that single record. Otherwise "0.5%" from another paragraph could pass (BUG-005)."""
     if path == "structured":
@@ -116,7 +141,8 @@ def _bound(ans: str, pattern: str, ref: int | None, path: str | None, n_records:
         cites = {int(n) for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", sent) for n in re.findall(r"\d+", grp)}
         # the expected right's record, or a same-topic official passage (passages follow the records: n > records)
         ok_cite = ref in cites or any(n > n_records for n in cites)
-        if ok_cite and (re.search(pattern, sent, re.I) or re.search(pattern, _spaced(sent), re.I)):
+        if ok_cite and not _other_subtopic(sent, expected_record) and (
+                re.search(pattern, sent, re.I) or re.search(pattern, _spaced(sent), re.I)):
             return True
     return False
 
@@ -137,7 +163,7 @@ def _match(g, ans: str, c: dict, d: dict) -> bool:
         if not (re.search(p, ans, re.I) or re.search(p, sp, re.I)):
             continue
         if c.get("critical") and re.search(r"\d", p) and c.get("record"):
-            if _bound(ans, p, ref, d.get("answer_path"), len(recs)):
+            if _bound(ans, p, ref, d.get("answer_path"), len(recs), c.get("record")):
                 return True
             continue
         return True
@@ -162,6 +188,13 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
             wrong.append(f if isinstance(f, str) else f["pattern"])
     if ARABIC.search(ans):
         wrong.append("Arabic letters in the answer")
+    body = ans.split("\n\n")[0].strip()          # the answer itself (offers / questions follow after a blank line)
+    if body and not re.search(r"([.!?։።…]|\[\d+(?:\s*,\s*\d+)*\])[\s\"'”»)]*$", body):
+        wrong.append("unfinished answer (truncated)")
+    shown_n = {s.get("n") for s in d.get("knowledge_sources") or [] if s.get("n") is not None}
+    cited_n = {int(n) for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", ans) for n in re.findall(r"\d+", grp)}
+    if shown_n and cited_n - shown_n:
+        wrong.append(f"cites source(s) {sorted(cited_n - shown_n)} that are not listed")
     if URL_IN_TEXT.search(ans):
         wrong.append("a web address written in the answer text")
     check = turn.get("check") or c.get("check")
@@ -192,6 +225,14 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
     domain_ok = (not exp_dom or exp_dom in doms or (c.get("record") and c["record"] in (d.get("structured_records") or []))
                  or not doms and d.get("status") == "answered")
     reasons = []
+    # a factual case is complete only when the answer is "answered": a partial answer or a clarifying question is not
+    # a correct full answer (it is reported as such); ambiguous cases must ask; general ones must answer
+    rs = d.get("response_status")
+    wants_answer = bool(turn.get("expect") or c.get("expect")) or c.get("category") == "general"
+    if c.get("category") == "ambiguous" and rs and rs != "clarification_required":
+        reasons.append(f"response status {rs}, expected clarification_required")
+    elif wants_answer and rs and rs != "answered":
+        reasons.append(f"response status {rs}, expected answered")
     if d.get("status") in ("error", "timeout", "busy", "rate_limited", "invalid", None):
         reasons.append(f"status {d.get('status')}: {d.get('error_message')}")
     if missing:
@@ -270,7 +311,7 @@ def main() -> int:
              "missing_information": j["missing"], "incorrect_information": j["incorrect"],
              "language_ok": j["language_ok"], "intent_ok": j["intent_ok"], "domain_ok": j["domain_ok"],
              "invalid_links": j["bad_links"], "passed": j["passed"], "failure_reason": j["failure_reason"],
-             "outcome": j.get("outcome"), "request_id": d.get("request_id"), "generated_at_utc": d.get("generated_at_utc"),
+             "outcome": j.get("outcome"), "response_status": d.get("response_status"), "request_id": d.get("request_id"), "generated_at_utc": d.get("generated_at_utc"),
              "git_commit": d.get("git_commit"), "pipeline_version": d.get("pipeline_version"),
              "knowledge_base_version": d.get("knowledge_base_version")}
         results.append(r)
@@ -280,7 +321,7 @@ def main() -> int:
             "base": a.base, "cases": len(results), "passed": sum(r["passed"] for r in results)}
     (out_dir / "latest.json").write_text(json.dumps({"meta": meta, "results": results}, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
-    cols = ["id", "category", "outcome", "language", "question", "expected_facts", "actual_answer", "response_language",
+    cols = ["id", "category", "outcome", "response_status", "language", "question", "expected_facts", "actual_answer", "response_language",
             "detected_intent", "expected_intent", "detected_domains", "expected_domain", "missing_information",
             "incorrect_information", "official_sources", "response_time_ms", "cache_status", "status", "passed",
             "failure_reason", "critical", "basis", "request_id", "generated_at_utc", "git_commit"]
