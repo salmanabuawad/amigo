@@ -16,7 +16,7 @@ import re
 from dataclasses import dataclass, field
 
 _PROCEDURE = re.compile(
-    r"איך (מגיש|להגיש|מקבל|לקבל|נרשמ|להירשם|פונ|ממיר|מבקש|לבקש|עושים)|הגשת בקשה|אילו מסמכים|איזה מסמכים|מה צריך להביא|"
+    r"איך (מגיש|להגיש|מקבל|לקבל|נרשמ|להירשם|רושמ|לרשום|פונ|ממיר|מבקש|לבקש|עושים)|הגשת בקשה|אילו מסמכים|איזה מסמכים|מה צריך להביא|"
     r"טופס|לאן (פונים|לפנות|הולכים)|איפה (מגישים|נרשמים|פונים|מבקשים)|מסמכים|"
     r"how (do|can|to|should) (i|we|you|one)? ?(apply|register|get|claim|request|sign up|convert|enrol)|"
     r"\bapply\b|application|which documents|what documents|documents? (do|are|needed|required)|\bform\b|where (do|can) (i|we) (apply|go|register)|"

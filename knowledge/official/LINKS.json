@@ -2,7 +2,7 @@
  "https://www.gov.il/he/Departments/General/absorption_basket": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "absorption-basket.links"
@@ -11,7 +11,7 @@
  "https://www.gov.il/he/departments/Bureaus?limit=10&OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3&skip=0": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "absorption-basket.links"
@@ -20,7 +20,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=3": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "absorption-first-year-income-support.info_url",
@@ -30,7 +30,7 @@
  "https://www.gov.il/he/Departments/General/income_insurance_needy_tables": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "absorption-first-year-income-support.links"
@@ -39,7 +39,7 @@
  "https://www.gov.il/BlobFolder/generalpage/procedures_draft_2/he/4.063.pdf": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "absorption-crisis-grant.links"
@@ -48,7 +48,7 @@
  "https://www.gov.il/he/departments/Bureaus?OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "absorption-crisis-grant.links",
@@ -61,7 +61,7 @@
  "https://www.gov.il/he/pages/rental-assistance-for-olim": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "rent-assistance-olim.links"
@@ -70,7 +70,7 @@
  "https://www.gov.il/he/Departments/General/rental_assistance_to_olim": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "rent-assistance-olim.links"
@@ -79,7 +79,7 @@
  "https://www.gov.il/he/departments/Bureaus?OfficeId=c515b1b2-3163-499e-bdbd-8849147c5ada&categories=d2f90bb2-7c51-4ed1-9b13-315ebdc7d0d7": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "rent-assistance-olim.links"
@@ -88,7 +88,7 @@
  "https://www.gov.il/he/departments/general/contact_rent_companies_immigrants": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "rent-assistance-olim.links"
@@ -97,7 +97,7 @@
  "https://www.gov.il/he/Departments/General/olim_public_housing_eligibility": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "public-housing-olim.links"
@@ -106,7 +106,7 @@
  "https://www.gov.il/he/Departments/publications/reports/public_housing_reports_2018": {
   "status": 404,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "public-housing-olim.links"
@@ -115,7 +115,7 @@
  "https://www.gov.il/he/Departments/Topics/mortgage_assistance_new_immigrant": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "mortgage-olim.links"
@@ -124,7 +124,7 @@
  "https://www.gov.il/he/Departments/General/mortgage_contact": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "mortgage-olim.links"
@@ -133,7 +133,7 @@
  "https://www.gov.il/he/departments/guides/tax?chapterIndex=2": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "arnona-olim-national.links"
@@ -142,7 +142,7 @@
  "https://www.gov.il/he/Departments/General/list_of_employment_centers": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-employment-center-olim.links"
@@ -151,7 +151,7 @@
  "https://www.gov.il/he/Departments/General/employment_centers": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-employment-center-olim.links"
@@ -160,7 +160,7 @@
  "https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-vocational-training-vouchers-olim.apply_url",
@@ -174,7 +174,7 @@
  "https://www.gov.il/he/pages/voucher_project": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-vocational-training-vouchers-olim.links"
@@ -183,7 +183,7 @@
  "https://www.gov.il/BlobFolder/generalpage/voucher_project/he/voucher-documents-list.doc": {
   "status": 404,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-vocational-training-vouchers-olim.links"
@@ -192,7 +192,7 @@
  "https://www.gov.il/he/pages/personal_absorption_counselor": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-vocational-training-vouchers-olim.links"
@@ -201,7 +201,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=8": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-degree-equivalence-olim.info_url",
@@ -215,7 +215,7 @@
  "https://www.gov.il/he/Departments/faq/regulated_professions": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-professional-licensing-olim.info_url"
@@ -224,7 +224,7 @@
  "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/358.pdf": {
   "status": 404,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-professional-licensing-olim.links"
@@ -233,7 +233,7 @@
  "https://www.gov.il/he/Departments/General/employment_courses": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-license-exam-prep-courses-olim.info_url"
@@ -242,7 +242,7 @@
  "https://www.gov.il/he/Departments/General/employment_contact_details": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-license-exam-prep-courses-olim.links"
@@ -251,7 +251,7 @@
  "https://www.gov.il/he/Departments/Guides/classification_occupational_diagnosis": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-civil-service-preferences-olim.links"
@@ -260,7 +260,7 @@
  "https://www.gov.il/he/Departments/general/application_filed_online": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-civil-service-preferences-olim.links"
@@ -269,7 +269,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=9": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "emp-scientists-olim.info_url",
@@ -279,7 +279,7 @@
  "https://www.gov.il/he/service/daycare-center-parents-request-degree-of-subsidy": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "daycare-subsidy-olim.apply_url",
@@ -289,7 +289,7 @@
  "https://www.gov.il/he/service/daycare-registration": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "daycare-subsidy-olim.links"
@@ -298,7 +298,7 @@
  "https://www.gov.il/he/departments/Units/public-inquiries-complaints": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "hebrew-support-olim-pupils.links"
@@ -307,7 +307,7 @@
  "https://www.gov.il/he/service/apply-online-for-a-scholarship-from-the-student-authority": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-tuition-scholarship.apply_url",
@@ -317,7 +317,7 @@
  "https://www.gov.il/he/service/submission_documents_the_immigrant_students_administration": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-tuition-scholarship.links"
@@ -326,7 +326,7 @@
  "https://www.gov.il/BlobFolder/service/apply-online-for-a-scholarship-from-the-student-authority/he/Guidelines-for-submitting-a-request-he.pdf": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-tuition-scholarship.links"
@@ -335,7 +335,7 @@
  "https://www.gov.il/he/Departments/General/student_social_community_service": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-tuition-scholarship.links"
@@ -344,7 +344,7 @@
  "https://www.gov.il/he/Departments/faq/students-eligibility-conditions": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-tuition-scholarship.links"
@@ -353,7 +353,7 @@
  "https://www.gov.il/he/departments/general/students_contact_us": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-tuition-scholarship.links",
@@ -364,7 +364,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=14": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-preacademic-programs.info_url",
@@ -374,7 +374,7 @@
  "https://www.gov.il/he/departments/guides/preparatory_programs_students?chapterIndex=4": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-preacademic-programs.links"
@@ -383,7 +383,7 @@
  "https://www.gov.il//he/departments/topics/student_authority": {
   "status": 404,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-authority.links"
@@ -392,7 +392,7 @@
  "https://www.gov.il/he/Departments/General/students_authority_roles": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "olim-student-authority.links"
@@ -401,7 +401,7 @@
  "https://www.gov.il/he/Departments/General/ulpanim_list": {
   "status": 404,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "ulpan-government-olim.links"
@@ -410,7 +410,7 @@
  "https://www.gov.il/he/Departments/General/ulpan_main": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "ulpan-government-olim.links"
@@ -419,7 +419,7 @@
  "https://www.gov.il/he/Departments/DynamicCollectors/hebrew_language_institutions?skip=0": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "ulpan-private-voucher.links"
@@ -428,7 +428,7 @@
  "https://www.gov.il/he/departments/general/heb_studies": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "ulpan-private-voucher.links"
@@ -437,7 +437,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=5": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "health-fund-registration-olim.links",
@@ -449,7 +449,7 @@
  "https://www.gov.il/apps/taxes/taxes/#/kabalat-kahal/he": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-credit-points-olim.links",
@@ -459,7 +459,7 @@
  "https://www.gov.il/he/pages/immigrant-guide-1?chapterIndex=4": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-income-exemption-2026-2030-olim.links"
@@ -468,7 +468,7 @@
  "https://www.gov.il/he/pages/tax-reform-for-new-olim": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-income-exemption-2026-2030-olim.links"
@@ -477,7 +477,7 @@
  "https://www.gov.il/he/pages/pa281026-1": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-income-exemption-2026-2030-olim.links"
@@ -486,7 +486,7 @@
  "https://www.gov.il/he/service/application_for_year_of_acclimatization": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-foreign-income-exemption-olim.links"
@@ -495,7 +495,7 @@
  "https://www.gov.il/he/departments/general/introducing_innovative_reforms": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-foreign-income-exemption-olim.links"
@@ -504,7 +504,7 @@
  "https://www.gov.il/he/service/real-estate-2973b": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-purchase-tax-olim.info_url"
@@ -513,7 +513,7 @@
  "https://www.gov.il/BlobFolder/service/real-estate-2973b/he/Service_Pages_Real_Estate_Taxation_misui2973.pdf": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-purchase-tax-olim.apply_url"
@@ -522,7 +522,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=10": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "customs-olim-household-goods.info_url",
@@ -533,7 +533,7 @@
  "https://www.gov.il/he/Departments/Guides/customs-guide-for-returning-residents?chapterIndex=1": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "customs-returning-resident-household-goods.links"
@@ -542,7 +542,7 @@
  "https://www.gov.il/he/Departments/Guides/personal_import_of_vehicles_guide?chapterIndex=2": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "customs-personal-car-import.links"
@@ -551,7 +551,7 @@
  "https://www.gov.il/he/departments/bureaus/tkina2": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "customs-personal-car-import.links"
@@ -560,7 +560,7 @@
  "https://www.gov.il/he/service/apply-for-help-from-the-department-of-social-services": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "social-services-dept-netanya.apply_url",
@@ -570,7 +570,7 @@
  "https://www.gov.il/he/departments/dynamiccollectors/molsa-social-departmentsd-list?skip=0": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "social-services-dept-netanya.links"
@@ -579,7 +579,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "moia-welfare-unit-olim.info_url",
@@ -593,7 +593,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=13": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "idf-service-olim.links",
@@ -607,7 +607,7 @@
  "https://www.gov.il/he/Departments/General/olim_soldiers_lonely_soldiers": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "moia-lone-soldier-grant.links"
@@ -616,7 +616,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=1": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch01"
@@ -625,7 +625,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=2": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch02"
@@ -634,7 +634,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=4": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch04"
@@ -643,7 +643,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=6": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch06"
@@ -652,7 +652,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=7": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch07"
@@ -661,7 +661,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=11": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch11"
@@ -670,7 +670,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=15": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch15"
@@ -679,7 +679,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=16": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch16"
@@ -688,7 +688,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=17": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch17"
@@ -697,7 +697,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=18": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch18"
@@ -706,7 +706,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=19": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch19"
@@ -715,7 +715,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=20": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "kb:ch20"
@@ -724,7 +724,7 @@
  "https://www.gov.il/he/pages/new-olim-rights-guide": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "overview source"
@@ -733,7 +733,7 @@
  "https://edu.gov.il/minhalpedagogy/olim/Educationalintegration/Pages/Bagrut.aspx": {
   "status": 404,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "bagrut-adjustments-olim.links"
@@ -742,7 +742,7 @@
  "https://secapp.taxes.gov.il/srpniyotcrm/#/newPniya": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-credit-points-olim.links"
@@ -751,7 +751,7 @@
  "https://www.misim.gov.il/svsimurechisha/FrmFirstPage.aspx#nbb": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "tax-purchase-tax-olim.links"
@@ -760,7 +760,7 @@
  "https://www.aka.idf.il/Main/giyus/general.aspx?catId=58339&docId=64966": {
   "status": 0,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "idf-lone-soldier-recognition.links"
@@ -769,16 +769,25 @@
  "https://myvisit.com/#!/home/signin/": {
   "status": 0,
   "ok": false,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
   "cited_by": [
    "netanya-olim-first-steps.links"
   ]
  },
+ "https://www.gov.il/BlobFolder/generalpage/procedures_draft_3/he/14.211.pdf": {
+  "status": 200,
+  "ok": true,
+  "checked": "2026-12-05T14:25Z",
+  "how": "browser (gov.il: page rendered in a same-origin frame; other sites: opened)",
+  "cited_by": [
+   "absorption-basket-abroad.info_url"
+  ]
+ },
  "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "absorption-basket.info_url"
@@ -787,7 +796,7 @@
  "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "absorption-first-year-income-support.links",
@@ -798,7 +807,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A6%D7%91%D7%99_%D7%9E%D7%A9%D7%91%D7%A8_%28%D7%A0%D7%96%D7%A7%D7%A7%D7%99%D7%9D%29": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "absorption-crisis-grant.info_url",
@@ -808,7 +817,7 @@
  "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "rent-assistance-olim.info_url"
@@ -817,7 +826,7 @@
  "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%A8_%D7%A6%D7%99%D7%91%D7%95%D7%A8%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "public-housing-olim.info_url"
@@ -826,7 +835,7 @@
  "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A8%D7%9B%D7%99%D7%A9%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%28%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90%29_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "mortgage-olim.info_url"
@@ -835,7 +844,7 @@
  "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-olim-netanya.info_url"
@@ -844,7 +853,7 @@
  "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=63": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-olim-netanya.apply_url",
@@ -854,7 +863,7 @@
  "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/ByIncome.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-olim-netanya.links",
@@ -864,7 +873,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PropertyTax.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-olim-netanya.links",
@@ -874,7 +883,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-olim-national.info_url"
@@ -883,7 +892,7 @@
  "https://www.btl.gov.il/טפסים%20ואישורים/אישורים/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-olim-national.links"
@@ -892,7 +901,7 @@
  "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=93": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-income-test-netanya.apply_url",
@@ -902,7 +911,7 @@
  "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=26": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-income-test-netanya.links"
@@ -911,7 +920,7 @@
  "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/BenefitCause.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-disability-nursing-netanya.info_url",
@@ -921,7 +930,7 @@
  "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=102&SUG=13": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-disability-nursing-netanya.apply_url",
@@ -931,7 +940,7 @@
  "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=56": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-disability-nursing-netanya.links"
@@ -940,7 +949,7 @@
  "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=57": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-disability-nursing-netanya.links"
@@ -949,7 +958,7 @@
  "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=60": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "arnona-single-parent-netanya.apply_url",
@@ -959,7 +968,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%A8%D7%9B%D7%96_%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "emp-employment-center-olim.info_url"
@@ -968,7 +977,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA_%28%D7%95%D7%90%D7%95%D7%A6%27%D7%A8%D7%99%D7%9D%29_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "emp-vocational-training-vouchers-olim.info_url"
@@ -977,7 +986,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%93%D7%A2_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_%D7%A2%D7%9C_%D7%94%D7%9C%D7%99%D7%9A_%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%9C%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%A9%D7%95%D7%A0%D7%99%D7%9D_%D7%91%D7%90%D7%AA%D7%A8_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "emp-professional-licensing-olim.links"
@@ -986,7 +995,7 @@
  "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "emp-license-exam-prep-courses-olim.links"
@@ -995,7 +1004,7 @@
  "https://www.kolzchut.org.il/he/%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%94%D7%95%D7%9C%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%A7%D7%A8%D7%91_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "emp-civil-service-preferences-olim.info_url"
@@ -1004,7 +1013,7 @@
  "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/GeneralInfo.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-kindergarten-registration.info_url"
@@ -1013,7 +1022,7 @@
  "https://edu.onecity.co.il/edu-registration-site/intro?customerId=274000": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-kindergarten-registration.apply_url",
@@ -1022,10 +1031,19 @@
    "netanya-grade1-registration.links"
   ]
  },
+ "https://www.cityedu.co.il/v2/CityEdu.aspx?CustomerID=274000&PageID=26001&group=1": {
+  "status": 200,
+  "ok": true,
+  "checked": "2026-12-05T14:25Z",
+  "how": "HTTP GET",
+  "cited_by": [
+   "netanya-kindergarten-registration.links"
+  ]
+ },
  "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/OnlineRegistration.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-kindergarten-registration.links"
@@ -1034,7 +1052,7 @@
  "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/Forms.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-kindergarten-registration.links"
@@ -1043,7 +1061,7 @@
  "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/OnsiteRegistration.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-kindergarten-registration.links"
@@ -1052,7 +1070,7 @@
  "https://www.netanya.muni.il/Residents/Education/PrimaryEducation/SRGP/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-school-registration-olim.info_url"
@@ -1061,7 +1079,7 @@
  "https://www.netanya.muni.il/sites/support/Pages/form315.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-school-registration-olim.apply_url",
@@ -1071,7 +1089,7 @@
  "https://www.netanya.muni.il/sites/support/Pages/form318.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-school-registration-olim.links"
@@ -1080,7 +1098,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/Education.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-school-registration-olim.links",
@@ -1091,7 +1109,7 @@
  "https://www.netanya.muni.il/en/Pages/AbsorptionDepartment.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-school-registration-olim.links"
@@ -1100,7 +1118,7 @@
  "https://www.netanya.muni.il/Residents/Education/PrimaryEducation/FCR/Pages/DatesEligibility.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-grade1-registration.info_url"
@@ -1109,7 +1127,7 @@
  "https://www.netanya.muni.il/Residents/Education/PrimaryEducation/FCR/Pages/RegistrationProcedure.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-grade1-registration.links"
@@ -1118,7 +1136,7 @@
  "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%9C%D7%94%D7%95%D7%A8%D7%99%D7%9D_%D7%A9%D7%94%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%99%D7%95%D7%9D_%D7%95%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%95%D7%A0%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "daycare-subsidy-olim.info_url"
@@ -1127,7 +1145,7 @@
  "https://daycareclasssearch.labor.gov.il/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "daycare-subsidy-olim.links"
@@ -1136,7 +1154,7 @@
  "https://daycareeligibilitycheck.labor.gov.il/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "daycare-subsidy-olim.links"
@@ -1145,7 +1163,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%9B%D7%A9%D7%A4%D7%94_%D7%A9%D7%A0%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%A6%D7%90%D7%AA_%D7%A9%D7%A2%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "hebrew-support-olim-pupils.info_url"
@@ -1154,7 +1172,7 @@
  "https://parents.education.gov.il/prhnet/gov-education/studies/newcomers-rights": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "hebrew-support-olim-pupils.links"
@@ -1163,7 +1181,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/EAIYC.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "olim-pupils-yael-pele.info_url"
@@ -1172,7 +1190,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%91%D7%92%D7%A8%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "bagrut-adjustments-olim.info_url"
@@ -1181,7 +1199,7 @@
  "https://pnzportal.education.gov.il/?machoz": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "bagrut-adjustments-olim.links"
@@ -1190,7 +1208,7 @@
  "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%90%D7%92%D7%A8%D7%AA_%D7%97%D7%99%D7%A0%D7%95%D7%9A_%28%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94%29_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "education-fee-olim-pupils.info_url"
@@ -1199,7 +1217,7 @@
  "https://parents.education.gov.il/prhnet/gov-education/studies/absorption_basket": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "education-fee-olim-pupils.links"
@@ -1208,7 +1226,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "olim-student-tuition-scholarship.info_url"
@@ -1217,7 +1235,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%99%D7%A0%D7%94%D7%9C_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "olim-student-authority.info_url"
@@ -1226,7 +1244,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "ulpan-government-olim.info_url",
@@ -1236,7 +1254,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-international-ulpan.info_url"
@@ -1245,7 +1263,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/Courses.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-international-ulpan.links"
@@ -1254,7 +1272,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/ClassificationTest.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-international-ulpan.links"
@@ -1263,7 +1281,7 @@
  "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-fund-registration-olim.info_url",
@@ -1276,7 +1294,7 @@
  "https://b2b.btl.gov.il/BTL.ILG.Payments/MaavarKupotCholimInfo.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-fund-registration-olim.links"
@@ -1285,7 +1303,7 @@
  "https://www.btl.gov.il/Insurance/Health_Insurance/Pages/%d7%97%d7%95%d7%91%d7%aa%20%d7%aa%d7%a9%d7%9c%d7%95%d7%9d%20%d7%93%d7%9e%d7%99%20%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%91%d7%a8%d7%99%d7%90%d7%95%d7%aa.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-tax-exemption-olim.info_url",
@@ -1295,7 +1313,7 @@
  "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-tax-exemption-olim.apply_url",
@@ -1308,7 +1326,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%A4%D7%97%D7%AA%D7%94_%D7%91%D7%AA%D7%A7%D7%A8%D7%AA_%D7%94%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-copay-ceiling-olim.info_url"
@@ -1317,7 +1335,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%95%D7%AA_%D7%AA%D7%95%D7%A9%D7%91_%D7%97%D7%95%D7%96%D7%A8_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-waiting-period-returning-residents.info_url"
@@ -1326,7 +1344,7 @@
  "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T109.pdf": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-waiting-period-returning-residents.links"
@@ -1335,7 +1353,7 @@
  "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T110.pdf": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-waiting-period-returning-residents.links"
@@ -1344,7 +1362,7 @@
  "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T111.pdf": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-waiting-period-returning-residents.links"
@@ -1353,7 +1371,7 @@
  "https://b2b.btl.gov.il/BTL.ILG.Payments/PidionTkufatHamtanaInfo.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-waiting-period-returning-residents.links"
@@ -1362,7 +1380,7 @@
  "https://www.btl.gov.il/snifim/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "health-waiting-period-returning-residents.links",
@@ -1372,7 +1390,7 @@
  "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "ni-contributions-exemption-olim.links"
@@ -1381,7 +1399,7 @@
  "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "child-allowance-olim.info_url",
@@ -1391,7 +1409,7 @@
  "https://www.btl.gov.il/benefits/children/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "child-allowance-olim.links"
@@ -1400,7 +1418,7 @@
  "https://www.btl.gov.il/benefits/children/Pages/%d7%90%d7%95%d7%a4%d7%9f%20%d7%94%d7%92%d7%a9%d7%aa%20%d7%94%d7%aa%d7%91%d7%99%d7%a2%d7%94.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "child-allowance-olim.links"
@@ -1409,7 +1427,7 @@
  "https://www.kolzchut.org.il/he/%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%22%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%9C%D7%9B%D7%9C_%D7%99%D7%9C%D7%93%22": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "savings-per-child.info_url"
@@ -1418,7 +1436,7 @@
  "https://b2b.btl.gov.il/BTL.ILG.Payments/TochnitChisachonYeledListInfo.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "savings-per-child.apply_url",
@@ -1428,7 +1446,7 @@
  "https://www.btl.gov.il/benefits/old_age/Pages/%d7%92%d7%9e%d7%9c%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "special-old-age-benefit-olim.info_url",
@@ -1438,7 +1456,7 @@
  "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T4501.pdf": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "special-old-age-benefit-olim.apply_url",
@@ -1448,7 +1466,7 @@
  "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "special-old-age-benefit-olim.links"
@@ -1457,7 +1475,7 @@
  "https://www.btl.gov.il/benefits/Income_support/Pages/newtoshav.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "income-support-olim.info_url",
@@ -1467,7 +1485,7 @@
  "https://govforms.gov.il/mw/forms/T5619@btl.gov.il": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "income-support-olim.apply_url",
@@ -1477,7 +1495,7 @@
  "https://www.btl.gov.il/benefits/Income_support/Pages/zacautnew.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "income-support-olim.links"
@@ -1486,7 +1504,7 @@
  "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "income-support-olim.links"
@@ -1495,7 +1513,7 @@
  "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%97%D7%93%D7%A9": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "tax-credit-points-olim.info_url"
@@ -1504,7 +1522,7 @@
  "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "tax-income-exemption-2026-2030-olim.info_url"
@@ -1513,7 +1531,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "tax-foreign-income-exemption-olim.info_url",
@@ -1523,7 +1541,16 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
+  "how": "HTTP GET",
+  "cited_by": [
+   "tax-purchase-tax-olim.links"
+  ]
+ },
+ "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%A9%D7%95%D7%91_%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94": {
+  "status": 200,
+  "ok": true,
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "tax-purchase-tax-olim.links"
@@ -1532,7 +1559,7 @@
  "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A7%D7%A0%D7%99%D7%94%2C_%D7%9E%D7%A2%22%D7%9E_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99_%D7%9E%D7%9B%D7%A1_%D7%9C%D7%AA%D7%95%D7%A9%D7%91_%D7%97%D7%95%D7%96%D7%A8_%D7%95%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98_%D7%97%D7%95%D7%96%D7%A8_%D7%91%D7%99%D7%99%D7%91%D7%95%D7%90_%D7%97%D7%A4%D7%A6%D7%99_%D7%91%D7%99%D7%AA": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "customs-returning-resident-household-goods.info_url",
@@ -1542,7 +1569,7 @@
  "https://www.kolzchut.org.il/he/%D7%99%D7%91%D7%95%D7%90_%D7%97%D7%A4%D7%A6%D7%99_%D7%91%D7%99%D7%AA_%D7%A2%22%D7%99_%D7%AA%D7%95%D7%A9%D7%91_%D7%97%D7%95%D7%96%D7%A8": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "customs-returning-resident-household-goods.links"
@@ -1551,7 +1578,7 @@
  "https://www.kolzchut.org.il/he/%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_%D7%A9%D7%9C_%D7%A8%D7%9B%D7%91_%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%95%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "customs-personal-car-import.info_url",
@@ -1561,7 +1588,7 @@
  "https://www.netanya.muni.il/Residents/Welfare/NewImmigrants/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "social-services-dept-netanya.info_url",
@@ -1571,7 +1598,7 @@
  "https://www.netanya.muni.il/Residents/Welfare/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "social-services-dept-netanya.links"
@@ -1580,7 +1607,7 @@
  "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%A9%D7%91%D7%A8%D7%90%D7%A9%D7%9F_%D7%94%D7%95%D7%A8%D7%94_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%28%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%97%D7%93_%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA%29": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "supported-olim-income-guarantee.links"
@@ -1589,7 +1616,7 @@
  "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%95%D7%9C%D7%99%D7%9D_%D7%90%D7%95_%D7%9E%D7%90%D7%95%D7%A9%D7%A4%D7%96%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "supported-olim-income-guarantee.links"
@@ -1598,7 +1625,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%95%D7%A7%D7%93_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%95%D7%AA%D7%9E%D7%99%D7%9B%D7%94_%D7%A0%D7%A4%D7%A9%D7%99%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "moia-mental-support-hotline.info_url"
@@ -1607,7 +1634,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%95%D7%A7%D7%93_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A8%D7%95%D7%95%D7%97%D7%94": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "welfare-hotline-118.info_url"
@@ -1616,7 +1643,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/SeniorCitizens.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "seniors-welfare-netanya.info_url",
@@ -1628,7 +1655,7 @@
  "https://www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "seniors-welfare-netanya.links"
@@ -1637,7 +1664,7 @@
  "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%A1%D7%99%D7%95%D7%A2_%D7%9C%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D_%D7%9E%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "seniors-welfare-netanya.links"
@@ -1646,7 +1673,7 @@
  "https://www.netanya.muni.il/Residents/Welfare/Administration/Pages/TheFamilyCareCenter.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "family-care-center-netanya.info_url",
@@ -1656,7 +1683,7 @@
  "http://www.2binisrael.org.il/index.php?dir=site&page=content&cs=3021": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-moia-business-info-center.info_url"
@@ -1665,7 +1692,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PrimaryConsultation.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-netanya-mati-olim-counseling.info_url",
@@ -1675,7 +1702,7 @@
  "https://www.sba.org.il/hb/AidPrograms/Pages/pr1.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-sba-maof-subsidized-consulting.info_url"
@@ -1684,7 +1711,7 @@
  "https://sbacustomerportal.economy.gov.il/s/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-sba-maof-subsidized-consulting.apply_url"
@@ -1693,7 +1720,7 @@
  "https://www.sba.org.il/hb/MaofBranches/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-sba-maof-subsidized-consulting.links",
@@ -1703,7 +1730,7 @@
  "https://www.sba.org.il/hb/AidPrograms/Pages/pr10.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-state-guaranteed-loan.info_url"
@@ -1712,7 +1739,7 @@
  "https://govextra.gov.il/mof-gloans": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-state-guaranteed-loan.apply_url"
@@ -1721,7 +1748,7 @@
  "https://www.sba.org.il/hb/AidPrograms/Pages/pr4.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-yozmim-esek-course.info_url"
@@ -1730,7 +1757,7 @@
  "https://lms.sba.org.il/enrol/index.php?id=38": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-yozmim-esek-course.apply_url"
@@ -1739,7 +1766,7 @@
  "https://www.kolzchut.org.il/he/%D7%99%D7%95%D7%96%D7%9E%D7%99%D7%9D_%D7%A2%D7%A1%D7%A7_-_%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%D7%99%D7%96%D7%9E%D7%95%D7%AA_%D7%A2%D7%A1%D7%A7%D7%99%D7%AA_%D7%9C%D7%99%D7%95%D7%A6%D7%90%D7%99_%D7%90%D7%AA%D7%99%D7%95%D7%A4%D7%99%D7%94": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-yozmim-esek-course.links"
@@ -1748,7 +1775,7 @@
  "https://www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "biz-netanya-business-license.info_url"
@@ -1757,7 +1784,7 @@
  "https://www.mitgaisim.idf.il/faq/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "idf-service-olim.info_url",
@@ -1769,7 +1796,7 @@
  "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%94%D7%9B%D7%A8%D7%94_%D7%9B%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "idf-lone-soldier-recognition.info_url",
@@ -1779,7 +1806,7 @@
  "https://www.prat.idf.il/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "idf-lone-soldier-recognition.apply_url",
@@ -1789,7 +1816,7 @@
  "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "idf-lone-soldier-recognition.links"
@@ -1798,7 +1825,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%97%D7%95%D7%93%D7%A9%D7%99_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "idf-lone-soldier-monthly-grant.info_url",
@@ -1808,7 +1835,7 @@
  "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93_%D7%90%D7%95_%D7%9E%D7%AA%D7%A0%D7%93%D7%91_%D7%91%D7%95%D7%93%D7%93_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "moia-lone-soldier-grant.info_url",
@@ -1818,7 +1845,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/About.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-department.info_url",
@@ -1828,7 +1855,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-department.links"
@@ -1837,7 +1864,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-department.links"
@@ -1846,7 +1873,7 @@
  "https://olim2netanya.co.il": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-department.links"
@@ -1855,7 +1882,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/MilitaryService.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-idf-guidance.info_url",
@@ -1865,7 +1892,7 @@
  "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-education-guidance.links",
@@ -1876,7 +1903,7 @@
  "https://www.netanya.muni.il/Residents/Education/Pages/default.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-education-guidance.links"
@@ -1885,7 +1912,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/FIC.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-french-olim-hotline.info_url",
@@ -1895,7 +1922,7 @@
  "https://olim2netanya.co.il/mayor-hb/step-1/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-olim-first-steps.info_url",
@@ -1905,7 +1932,7 @@
  "https://olim2netanya.co.il/mayor-hb/step-1/step-2/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-olim-first-steps.links"
@@ -1914,7 +1941,7 @@
  "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/step-4/": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-olim-first-steps.links"
@@ -1923,7 +1950,7 @@
  "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/Whatsupklita.aspx": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "netanya-klita-whatsapp.info_url",
@@ -1933,7 +1960,7 @@
  "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%9C%D7%99%D7%9D": {
   "status": 200,
   "ok": true,
-  "checked": "2026-12-05T08:35Z",
+  "checked": "2026-12-05T14:25Z",
   "how": "HTTP GET",
   "cited_by": [
    "kb:kol-zchut"

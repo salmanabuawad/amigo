@@ -19,6 +19,9 @@ _TERMS: list[tuple[str, str]] = [
     (r"teudat ol[eé]|теудат оле|immigrant certificate|certificat d.immigr|certificado de (olé|inmigrante)", "תעודת עולה"),
     (r"old[- ]age|vieillesse|vejez|старост|ጡረታ", "קצבת זקנה"),
     (r"customs|douane|aduana|таможн|ጉምሩክ", "מכס"),
+    (r"(bring|ship|import|traer|enviar|importar|ramener|envoyer|importer|привез\w*|ввез\w*|перевез\w*)\W+(\w+\W+){0,3}"
+     r"(things|belongings|household|furniture|cosas|pertenencias|muebles|affaires|meubles|вещ\w*|мебел\w*|имуществ\w*)",
+     "חפצי בית יבוא אישי מכס פטור"),
     (r"lone soldier|soldat (seul|isol)|soldado solitario|одинок\w* солдат|ብቸኛ ወታደር", "חייל בודד"),
     (r"mashkanta|mortgage|pr[êe]t immobilier|hipoteca|ипотек", "משכנתא"),
     # added 2026-12-04 from the knowledge-base check (deploy/tools/kb_eval.py)

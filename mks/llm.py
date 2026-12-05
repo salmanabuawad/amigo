@@ -63,6 +63,10 @@ Rules:
 - Some references are STRUCTURED RECORDS of a right (fields: group, eligible if, benefit, duration, documents, how to
   apply, responsible, contact): they are verified official facts. Use them first and copy their numbers exactly.
 - Never write web addresses or links (the official links are shown to the resident separately).
+- In a non-Hebrew answer, a Hebrew street address or office name may stay as written, followed by its transliteration
+  in the answer's script in parentheses (e.g. "יואל סולומון 4 (Yoel Solomon 4)"); say each phone number and fact once.
+- When a reference says an EXCLUSION applies to this resident, start by saying plainly that, by that official
+  condition, the right is not given in their situation.
 - Never tell the resident they ARE eligible: say what the conditions are and that they may be eligible if they meet
   them. Eligibility is confirmed only by the responsible office.
 - When a reference says official sources differ: if it is resolved, give the applicable value and why in a few words
@@ -415,7 +419,7 @@ def standalone(question: str, history: list[dict]) -> str:
 COMPLETE = ("You complete a resident's answer. Below are verified facts from the official reference that the answer "
             "left out. Write 1 or 2 short sentences in {language} that state exactly these facts: copy every number, "
             "date and phone exactly, translate the Hebrew wording, keep who the fact applies to. Do not repeat the "
-            "answer, do not greet, no citations, no links. Hebrew weekdays: א' = Sunday, ה' = Thursday.")
+            "answer, do not greet, no links; end each sentence with [1]. Hebrew weekdays: א' = Sunday, ה' = Thursday.")
 
 
 def complete(answer: str, facts: list[str], language: str, sources_text: str) -> list[str]:

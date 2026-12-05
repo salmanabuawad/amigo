@@ -14,6 +14,11 @@
   "ok": true,
   "problems": []
  },
+ "absorption-basket-abroad": {
+  "file": "01-absorption.json",
+  "ok": true,
+  "problems": []
+ },
  "rent-assistance-olim": {
   "file": "02-housing.json",
   "ok": true,

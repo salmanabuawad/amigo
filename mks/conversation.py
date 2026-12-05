@@ -271,6 +271,26 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     if aliyah:
         recs = [RR.for_aliyah_date(r, aliyah) for r in recs]
         meta["aliyah_date"] = f"{aliyah[0].isoformat()}..{aliyah[1].isoformat()}"
+    recs = [RR.for_audience(r, told_texts) for r in recs]      # an oleh's question: no returning-resident rules
+    # resident context (BUG-004/006): what they said about themselves decides a right's stated exclusions
+    have = RR.circumstances(told_texts)
+    if recs and have:
+        # every matched right is checked; the one the stated circumstance excludes is the one asked about → first
+        for i, r in enumerate(list(recs)):
+            excl = RR.excluded_variants(r, have)
+            if excl:
+                keep = [v for v in r.get("variants") or [] if all(v is not x for x, _ in excl)]
+                recs[i] = {**r, "variants": keep, "_exclusion": excl[0][1]}
+                meta["exclusion"] = excl[0][1]
+                recs.insert(0, recs.pop(i))
+                break
+    if recs:
+        applies = RR.applies_to_resident(recs[0], told_texts)
+        if applies:
+            recs[0] = {**recs[0], "_applies": applies}
+    # a right for a special group (disability, seniors, soldiers…) is a second reference only when the question says so
+    if len(recs) > 1:
+        recs = [recs[0]] + [r for r in recs[1:] if not (g := RR.special_group(r)) or RR.mentions_group(told_texts, g)]
     from . import answer_builder as AB
     local = get_settings().local_jurisdiction
     # the search's relevance order stands (it already favours the city's own record when the city is named)
@@ -322,15 +342,24 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         shown = [h for h in shown if h.jurisdiction == local]
     if recs:
         # the records carry the facts; up to two passages add context (the patch's "no passages" lost facts that are only
-        # in the knowledge base — the rights fair, the driving-license rule: 5 regressions in the QA)
-        shown = shown[:2]
+        # in the knowledge base — the rights fair, the driving-license rule: 5 regressions in the QA) — only passages on
+        # the same right's subject: one whose title belongs to another rights domain is left out (BUG-001: a customs
+        # question answered from an arnona passage)
+        from . import rights as R
+        router = R.router_for(db)
+        dom = str(recs[0].get("domain"))
+
+        def same_topic(h) -> bool:
+            routed = router.route(h.title or "").get("domains") or []
+            return not routed or dom in routed
+        shown = [h for h in shown if same_topic(h)][:2]
     refs = RR.sources(recs) + [{**s, "n": s["n"] + len(recs)} for s in _sources(shown)]
     conflict = RR.unresolved(recs)
     yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs),
            "query": query, "language": language}
     partial = conflict or any(getattr(h, "verification_status", None) == "partial" for h in shown)
     told = [question] + [m["content"] for m in hist if m["role"] == "user"]
-    ask = RR.clarification(recs, told, language) if it.kind == "personal" else None
+    ask = RR.clarification(recs, told, language) if it.kind == "personal" and not meta.get("exclusion") else None
     more = None if ask else RR.more_offer(recs, it.kind, language)
     notice = AB.conflict_notice(recs[0], language) if recs else None      # the uncertainty, said by the code
     extra = [x for x in (notice, ask, more) if x]
@@ -345,6 +374,9 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                                      + [f"{h.title}\n{h.text}" for h in shown])
             for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind),
                                           sources_text, language, timing=timing):
+                if _repeats(sentence, written):          # BUG-008: the same fact said twice
+                    continue
+                sentence = RR.transliterate(sentence, language)
                 written.append(sentence)
                 yield {"type": "delta", "text": sentence + " "}
         except Exception:  # noqa: BLE001 - the model failed mid-way: the quoted passages follow
@@ -367,6 +399,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             c0 = perf_counter()
             missing = RR.missing_facts(RR.key_facts(recs[0], it.kind, f"{question} {resolved} {query}"),
                                        " ".join(written), f"{question} {resolved} {query}")
+            if it.kind in ("procedure", "personal") and RR.documents_missing(recs[0], " ".join(written)):
+                missing.append("המסמכים הנדרשים: " + "; ".join(recs[0]["documents_he"]))
             if missing:
                 for sentence in llm.complete(" ".join(written), missing[:3], language, sources_text):
                     written.append(sentence)
@@ -378,6 +412,12 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             t.add({"completion_ms": round((perf_counter() - c0) * 1000)})
         if written:
             answer = " ".join(written)
+            # BUG-009: the sources the answer actually cites (records first, then passages)
+            cited = {int(n) for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", answer) for n in re.findall(r"\d+", grp)}
+            if cited:
+                yield {"type": "sources", "verified": True, "sources": [r for r in refs if r["n"] in cited],
+                       "under_review": any(r["under_review"] for r in refs if r["n"] in cited), "query": query,
+                       "language": language, "final": True}
             for x in extra:
                 answer += "\n\n" + x
                 yield {"type": "delta", "text": "\n\n" + x}
@@ -396,6 +436,22 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     yield {"type": "delta", "text": answer}
     yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer, "language": language,
            "answer_path": "quoted", **meta, "timings": t.done()}
+
+
+def _repeats(sentence: str, earlier: list[str]) -> bool:
+    """The same fact again: the same numbers and mostly the same words as an earlier sentence."""
+    def words(t):
+        return set(re.findall(r"[^\W\d_]{3,}", re.sub(r"\[[\d,\s]+\]", "", t.lower())))
+    def nums(t):
+        return set(re.findall(r"\d[\d,.:/-]*\d|\d", re.sub(r"\[[\d,\s]+\]", "", t)))
+    w, n = words(sentence), nums(sentence)
+    for e in earlier:
+        we = words(e)
+        if n and n == nums(e) and w and len(w & we) / len(w | we) >= 0.5:
+            return True
+        if w and len(w & we) / len(w | we) >= 0.8:
+            return True
+    return False
 
 
 class Timer:

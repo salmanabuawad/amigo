@@ -95,12 +95,69 @@ def _forbidden(f, ans: str) -> bool:
     return False
 
 
+_SENT = re.compile(r"(?<=[.!?։።])\s+|\n+")
+_NO_INFO = re.compile(r"אין לי מידע|לא מצאתי מידע|i (do not|don't) have (that |this )?information|could not find official|"
+                      r"je n'ai pas (cette |d')?information|no tengo (esa |información)|нет (этой )?информации|не нашла|"
+                      r"መረጃ የለኝም|አላገኘሁም|cannot fulfill|could not phrase", re.I)
+
+
+def _sentences(ans: str) -> list[str]:
+    return [x for x in _SENT.split(ans) if x.strip()]
+
+
+def _bound(ans: str, pattern: str, ref: int | None, path: str | None) -> bool:
+    """A critical number counts only in a sentence that cites the expected right's record ([ref]) — or anywhere in a
+    deterministic rendering of that single record. Otherwise "0.5%" from another paragraph could pass (BUG-005)."""
+    if path == "structured":
+        return bool(re.search(pattern, ans, re.I) or re.search(pattern, _spaced(ans), re.I))
+    if ref is None:
+        return False
+    for sent in _sentences(ans):
+        cites = {int(n) for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", sent) for n in re.findall(r"\d+", grp)}
+        if ref in cites and (re.search(pattern, sent, re.I) or re.search(pattern, _spaced(sent), re.I)):
+            return True
+    return False
+
+
+def _match(g, ans: str, c: dict, d: dict) -> bool:
+    """One expectation: a regex, a list of alternative regexes, or {"all": [...], "scope": "sentence"} (all in one
+    sentence). In a critical case, an alternative that is a number must be bound to the expected record."""
+    sp = _spaced(ans)
+    if isinstance(g, dict):
+        pats = g.get("all") or []
+        if g.get("scope") == "sentence":
+            return any(all(re.search(p, x, re.I) or re.search(p, _spaced(x), re.I) for p in pats) for x in _sentences(ans))
+        return all(re.search(p, ans, re.I) or re.search(p, sp, re.I) for p in pats)
+    alts = [g] if isinstance(g, str) else g
+    recs = d.get("structured_records") or []
+    ref = recs.index(c["record"]) + 1 if c.get("record") and c["record"] in recs else None
+    for p in alts:
+        if not (re.search(p, ans, re.I) or re.search(p, sp, re.I)):
+            continue
+        if c.get("critical") and re.search(r"\d", p) and c.get("record"):
+            if _bound(ans, p, ref, d.get("answer_path")):
+                return True
+            continue
+        return True
+    return False
+
+
+def _label(g) -> str:
+    if isinstance(g, dict):
+        return ("same sentence: " if g.get("scope") == "sentence" else "all: ") + " + ".join(g.get("all") or [])
+    return g if isinstance(g, str) else " | ".join(g)
+
+
 def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
     ans = d.get("answer") or ""
-    sp = _spaced(ans)
-    missing = [g if isinstance(g, str) else " | ".join(g) for g in turn.get("expect") or []
-               if not any(re.search(p, ans, re.I) or re.search(p, sp, re.I) for p in ([g] if isinstance(g, str) else g))]
-    wrong = [f if isinstance(f, str) else f["pattern"] for f in turn.get("forbid") or [] if _forbidden(f, ans)]
+    missing = [_label(g) for g in turn.get("expect") or [] if not _match(g, ans, c, d)]
+    wrong = []
+    for f in turn.get("forbid") or []:
+        if isinstance(f, dict) and "all" in f:
+            if _match(f, ans, {}, d):
+                wrong.append(_label(f))
+        elif _forbidden(f, ans):
+            wrong.append(f if isinstance(f, str) else f["pattern"])
     if ARABIC.search(ans):
         wrong.append("Arabic letters in the answer")
     if URL_IN_TEXT.search(ans):
@@ -147,8 +204,22 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
         reasons.append(f"domains {doms}, expected {exp_dom}")
     if bad_links:
         reasons.append("links not on an official page: " + ", ".join(bad_links))
+    # what kind of result: a correct answer, an honest "I don't know", a stated uncertainty, an incomplete or a wrong one
+    if wrong:
+        outcome = "incorrect"
+    elif not missing and not reasons:
+        outcome = "correct"
+    elif d.get("status") == "no_knowledge" or (_NO_INFO.search(ans) and missing):
+        outcome = "unanswered"
+    elif d.get("conflict") or "differ" in ans or "אינם תואמים" in ans:
+        outcome = "safe_uncertainty"
+    elif missing:
+        outcome = "incomplete"
+    else:
+        outcome = "other"
     return {"missing": missing, "incorrect": wrong, "language_ok": lang_ok, "intent_ok": intent_ok,
-            "domain_ok": domain_ok, "bad_links": bad_links, "passed": not reasons, "failure_reason": "; ".join(reasons)}
+            "domain_ok": domain_ok, "bad_links": bad_links, "passed": not reasons, "failure_reason": "; ".join(reasons),
+            "outcome": outcome}
 
 
 def main() -> int:
@@ -196,7 +267,10 @@ def main() -> int:
              "response_time_ms": d.get("response_time_ms"), "timings_ms": d.get("timings_ms") or {},
              "missing_information": j["missing"], "incorrect_information": j["incorrect"],
              "language_ok": j["language_ok"], "intent_ok": j["intent_ok"], "domain_ok": j["domain_ok"],
-             "invalid_links": j["bad_links"], "passed": j["passed"], "failure_reason": j["failure_reason"]}
+             "invalid_links": j["bad_links"], "passed": j["passed"], "failure_reason": j["failure_reason"],
+             "outcome": j.get("outcome"), "request_id": d.get("request_id"), "generated_at_utc": d.get("generated_at_utc"),
+             "git_commit": d.get("git_commit"), "pipeline_version": d.get("pipeline_version"),
+             "knowledge_base_version": d.get("knowledge_base_version")}
         results.append(r)
         print(f"{'PASS' if r['passed'] else 'FAIL'} {r['id']:22} {r['response_time_ms'] or 0:6} ms  "
               f"{r['detected_intent'] or '-':9} {r['failure_reason'][:150]}", flush=True)
@@ -204,10 +278,10 @@ def main() -> int:
             "base": a.base, "cases": len(results), "passed": sum(r["passed"] for r in results)}
     (out_dir / "latest.json").write_text(json.dumps({"meta": meta, "results": results}, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
-    cols = ["id", "category", "language", "question", "expected_facts", "actual_answer", "response_language",
+    cols = ["id", "category", "outcome", "language", "question", "expected_facts", "actual_answer", "response_language",
             "detected_intent", "expected_intent", "detected_domains", "expected_domain", "missing_information",
             "incorrect_information", "official_sources", "response_time_ms", "cache_status", "status", "passed",
-            "failure_reason", "critical", "basis"]
+            "failure_reason", "critical", "basis", "request_id", "generated_at_utc", "git_commit"]
     with (out_dir / "latest.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)

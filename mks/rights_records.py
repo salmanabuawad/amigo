@@ -198,6 +198,12 @@ def context(recs: list[dict], start: int = 1) -> str:
             if v.get("applicable_dates_he"):
                 seg.append(f"applies: {v['applicable_dates_he']}")
             lines.append(" | ".join(s for s in seg if s))
+        for note in r.get("_applies") or []:
+            lines.append(f"APPLIES TO THIS RESIDENT (their stated situation) — state it: {note}")
+        if r.get("_exclusion"):
+            lines.append("EXCLUSION THAT APPLIES TO THIS RESIDENT (they said so): the official condition is "
+                         f"'{r['_exclusion']}' — tell them plainly, first, that by this condition the right is not given "
+                         "in their situation; do not ask about it")
         if r.get("documents_he"):
             lines.append("REQUIRED DOCUMENTS: " + "; ".join(r["documents_he"]))
         if r.get("procedure_he"):
@@ -376,10 +382,13 @@ CLARIFY = {
 _KNOWN = {
     "aliyah_date": r"(19|20)\d\d|עלי(תי|נו)|עליתי|immigrat|arriv|made aliyah|olé|alyah|llegu|inmigr|репатриир|приехал|ተሰደድ|መጣሁ|\b\d+\s*(months?|חודשים|mois|meses|месяц)",
     "age_group": r"\b(בן|בת|aged?|âgée?|tengo)\s*\d+|\b\d+\s*(years? old|ans|años|лет|שנים)|פנסיונ|pension|retrait|jubil|пенси|ጡረ",
-    "housing_status": r"שוכר|שכירות|שכר דירה|בבעלות|rent|loyer|alquiler|аренд|съём|съем|own (a|my)|locataire|propriétaire|alquil|propietari|снима|аренд|собствен|ተከራ",
+    "housing_status": r"שוכר|שכירות|שכר דירה|בבעלות|דיור ציבורי|דירה משלי|public housing|logement social|vivienda pública|"
+                      r"социальн\w* жиль|rent|loyer|alquiler|аренд|съём|съем|own (a|my)|locataire|propriétaire|alquil|propietari|снима|аренд|собствен|ተከራ",
     "children": r"ילד|children|kids?|enfants?|hijos?|дет|ребён|ልጅ",
     "employment_status": r"עובד|מובטל|עצמאי|employ|work|job|travail|emploi|trabaj|empleo|работ|ሥራ|ስራ",
-    "family_status": r"נשוי|רווק|גרוש|הורה יחיד|married|single|divorc|marié|célibataire|casad|solter|женат|замуж|одинок|ያገባ",
+    "family_status": r"נשוי|נשואה|רווק|גרוש|אלמנ|הורה יחיד|חד[- ]?הורי|אם יחידנית|אב יחידני|married|single|divorc|widow|"
+                     r"marié|célibataire|parent isolé|mère seule|casad|solter|viud|madre sola|padre solo|женат|замуж|одинок|"
+                     r"мать-одиночка|отец-одиночка|ያገባ|ብቸኛ ወላጅ",
     "apartment_size": r"\d+\s*(מ\"?ר|מטר|m2|m²|sqm|square|mètres|metros|кв|ካሬ)",
     "military_status": r"חייל|גיוס|שירות|soldier|army|idf|armée|soldado|ejército|солдат|арми|ወታደ",
     "student_status": r"סטודנט|לומד|student|étudiant|estudiant|студент|ተማሪ",
@@ -569,6 +578,26 @@ _DAYS_Q = re.compile(r"ימים|יום|באילו|מתי|days?|hours|open|jours|
 _SUNDAY = re.compile(r"\bsunday|\bdimanche|\bdomingo|воскресен|እሁድ|እሑድ|ראשון|א['׳]", re.I)
 
 
+_TIME_HE = r"(שנ|חודש|ימים|יום|שבוע)"
+_TIME_ANY = (r"שנ|חודש|ימים|יום|שבוע|year|month|day|week|an(s|née)?\b|mois|jour|semaine|año|mes|día|semana|"
+             r"год|лет|месяц|дн|недел|ዓመት|ወር|ቀን|ሳምንት")
+_MONEY_ANY = r"₪|%|ש\"?ח|shekel|nis|ils|шек|шекел|ሰቅል|por ?ciento|pour ?cent|процент"
+
+
+def _unit_bound(own: str, answer: str) -> bool:
+    """A duration's number must be in an answer sentence with a time word; an amount's or rate's with ₪ / % — "3
+    shipments" does not state "within 3 years"."""
+    sents = [x for x in re.split(r"(?<=[.!?։።])\s+|\n+", answer) if x.strip()]
+    for m in re.finditer(r"(\d[\d,.]*)\s*(%|₪|ש\"?ח)?\s*(" + _TIME_HE[1:-1] + r")?", own):
+        n, money, time_ = m.group(1).rstrip(".,").replace(",", ""), m.group(2), m.group(3)
+        if not (money or time_):
+            continue
+        unit = _MONEY_ANY if money else _TIME_ANY
+        if not any(n in re.sub(r"(?<=\d),(?=\d{3})", "", x) and re.search(unit, x, re.I) for x in sents):
+            return False
+    return True
+
+
 def missing_facts(facts: list[tuple[str, str]], answer: str, question: str = "") -> list[str]:
     """The facts (texts for the model) of which the answer states less than three quarters of the numbers; a
     Sunday–Thursday reception (א'–ה') asked about but not named in the answer counts as missing too."""
@@ -577,7 +606,8 @@ def missing_facts(facts: list[tuple[str, str]], answer: str, question: str = "")
     for text, own in facts:
         need = _atoms(own)
         days = bool(re.search(r"א['׳]\s*[-–]\s*[ד-ה]['׳]", own)) and bool(_DAYS_Q.search(question))
-        if (need and len(need & have) < 0.75 * len(need)) or (days and not _SUNDAY.search(answer)):
+        if (need and len(need & have) < 0.75 * len(need)) or (days and not _SUNDAY.search(answer)) \
+                or not _unit_bound(own, answer):
             out.append(text)
     return out
 
@@ -594,3 +624,135 @@ def coverage(query: str, rec: dict) -> float:
     if not total:
         return 0.0
     return sum(idf[w] for w in known if w in rec["_terms"]) / total
+
+
+# ------------------------------------------------------------------------------------------------ resident context
+# What the resident said about themselves (this question and the earlier ones): applied to a right's stated exclusions
+# deterministically, and never asked again. Each: (the resident's words in six languages, the records' Hebrew wording).
+CIRCUMSTANCES = {
+    "public_housing": (r"דיור ציבורי|דירת עמידר|עמידר|עמיגור|public housing|social housing|logement social|HLM|vivienda pública|"
+                       r"vivienda social|социальн\w* жиль|государственн\w* жиль|амидар", r"דיור (ה)?ציבורי"),
+    "owns_home": (r"(יש לי|בבעלותי|קניתי|רכשתי) דירה|דירה (משלי|בבעלותי)|i own (an|my|a) (apartment|flat|home|house)|"
+                  r"(je suis|nous sommes) propriétaires?|soy propietari|tengo (un )?(piso|departamento|apartamento) propio|"
+                  r"у меня (есть )?(своя )?квартира|в собственности", r"בבעלות\w* דירה|דירה בבעלות"),
+}
+_NEG = r"(אין|אינ\w*|לא|שאינ\w*|שאין|ללא)"
+
+
+# circumstances that pick out a special rule inside a right (they do not exclude): its wording is marked for the model
+APPLIES = {
+    "single_parent": (r"חד[- ]?הורי|הור(ה|ים) (יחיד|עצמאי)|אמא? יחידנית|אב יחידני|single (parent|mother|father)|parent isolé|"
+                      r"mère seule|madre sola|padre solo|madre soltera|одинок\w* (мать|отец|родител)|мать-одиночка|ብቸኛ ወላጅ",
+                      r"הור(ה|ים) עצמאי|הור(ה|ים) יחיד|חד[- ]?הורי"),
+    "returning_again": (r"בשנית|פעם שנייה|second time|deuxième fois|segunda vez|повторно|во второй раз|ሁለተኛ ጊዜ",
+                        r"בשנית|תושב חוזר"),
+    "income_support": (r"הבטחת הכנסה|קצבת קיום|income support|havtaj|הכנסה נמוכה|low income|faible revenu|bajos ingresos|низк\w* доход",
+                       r"הבטחת הכנסה|קצבאות קיום|הכנסה נמוכה"),
+}
+
+
+def applies_to_resident(rec: dict, texts: list[str]) -> list[str]:
+    """The record's own phrases that concern the resident's stated situation ("הורים עצמאיים – עד סוף השנה השישית")."""
+    joined = " ".join(texts)
+    out = []
+    for key, (res_pat, rec_pat) in APPLIES.items():
+        if not re.search(res_pat, joined, re.I):
+            continue
+        for v in rec.get("variants") or []:
+            for f in ("group_he", "duration_he", "benefit_he"):
+                for part in re.split(r"[;()]", str(v.get(f) or "")):
+                    if re.search(rec_pat, part) and part.strip() not in out:
+                        out.append(part.strip())
+    return out[:3]
+
+
+def circumstances(texts: list[str]) -> set[str]:
+    joined = " ".join(texts)
+    return {k for k, (pat, _) in CIRCUMSTANCES.items() if re.search(pat, joined, re.I)}
+
+
+def excluded_variants(rec: dict, have: set[str]) -> list[tuple[dict, str]]:
+    """The record's variants a stated circumstance excludes, with the condition's own words: an exclusion naming it,
+    or an eligibility condition requiring its absence ("שאין בבעלותם דירה", "אינם מתגוררים בדיור ציבורי")."""
+    out = []
+    for v in rec.get("variants") or []:
+        for key in have:
+            words = CIRCUMSTANCES[key][1]
+            hit = next((x for x in (v.get("exclusions_he") or []) if re.search(words, x)), None) or next(
+                (x for x in (v.get("eligibility_he") or []) if re.search(words, x) and re.search(_NEG, x)), None)
+            if hit:
+                out.append((v, hit))
+                break
+    return out
+
+
+# a right meant for a special group is a secondary reference only when the question mentions that group
+SPECIAL_GROUPS = {
+    "disability": (r"נכ(ה|ות|ים)|סיעוד|עיוור|תלות בזולת", r"נכ(ה|ות|ים)|סיעוד|עיוור|disab|handicap|blind|aveugle|ciego|discapac|инвалид|слеп|አካል ጉዳ"),
+    "seniors": (r"גיל פרישה|אזרח(ים)? ותיק|זקנה|פנסי", r"פרישה|ותיק|זקנ|פנסי|senior|retire|pension|elderly|retrait|jubil|пенси|пожил|ጡረ"),
+    "soldiers": (r"חייל|צה\"?ל|גיוס|שירות לאומי", r"חייל|צבא|צהל|גיוס|soldier|army|idf|armée|soldat|soldado|ejército|солдат|арми|ወታደ"),
+    "students": (r"סטודנט|תואר|מוסד להשכלה", r"סטודנט|תואר|student|étudiant|estudiant|студент|ተማሪ|universit"),
+    "single_parent": (r"הור(ה|ים) (יחיד|עצמאי)|חד[- ]?הורי", r"חד[- ]?הורי|הורה (יחיד|עצמאי)|single (parent|mother|father)|parent isolé|mère seule|madre sola|одинок|ብቸኛ ወላጅ"),
+}
+
+
+def special_group(rec: dict) -> str | None:
+    """The special group every variant of the record is for (None for a general right)."""
+    groups = [" ".join(str(x) for x in [v.get("group_he"), *(v.get("eligibility_he") or [])] if x)
+              for v in rec.get("variants") or []]
+    if not groups:
+        return None
+    for key, (rec_pat, _) in SPECIAL_GROUPS.items():
+        if all(re.search(rec_pat, g) for g in groups) or re.search(rec_pat, rec.get("name_he") or ""):
+            return key
+    return None
+
+
+def mentions_group(texts: list[str], key: str) -> bool:
+    return bool(re.search(SPECIAL_GROUPS[key][1], " ".join(texts), re.I))
+
+
+def for_audience(rec: dict, texts: list[str]) -> dict:
+    """The record without its returning-residents rules when the question is an oleh's (a car-import record's
+    returning-resident window must not reach an oleh's answer); unchanged when the question speaks of returning."""
+    if _RETURNING.search(" ".join(texts)):
+        return rec
+    keep = [v for v in rec.get("variants") or [] if not re.search(r"תושב(ים)? חוזר|סטודנט(ים)? חוזר", str(v.get("group_he") or ""))]
+    return rec if not keep or len(keep) == len(rec.get("variants") or []) else {**rec, "variants": keep}
+
+
+def documents_missing(rec: dict, answer: str) -> bool:
+    """A Hebrew how-to answer that names none of the record's documents (other languages: the prompt asks for them)."""
+    docs = rec.get("documents_he") or []
+    if not docs or not re.search(r"[\u05d0-\u05ea]{3}", answer):
+        return False
+    keys = {w for d in docs for w in re.findall(r"[\u05d0-\u05ea]{4,}", d)[:2]}
+    return not any(k in answer for k in keys)
+
+
+# Hebrew words of the official addresses and offices in the records, in Latin and Cyrillic letters (BUG-008)
+_TRANSLIT = {"נתניה": ("Netanya", "Нетания"), "יואל": ("Yoel", "Йоэль"), "סולומון": ("Solomon", "Соломон"),
+             "קומה": ("floor", "этаж"), "שדרות": ("Sderot", "Сдерот"), "בן": ("Ben", "Бен"), "צבי": ("Tsvi", "Цви"),
+             "הרצל": ("Herzl", "Герцль"), "רחוב": ("St.", "ул."), "טשרניחובסקי": ("Tchernichovsky", "Черниховски"),
+             "שמעון": ("Shimon", "Шимон"), "ברכה": ("Bracha", "Браха"), "הרב": ("HaRav", "ха-Рав"), "קוק": ("Kook", "Кук"),
+             "הצורן": ("HaTzoran", "ха-Цоран"), "יהודה": ("Yehuda", "Иегуда"), "הנשיא": ("HaNasi", "ха-Наси"),
+             "מעלית": ("elevator", "лифт"), "מתנ\"ס": ("community center", "матнас"), "נאות": ("Neot", "Неот")}
+_HE_SPAN = re.compile(r"(?<![\u05d0-\u05ea(])((?:[\u05d0-\u05ea\"']+\s*,?\s*\d*\s*,?\s*){2,})")
+
+
+def transliterate(sentence: str, language: str) -> str:
+    """A Hebrew address kept in a non-Hebrew answer gets its Latin (Cyrillic for Russian) reading in parentheses, when
+    every word of it is a known address word."""
+    if language in ("he", None) or "(" in sentence and re.search(r"\([A-Za-zА-Яа-я]", sentence):
+        return sentence
+    col = 1 if language == "ru" else 0
+
+    def rep(m):
+        span = m.group(1).rstrip(" ,")
+        words = re.findall(r"[\u05d0-\u05ea\"']+|\d+", span)
+        heb = [w for w in words if not w.isdigit()]
+        if not heb or any(w not in _TRANSLIT for w in heb):
+            return m.group(0)
+        out = " ".join(_TRANSLIT[w][col] if w in _TRANSLIT else w for w in words)
+        return f"{span} ({out}) " if m.group(1).endswith(" ") else f"{span} ({out})"
+    return _HE_SPAN.sub(rep, sentence, count=2)

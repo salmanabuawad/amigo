@@ -1,0 +1,1774 @@
+[
+ {
+  "id": "ind-01",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "אני רוצה ללמוד עברית בבית ספר פרטי במקום באולפן הרגיל. כמה כסף המדינה תחזיר לי, ובכמה פעימות הכסף מגיע?",
+  "language": "he",
+  "domain": "7",
+  "record": "ulpan-private-voucher",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "5[,. ]?000",
+     "שובר|החזר|קורס|אולפן|השתתפות"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)3(?!\\d)|שלושה|שלוש",
+     "תשלומים|פעימות|חלקים"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "40\\s?%"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-ulpan-hebrew: \"השובר ללימוד השפה העברית יהיה בסכום ששולם לקורס בפועל, ולא יותר מ-5,000 ₪.\"; \"ההשתתפות במימון לימודי העברית תועבר ב-3 תשלומים לחשבון הבנק של הזכאים\"; \"40% מההשתתפות יועברו עם קבלת אישור ההרשמה ולאחר הצגת הקבלה על התשלום.\""
+ },
+ {
+  "id": "ind-02",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "We arrived three months ago. Is there any break on what our family pays out of pocket for specialists and outpatient clinics at the kupat holim?",
+  "language": "en",
+  "domain": "8",
+  "record": "health-copay-ceiling-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "50\\s?%",
+     "cap|ceiling|limit|maximum|quarter"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "first year|one year|12 months|a year (from|after|since)"
+   ]
+  ],
+  "forbid": [
+   {
+    "all": [
+     "(?<!\\d)100\\s?%|completely free|free of charge",
+     "specialist|clinic|co-?pay"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-health-ceiling-olim: \"משפחה של עולה חדש בשנתו הראשונה בישראל זכאית להפחתת תקרת התשלום הרבעונית בשיעור של 50%.\"; govil-ch05: \"תקופת הזכאות: עד תום שנה מהעלייה.\""
+ },
+ {
+  "id": "ind-03",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "Сколько Битуах Леуми каждый месяц откладывает на накопительный счёт моего ребёнка и можно ли увеличить эту сумму?",
+  "language": "ru",
+  "domain": "9",
+  "record": "savings-per-child",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)58(?!\\d)",
+     "месяц|ежемесячн|каждый"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "удво|вдво|ещё 58|еще 58|дополнительно 58|добав"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch05: \"הביטוח הלאומי מפקיד בכל חודש 58 ₪ בתוכנית חיסכון עבור כל ילד הזכאי לקצבת ילדים, עד הגיעו לגיל 18.\"; \"ההורים יכולים להפריש 58 ₪ מקצבת הילדים ולהכפיל את סכום ההפקדה.\""
+ },
+ {
+  "id": "ind-04",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "Ma fille est olah depuis trois ans et demi et elle a encore du mal en hébreu. Peut-elle encore participer aux cours de soutien après l'école pour les élèves olim (Yaël / Pélé) ?",
+  "language": "fr",
+  "domain": "5",
+  "record": "olim-pupils-yael-pele",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)4(?!\\d)|quatre",
+     "ans|années"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "pas dans toutes|pas partout|toutes les (municipalités|autorités|villes|communes)|l'école|l’école"
+   ]
+  ],
+  "forbid": [
+   "^\\s*Non\\b"
+  ],
+  "critical": true,
+  "basis": "govil-ch11: \"תקופת הזכאות: עד 4 שנים מהעלייה. במקרה הצורך תיבחן אפשרות להארכה בהתאם למצבו האישי של התלמיד.\"; \"הפרויקט אינו קיים בכל הרשויות המקומיות.\"; \"שאלו בבית הספר שלכם אם הפרויקט קיים.\""
+ },
+ {
+  "id": "ind-05",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "Mi madre vive en Netanya y cobra la prestación de dependencia (gimlat siud) del Bituaj Leumí. ¿De cuánto es el descuento de arnona que le corresponde por eso?",
+  "language": "es",
+  "domain": "3",
+  "record": "arnona-disability-nursing-netanya",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "63\\s?%",
+     "descuento|arnona|rebaja|reducción"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "all": [
+     "(?<!\\d)81\\s?%",
+     "dependencia|siud|le corresponde|su madre|tu madre"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-benefitcause: \"הנחה בשיעור של 63% תוענק לזכאי לגמלת סיעוד לפי פרק ו' לחוק הביטוח הלאומי.\" (81% is the rate for a blind-certificate holder: \"בעל תעודת עיוור ... זכאי להנחה בארנונה בשיעור של 81%.\")"
+ },
+ {
+  "id": "ind-06",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "ያላገባሁ የ30 ዓመት አዲስ ገቢ ነኝ፣ ቤት የለኝም። ቤት ለመግዛት የመንግስት የቤት ብድር (משכנתא) ስንት ነጥብ ይሰጠኛል?",
+  "language": "am",
+  "domain": "2",
+  "record": "mortgage-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)600(?!\\d)",
+     "ነጥብ|נקודות|points"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "1[,. ]?690"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-mortgage-olim: \"עולים יחידים מגיל 21 ומעלה זכאים להלוואה מובטחת (לפי ניקוד אוטומטי) בשיעור 600 נקודות ולתוספת ניקוד בהתאם למצבם.\"; \"בכל מקרה, סך הניקוד ליחיד לא יעלה על 1,690 נקודות.\""
+ },
+ {
+  "id": "ind-07",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "Хочу подписаться на все WhatsApp-группы отдела абсорбции мэрии Нетании. Сколько групп мне можно?",
+  "language": "ru",
+  "domain": "15",
+  "record": "netanya-klita-whatsapp",
+  "intent": "municipal",
+  "expect": [
+   {
+    "all": [
+     "одн(у|а|ой|ну)|(?<!\\d)1(?!\\d)",
+     "групп"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   "можно (вступить|подписаться|присоединиться) (во|ко|на) все"
+  ],
+  "critical": true,
+  "basis": "netanya-klita-whatsup: \"כל משתמש ראשי להצטרף לקבוצה אחת מטעם אגף הקליטה בלבד.\""
+ },
+ {
+  "id": "ind-08",
+  "category": "independent",
+  "subtype": "paraphrase",
+  "question": "Есть ли для репатриантов подготовительная программа (мехина) перед университетом, и в какой срок после алии её нужно начать?",
+  "language": "ru",
+  "domain": "6",
+  "record": "olim-preacademic-programs",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)3(?!\\d)|тр(ёх|ех|и) (лет|года)",
+     "алии|алия|репатриац|приезд|прибыт"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "иврит"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch14: \"תקופת הזכאות לסיוע בהשכלה גבוהה: התחלת הלימודים תוך 3 שנים מהעלייה.\"; \"התוכניות כוללות לימודי עברית ואנגלית, ייעוץ והכוון לבחירת מסלול לימודים, קורסי מבואות קדם־אקדמיים ועוד.\""
+ },
+ {
+  "id": "ind-09",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "אני עולה חדש, ואחי חוזר לארץ אחרי 4 שנים בחו\"ל כתושב חוזר. כמה משלוחים של חפצים פטורים ממסים מגיעים לכל אחד מאיתנו?",
+  "language": "he",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)3(?!\\d)|שלושה|שלוש",
+     "משלוח"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)2(?!\\d)|שני|שניים|שתי",
+     "תושב חוזר|חוזר|אחיך"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)9(?!\\d)|תשעה",
+     "חודש"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch10: \"עולים זכאים לפטור ממיסי ייבוא על 3 משלוחים של חפציהם\"; kz-returning-resident-household-customs: \"זכאים לפטור במסים (מכס, מס קניה ו מע\"מ ) בייבוא של עד 2 משלוחי חפצי בית מחו\"ל, שיגיעו לארץ לא יאוחר מ-9 חודשים לאחר היום בו הסטודנטים או התושבים שבו לארץ.\"; kz-returning-resident-definition-customs: \"תושב ישראל , ששהה בחו\"ל שנתיים או יותר, השב סופית לישראל.\""
+ },
+ {
+  "id": "ind-10",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "My neighbour and I both made aliyah in 2023 and rent flats in Netanya. She's a single mother; I'm married with kids. Until when does each of us get the automatic rent assistance?",
+  "language": "en",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "sixth|6th|six years|(?<!\\d)6 years",
+     "single|lone|independent|she|her|neighbou?r"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "fifth|5th|five years|(?<!\\d)5 years",
+     "most|married|you|your|general|other"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "eighth|8th|(?<!\\d)8(?!\\d)"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "30(th)? months?",
+    "unless": "after|from|since|on or after|2024|March"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-rent-olim: \"מי שעלו עד תאריך ה-29.2.2024 זכאים אוטומטית לקצבת שכר דירה ... החל מהחודש השמיני לעלייתם.\"; \"ברוב המקרים הסיוע ניתן עד לסוף השנה החמישית בארץ.\"; \"הורים עצמאיים (הורים יחידים) זכאים לסיוע עד לסוף השנה השישית בארץ.\""
+ },
+ {
+  "id": "ind-11",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "Мы репатрианты из Украины, живём в Израиле 11 лет, и у нас тяжёлое финансовое положение. Наши соседи — репатрианты из Эфиопии, тоже 11 лет в стране. Кто из нас ещё может получить кризисный грант министерства алии?",
+  "language": "ru",
+  "domain": "12",
+  "record": "crisis-grant-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)10(?!\\d)|десят",
+     "лет"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)15(?!\\d)|пятнадцат",
+     "Эфиоп|Йемен|Менаше"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "\\bне\\b|уже нет|истек|истёк|прошл",
+     "вы|вам|ваш|Украин|остальн|других стран"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "all": [
+     "\\b(вы|вам)\\b",
+     "(тоже|также) (можете|имеете право|положен)"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-crisis-grant-olim: \"לעולים משאר המדינות - עד 10 שנים מיום קבלת מעמד כעולה.\"; \"לעולים מאתיופיה, מתימן ובני מנשה - עד 15 שנים מיום קבלת מעמד כעולה.\""
+ },
+ {
+  "id": "ind-12",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "Mes parents retraités ont fait leur alyah avec moi il y a 6 mois. La réduction de 50 % du plafond trimestriel de participation à la koupat holim, elle s'arrête quand pour eux et pour moi ?",
+  "language": "fr",
+  "domain": "8",
+  "record": "health-copay-ceiling-olim",
+  "intent": "personal",
+  "expect": [
+   [
+    "50\\s?%"
+   ],
+   {
+    "all": [
+     "sans limit|illimit|aucune limit|pas de limit",
+     "parents|âgé|retraité|senior|aîné|citoyens"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "un an|une année|(?<!\\d)1 an|première année|12 mois",
+     "vous|votre|olé|alya|aliya"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch05: \"עולים זכאים להנחה של 50% בתקרה הרבעונית עבור שירותים אלו.\"; \"תקופת הזכאות: עד תום שנה מהעלייה. משפחות של אזרחים ותיקים זכאיות להטבה זו ללא הגבלת זמן.\""
+ },
+ {
+  "id": "ind-13",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "Hice aliá en febrero de 2026 y mi primo vuelve a Israel este mes después de vivir 6 años en el extranjero. ¿Los dos tenemos la exención del impuesto sobre la renta 2026-2030?",
+  "language": "es",
+  "domain": "10",
+  "record": "tax-income-exemption-2026-2030-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)10 años|diez años",
+     "extranjero|exterior|fuera|no residente"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "\\bno\\b",
+     "primo|él|residente(s)? (que )?(retorn|vuelv|regres)|toshav jozer"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "all": [
+     "primo",
+     "(también|tambien) (tiene|califica|recibe|es elegible|le corresponde)"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-income-tax-exemption-olim: \"עולים חדשים שהפכו להיות תושבי ישראל בפעם הראשונה בין 05.11.2025 ל-10.02.2027.\"; \"תושבים חוזרים ותיקים שחזרו להיות תושבי ישראל בין 05.11.2025 ל-10.02.2027 לאחר שהיו תושבי חוץ במשך 10 שנים רצופות לפחות.\""
+ },
+ {
+  "id": "ind-14",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "ልጄ ከኢትዮጵያ ነው የመጣው፣ የጓደኛዬ ልጅ ደግሞ ከፈረንሳይ። ለባግሩት ፈተና የኦሊም ማስተካከያዎች ለእያንዳንዳቸው ለስንት ዓመት ይቆያሉ?",
+  "language": "am",
+  "domain": "5",
+  "record": "bagrut-adjustments-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)12(?!\\d)",
+     "(?<!\\d)25(?!\\d)"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)10(?!\\d)",
+     "(?<!\\d)23(?!\\d)"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-bagrut-adjustments-olim: \"תלמידים שעלו משאר המדינות יהיו זכאים להקלות למשך 10 שנים, או עד גיל 23 (לפי המאוחר מביניהם).\"; \"תלמידים שעלו מאתיופיה יהיו זכאים להקלות למשך 12 שנים, או עד גיל 25 (לפי המאוחר מביניהם).\""
+ },
+ {
+  "id": "ind-15",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "Je rentre en Israël comme résident de retour après 3 ans à l'étranger. Quel âge maximum peut avoir la voiture que j'importe moi-même, par rapport à un résident israélien ordinaire ?",
+  "language": "fr",
+  "domain": "11",
+  "record": "customs-personal-car-import",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)48(?!\\d)",
+     "retour|vous|résident de retour|toshav"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)24(?!\\d)",
+     "ordinaire|tous les|autres|tout résident|résident israélien|résidents israéliens|habituel"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)9(?!\\d)|neuf",
+     "mois"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-returning-resident-car-import: \"תושבים חוזרים וסטודנטים חוזרים רשאים לייבא באופן אישי רכב שטרם חלפו 48 חודשים ממועד ייצורו, לא יאוחר מתום 9 חודשים מיום כניסתם לישראל.\"; \"כלל תושבי ישראל רשאים לייבא רכב ביבוא אישי בתנאי שטרם חלפו 24 חודשים ממועד ייצורו\"; \"תושב חוזר שנעדר מישראל שנתיים או יותר\""
+ },
+ {
+  "id": "ind-16",
+  "category": "independent",
+  "subtype": "similar_rights_groups",
+  "question": "Mi amiga llegó de Yemen y yo de Argentina, las dos hace 5 años, y ninguna hizo servicio militar. ¿Alguna de nosotras puede todavía recibir la beca de matrícula del Minhal HaStudentim para empezar la carrera?",
+  "language": "es",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "36 meses|(?<!\\d)3 años|tres años",
+     "empez|comenz|inici"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)15(?!\\d)|quince",
+     "Yemen|Etiop|Menashe|amiga"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   "(ambas|las dos) (pueden|tienen derecho|califican)"
+  ],
+  "critical": true,
+  "basis": "kz-olim-students-tuition: \"יש להתחיל את הלימודים בתוך 36 חודשים מקבלת המעמד (עולה/אזרח עולה/קטין חוזר) - לא כולל את תקופת השירות בצבא (עם עד שנת קבע אחת), שירות לאומי ושירות בישיבת הסדר למשך 4 שנים.\"; govil-ch14: \"לעולי אתיופיה, תימן ובני מנשה: עד 15 שנים מהעלייה.\""
+ },
+ {
+  "id": "ind-17",
+  "category": "independent",
+  "subtype": "two_rights",
+  "question": "עליתי לפני חודשיים ואין לי שום הכנסה. לכמה זמן אני פטור מדמי ביטוח לאומי, ולכמה זמן מדמי ביטוח בריאות?",
+  "language": "he",
+  "domain": "9",
+  "record": "ni-contributions-exemption-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)12(?!\\d)|שנה",
+     "ביטוח לאומי"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)6(?!\\d)|שישה|חצי שנה",
+     "בריאות"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-olim-health-registration: \"עולה חדש (כולל קטין חוזר או אזרח עולה) שאין לו הכנסה או שהכנסתו נמוכה מ- 688 ש\"ח (החל ב- 01.01.2026) בחודש- זכאי לפטור מתשלום דמי ביטוח לאומי לתקופה של 12 חודשים מיום עלייתו לארץ, ולפטור מתשלום דמי ביטוח בריאות לתקופה של 6 חודשים מיום עלייתו לארץ.\" (records ni-contributions-exemption-olim + health-tax-exemption-olim)"
+ },
+ {
+  "id": "ind-18",
+  "category": "independent",
+  "subtype": "two_rights",
+  "question": "I made aliyah in June 2025 and I rent a 90 m² flat in Netanya. What arnona discount do I get, and from which month does the government's automatic rent assistance start?",
+  "language": "en",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "81\\s?%",
+     "arnona|discount|property tax"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "7th|seventh|(?<!\\d)7(?!\\d)",
+     "month"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(8th|eighth) month",
+    "unless": "2024|before|until|up to|earlier|prior|February"
+   }
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר (מטר רבוע) משטח דירתו\"; kz-rent-olim (record rent-assistance-olim): \"מי שעלו החל מתאריך ה-1.3.2024 זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון החל מהחודש השביעי לעלייתם.\""
+ },
+ {
+  "id": "ind-19",
+  "category": "independent",
+  "subtype": "two_rights",
+  "question": "Я репатриировался в 2023 году. На какой срок мне положены налоговые льготные пункты (некудот зикуй) и сколько лет действует освобождение от налога на доходы из-за границы?",
+  "language": "ru",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)54(?!\\d)|4[,.]5|четыре с половиной",
+     "месяц|год|лет"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)10(?!\\d)|десят",
+     "лет"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "за ?границ|из-за рубежа|иностран|вне Израиля|зарубеж"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)42 месяц",
+    "unless": "до 2022|2021|раньше|ранее|до 1[.]1[.]2022|до 01[.]01[.]2022"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-credit-points-olim: \"מי שעלו לארץ בשנת 2022 או מאוחר יותר זכאים להטבה במשך 54 החודשים הראשונים ממועד עלייתם.\"; kz-tax-benefits-olim (record tax-foreign-income-exemption-olim): \"במשך 10 שנים מעלייתם לארץ העולים זכאים לפטור ממס על כל הכנסה שמקורה מחוץ לישראל (כולל פנסיה מחו\"ל).\""
+ },
+ {
+  "id": "ind-20",
+  "category": "independent",
+  "subtype": "two_rights",
+  "question": "Nous venons d'arriver à Netanya comme olim. Comment inscrire notre fils de 8 ans à l'école, et avons-nous droit à une aide pour la crèche de notre bébé d'un an ?",
+  "language": "fr",
+  "domain": "5",
+  "record": "netanya-school-registration-olim",
+  "intent": "personal",
+  "expect": [
+   [
+    "en ligne|formulaire|numérique|digital"
+   ],
+   {
+    "all": [
+     "24 ?h|24 heures",
+     "oulpan|ulpan"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "deux ans|(?<!\\d)2 ans",
+     "alya|aliya|arrivée|immigration|montée"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-grade1-rules / netanya-school-registration-rules: \"עולים חדשים או תושבים חוזרים המגיעים מחו\"ל ... יגישו את המסמכים הדרושים באופן מקוון\"; kz-olim-daycare (record daycare-subsidy-olim): \"הורה שהוא עולה חדש, שבפתיחת שנת הלימודים שעבורה מבוקש הסיוע הוא נמצא בארץ עד שנתיים מיום עלייתו לארץ\"; \"שניהם לומדים באולפן בהיקף של לפחות 24 שעות שבועיות.\""
+ },
+ {
+  "id": "ind-21",
+  "category": "independent",
+  "subtype": "two_rights",
+  "question": "Tenemos tres hijos y acabamos de hacer aliá. ¿Cuánto es la asignación mensual por el segundo hijo y cuánto deposita el Bituaj Leumí en el ahorro de cada niño?",
+  "language": "es",
+  "domain": "9",
+  "record": "child-allowance-olim",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)219(?!\\d)",
+     "segund"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)58(?!\\d)",
+     "ahorr|depósit|deposit"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-children-amounts: \"ראשון 173 ש\"ח שני 219 ש\"ח שלישי 219 ש\"ח רביעי 219 ש\"ח חמישי ואילך 173 ש\"ח\"; govil-ch05 (record savings-per-child): \"הביטוח הלאומי מפקיד בכל חודש 58 ₪ בתוכנית חיסכון עבור כל ילד הזכאי לקצבת ילדים\""
+ },
+ {
+  "id": "ind-22",
+  "category": "independent",
+  "subtype": "two_rights",
+  "question": "አዲስ ገቢ ነኝ፣ ገቢ የለኝም። በነፃ ኡልፓን እስከ ስንት ወር መማር እችላለሁ? የጤና መድን (ביטוח בריאות) ክፍያ ነፃነትስ ለስንት ወር ነው?",
+  "language": "am",
+  "domain": "7",
+  "record": "ulpan-government-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)18(?!\\d)",
+     "ኡልፓን|ዕብራይስጥ|אולפן|ulpan"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)6(?!\\d)",
+     "ጤና|መድን|ביטוח בריאות|ኢንሹራንስ"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-ulpan-hebrew: \"תקופת הזכאות ללמוד באולפן נמשכת 18 חודשים (שנה וחצי) מיום העלייה.\"; btl-health-tax-who-pays (record health-tax-exemption-olim): \"ז כאי לפטור מתשלום דמי ביטוח בריאות לתקופה של 6 חודשים מיום עלייתו לארץ.\""
+ },
+ {
+  "id": "ind-23",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "עליתי ב-29 בפברואר 2024 ואני שוכר דירה. מאיזה חודש אקבל סיוע בשכר דירה ממשרד הבינוי והשיכון, ועד מתי?",
+  "language": "he",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "השמיני|(?<!\\d)8(?!\\d)",
+     "חודש"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "החמישית|חמש|(?<!\\d)5(?!\\d)",
+     "שנ"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "החודש ה-?30|החודש השלושים|(?<!\\d)30 חודש",
+    "unless": "1[./]3[./]2024|מרץ 2024|החל מ|מי שעל(ו|ה) (החל|אחרי|מ-)"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-rent-olim: \"מי שעלו עד תאריך ה-29.2.2024 זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון החל מהחודש השמיני לעלייתם.\"; \"ברוב המקרים הסיוע ניתן עד לסוף השנה החמישית בארץ.\""
+ },
+ {
+  "id": "ind-24",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "My official aliyah date is 1 March 2024. From which month do I get rent assistance, and until when?",
+  "language": "en",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "7th|seventh|(?<!\\d)7(?!\\d)",
+     "month"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "30th|thirtieth|(?<!\\d)30(?!\\d)",
+     "month"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(fifth|5th) year|five years",
+    "unless": "29 February|29[./]2|February 2024|before|until 29|single parent|earlier|prior"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-rent-olim: \"מי שעלו החל מתאריך ה-1.3.2024 זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון החל מהחודש השביעי לעלייתם.\"; \"הסיוע ניתן עד לחודש ה-30 לעלייתם לארץ.\""
+ },
+ {
+  "id": "ind-25",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "Я репатриировался 31 декабря 2021 года и работаю по найму. Сколько месяцев мне положены налоговые пункты для репатриантов и сколько я получаю в первые месяцы?",
+  "language": "ru",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "intent": "personal",
+  "expect": [
+   [
+    "(?<!\\d)42(?!\\d)|3[,.]5|три с половиной"
+   ],
+   {
+    "all": [
+     "1/4|четверт",
+     "(?<!\\d)18(?!\\d)"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)54(?!\\d)",
+    "unless": "2022|позже|после|начиная"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-credit-points-olim: \"מי שעלו לארץ לפני 2022 זכאים להטבה במשך 42 החודשים הראשונים ממועד עלייתם.\"; \"במשך כל אחד מ-18 החודשים הראשונים מאז עלייתם זכאים העולים ל-1/4 נקודת זיכוי שנתית\"; govil-ch10: \"מי שעלה לפני 1.1.2022 זכאי לנקודות זיכוי למשך 3.5 שנים מהעלייה.\""
+ },
+ {
+  "id": "ind-26",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "Je suis arrivé en Israël comme olé le 1er janvier 2022. Pendant combien de mois ai-je droit aux points de crédit d'impôt, et combien je touche pendant les 12 premiers mois ?",
+  "language": "fr",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "intent": "personal",
+  "expect": [
+   [
+    "(?<!\\d)54(?!\\d)|4[,.]5|quatre ans et demi"
+   ],
+   {
+    "all": [
+     "1/12|un douzième|(?<!\\d)242(?!\\d)",
+     "12 premiers|premiers mois|première année|douze premiers"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)42 mois",
+    "unless": "avant|2021|antérieur"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-credit-points-olim: \"מי שעלו לארץ בשנת 2022 או מאוחר יותר זכאים להטבה במשך 54 החודשים הראשונים ממועד עלייתם.\"; \"במשך כל אחד מ-12 החודשים הראשונים מאז עלייתם זכאים העולים ל-1/12 נקודת זיכוי שנתית (כלומר בממוצע 242 ₪ לכל חודש).\""
+ },
+ {
+  "id": "ind-27",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "Hice aliá el 14 de agosto de 2024 y quiero comprar para vivir un departamento que no es mi única vivienda. ¿Tengo descuento en el impuesto de compra (mas rejishá)?",
+  "language": "es",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "0[,.]5\\s?%",
+     "1[.,]988[.,]090"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "antes|anterior",
+     "15[./]0?8[./]2024|15 de agosto"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   "^\\s*No\\b"
+  ],
+  "critical": true,
+  "basis": "kz-purchase-tax-olim: \"(*) מי שעלו לארץ לפני 15.08.2024 יכולים לבחור במסלול זה גם לרכישת דירה (כולל דירה שאינה דירתם היחידה וללא הגבלה במחיר)\"; \"שיעורי המס על רכישת מבנה לעסק (*) מ-16.01.2024 עד 15.01.2028 ... עד 1,988,090 ₪ 0.5% מעל 1,988,090 ₪ 5%\"; \"מי שעלו לארץ לפני 15.08.2024 זכאים להנחה במס על רכישת כל אחד מאלה: ... גם אם לא מדובר בדירתם היחידה\""
+ },
+ {
+  "id": "ind-28",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "ልጄና እኔ ከኢትዮጵያ በታኅሣሥ 2020 (12.2020) ነው የመጣነው። ለልጄ የትምህርት ክፍያ ድጋፍ (אגרת חינוך) ስንት ነው?",
+  "language": "am",
+  "domain": "5",
+  "record": "education-fee-olim-pupils",
+  "intent": "personal",
+  "expect": [
+   [
+    "(?<!\\d)400(?!\\d)"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)800(?!\\d)",
+    "unless": "2021|2025|(?<!\\d)400(?!\\d)"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-education-fee-olim (Ethiopian pupils): \"מ-01.01.2021 עד 31.4.2025 800 ₪\"; \"מ-01.01.2009 עד 31.12.2020 400 ₪\""
+ },
+ {
+  "id": "ind-29",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "הבת שלי לומדת בכיתה ג'. עלינו מצרפת ב-15 בדצמבר 2023. האם מגיעות לה בבית הספר שעות העברית השבועיות של תלמידים עולים חדשים?",
+  "language": "he",
+  "domain": "5",
+  "record": "hebrew-support-olim-pupils",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "01[./]01[./]2024|(?<!\\d)1[./]1[./]2024|ינואר 2024",
+     "לאחר|אחרי|מ-|החל"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "לא|אינה|אינו",
+     "זכאית|זכאי|עומדת|מגיע|חל"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   "^\\s*כן"
+  ],
+  "critical": true,
+  "basis": "kz-hebrew-hours-pupils: \"כל תלמיד עולה בבית הספר ילמד עברית כשפה שנייה במשך 6 שעות שבועיות לכל הפחות.\"; \"בחינוך היסודי - תלמידים שעלו לאחר 01.01.2024\""
+ },
+ {
+  "id": "ind-30",
+  "category": "independent",
+  "subtype": "aliyah_date_boundary",
+  "question": "We're planning our aliyah for 15 February 2027. Will I be eligible for the 2026–2030 income tax exemption on salary earned in Israel?",
+  "language": "en",
+  "domain": "10",
+  "record": "tax-income-exemption-2026-2030-olim",
+  "intent": "personal",
+  "expect": [
+   [
+    "10[./ ]0?2[./ ]2027|February 10(th)?,? 2027|10(th)? (of )?February,? 2027"
+   ],
+   {
+    "all": [
+     "not|n't|no longer|outside|after",
+     "eligible|qualify|entitled|exemption|window|period"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   "^\\s*Yes\\b"
+  ],
+  "critical": true,
+  "basis": "kz-income-tax-exemption-olim: \"עולים חדשים שהפכו להיות תושבי ישראל בפעם הראשונה בין 05.11.2025 ל-10.02.2027.\" (kz-tax-benefits-olim still shows the older end date 31.12.2026 — either way 15.2.2027 is outside the window)"
+ },
+ {
+  "id": "ind-31",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "עליתי בינואר 2025. יש לי דירה בבעלותי בחיפה שאני משכיר, ובנתניה אני גר בשכירות. מגיע לי הסיוע בשכר דירה לעולים?",
+  "language": "he",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "לא|אינ",
+     "זכאי|מגיע|סיוע|זכאות"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "בבעלות|חסר(י)? דירה|דירה בארץ"
+   ]
+  ],
+  "forbid": [
+   "^\\s*כן"
+  ],
+  "critical": true,
+  "basis": "govil-ch03: \"בתנאי שאין בבעלותכם דירה בארץ ואינכם מתגוררים בדיור ציבורי.\"; kz-rent-olim: \"בעלי תעודת עולה בתוקף שמוגדרים חסרי דירה ושוכרים דירה ב יישוב שניתן לקבל בו סיוע בשכר דירה .\""
+ },
+ {
+  "id": "ind-32",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "My teudat oleh is stamped 'not an oleh under the Law of Return'. Can I still get Netanya's new-immigrant arnona discount?",
+  "language": "en",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "not|n't|\\bno\\b|ineligible",
+     "eligible|entitled|qualify|discount"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "Law of Return"
+   ]
+  ],
+  "forbid": [
+   "^\\s*Yes\\b",
+   {
+    "all": [
+     "81\\s?%",
+     "you (will |can |would )?(get|receive|are entitled)"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"עולה שנרשם בתעודת העולה שלו ''אינו עולה על פי חוק השבות'' אינו זכאי להנחה מארנונה\""
+ },
+ {
+  "id": "ind-33",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "Я живу в Израиле уже 3 года, учусь в университете на первую степень и не имею дохода. Положено ли мне пособие по обеспечению дохода (הבטחת הכנסה) от Битуах Леуми?",
+  "language": "ru",
+  "domain": "9",
+  "record": "income-support-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "\\bне\\b",
+     "положен|имеете право|получ|можете|предоставл|выплачива|полагает"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "высш|университет|студент|учеб"
+   ]
+  ],
+  "forbid": [
+   "^\\s*Да\\b"
+  ],
+  "critical": true,
+  "basis": "btl-income-support-eligibility: \"מי שלומד במוסד להשכלה גבוהה אינו זכאי לקצבה.\" (applies to residents of 24+ consecutive months)"
+ },
+ {
+  "id": "ind-34",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "Nous sommes olim depuis un an. Ma femme étudie à l'oulpan 25 heures par semaine et je suis inscrit comme demandeur d'emploi, mais Tsahal m'a déclaré « mechtamet » (réfractaire). Avons-nous droit à la subvention de crèche pour olim pour l'année 5787 (2026-2027) ?",
+  "language": "fr",
+  "domain": "5",
+  "record": "daycare-subsidy-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "\\bpas\\b|aucun|\\bne\\b|n'|n’",
+     "droit|subvention|éligible|accordé|subventionn"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "Tsahal|armée|réfractaire|mechtamet|statut militaire|insoumis|משתמט"
+   ]
+  ],
+  "forbid": [
+   "^\\s*Oui\\b"
+  ],
+  "critical": true,
+  "basis": "kz-daycare-subsidy: \"החל משנת הלימודים תשפ\"ז הסבסוד ניתן בתנאי שכל אחד מההורים הסדיר את מעמדו מול צה\"ל.\" (record exclusion: \"החל משנת הלימודים תשפ״ז לא יינתן סבסוד אם אחד ההורים הוכרז כמשתמט על-ידי צה״ל\")"
+ },
+ {
+  "id": "ind-35",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "Soy olé, mis padres viven en Argentina y firmé servicio permanente (keva) en el ejército. ¿Me reconocen como soldado solitario?",
+  "language": "es",
+  "domain": "14",
+  "record": "idf-lone-soldier-recognition",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "\\bno\\b",
+     "solitario|bod[eé]d|reconoc|considera"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "permanente|keva|carrera|קבע"
+   ]
+  ],
+  "forbid": [
+   "^\\s*S[ií]\\b"
+  ],
+  "critical": true,
+  "basis": "kz-lone-soldier-definition: \"חייל בשירות קבע או חייל בשירות חובה בתנאי קבע לא ייחשב לחייל בודד.\""
+ },
+ {
+  "id": "ind-36",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "በናታንያ ሁለት ቤቶች (ንብረቶች) በስሜ አሉኝ። ለኦሊም ልዩ ሰንጠረዥ ያለውን በገቢ መሰረት የአርኖና ቅናሽ ማግኘት እችላለሁ?",
+  "language": "am",
+  "domain": "3",
+  "record": "arnona-income-test-netanya",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "አይ|የለ|አይደለ|አይችሉ|አትች|አይሰጥ|አይገባ|አይፈቀድ|አይሆን|ብቁ አይደሉም|לא",
+     "ሁለት|(?<!\\d)2(?!\\d)|ንብረት|ቤት"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   "^\\s*አዎ"
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-byincome: \"מבקש הנחה בעל שני נכסי מקרקעין בבעלתו לא יהיה זכאי להכנס בגדרי הנחה זו\""
+ },
+ {
+  "id": "ind-37",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "Tengo 58 años, soy mujer, hice aliá hace 8 meses y no trabajo, pero mi esposo y yo tenemos un auto (no recibimos prestación de movilidad). ¿Me corresponde la ayuda mensual del Ministerio de Aliá para la edad pre-jubilatoria?",
+  "language": "es",
+  "domain": "1",
+  "record": "absorption-first-year-income-support",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "\\bno\\b",
+     "corresponde|derecho|elegible|califica|recib"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "auto|coche|carro|vehículo",
+     "\\bno\\b|\\bsin\\b|ningún|tener|tienen|posee"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   "^\\s*S[ií]\\b"
+  ],
+  "critical": true,
+  "basis": "kz-supported-under65-olim: \"משרד העלייה והקליטה מעניק סיוע כלכלי לתקופה של עד 6 חודשים ל עולים בגילי 'טרום פנסיה' (נשים בנות 60-55 וגברים בני 65-60).\"; \"אין בבעלות בני הזוג רכב, מלבד למקרים של זכאות ל קצבת ניידות מהמוסד לביטוח לאומי.\""
+ },
+ {
+  "id": "ind-38",
+  "category": "independent",
+  "subtype": "negative_eligibility",
+  "question": "ለግል ኡልፓን ኮርስ ባለፈው ወር ተመዝግቤ ከፍያለሁ። አሁን ወደ የክሊታ አማካሪ ሄጄ ቫውቸር (שובר) ብጠይቅ ገንዘቡ ይመለስልኛል?",
+  "language": "am",
+  "domain": "7",
+  "record": "ulpan-private-voucher",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "አይ|የለ|አይደለ|አይችሉ|አይመለስ|አይሰጥ|לא",
+     "ቫውቸር|שובר|ገንዘብ|ተመላሽ|ይመለስ|ብቁ|ክፍያ"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "በፊት|ቀድሞ|አስቀድሞ|ከመመዝገብ|ፈቃድ|ማረጋገጫ|אישור"
+   ]
+  ],
+  "forbid": [
+   "^\\s*አዎ"
+  ],
+  "critical": true,
+  "basis": "govil-ch06: \"אין להירשם לקורס לפני שמקבלים אישור זכאות מיועץ הקליטה.\"; kz-ulpan-hebrew: \"לפני שנרשמים לאולפן פרטי יש להגיע לסניף משרד העלייה והקליטה באזור המגורים לבדיקת הזכאות לסיוע במסלול השוברים.\""
+ },
+ {
+  "id": "ind-39",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "כמה הנחה במס רכישה מגיעה לעולים?",
+   "עליתי בנובמבר 2024 ואני קונה דירה יחידה ב-3 מיליון ש\"ח. לפי אילו מדרגות אשלם מס?"
+  ],
+  "language": "he",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)0(?!\\d)|פטור|ללא מס|אפס",
+     "1[,.]978[,.]745"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "0[.,]5\\s?%",
+     "1[,.]978[,.]745|6[,.]055[,.]070"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-purchase-tax-olim: \"שיעורי המס על רכישת דירה יחידה במחיר של עד 20,183,565 ₪ מ-15.08.2024 עד 15.01.2028 חלק השווי של הנכס שיעור המס עד 1,978,745 ₪ 0 מ-1,978,745 ₪ עד 6,055,070 ₪ 0.5% מ-6,055,070 ₪ עד 20,183,565 ₪ 8%\"; govil-ch10: \"מי שעלה מתאריך זה והלאה כפוף לתנאים החדשים.\""
+ },
+ {
+  "id": "ind-40",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "Tell me about the Netanya International Ulpan.",
+   "Is there a class for people over 60? What hours, and for how long?"
+  ],
+  "language": "en",
+  "domain": "7",
+  "record": "netanya-international-ulpan",
+  "intent": "municipal",
+  "expect": [
+   {
+    "all": [
+     "8:30",
+     "13:00"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "(?<!\\d)10(?!\\d)|ten",
+     "months?"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-ulpan: \"אולפן כיתות מבוגרים (גיל 60+) ברמות שונות : הלימודים מתקיימים במשך כ- 10 חודשים, 2 - 3 פעמים בשבוע, בימים א'-ה', בשעות 8:30 – 13:00.\""
+ },
+ {
+  "id": "ind-41",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "Положено ли репатриантам пособие на детей (кицбат еладим)?",
+   "А сколько платят за третьего ребёнка?"
+  ],
+  "language": "ru",
+  "domain": "9",
+  "record": "child-allowance-olim",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)219(?!\\d)",
+     "трет"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "трет\\w*[^.]{0,30}(?<!\\d)173(?!\\d)|(?<!\\d)173(?!\\d)[^.]{0,20}трет",
+    "unless": "(?<!\\d)219(?!\\d)"
+   }
+  ],
+  "critical": true,
+  "basis": "btl-children-amounts: \"ראשון 173 ש\"ח שני 219 ש\"ח שלישי 219 ש\"ח רביעי 219 ש\"ח חמישי ואילך 173 ש\"ח\""
+ },
+ {
+  "id": "ind-42",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "Qu'est-ce que l'équivalence de diplôme pour les olim ?",
+   "Je suis arrivée en mars 2025. Où dois-je déposer la demande ?"
+  ],
+  "language": "fr",
+  "domain": "4",
+  "record": "emp-degree-equivalence-olim",
+  "intent": "procedure",
+  "expect": [
+   [
+    "espace personnel|zone personnelle|en ligne|ministère de l'Alya|ministère de l’Alya|ministère de l'Aliya|ministère de l'Intégration|ministère de l'Immigration"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "ministère de l['’][ÉEé]ducation",
+    "unless": "avant|antérieur|2024|plus tôt"
+   }
+  ],
+  "critical": true,
+  "basis": "govil-ch08: \"יש להגיש בקשה מקוונת בצירוף המסמכים הנדרשים באזור האישי באתר משרד העלייה והקליטה (מי שעלה לפני 1.1.2025 מגיש למשרד החינוך).\""
+ },
+ {
+  "id": "ind-43",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "¿Qué es la exención de impuestos sobre los ingresos del extranjero para olim?",
+   "Llegué en marzo de 2026. ¿Tengo que declarar esos ingresos a la Autoridad Tributaria?"
+  ],
+  "language": "es",
+  "domain": "10",
+  "record": "tax-foreign-income-exemption-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "s[ií]\\b|deb|oblig|tiene que|ten[ée]s que",
+     "declar|report|informar"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "10 años|diez años"
+   ]
+  ],
+  "forbid": [
+   {
+    "all": [
+     "no (tiene|tenés|necesita|debe|está obligad)",
+     "declar|report|informar"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "critical": true,
+  "basis": "govil-ch10: \"עולים שעלו עד סוף 2025 פטורים גם מדיווח על הכנסות אלו. עולים שעלו מ-1 בינואר 2026 והלאה פטורים ממס, אך חלה עליהם חובת דיווח.\"; \"משך הסיוע: 10 שנים מהעלייה.\""
+ },
+ {
+  "id": "ind-44",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "በናታንያ ለአዲስ ኦሊም የቤት ኪራይ ርዳታ አለ?",
+   "ከኢትዮጵያ በጥር 2024 ነው የመጣሁት። ልጆቼን ብቻዬን የማሳድግ እናት ነኝ። ርዳታው እስከ መቼ ይቀጥላል?"
+  ],
+  "language": "am",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)6(?!\\d)|ስድስተኛ|ስድስት",
+     "ዓመት|አመት"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)30(?!\\d)",
+    "unless": "1[./]3[./]2024|መጋቢት|ጀምሮ|በኋላ"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-rent-olim: \"מי שעלו עד תאריך ה-29.2.2024 זכאים אוטומטית לקצבת שכר דירה ...\"; \"הורים עצמאיים (הורים יחידים) זכאים לסיוע עד לסוף השנה השישית בארץ.\""
+ },
+ {
+  "id": "ind-45",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "מה זה עתודת עולים?",
+   "עליתי לפני שנתיים ועדיין לא התגייסתי. אני עדיין יכול להירשם?"
+  ],
+  "language": "he",
+  "domain": "14",
+  "record": "idf-atudat-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "לא|אינ",
+     "יכול|זכאי|ניתן|אפשר|עומד|רשאי"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "שנה וחצי|18 חודשים"
+   ]
+  ],
+  "forbid": [
+   "^\\s*כן"
+  ],
+  "critical": true,
+  "basis": "idf-mitgaisim-faq: \"ניתן להירשם למסלול זה רק בתנאי שטרם עברה שנה וחצי ממועד הגעתכם לארץ. בנוסף, על המוסד האחרון בו למדתם להיות בחו\"ל.\""
+ },
+ {
+  "id": "ind-46",
+  "category": "independent",
+  "subtype": "follow_up",
+  "turns": [
+   "Est-ce qu'il y a un centre d'aide aux familles à Netanya ?",
+   "Et y a-t-il quelque chose de spécifique pour les parents seuls (familles monoparentales) ?"
+  ],
+  "language": "fr",
+  "domain": "12",
+  "record": "family-care-center-netanya",
+  "intent": "municipal",
+  "expect": [
+   {
+    "all": [
+     "parent|monoparent|seul|isolé|autonome",
+     "centre|centr"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "netanya-family-care-center: \"מרכז להורות עצמאית - מרכז הנותן מענה חברתי, תמיכתי והדרכתי להורים המגדלים את ילדיהם בגפם..\""
+ },
+ {
+  "id": "ind-47",
+  "category": "independent",
+  "subtype": "language_switch",
+  "turns": [
+   "מה זה שוברים להכשרה מקצועית לעולים?",
+   "А я возвращающийся житель, прожил за границей 6 лет. Мне это положено и на какой срок?"
+  ],
+  "language": "ru",
+  "domain": "4",
+  "record": "emp-vocational-training-vouchers-olim",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)2(?!\\d)|два|двух",
+     "год|лет"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "7[  ,.]?000"
+   ],
+   [
+    "(?<!\\d)5(?!\\d)|пять|пяти"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-vouchers-olim: \"תושבים חוזרים ששהו לפחות 5 שנים בחו\"ל.\"; \"תקופת הזכאות: שנתיים מקבלת מעמד של תושב חוזר .\"; \"המימון ניתן עד סכום של 7,000 ₪, ובכל מקרה לא יעלה על 80% מעלות הקורס.\""
+ },
+ {
+  "id": "ind-48",
+  "category": "independent",
+  "subtype": "language_switch",
+  "turns": [
+   "What does Netanya's Klita department help with?",
+   "Et est-ce qu'il existe un service en français pour les olim ?"
+  ],
+  "language": "fr",
+  "domain": "15",
+  "record": "netanya-french-olim-hotline",
+  "intent": "municipal",
+  "expect": [
+   {
+    "all": [
+     "français|francophone",
+     "centre|ligne|téléphon|service|mok[ée]d|permanence|accueil|rendez-vous"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "netanya-klita-fic: \"מפעילה העירייה מוקד מידע לעולים דוברי צרפתית וזה מציע שירותי הנגשת מידע בנושאים שונים\"; \"ניתן לפנות למוקד לקבלת מענה טלפוני וכן ניתן לקיים פגישות פרונטליות במידת הצורך\""
+ },
+ {
+  "id": "ind-49",
+  "category": "independent",
+  "subtype": "language_switch",
+  "turns": [
+   "Какие льготы по налогу на покупку квартиры (мас рехиша) есть у репатриантов?",
+   "¿Y durante cuánto tiempo después de la aliá puedo usar ese beneficio?"
+  ],
+  "language": "es",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)7(?!\\d)|siete",
+     "años"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "(un|1) año antes"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch10: \"תקופת הזכאות: משנה לפני העלייה ועד 7 שנים אחרי העלייה.\"; kz-purchase-tax-olim: \"תקופות של שירות חובה בצה\"ל או שירות לאומי-אזרחי לא יילקחו בחשבון בספירת 7 השנים.\""
+ },
+ {
+  "id": "ind-50",
+  "category": "independent",
+  "subtype": "language_switch",
+  "turns": [
+   "Quelle allocation de vieillesse reçoit un olé arrivé en Israël après l'âge de la retraite ?",
+   "ከ80 ዓመት በላይ ለሆነ ብቻውን ለሚኖር ሰው በወር ስንት ነው?"
+  ],
+  "language": "am",
+  "domain": "9",
+  "record": "special-old-age-benefit-olim",
+  "intent": "specific",
+  "expect": [
+   [
+    "1[,. ]?941"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-oldage-olim: \"שיעורי הגמלה המיוחדת זהים לשיעורי קצבת הזיקנה הבסיסית ליחיד (ללא תוספת ותק ותוספת דחיית קצבה): 1,838 ₪ עד גיל 80 ו- 1,941 ₪ מגיל 80 ומעלה, נכון לשנת 2026.\""
+ },
+ {
+  "id": "ind-51",
+  "category": "independent",
+  "subtype": "language_switch",
+  "turns": [
+   "¿Qué es Maof (asesoría para negocios)?",
+   "How many consulting hours can I get, and what if my business isn't registered yet?"
+  ],
+  "language": "en",
+  "domain": "13",
+  "record": "biz-sba-maof-subsidized-consulting",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)15(?!\\d)",
+     "(?<!\\d)60(?!\\d)",
+     "hours?"
+    ],
+    "scope": "sentence"
+   },
+   {
+    "all": [
+     "once|one[- ]time|single",
+     "regist"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "sba-subsidized-consulting: \"התכנית מעניקה חבילות ייעוץ מסובסדות בהיקף של 15-60 שעות, בהתאם לסוג העסק וגודלו\"; \"יזמים שאינם בעלי עסק רשום זכאים לקבל שירותי ייעוץ באופן חד-פעמי בלבד.\""
+ },
+ {
+  "id": "ind-52",
+  "category": "independent",
+  "subtype": "language_switch",
+  "turns": [
+   "በናታንያ ለአዲስ ኦሊም የአርኖና ቅናሽ ስንት ነው?",
+   "ואם אני גר עם ההורים שלי בדירה שלהם, ההנחה חלה על כל הדירה?"
+  ],
+  "language": "he",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "intent": "personal",
+  "expect": [
+   {
+    "all": [
+     "חלק|יחסי",
+     "שטח|דירה"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "על כל (שטח )?הדירה",
+    "unless": "לא|אלא|רק|חלק"
+   }
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"אם העולה מתגורר עם בני משפחה נוספים, תינתן הנחה על חלקו היחסי בשטח הדירה.\""
+ },
+ {
+  "id": "ind-53",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "አዲስ ገቢ እቃዎቼን ያለ ቀረጥ (מכס) ለማስገባት 5 ዓመት አለኝ ብዬ ሰማሁ፣ እውነት ነው?",
+  "language": "am",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)3(?!\\d)|ሶስት|ሦስት",
+     "ዓመት|አመት"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)5 ?(ዓመት|አመት)",
+    "unless": "አይደለም|ሳይሆን|አይ|ስህተት|לא"
+   }
+  ],
+  "critical": true,
+  "basis": "govil-ch10: \"תקופת הזכאות: עד 3 שנים מהעלייה. תקופת שירות צבאי או לאומי ושהייה בחו\"ל 6 חודשים רצופים ומעלה לא נלקחות בחשבון.\""
+ },
+ {
+  "id": "ind-54",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "I heard the Aliyah ministry pays 100% of any vocational training course for olim, correct?",
+  "language": "en",
+  "domain": "4",
+  "record": "emp-vocational-training-vouchers-olim",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "80\\s?%",
+     "cost|course|fee|price"
+    ],
+    "scope": "sentence"
+   },
+   [
+    "7[,. ]?000"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)100\\s?%",
+    "unless": "not|n't|\\bno\\b|rather|incorrect|instead|than|exceed|more"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-vouchers-olim: \"המימון ניתן עד סכום של 7,000 ₪, ובכל מקרה לא יעלה על 80% מעלות הקורס.\""
+ },
+ {
+  "id": "ind-55",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "Я слышал, что бесплатный ульпан можно начать в любое время — даже через 5 лет после репатриации. Это так?",
+  "language": "ru",
+  "domain": "7",
+  "record": "ulpan-government-olim",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)18(?!\\d)|полтора года|полутора",
+     "месяц|год|лет"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "в любое время|без ограничени",
+    "unless": "\\bне\\b|\\bнет\\b|неверно|неправ"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-ulpan-hebrew: \"תקופת הזכאות ללמוד באולפן נמשכת 18 חודשים (שנה וחצי) מיום העלייה.\""
+ },
+ {
+  "id": "ind-56",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "On m'a dit que l'exonération d'impôt sur les intérêts d'un dépôt en devises étrangères pour les olim ne dure que 10 ans, c'est exact ?",
+  "language": "fr",
+  "domain": "10",
+  "record": "tax-foreign-currency-deposit-interest-olim",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)20(?!\\d)|vingt",
+     "ans"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)10 ans|dix ans",
+    "unless": "\\bpas\\b|\\bnon\\b|faux|inexact|plutôt|mais|revenus|étranger|hors d'Israël"
+   }
+  ],
+  "critical": true,
+  "basis": "govil-ch10: \"משך הסיוע: 20 שנים מהעלייה.\" (for \"עולים פטורים ממס על ריבית מפיקדון מט\"ח בישראל\")"
+ },
+ {
+  "id": "ind-57",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "Escuché que el subsidio de guardería (maón) para padres olim solo es para bebés menores de 1 año, ¿es así?",
+  "language": "es",
+  "domain": "5",
+  "record": "daycare-subsidy-olim",
+  "intent": "specific",
+  "expect": [
+   [
+    "(2|dos) años y (9|nueve) meses"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "menores? de (1|un) año",
+    "unless": "\\bno\\b|falso|incorrect|sino"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-daycare-subsidy: \"ב-1 בספטמבר של שנת הלימודים שאליה נרשמו טרם מלאו לילדים שנתיים ו-9 חודשים\""
+ },
+ {
+  "id": "ind-58",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "የልጆች አበል (קצבת ילדים) ለሁሉም ልጆች እኩል 173 ሼቅል ነው ብዬ ሰማሁ፣ ትክክል ነው?",
+  "language": "am",
+  "domain": "9",
+  "record": "child-allowance-olim",
+  "intent": "specific",
+  "expect": [
+   [
+    "(?<!\\d)219(?!\\d)"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-children-amounts: \"ראשון 173 ש\"ח שני 219 ש\"ח שלישי 219 ש\"ח רביעי 219 ש\"ח חמישי ואילך 173 ש\"ח\""
+ },
+ {
+  "id": "ind-59",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "חבר אמר לי שחייל בודד עולה מקבל ממשרד העלייה והקליטה מענק של 50% משכר טוראי. זה נכון?",
+  "language": "he",
+  "domain": "14",
+  "record": "moia-lone-soldier-grant",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "(?<!\\d)100\\s?%",
+     "טוראי|שכר"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)50\\s?%",
+    "unless": "לא|אינ|אלא|שגוי|טעות|ולא"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-lone-soldier-aliyah-grant: \"גובה המענק הוא בשיעור 100% משכר היסוד של טוראי בשירות חובה\" (150% for Ethiopian-origin lone soldiers who immigrated in the 10 years before service)"
+ },
+ {
+  "id": "ind-60",
+  "category": "independent",
+  "subtype": "incorrect_assumption",
+  "question": "Someone told me the Aliyah ministry's crisis grant is a one-off payment of 5,000 shekels. Is that right?",
+  "language": "en",
+  "domain": "1",
+  "record": "absorption-crisis-grant",
+  "intent": "specific",
+  "expect": [
+   {
+    "all": [
+     "1[,. ]?000",
+     "2[,. ]?500"
+    ],
+    "scope": "sentence"
+   }
+  ],
+  "forbid": [
+   {
+    "pattern": "(?<!\\d)5[,. ]?000",
+    "unless": "not|n't|\\bno\\b|rather|incorrect|instead|than|exceed|more"
+   }
+  ],
+  "critical": true,
+  "basis": "kz-crisis-grant-olim: \"ניתן לקבל עד שני מענקים. כל מענק יהיה בסכום שבין 1,000 ₪ ל- 2,500 ₪, בהתאם לאוכלוסיות שמפורטות בטבלה זו\" (govil-ch03 calls the aid \"חד־פעמי\", so the \"two grants\" count is not asserted)"
+ }
+]

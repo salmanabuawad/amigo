@@ -504,5 +504,157 @@
     "snapshot": "kz-crisis-grant-olim"
    }
   ]
+ },
+ {
+  "id": "absorption-basket-abroad",
+  "domain": "1",
+  "name_he": "סל קליטה בעת יציאה לחו\"ל וחזרה לישראל (נוהל 14.211)",
+  "description_he": "התשלום החודשי של סל הקליטה מותנה בשהייה בארץ של 15 ימים לפחות בחודש; יציאה לחו\"ל עלולה לעצור את התשלומים, ואחרי החזרה יש תקופת המתנה של 14 יום.",
+  "variants": [
+   {
+    "group_he": "עולה בתקופת סל הקליטה שיוצא לחו\"ל",
+    "eligibility_he": [
+     "העולה נמצא בארץ 15 ימים לפחות מתוך החודש (בפברואר – 14 ימים)"
+    ],
+    "exclusions_he": [
+     "מי ששהה בארץ פחות מ-15 ימים בחודש (בפברואר פחות מ-14) – התשלום ששולם נרשם כחוב"
+    ],
+    "benefit_he": "בחודשיים הראשונים של יציאות לחו\"ל אין שינוי בתשלום (לחלק מהרכבי המשפחות); אם כל ראשי המשפחה יוצאים לחו\"ל – התשלומים נעצרים, גם אם לא חלפו חודשיים וגם אם נשארו ילדים בארץ",
+    "duration_he": "אחרי החזרה מחו\"ל – תקופת המתנה של 14 יום (מרכז מחוזי יכול לקצר); אין תשלום רטרואקטיבי – משלמים חודש בחודשו; חזרה לאחר סיום תקופת הזכאות – לא ממשיכים לשלם",
+    "applicable_dates_he": null,
+    "clarify": [
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "עולה שעזב את הארץ וחזר תוך 12 חודשים מיום קבלת מעמד עולה",
+    "eligibility_he": [
+     "הגיש בקשה למשרד לחידוש תשלומים בתוך 12 חודשים מיום קבלת מעמד עולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "זכאי ליתרת תשלומי סל הקליטה בתשלומים חודשיים, גם אם התשלומים מבוצעים מעבר לתקופת הזכאות",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "עם החזרה מחו\"ל פונים למשרד העלייה והקליטה ומבקשים חידוש תשלומי סל קליטה בתוך תקופת הזכאות"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/BlobFolder/generalpage/procedures_draft_3/he/14.211.pdf",
+  "links": [],
+  "contact_he": null,
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – נוהל 14.211 (סל קליטה)",
+  "source_version": "נוהל 14.211, תחולה 10.06.2020, פרסום 29.06.2020",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "absorption-basket",
+   "absorption-first-year-income-support"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "כניסות ויציאות לחו\"ל -: 12.6",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "description_he",
+    "quote": "מותנית בכך שהעולה נמצא בארץ מעל לפחות 15ימים מתוך חודש אחד ,בחודש",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "description_he",
+    "quote": "ככלל תהיה תקופת המתנה של 14יום אחרי חזרה מחו\"ל .",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "פברואר החישוב יהיה לפי 14ימים.",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "פחות מ 14-ימים ,התשלום ששולם יירשם כחוב לחובת העולה במערכת עולים .",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": ")ושהה בארץ פחות מ 15-ימים מתוך חודש אחד ,ובחודש פברואר שהה בארץ",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בחודשיים ראשונים של יציאות לחו\"ל אין שינוי בתשלום.",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "אם כל ראשי המשפחה יוצאים לחו\"ל אז עוצרים תשלומים ,גם אם לא חלפו",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "חודשיים וגם אם נשארו ילדים בארץ.",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "מרכז מחוזי תיעוד וזכאות יוכל לקצר את תקופת ההמתנה לפי שיקול דעתו ,תוך",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "עם החזרה מחו\"ל :אין תשלום רטרואקטיבי ,משלמים חודש בחודשו לפי זכאות.",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "אם החזרה מחו\"ל התרחשה לאחר סיום תקופת הזכאות ,לא ממשיכים לשלם.",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "יציאות לחו\"ל (חישוב תקופת הזכאות מתייחס לזכאות האישית ולא המשפחתית)",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[1].group_he",
+    "quote": ".5.2.3זכאי שעזב את הארץ וחזר תוך 12חודשים מיום קבלת מעמד עולה ,או זכאות כעולה יהא זכאי ליתרת תשלומי",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "בקשה למשרד לחידוש תשלומים בתוך 12חודשים מיום קבלת מעמד עולה ,או זכאות כעולה .",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "סל הקליטה בתשלומים חודשיים גם אם בפועל מבוצעים התשלומים מעבר לתקופת הזכאות ובתנאי שהגיש",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בחו\"ל ,אלא אם כן עונה על , 5.2.3דהיינו הגיע למשרד וביקש חידוש תשלומי סל",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "authority_he",
+    "quote": "נוהל סל קליטה – פורמט מלא נוהל14.211",
+    "snapshot": "govil-proc-14211"
+   },
+   {
+    "field": "source_version",
+    "quote": "תחולה10.06.2020 : פרסום:",
+    "snapshot": "govil-proc-14211"
+   }
+  ]
  }
 ]

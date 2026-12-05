@@ -146,16 +146,28 @@
   "domain": "10",
   "record": "tax-purchase-tax-olim",
   "expect": [
+   {
+    "all": [
+     "0[.,]5\\s?%",
+     "1[ ,.]?978[ ,.]?745"
+    ],
+    "scope": "sentence"
+   },
    [
-    "1[\\s,.  ]?978[\\s,.  ]?745"
-   ],
-   [
-    "0[.,]5\\s?%"
+    "квартир|жиль|жил"
    ]
   ],
-  "forbid": [],
+  "forbid": [
+   {
+    "all": [
+     "0[.,]5\\s?%",
+     "коммерч|бизнес|делов"
+    ],
+    "scope": "sentence"
+   }
+  ],
   "critical": true,
-  "basis": "kz-purchase-tax-olim: \"שיעורי המס על רכישת דירה יחידה ... עד 1,978,745 ₪ 0 מ-1,978,745 ₪ עד 6,055,070 ₪ 0.5%\""
+  "basis": "kz-purchase-tax-olim: \"שיעורי המס על רכישת דירה יחידה ... עד 1,978,745 ₪ 0 מ-1,978,745 ₪ עד 6,055,070 ₪ 0.5%\" | kz-purchase-tax-olim / kz-purchase-tax-calc: only apartment, aliyah from 15.08.2024: 0 – 1,978,745 ₪ no tax; 1,978,745 – 6,055,070 ₪ 0.5%"
  },
  {
   "id": "d10-09",
