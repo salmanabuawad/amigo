@@ -20,7 +20,9 @@ from . import rights_records as RR
 I18N = Path(__file__).parent / "data" / "rights" / "i18n"
 
 ASPECTS = {
-    "amount": r"כמה (כסף|זה|עולה|מקבל|משלמ|הנחה)|סכום|גובה ה|כמה אחוז|how much|amount|combien|montant|cu[aá]nto (es|dinero|recib|pag)|"
+    "amount": r"כמה (כסף|זה|עולה|מקבל|משלמ|הנחה|מס)|סכום|גובה ה|כמה אחוז|מה (המס|שיעור|גובה)|שיעור המס|how much|amount|"
+              r"what (is the )?tax|tax rate|which tax|quel (est le )?(taux|imp[ôo]t|montant)|qu[eé] impuesto|tasa|какой налог|ставк|"
+              r"combien|montant|cu[aá]nto (es|dinero|recib|pag)|"
               r"importe|monto|сколько (денег|стоит|получ|плат)|размер|сумм|ምን ያህል (ገንዘብ|ብር)|መጠን",
     "duration": r"עד מתי|כמה זמן|לכמה זמן|למשך כמה|כמה חודשים|כמה שנים|מאיזה חודש|מתי (מתחיל|נגמר|מסתיים)|תקופ|"
                 r"how long|until when|how many (months|years)|from which month|combien de temps|jusqu.[àa] quand|"
@@ -34,7 +36,12 @@ ASPECTS = {
                    r"who can get|qui a droit|ai-je droit|[ée]ligib|qui peut|qui[eé]n tiene derecho|tengo derecho|"
                    r"qui[eé]n puede|кто имеет право|имею ли|положен|кому положено|ብቁ|መብት አለኝ|ማን ሊያገኝ",
 }
+ASPECTS["date"] = (r"מתי|עד מתי|תאריך|מועד|until when|\bwhen\b|deadline|which date|\bquand\b|jusqu.[àa] quand|date limite|"
+                   r"cu[aá]ndo|hasta cu[aá]ndo|fecha|когда|до какого|срок подачи|дата|መቼ|እስከ መቼ|ቀን")
 _ASPECT = {k: re.compile(v, re.I) for k, v in ASPECTS.items()}
+_HE_MONTHS = "ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר"
+_HAS_DATE = re.compile(r"\d{1,2}[./]\d{1,2}([./]\d{2,4})?|\d{1,2}\s*ב?(" + _HE_MONTHS + ")")
+_HAS_AMOUNT = re.compile(r"₪|%|ש\"ח|שקל")
 
 L = {   # sentence labels
     "period": {"he": "תקופה", "en": "Period", "fr": "Durée", "es": "Duración", "ru": "Срок", "am": "ጊዜ"},
@@ -76,6 +83,9 @@ def _tr(text, lang: str) -> str:
     out = _table(lang).get(t)
     if not out:
         raise _Missing(t)
+    from .script_check import days_kept, foreign
+    if (foreign(out, lang) not in (None, "hebrew") or not days_kept(t, out)) and out != t:
+        raise _Missing(t)                     # a corrupted translation is never shown (the model writes instead)
     return RR.transliterate(out, lang)
 
 
@@ -94,77 +104,144 @@ def _sentence(text: str, lang: str, label: str | None = None) -> str:
     return f"{body} [1]{_END.get(lang, '.')}"
 
 
-def compose(rec: dict, question: str, intent: str, lang: str, told: list[str] | None = None) -> str | None:
+def compose(rec: dict, question: str, intent: str, lang: str, told: list[str] | None = None, search: str = "",
+            aliyah=None) -> str | None:
     """The answer from the record's fields, or None (the model writes it)."""
     if lang not in L["period"]:
         return None
     try:
-        return _compose(rec, question, intent, lang, told or [question])
+        return _compose(rec, question, intent, lang, told or [question], search, aliyah)
     except _Missing:
         return None
 
 
-def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str]) -> str | None:
+def _relevant_items(rec: dict, shown: list[dict], search: str, asked: set[str], used: set[str]) -> list[str]:
+    """The record's other verified statements that answer this question best (a registration date in the procedure,
+    a deadline in the description …): word overlap with the question (rarity-weighted, the right's own name excluded)
+    plus the asked kind of fact (a date, an amount). At most two, only clearly relevant ones."""
+    RR.records()
+    idf = RR._state["idf"]
+    qw = set(RR._words(search)) - set(RR._words(rec.get("name_he") or ""))
+    cands: list[str] = []
+    for f in ("description_he", "procedure_he", "applicable_dates_he"):
+        val = rec.get(f)
+        for t in (val if isinstance(val, list) else re.split(r"(?<=[.!?])\s+", str(val or ""))):
+            cands.append(str(t))
+    for v in shown:
+        cands += [str(x) for x in (v.get("eligibility_he") or [])] + [str(v.get("applicable_dates_he") or "")]
+    scored = []
+    for t in cands:
+        t = t.strip()
+        if len(t) < 6 or t == "None" or t in used:
+            continue
+        score = sum(idf.get(w, 0) for w in qw & set(RR._words(t)))
+        if "date" in asked and _HAS_DATE.search(t):
+            score += 4
+        if "amount" in asked and _HAS_AMOUNT.search(t):
+            score += 3
+        if score >= 4 and ("date" not in asked or _HAS_DATE.search(t) or not any(_HAS_DATE.search(c) for c in cands)):
+            scored.append((score, t))
+    scored.sort(key=lambda x: -x[0])
+    out: list[str] = []
+    for _, t in scored:
+        w = set(RR._words(t))
+        seen = set().union(*(set(RR._words(x)) for x in out + list(used))) if (out or used) else set()
+        if w and len(w & seen) >= 0.7 * len(w):
+            continue                                   # says what the answer already says
+        out.append(t)
+        if len(out) == (1 if "date" in asked else 2):
+            break
+    return out
+
+
+def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], search: str = "",
+             aliyah=None) -> str | None:
     asked = aspects(question)
     variants = rec.get("variants") or []
+    name = _tr(rec.get("name_he"), lang)
+
+    # a stated exclusion: the direct answer is that the right does not apply, and why (external QA d02-09)
+    if rec.get("_exclusion"):
+        text = _sentence(EXCLUDED[lang].format(name=name, why=_tr(rec["_exclusion"], lang)), lang)
+        if rec.get("contact_he"):
+            text += " " + _sentence(_tr(rec["contact_he"], lang), lang, "contact")
+        return text
+
     main = [v for v in variants if not RR._exception_variant(v, told)] or variants
-    # the main rules first (special groups after), at most three
     # the resident's general rules; a special group's rule (soldiers, seniors, low income…) only when they said they
     # belong to it, or when the right has no general rule (external QA d02-09: unnecessary military information)
     mine = [v for v in variants if RR.resident_group_variant(v, told)]
     shown = (mine or main)[:3]          # the resident's own group's rule, when they said which
     out: list[str] = []
+    used: set[str] = set()
     omitted: set[str] = set()       # facts left out on purpose: the question asks about something else
-    name = _tr(rec.get("name_he"), lang)
 
-    if "contact" in asked and not asked & {"amount", "duration", "eligibility", "documents"}:
+    if "contact" in asked and not asked & {"amount", "duration", "eligibility", "documents", "date"}:
         if not rec.get("contact_he"):
             return None
-        out.append(_sentence(f"{name} — {_tr(rec['contact_he'], lang)}", lang))
-        return " ".join(out)
+        return _sentence(f"{name} — {_tr(rec['contact_he'], lang)}", lang)
     if "documents" in asked:
         if not rec.get("documents_he"):
             return None
         out.append(_sentence(_tr(rec["documents_he"], lang), lang, "documents"))
+        used |= set(map(str, rec["documents_he"]))
     if "procedure" in asked or intent == "procedure":
         if not rec.get("procedure_he") and "documents" not in asked:
             return None
         if rec.get("procedure_he"):
             out.append(_sentence(_tr(rec["procedure_he"], lang), lang, "procedure"))
-        if rec.get("contact_he"):
+            used |= set(map(str, rec["procedure_he"]))
+        if rec.get("contact_he") and "documents" not in asked:
             out.append(_sentence(_tr(rec["contact_he"], lang), lang, "contact"))
     facts: list[str] = []
-    if out and not asked & {"amount", "duration", "eligibility"}:
+    if out and not asked & {"amount", "duration", "eligibility", "date"}:
         omitted |= {str(v.get(f)) for v in variants for f in ("benefit_he", "duration_he") if v.get(f)} | {str(e) for v in variants for e in v.get("eligibility_he") or []}
-    if not out or asked & {"amount", "duration", "eligibility"}:
+    personal: list[str] = []
+    if not out or asked & {"amount", "duration", "eligibility", "date"}:
         if not variants:
             if not rec.get("description_he"):
                 return None
             facts.append(_sentence(f"{name}: {_tr(rec['description_he'], lang)}", lang))
+            used.add(str(rec["description_he"]))
         for v in shown:
-            lead = _tr(v.get("group_he"), lang) if len(shown) > 1 else name
-            parts = []
-            if v.get("benefit_he") and (not asked & {"duration", "eligibility"} or "amount" in asked):
-                parts.append(_tr(v["benefit_he"], lang))
+            # the applicable rule's own name once rules were filtered for the resident (the right's name may list
+            # kinds that do not apply, e.g. "home and business")
+            lead = _tr(v.get("group_he"), lang) if len(shown) > 1 or rec.get("_filtered") else name
+            sents: list[str] = []          # one fact per sentence: no unrelated facts joined (external QA d10-08)
+            if v.get("benefit_he") and (not asked & {"duration", "eligibility", "date"} or "amount" in asked):
+                sents.append(_tr(v["benefit_he"], lang))
+                used.add(str(v["benefit_he"]))
             elif v.get("benefit_he"):
                 omitted.add(str(v["benefit_he"]))
-            if v.get("duration_he") and (not asked & {"amount", "eligibility"} or "duration" in asked):
-                parts.append(f"{L['period'][lang]}: {_tr(v['duration_he'], lang)}")
+            if v.get("duration_he") and (not asked & {"amount", "eligibility"} or asked & {"duration", "date"}):
+                sents.append(f"{L['period'][lang]}: {_tr(v['duration_he'], lang)}")
+                used.add(str(v["duration_he"]))
+                if aliyah and len(shown) == 1 and (p := personal_period(str(v["duration_he"]), aliyah, lang)):
+                    personal.append(_sentence(p, lang))
             elif v.get("duration_he"):
                 omitted.add(str(v["duration_he"]))
-            # a condition with a deadline or a period is a key fact of the right ("within 12 months of aliyah")
-            conds = [e for e in v.get("eligibility_he") or [] if str(e) != str(v.get("duration_he"))
-                     and str(e) not in parts and (
-                     "eligibility" in asked or intent == "personal" or re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e)))]
+            # conditions when the question is about eligibility; a deadline condition ("within 12 months of aliyah")
+            # also when nothing narrower was asked
+            conds = [e for e in v.get("eligibility_he") or [] if str(e) != str(v.get("duration_he")) and (
+                     "eligibility" in asked or (not asked and re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e))))]
             if conds:
-                parts.append(f"{L['conditions'][lang]}: {_tr(conds, lang)}")
+                sents.append(f"{L['conditions'][lang]}: {_tr(conds, lang)}")
+                used |= set(map(str, conds))
+            omitted |= {str(e) for e in v.get("eligibility_he") or [] if e not in conds}    # not asked about
             excl = [e for e in v.get("exclusions_he") or [] if e and str(e) != "None"]
-            if excl and ("eligibility" in asked or intent == "personal"):
-                parts.append(f"{L['exclusions'][lang]}: {_tr(excl, lang)}")
-            if not parts:
+            if excl and "eligibility" in asked:
+                sents.append(f"{L['exclusions'][lang]}: {_tr(excl, lang)}")
+            if not sents:
                 continue
-            facts.append(_sentence(f"{lead}: " + _SEP.get(lang, "; ").join(parts), lang))
-    out = facts + out                    # the facts asked about first, then documents / how to apply
+            facts.append(_sentence(f"{lead}: {sents[0]}", lang))
+            facts += [_sentence(x, lang) for x in sents[1:]]
+    extra = [_sentence(_tr(t, lang), lang) for t in _relevant_items(rec, shown, search or question, asked, used)]
+    # the direct answer first: the resident's own dates; for "when / until when", the dates found; then the rule,
+    # then how to apply
+    if "date" in asked and extra and not personal:
+        out = extra + facts + out
+    else:
+        out = personal + facts + extra + out
     if not out:
         return None
     # the answer must state every key fact of the right (amounts, periods, deadlines) — else the model writes it
@@ -175,6 +252,69 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str]) 
     if RR.missing_facts(required, text, question):
         return None
     return text
+
+
+# ------------------------------------------------------------------------------------------------ personal dates
+EXCLUDED = {
+    "he": "לפי הכללים הרשמיים, {name} אינו ניתן במצב שתיארתם: {why}",
+    "en": "Under the official rules, {name} does not apply in the situation you described: {why}",
+    "fr": "Selon les règles officielles, {name} ne s'applique pas dans votre situation : {why}",
+    "es": "Según las reglas oficiales, {name} no corresponde en la situación que describió: {why}",
+    "ru": "По официальным правилам {name} не предоставляется в описанной вами ситуации: {why}",
+    "am": "በኦፊሴላዊ ደንቦች መሠረት፣ {name} እርስዎ በገለጹት ሁኔታ አይሰጥም፦ {why}",
+}
+MONTHS = {
+    "he": ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "ru": ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"],
+    "am": ["ጃንዩወሪ", "ፌብሩወሪ", "ማርች", "ኤፕሪል", "ሜይ", "ጁን", "ጁላይ", "ኦገስት", "ሴፕቴምበር", "ኦክቶበር", "ኖቬምበር", "ዲሴምበር"],
+}
+PERSONAL = {
+    "he": "לפי חודש העלייה שציינתם ({aliyah}), התקופה היא מ{start} עד {end}, בתנאי שתעמדו בתנאי הזכאות",
+    "en": "With the aliyah month you gave ({aliyah}), that is from {start} to {end}, if you meet the eligibility conditions",
+    "fr": "Avec le mois d'alyah indiqué ({aliyah}), cela va de {start} à {end}, si vous remplissez les conditions",
+    "es": "Con el mes de aliá que indicó ({aliyah}), es de {start} a {end}, si cumple las condiciones",
+    "ru": "По указанному месяцу репатриации ({aliyah}) это с {start} по {end}, если вы соответствуете условиям",
+    "am": "በገለጹት የስደት ወር ({aliyah}) መሠረት፣ ከ{start} እስከ {end} ነው፣ የብቁነት ሁኔታዎችን ካሟሉ",
+}
+_ORD = {"הראשון": 1, "השני": 2, "השלישי": 3, "הרביעי": 4, "החמישי": 5, "השישי": 6, "השביעי": 7, "השמיני": 8,
+        "התשיעי": 9, "העשירי": 10}
+_ORD_Y = {"הראשונה": 1, "השנייה": 2, "השניה": 2, "השלישית": 3, "הרביעית": 4, "החמישית": 5, "השישית": 6,
+          "השביעית": 7, "השמינית": 8, "התשיעית": 9, "העשירית": 10}
+
+
+def _month_index(text: str, kind: str) -> int | None:
+    """N in "החודש ה-N" / "החודש השביעי" / "סוף השנה החמישית" (as a month count) after the given word."""
+    if kind == "from":
+        m = re.search(r"(?:מ|החל מ)החודש\s+(?:ה-?|ה־)?(\d+|" + "|".join(_ORD) + r")", text)
+    else:
+        m = re.search(r"עד\s+(?:ל)?(?:סוף\s+)?החודש\s+(?:ה-?|ה־)?(\d+|" + "|".join(_ORD) + r")", text)
+        if not m:
+            y = re.search(r"עד\s+סוף\s+השנה\s+(" + "|".join(_ORD_Y) + r")", text)
+            return _ORD_Y[y.group(1)] * 12 if y else None
+    if not m:
+        return None
+    g = m.group(1)
+    return int(g) if g.isdigit() else _ORD.get(g)
+
+
+def personal_period(duration_he: str, aliyah, lang: str) -> str | None:
+    """The resident's own months for a period counted from aliyah ("מהחודש השביעי לעלייה ועד החודש ה-30"), when
+    they gave the month of their aliyah. Calendar arithmetic only; eligibility is not decided here."""
+    lo, hi = aliyah
+    if (hi - lo).days > 31 or "עלי" not in duration_he:
+        return None                                   # only a known month gives exact months
+    a, b = _month_index(duration_he, "from"), _month_index(duration_he, "to")
+    if not a or not b or b < a:
+        return None
+
+    def month(k: int) -> str:                          # month k counted from the aliyah month (= month 1)
+        n = lo.year * 12 + lo.month - 1 + k - 1
+        return f"{MONTHS[lang][n % 12]} {n // 12}"
+    names = MONTHS[lang]
+    return PERSONAL[lang].format(aliyah=f"{names[lo.month - 1]} {lo.year}", start=month(a), end=month(b))
 
 
 def fact_sentences(facts: list[str], lang: str) -> list[str] | None:

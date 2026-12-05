@@ -35,3 +35,56 @@ def test_every_number_of_a_translation_is_the_hebrew_one():
     for lang in ("en", "fr", "es", "ru", "am"):
         for he, tr in SA._table(lang).items():
             assert RR._atoms(he) <= RR._atoms(tr), (lang, he, tr)
+
+
+# ---------------------------------------------------------------------------------------------- applicability (37aa86f)
+def test_applicability_purchase_tax_2025_home_buyer_gets_only_the_current_home_rule():
+    from datetime import date
+    from mks import applicability as A
+    q = "Мы репатриировались в 2025 году и покупаем единственную квартиру. Какой налог на покупку?"
+    r = A.filter_record(_rec("tax-purchase-tax-olim"), [q], RR.aliyah_date([q]), date(2026, 12, 5))
+    assert len(r["variants"]) == 1 and "15.08.2024 ואילך" in r["variants"][0]["group_he"]
+    text = SA.compose(r, q, "personal", "he", [q], search="מס רכישה דירה יחידה כמה", aliyah=RR.aliyah_date([q]))
+    assert "0.5%" in text and "עסק" not in text and "המסלול הישן" not in text
+
+
+def test_applicability_earlier_oleh_may_choose_either_home_scheme_and_business_is_separate():
+    from datetime import date
+    from mks import applicability as A
+    q = "עליתי ב-2023 ואני קונה דירה יחידה, מה מס הרכישה?"
+    r = A.filter_record(_rec("tax-purchase-tax-olim"), [q], RR.aliyah_date([q]), date(2026, 12, 5))
+    assert len(r["variants"]) == 2 and all("דירת מגורים" in v["group_he"] for v in r["variants"])
+    b = "עליתי ב-2023, אני קונה חנות לעסק"
+    r = A.filter_record(_rec("tax-purchase-tax-olim"), [b], RR.aliyah_date([b]), date(2026, 12, 5))
+    assert [v["group_he"] for v in r["variants"]] == ["מבנה לעסק – כל העולים"]
+
+
+def test_expired_scheme_is_not_rendered():
+    from datetime import date
+    from mks import applicability as A
+    rec = {"id": "x", "variants": [{"group_he": "ישן", "applicable_dates_he": "מדרגות לרכישה מ-1.1.2020 עד 31.12.2021"},
+                                   {"group_he": "חדש", "applicable_dates_he": "מדרגות לרכישה מ-1.1.2022 עד 31.12.2030"}]}
+    assert [v["group_he"] for v in A.filter_record(rec, ["מס"], None, date(2026, 1, 1))["variants"]] == ["חדש"]
+
+
+def test_personal_months_from_the_aliyah_month():
+    q = "עליתי באפריל 2025. מאיזה חודש ועד מתי אקבל סיוע בשכר דירה?"
+    p = SA.personal_period("מהחודש השביעי לעלייה ועד החודש ה-30 לעלייה", RR.aliyah_date([q]), "he")
+    assert "אוקטובר 2025" in p and "ספטמבר 2027" in p and "בתנאי" in p
+    assert SA.personal_period("מהחודש השביעי לעלייה ועד החודש ה-30 לעלייה", RR.aliyah_date(["עליתי ב-2025"]), "he") is None
+
+
+def test_date_question_answers_the_deadline_first():
+    q = "עד מתי צריך להגיש בקשה למלגת שכר לימוד לסטודנט עולה חדש שמתחיל בסמסטר א?"
+    text = SA.compose(_rec("olim-student-tuition-scholarship"), q, "specific", "he", [q], search=q)
+    assert text.index("10 בנובמבר") < 40
+
+
+def test_foreign_scripts_are_detected():
+    from mks.script_check import days_kept, foreign
+    assert foreign("ለአዲስ ተ移移民 የቤት ኪራይ", "am") == "cjk"
+    assert foreign("ወደ ኔታንያ የመጣ አዲስ مهاجر", "am") == "arabic"
+    assert foreign("Rent assistance (Ministry of Housing)", "en") is None
+    assert foreign("ለስደተኞች የቤት ኪራይ ድጋፍ (Ministry of Housing)", "am") is None
+    assert not days_kept("א'-ה' 8:00-16:00", "ሰኞ-ሐሙስ 8:00-16:00")
+    assert days_kept("א'-ה' 8:00-16:00", "Sun-Thu 8:00-16:00")

@@ -192,6 +192,15 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
             wrong.append(f if isinstance(f, str) else f["pattern"])
     if ARABIC.search(ans):
         wrong.append("Arabic letters in the answer")
+    else:
+        # any writing system foreign to the answer's language (Chinese inside Amharic passed language detection)
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from mks.script_check import foreign
+        lang_ = c.get("language") or d.get("response_language")
+        bad = foreign(re.sub(r"\[[\d,\s]+\]", "", ans), lang_)
+        if bad and bad != "hebrew":
+            wrong.append(f"foreign script in the answer ({bad})")
     body = ans.split("\n\n")[0].strip()          # the answer itself (offers / questions follow after a blank line)
     listed = d.get("answer_path") in ("registry", "overview", "ambiguous") or d.get("detected_intent") in ("overview", "ambiguous")
     if body and not listed and not re.search(r"([.!?։።…]|\[\d+(?:\s*,\s*\d+)*\])[\s\"'”»)]*$", body):
@@ -213,7 +222,7 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
     elif check == "no_facts":
         # the Klita department's own phone/address may be offered; any other figure would be invented
         rest = re.sub(r"\[\d+\]|09-9678142|יואל סולומון 4|Yoel Solomon 4|קומה 1|א'.?ה'", "", ans)
-        if re.search(r"\d", rest) and d.get("status") not in ("no_knowledge",):
+        if re.search(r"\d", rest) and d.get("response_status") not in ("insufficient_knowledge", "out_of_scope"):
             wrong.append("states figures for an out-of-scope question")
     bad_links = [s.get("url") for s in d.get("knowledge_sources") or [] if s.get("url") and s["url"] not in urls]
     lang = c.get("language")
@@ -228,7 +237,7 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
     doms = [str(x.get("id")) for x in d.get("detected_rights_domains") or []]
     # the expected domain, or the expected right's own record (a right can belong to two domains)
     domain_ok = (not exp_dom or exp_dom in doms or (c.get("record") and c["record"] in (d.get("structured_records") or []))
-                 or not doms and d.get("status") == "answered")
+                 or not doms and d.get("response_status") == "answered")
     reasons = []
     # a factual case is complete only when the answer is "answered": a partial answer or a clarifying question is not
     # a correct full answer (it is reported as such); ambiguous cases must ask; general ones must answer
@@ -257,7 +266,7 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
         outcome = "incorrect"
     elif not missing and not reasons:
         outcome = "correct"
-    elif d.get("status") == "no_knowledge" or (_NO_INFO.search(ans) and missing):
+    elif d.get("response_status") in ("insufficient_knowledge", "out_of_scope") or (_NO_INFO.search(ans) and missing):
         outcome = "unanswered"
     elif d.get("conflict") or "differ" in ans or "אינם תואמים" in ans:
         outcome = "safe_uncertainty"

@@ -492,8 +492,9 @@ MORE_LEAD = {"he": "אפשר לשאול אותי גם על {x}.", "en": "You can
 _AND = {"he": " ו", "en": " and ", "fr": " et ", "es": " y ", "ru": " и ", "am": " እና "}
 
 
-def more_offer(recs: list[dict], intent: str, lang: str) -> str | None:
-    """Progressive disclosure: the details the record has that this answer did not cover, offered in one sentence."""
+def more_offer(recs: list[dict], intent: str, lang: str, covered: set[str] | frozenset = frozenset()) -> str | None:
+    """Progressive disclosure: the details the record has that this answer did not cover, offered in one sentence
+    (never one the answer already gave: `covered` = documents / procedure / contact)."""
     if not recs:
         return None
     r = recs[0]
@@ -504,6 +505,7 @@ def more_offer(recs: list[dict], intent: str, lang: str) -> str | None:
         kinds.append("procedure")
     if r.get("contact_he") and intent not in ("procedure", "municipal"):
         kinds.append("contact")
+    kinds = [k for k in kinds if k not in covered]
     if not kinds:
         return None
     names = [MORE[k].get(lang, MORE[k]["en"]) for k in kinds]
@@ -578,8 +580,9 @@ def for_aliyah_date(r: dict, when) -> dict:
     a date window always stays; when the date fits several, all of them stay)."""
     a_lo, a_hi = when
     keep = []
+    from .applicability import aliyah_window
     for v in r.get("variants") or []:
-        lo, hi = _bounds(v)
+        lo, hi = aliyah_window(v)
         if (lo and a_hi < lo) or (hi and a_lo > hi):
             continue
         keep.append(v)

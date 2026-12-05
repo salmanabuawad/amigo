@@ -248,7 +248,8 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str,
                 "build_hash": v["build_hash"], "knowledge_base_version": v["knowledge_base_version"]}
 
     def fail(status: str, msg: str) -> dict:
-        return stamp({**base, "status": status, "error_message": msg,
+        # a request that produced no answer: status names the failure, response_status is "error"
+        return stamp({**base, "status": status, "response_status": "error", "error_message": msg,
                       "response_time_ms": round((time.perf_counter() - t0) * 1000)})
 
     if not question:
@@ -278,7 +279,8 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str,
     answer = r.get("answer")
     if r.get("status") == "no_knowledge" and not answer:
         answer = NO_ANSWER.get(lang, NO_ANSWER["en"])
-    sources = []
+    sources: list[dict] = []
+    forms: list[dict] = []
     seen = set()
     for s in r.get("sources") or []:
         url = s.get("url") if str(s.get("url") or "").startswith(("https://", "http://")) else None
@@ -293,19 +295,28 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str,
                         "authority": s.get("authority"), "effective_date": s.get("effective_date"),
                         "record_id": s.get("record_id"), "excerpt": s.get("excerpt")})
         if s.get("apply_url"):
-            sources.append({"n": s.get("n"), "also_n": [], "title": s.get("title"), "url": s["apply_url"], "kind": "form",
-                            "authority": s.get("authority"), "effective_date": s.get("effective_date"),
-                            "record_id": s.get("record_id"), "excerpt": ""})
+            forms.append({"title": s.get("title"), "url": s["apply_url"], "kind": "form", "for_n": s.get("n"),
+                          "authority": s.get("authority"), "effective_date": s.get("effective_date"),
+                          "record_id": s.get("record_id"), "excerpt": ""})
+    # application forms are not citations: each gets its own number after the cited references (external QA d03-02,
+    # d10-08: the information page and the form shared [1]); a form already listed is not repeated
+    n_max = max([x["n"] for x in sources if x["n"] is not None] + [0])
+    for f in forms:
+        if f["url"] in {x["url"] for x in sources}:
+            continue
+        n_max += 1
+        sources.append({"n": n_max, "also_n": [], **f})
     path = r.get("answer_path")
     out = {**base, "answer": answer, "response_language": lang, "knowledge_sources": sources,
            "detected_rights_domains": r.get("domain_names") or [], "detected_intent": r.get("intent"),
            "structured_records": r.get("records") or [], "conflict": bool(r.get("conflict")),
-           "clarification_asked": bool(r.get("clarification")), "status": r.get("status") or "error",
+           "clarification_asked": bool(r.get("clarification")), "pipeline_status": r.get("status") or "error",
            "answer_path": path, "cache_status": "hit" if path == "cache" else ("bypassed" if bypass_cache else "miss"),
            "timings_ms": r.get("timings") or {},
            "aliyah_date_window": r.get("aliyah_date"), "response_status": r.get("response_status") or (
                "insufficient_knowledge" if r.get("status") == "no_knowledge" else "answered"),
            "response_time_ms": round((time.perf_counter() - t0) * 1000)}
+    out["status"] = out["response_status"]            # one authoritative status (external QA 37aa86f)
     out = stamp(out)
     _remember(sid, question, answer, {"status": out["status"], "language": lang, "ms": out["response_time_ms"],
                                       "sources": sources, "domains": out["detected_rights_domains"],

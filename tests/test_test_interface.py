@@ -14,7 +14,7 @@ def test_json_get_and_post_use_the_conversation(client):
     for k in ("question", "answer", "detected_language", "response_language", "session_id", "response_time_ms",
               "knowledge_sources", "detected_rights_domains", "status", "error_message"):
         assert k in d
-    assert d["status"] == "smalltalk" and d["response_language"] == "en" and "Amigo" in d["answer"]
+    assert d["status"] == d["response_status"] == "answered" and d["pipeline_status"] == "smalltalk" and d["response_language"] == "en" and "Amigo" in d["answer"]
     r = client.post("/api/test/chat", json={"question": "שלום", "session_id": d["session_id"]})
     d2 = r.json()
     assert d2["session_id"] == d["session_id"] and d2["response_language"] == "he"
@@ -39,7 +39,7 @@ def test_limits(client):
 
 def test_unanswered_questions_are_not_recorded(client, db):
     d = client.get("/api/test/chat", params={"q": "zzqx קקקק unknown topic 123456789"}).json()
-    assert d["status"] == "no_knowledge" and d["answer"]
+    assert d["status"] == d["response_status"] in ("out_of_scope", "insufficient_knowledge") and d["pipeline_status"] == "no_knowledge" and d["answer"]
     assert db.scalar(select(func.count()).select_from(KnowledgeGap)) == 0
 
 

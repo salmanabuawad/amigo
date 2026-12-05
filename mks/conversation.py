@@ -271,8 +271,11 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     told_texts = [question] + [m["content"] for m in hist if m["role"] == "user"]
     aliyah = RR.aliyah_date(told_texts)
     if aliyah:
-        recs = [RR.for_aliyah_date(r, aliyah) for r in recs]
         meta["aliyah_date"] = f"{aliyah[0].isoformat()}..{aliyah[1].isoformat()}"
+    # applicability: only the variants that can apply to this resident reach the answer — aliyah window, validity
+    # (no expired scheme), property type (home / business); mks/applicability.py (external QA d10-08)
+    from . import applicability as APP
+    recs = [APP.filter_record(r, told_texts, aliyah) for r in recs]
     recs = [RR.for_audience(r, told_texts) for r in recs]      # an oleh's question: no returning-resident rules
     # resident context (BUG-004/006): what they said about themselves decides a right's stated exclusions
     have = RR.circumstances(told_texts)
@@ -328,14 +331,17 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         # (measured on the 196 QA questions with an expected record: 99 of 155 right matches pass, 8 of 40 wrong ones;
         # below it the model sees both records and the passages)
         sure = primary.get("_cover", 0) >= SURE_COVER and primary.get("_lead", 0) >= SURE_LEAD
-        if (sure and classified in ("specific", "procedure", "personal", "municipal") and not picked
-                and not meta.get("exclusion") and _structured_answers_on(db)):
+        if ((sure or meta.get("exclusion")) and classified in ("specific", "procedure", "personal", "municipal")
+                and not picked and _structured_answers_on(db)):
             from . import structured_answer as SA
-            text = SA.compose(primary, f"{question} {resolved}", it.kind, language, told_texts)
+            text = SA.compose(primary, f"{question} {resolved}", it.kind, language, told_texts,
+                              search=f"{question} {resolved} {query}", aliyah=aliyah)
             if text:
                 t.mark("context_ms")
                 ask = RR.clarification(recs, told_texts, language) if it.kind == "personal" else None
-                more = None if ask else RR.more_offer(recs, it.kind, language)
+                asked = SA.aspects(question)
+                covered = {k for k in ("documents", "procedure", "contact") if k in asked or (k == "procedure" and it.kind == "procedure")}
+                more = None if ask else RR.more_offer(recs, it.kind, language, covered)
                 notice = AB.conflict_notice(primary, language)
                 conflict = notice is not None
                 yield {"type": "sources", "verified": True, "sources": RR.sources([primary]), "under_review":

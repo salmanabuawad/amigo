@@ -222,6 +222,9 @@ def script_ok(sentence: str, language: str | None) -> bool:
     only in Amharic, Cyrillic only in Russian. Hebrew may appear (an address or official name as written)."""
     if _ARABIC.search(sentence):
         return False
+    from .script_check import foreign
+    if language in ("he", "en", "fr", "es", "ru", "am") and foreign(sentence, language) not in (None, "hebrew"):
+        return False                                   # Chinese, Arabic, Indic … inside a sentence (external QA d02-10)
     if language != "am" and _ETHIOPIC.search(sentence):
         return False
     if language != "ru" and _CYRILLIC.search(sentence):

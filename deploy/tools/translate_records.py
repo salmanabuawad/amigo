@@ -42,7 +42,8 @@ TERMS = """Official names (write them like this):
 - תושב חוזר = returning resident (toshav chozer); עולה = oleh (new immigrant); יועץ קליטה = absorption counselor
 - הבטחת הכנסה = income support (havtachat hachnasa); קופת חולים = kupat holim (health fund); מעוף = MAOF
 - days: א' = Sunday, ב' = Monday, ג' = Tuesday, ד' = Wednesday, ה' = Thursday, ו' = Friday (Israeli week starts Sunday)
-- street names: keep the Hebrew and add the Latin reading (Cyrillic for Russian) in brackets"""
+- street names: keep the Hebrew and add the Latin reading (Cyrillic for Russian) in brackets
+- write ONLY in the target language's own script (and Latin letters for official names); never Chinese, Arabic or any other script"""
 PROMPT = ("You translate official Israeli rights information from Hebrew into {lang} for new immigrants. Translate "
           "faithfully and plainly: keep every number, amount, date, percentage, phone number and condition exactly; add "
           "nothing, drop nothing, no explanations. Write every number and date exactly as in the Hebrew (1.1.2022 stays "
@@ -67,10 +68,14 @@ def ok(he: str, tr: str, lang: str) -> str | None:
     extra = atoms(tr) - atoms(he) - atoms(RR._days(he))
     if extra:
         return f"numbers added: {sorted(extra)}"
+    from mks.script_check import days_kept, foreign
+    bad = foreign(tr, lang)
+    if bad:
+        return f"foreign script: {bad}"
+    if not days_kept(he, tr):
+        return "weekday range changed (Sunday–Thursday)"
     letters = re.sub(r"[\W\d_]", "", tr)
     heb = len(_HEB.findall(tr))
-    if heb and (heb > 0.25 * max(1, len(letters)) or not re.search(r"\(", tr)):
-        return "Hebrew left in the translation"
     want = _SCRIPT.get(lang)
     other = len(letters) - heb
     if want and len(want.findall(tr)) < 0.6 * max(1, other):
@@ -128,6 +133,15 @@ def main() -> None:
     for lang in a.lang.split(","):
         path = OUT / f"{lang}.json"
         done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        # audit: every kept translation is checked again with the current rules (foreign scripts, weekdays, numbers)
+        failed = {he: why for he, tr in done.items() if (why := ok(he, tr, lang)) and he != tr}
+        for he in failed:
+            done.pop(he)
+        if failed:
+            print(f"{lang}: audit removed {len(failed)} translations: "
+                  + ", ".join(sorted({w.split(':')[0] for w in failed.values()})), flush=True)
+            (OUT / f"{lang}.audit.json").write_text(json.dumps(failed, ensure_ascii=False, indent=1), encoding="utf-8")
+        path.write_text(json.dumps(done, ensure_ascii=False, indent=0), encoding="utf-8")
         for t in all_texts:                 # nothing to translate (an amount, a percentage, a phone number)
             if t not in done and not re.search(r"[\u05d0-\u05ea]", t):
                 done[t] = t
