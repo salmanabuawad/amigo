@@ -24,6 +24,7 @@ from .retrieval import _link_list, extract_answer, record_gap, retrieve
 
 log = logging.getLogger("mks.conversation")
 MAX_TURNS = 6
+NO_GAP_CALLERS = {"test-interface"}   # the public testing page stores nothing it is asked
 K = 5
 
 _SMALLTALK = {
@@ -175,9 +176,16 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         yield from smart_faq.events(entry, source, question)
         return
 
-    query = search_question(question, hist)
-    if language != "he" and not re.search(r"[\u0590-\u05FF]", question):
-        from . import llm
+    from . import llm
+    # a follow-up ("and how long do I get it?") is rewritten by the model as a question that stands on its own, for the
+    # search and for the answer; without the model it is searched together with the earlier question
+    resolved = question
+    if hist and llm.available():
+        resolved = llm.standalone(question, hist)
+        query = search_question(resolved, [])
+    else:
+        query = search_question(question, hist)
+    if language != "he" and not re.search(r"[\u0590-\u05FF]", resolved):
         query = f"{query} {llm.to_hebrew(query)}".strip()      # the sources are Hebrew: search in Hebrew too
     hits = retrieve(db, query, collections=collections, k=K, language=language, strict_freshness=True)
     # a conflict among the leading passages is material: say nothing rather than quote a disputed text
@@ -185,9 +193,10 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     hits = [h for h in hits if not h.pending and not h.open_conflicts and (
         h.curated_record or h.source_type not in ("url", "website_section") or not _link_list(h.text, h.url or ""))]
     if material_conflict or not hits:
-        record_gap(db, query, language=language, best_score=hits[0].score if hits else None, reported_by=caller,
-                   category="unresolved_source_conflict" if material_conflict else "no_approved_evidence")
-        db.commit()
+        if caller not in NO_GAP_CALLERS:
+            record_gap(db, query, language=language, best_score=hits[0].score if hits else None, reported_by=caller,
+                       category="unresolved_source_conflict" if material_conflict else "no_approved_evidence")
+            db.commit()
         yield {"type": "sources", "verified": False, "sources": [], "under_review": material_conflict,
                "query": query, "language": language}
         yield {"type": "done", "status": "no_knowledge", "answer": None, "language": language,
@@ -204,12 +213,11 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
            "query": query, "language": language}
     partial = any(getattr(h, "verification_status", None) == "partial" for h in shown)
     # the local model writes the answer from these passages (each sentence checked); without it, they are quoted
-    from . import llm
     if llm.available():
         written = []
         try:
-            sources_text = question + "\n" + "\n".join(f"{h.title}\n{h.text}" for h in shown)
-            for sentence in llm.sentences(llm.stream(question, language, shown), sources_text, language):
+            sources_text = question + "\n" + resolved + "\n" + "\n".join(f"{h.title}\n{h.text}" for h in shown)
+            for sentence in llm.sentences(llm.stream(resolved, language, shown), sources_text, language):
                 written.append(sentence)
                 yield {"type": "delta", "text": sentence + " "}
         except Exception:  # noqa: BLE001 - the model failed mid-way: the quoted passages follow

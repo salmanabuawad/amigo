@@ -1849,8 +1849,19 @@ async function screenTestLab(root, query) {
       } catch (e) { out.replaceChildren(errorBox(e)); }
     });
   });
+  /* the public text testing page (/test, /api/test/chat): administrators switch it on or off */
+  const pub = await api.get('/api/admin/settings/test_interface').catch(() => null);
+  const pubOn = checkbox('Public text testing page at /test and /api/test/chat (no login; same engine as the resident chat)', !!pub?.value?.enabled);
+  const pubCard = pub ? card({ title: 'Public testing page' },
+    h('p', { class: 'muted' }, 'Lets QA tools, external AI assistants and testers ask Amigo in text, without voice. Conversations are kept in memory for 30 minutes; questions are not stored or recorded as gaps.'),
+    pubOn.el,
+    can('collections.manage') ? h('div', { class: 'row' }, h('a', { href: '/test', target: '_blank', rel: 'noopener' }, 'Open /test'),
+      btn('Save', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
+        await api.put('/api/admin/settings/test_interface', { enabled: pubOn.input.checked });
+        toast(pubOn.input.checked ? 'Public testing page is on.' : 'Public testing page is off.');
+      }) })) : null) : null;
   root.append(pageHead('Test lab', 'Ask questions the way residents do and check which knowledge is used. Answers are quoted from official passages; here they are not cached and do not record gaps.'),
-    card(null, form), out);
+    ...(pubCard ? [pubCard] : []), card(null, form), out);
 }
 
 /* =========================================================================================== 11. knowledge gaps */

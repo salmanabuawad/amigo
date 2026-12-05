@@ -211,3 +211,69 @@ def to_hebrew(question: str) -> str:
         _he_cache.clear()
     _he_cache[question] = he
     return he
+
+
+_standalone_cache: dict[str, str] = {}
+STANDALONE = ("You rewrite a resident's follow-up message to an olim rights assistant as one standalone question. Use "
+              "the earlier conversation only to resolve what the message refers to (\"it\", \"and for children?\", "
+              "\"how long?\"). The subject is what the RESIDENT asked; the assistant's reply only helps resolve a reference: "
+              "never add a group, condition or detail from it (e.g. returning residents, an area) that the resident did "
+              "not ask about. Keep the message's language and meaning; do not answer it and do not add facts. If the "
+              "message is already a complete question, or starts a new subject, return it unchanged. Output only the "
+              "question.")
+
+
+def _ex(convo: str, msg: str, out: str) -> list[dict]:
+    return [{"role": "user", "content": f"Earlier conversation:\n{convo}\n\nFollow-up message: {msg}"},
+            {"role": "assistant", "content": out}]
+
+
+# worked examples: a reference resolved, an elliptical question completed, a new subject left as it is
+_STANDALONE_EXAMPLES = [
+    *_ex("Resident: מה זה אולפן?\nAssistant: אולפן הוא מסגרת ללימוד עברית לעולים חדשים [1].",
+         "וכמה זמן לומדים בו?", "כמה זמן לומדים באולפן?"),
+    *_ex("Resident: What help is there for rent?\nAssistant: Olim receive a monthly rent subsidy [1].",
+         "and for how long?", "For how long do olim receive the rent subsidy?"),
+    *_ex("Resident: Какая скидка на арнону в Нетании?\nAssistant: Новый репатриант получает скидку [1].",
+         "А для пенсионеров?", "Какая скидка на арнону в Нетании для пенсионеров?"),
+    *_ex("Resident: הנחת ארנונה בנתניה\nAssistant: עולה חדש זכאי להנחה [1].",
+         "איך ממירים רישיון נהיגה?", "איך ממירים רישיון נהיגה?"),
+]
+
+
+def standalone(question: str, history: list[dict]) -> str:
+    """A follow-up as a question that stands on its own ("וכמה זמן מקבלים אותו?" after "מה זה סל קליטה?" → "כמה זמן
+    מקבלים את סל הקליטה?"), for the search and for the model. The question itself when there is no earlier question,
+    the model is unavailable, or its output does not look like the question rewritten."""
+    global _down_until
+    users = [m["content"] for m in history if m["role"] == "user"][-2:]
+    if not users or not available():
+        return question
+    last_answer = next((m["content"] for m in reversed(history) if m["role"] == "assistant"), "")
+    convo = "\n".join([f"Resident: {u}" for u in users] + ([f"Assistant: {re.split(r'(?<=[.!?։።])\s', last_answer)[0][:200]}"] if last_answer else []))
+    key = convo + "\n#\n" + question
+    if key in _standalone_cache:
+        return _standalone_cache[key]
+    import httpx
+
+    s = get_settings()
+    body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
+            "options": {"temperature": 0.0, "num_predict": 80},
+            "messages": [{"role": "system", "content": STANDALONE}, *_STANDALONE_EXAMPLES,
+                         {"role": "user", "content": f"Earlier conversation:\n{convo}\n\nFollow-up message: {question[:600]}"}]}
+    try:
+        r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=20)
+        lines = ((r.json().get("message") or {}).get("content") or "").strip().splitlines()
+        out = lines[0].strip().strip('"«»') if lines else ""
+    except Exception as e:  # noqa: BLE001 - the follow-up is searched together with the earlier question instead
+        log.warning("follow-up rewriting unavailable: %s", e)
+        _down_until = time.monotonic() + 60
+        return question
+    from .language import detect
+    # the same language (script) as the message, and not an answer or an essay
+    if not out or len(out) > max(200, 4 * len(question)) or (detect(out) or "") != (detect(question) or detect(out) or ""):
+        out = question
+    if len(_standalone_cache) > 5000:
+        _standalone_cache.clear()
+    _standalone_cache[key] = out
+    return out

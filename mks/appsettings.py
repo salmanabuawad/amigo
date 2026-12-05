@@ -67,8 +67,11 @@ DEFAULT_WELCOME = {"enabled": False, "show_photo": True, "spoken": "he"}
 # The ElevenLabs API key (stored Fernet-encrypted as "api_key_enc"; never returned: the API shows "api_key_set").
 DEFAULT_ELEVENLABS = {"api_key_enc": "", "voice_id": "", "voices": {}}   # voices: a voice per language
 
+# The public text testing page (/test, /api/test/chat; mks/test_interface.py): on unless an administrator turns it off.
+DEFAULT_TEST_INTERFACE = {"enabled": True}
+
 DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
-            "elevenlabs": DEFAULT_ELEVENLABS,
+            "elevenlabs": DEFAULT_ELEVENLABS, "test_interface": DEFAULT_TEST_INTERFACE,
             # the resident app's municipal knowledge graph (mks/knowledge_graph.py; generator deploy/tools/build_knowledge_graph.py)
             "knowledge_graph": _graph_seed()}
 SECRET_FIELDS: dict[str, tuple[str, ...]] = {"elevenlabs": ("api_key_enc",)}
@@ -163,6 +166,8 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
         if v["spoken"] not in ("he", "each"):
             raise ValueError("spoken must be 'he' or 'each'")
         return v
+    if key == "test_interface":
+        return {"enabled": bool(value.get("enabled", True))}
     if key == "knowledge_graph":
         from .knowledge_graph import validate as validate_graph
         return validate_graph(value)

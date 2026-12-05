@@ -65,6 +65,18 @@ CASES = [
     ("soldier-en", "I am a lone soldier, what help is there?", "manual:ch13", [r"soldier"], []),
     ("kids-en", "Can my kids get help at school?", "manual:ch11", [r"Hebrew|school"], []),
     ("seniors-he", "אילו זכויות יש לעולים אזרחים ותיקים?", "manual:ch16", [r"אזרח(ים)? ותיק"], []),
+    # ---------------------------------------------------------------- follow-ups: "earlier question || follow-up"
+    # (2026-12-05: "וכמה זמן מקבלים אותו?" after "מה זה סל קליטה?" was answered about driving licenses)
+    ("follow-basket-he", "מה זה סל קליטה? || וכמה זמן מקבלים אותו?", ("manual:ch01", "manual:ch03"), [r"שש|6"], [r"רישיון"]),
+    ("follow-arnona-he", "הנחת ארנונה בנתניה || ולכמה זמן?", "manual:arnona", [r"שנה", "24"], [r"רישיון"]),
+    ("follow-arnona-en", "What arnona discount do olim get in Netanya? || And for how long?", "manual:arnona",
+     [r"year", "24"], [r"licen[cs]e"]),
+    ("follow-contact-ru", "Какой телефон отдела абсорбции в Нетании? || А где он находится?", ("manual:contact", "manual:olim-dept"),
+     [r"Йоэль|Йоэля|Соломон|יואל סולומון|Yoel"], []),
+    ("follow-fair-fr", "Quand a lieu la foire des droits pour les olim ? || Et où ?", "manual:fair-2026",
+     [r"Miriam|מרים|Myriam"], []),
+    ("follow-new-subject-en", "What arnona discount do olim get in Netanya? || How do I convert my driving license?",
+     "manual:ch15", [r"licen[cs]e"], [r"81"]),
 ]
 
 
@@ -84,7 +96,12 @@ def run(only: str | None) -> int:
                 continue
             n += 1
             t0 = time.time()
-            d = chat_once(db, q, language=None, history=[], collections=["public"], caller="kb-eval")
+            *earlier, q = [x.strip() for x in q.split("||")]
+            hist: list[dict] = []
+            for e in earlier:                     # the conversation so far, as the resident app sends it
+                prev = chat_once(db, e, language=None, history=hist, collections=["public"], caller="kb-eval")
+                hist += [{"role": "user", "content": e}, {"role": "assistant", "content": prev.get("answer") or ""}]
+            d = chat_once(db, q, language=None, history=hist, collections=["public"], caller="kb-eval")
             dt = time.time() - t0
             answer, srcs = d.get("answer") or "", [ext.get(x.get("document_id")) for x in d.get("sources") or []]
             probs = []
@@ -95,7 +112,7 @@ def run(only: str | None) -> int:
             netanya = not re.match(r"manual:ch\d|url:", first)
             if netanya and (not srcs or srcs[0] not in firsts):
                 probs.append(f"first source {srcs[:1]}, expected {first}")
-            elif not netanya and first not in srcs:
+            elif not netanya and not any(f in srcs for f in firsts):
                 probs.append(f"sources {srcs}, expected {first}")
             probs += [f"missing /{p}/" for p in need if not re.search(p, answer, re.I)]
             probs += [f"must not say /{p}/" for p in never if re.search(p, answer, re.I)]

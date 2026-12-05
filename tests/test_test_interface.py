@@ -1,0 +1,71 @@
+"""The public text testing interface (/test, /api/test/chat): the production conversation, without JavaScript,
+cookies or voice; server-issued sessions; nothing stored; administrators can switch it off."""
+from sqlalchemy import func, select
+
+from mks import appsettings
+from mks import test_interface as T
+from mks.models import KnowledgeGap
+
+
+def test_json_get_and_post_use_the_conversation(client):
+    r = client.get("/api/test/chat", params={"q": "hello"})
+    assert r.status_code == 200, r.text
+    d = r.json()
+    for k in ("question", "answer", "detected_language", "response_language", "session_id", "response_time_ms",
+              "knowledge_sources", "detected_rights_domains", "status", "error_message"):
+        assert k in d
+    assert d["status"] == "smalltalk" and d["response_language"] == "en" and "Amigo" in d["answer"]
+    r = client.post("/api/test/chat", json={"question": "שלום", "session_id": d["session_id"]})
+    d2 = r.json()
+    assert d2["session_id"] == d["session_id"] and d2["response_language"] == "he"
+    assert len(T.history(d["session_id"])) == 4
+
+
+def test_manual_language_is_used(client):
+    d = client.get("/api/test/chat", params={"q": "hello", "lang": "fr"}).json()
+    assert d["response_language"] == "fr" and d["detected_language"] == "en" and "Bonjour" in d["answer"]
+
+
+def test_session_ids_are_issued_by_the_server(client):
+    d = client.get("/api/test/chat", params={"q": "hello", "session_id": "chosen-by-me-1234567"}).json()
+    assert d["session_id"] != "chosen-by-me-1234567" and "notice" in d
+
+
+def test_limits(client):
+    assert client.get("/api/test/chat", params={"q": ""}).status_code == 400
+    r = client.get("/api/test/chat", params={"q": "x" * (T.MAX_QUESTION + 1)})
+    assert r.status_code == 400 and r.json()["status"] == "invalid"
+
+
+def test_unanswered_questions_are_not_recorded(client, db):
+    d = client.get("/api/test/chat", params={"q": "מה מספר תעודת הזהות שלי 123456789"}).json()
+    assert d["status"] == "no_knowledge" and d["answer"]
+    assert db.scalar(select(func.count()).select_from(KnowledgeGap)) == 0
+
+
+def test_html_works_without_javascript(client):
+    r = client.get("/test", params={"q": "hello"})
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    html = r.text
+    assert "<script" not in html and 'id="answer"' in html and "Amigo Netanya" in html
+    assert 'method="post" action="/test"' in html and "personal or sensitive" in html
+    sid = html.split('name="session_id" value="')[1].split('"')[0]
+    r = client.post("/test", data={"q": "thanks", "session_id": sid, "lang": "auto"})
+    assert r.status_code == 200 and r.text.count('class="turn"') == 2
+    r = client.post("/test", data={"end": sid})
+    assert T.history(sid) == [] and "Examples" in r.text
+
+
+def test_html_escapes_the_question(client):
+    r = client.get("/test", params={"q": "<script>alert(1)</script>"})
+    assert "<script>alert" not in r.text and "&lt;script&gt;" in r.text
+
+
+def test_administrators_can_switch_it_off(client, admin, db):
+    assert client.put("/api/admin/settings/test_interface", headers=admin, json={"enabled": False}).status_code == 200
+    appsettings._cache.clear()
+    assert client.get("/api/test/chat", params={"q": "hello"}).status_code == 503
+    assert client.get("/test").status_code == 503
+    client.put("/api/admin/settings/test_interface", headers=admin, json={"enabled": True})
+    appsettings._cache.clear()
+    assert client.get("/api/test/chat", params={"q": "hello"}).status_code == 200
