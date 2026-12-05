@@ -263,14 +263,17 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str,
     for s in r.get("sources") or []:
         url = s.get("url") if str(s.get("url") or "").startswith(("https://", "http://")) else None
         key = url or s.get("title")
-        if key in seen:                       # one reference per official page
+        if key in seen:                       # one reference per official page; its other reference numbers are kept
+            first = next(x for x in sources if (x["url"] or x["title"]) == key)
+            if s.get("n") is not None and s.get("n") != first["n"] and s.get("n") not in first["also_n"]:
+                first["also_n"].append(s.get("n"))
             continue
         seen.add(key)
-        sources.append({"n": s.get("n"), "title": s.get("title"), "url": url, "kind": s.get("kind") or "info",
+        sources.append({"n": s.get("n"), "also_n": [], "title": s.get("title"), "url": url, "kind": s.get("kind") or "info",
                         "authority": s.get("authority"), "effective_date": s.get("effective_date"),
                         "record_id": s.get("record_id"), "excerpt": s.get("excerpt")})
         if s.get("apply_url"):
-            sources.append({"n": s.get("n"), "title": s.get("title"), "url": s["apply_url"], "kind": "form",
+            sources.append({"n": s.get("n"), "also_n": [], "title": s.get("title"), "url": s["apply_url"], "kind": "form",
                             "authority": s.get("authority"), "effective_date": s.get("effective_date"),
                             "record_id": s.get("record_id"), "excerpt": ""})
     path = r.get("answer_path")

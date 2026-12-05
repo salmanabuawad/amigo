@@ -426,16 +426,35 @@ def known_facts(texts: list[str]) -> set[str]:
     return {k for k, pat in _KNOWN.items() if re.search(pat, joined, re.I)}
 
 
+_EXCEPTION = r"הכנסה נמוכה|קצבאות? קיום|הבטחת הכנסה"
+
+
+def _exception_variant(v: dict, told: list[str]) -> bool:
+    """A variant for a special group (soldiers, seniors, disability, students, single parents, low income) that the
+    resident has not said they belong to."""
+    text = " ".join(str(x) for x in [v.get("group_he"), *(v.get("eligibility_he") or [])] if x)
+    for key, (rec_pat, _) in SPECIAL_GROUPS.items():
+        if re.search(rec_pat, str(v.get("group_he") or "")) and not mentions_group(told, key):
+            return True
+    return bool(re.search(_EXCEPTION, str(v.get("group_he") or ""))) and not re.search(
+        r"הכנסה|קצב|income|revenu|ingreso|доход|ገቢ", " ".join(told), re.I)
+
+
 def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
     """The one question that tells which of a right's eligibility variants applies to the resident, when they have
     not said it yet (only for the right asked about; never an identifying detail)."""
     have = known_facts(told)
-    # a question is asked only while it can still tell rules apart: one rule left (after the aliyah date, the
-    # resident's stated situation, an exclusion) needs no question (external QA d02-08)
-    if recs and len(recs[0].get("variants") or []) <= 1:
+    # a question is asked only while it can still tell the GENERAL rules apart. Special-case variants (soldiers,
+    # seniors, low income, …) are exceptions the answer states; asking the resident about them after a complete
+    # answer is an unnecessary question (external QA d02-01, d02-02, d02-08). One general rule left (after the aliyah
+    # date, the resident's stated situation, an exclusion) needs no question.
+    if not recs:
+        return None
+    main = [v for v in recs[0].get("variants") or [] if not _exception_variant(v, told)]
+    if len(main) <= 1:
         return None
     for r in recs[:1]:
-        for v in r.get("variants") or []:
+        for v in main:
             for key in v.get("clarify") or []:
                 if key in CLARIFY and key not in have:
                     return CLARIFY[key].get(lang, CLARIFY[key]["en"])

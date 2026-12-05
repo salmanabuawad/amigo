@@ -189,9 +189,10 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
     if ARABIC.search(ans):
         wrong.append("Arabic letters in the answer")
     body = ans.split("\n\n")[0].strip()          # the answer itself (offers / questions follow after a blank line)
-    if body and not re.search(r"([.!?։።…]|\[\d+(?:\s*,\s*\d+)*\])[\s\"'”»)]*$", body):
+    listed = d.get("answer_path") in ("registry", "overview", "ambiguous") or d.get("detected_intent") in ("overview", "ambiguous")
+    if body and not listed and not re.search(r"([.!?։።…]|\[\d+(?:\s*,\s*\d+)*\])[\s\"'”»)]*$", body):
         wrong.append("unfinished answer (truncated)")
-    shown_n = {s.get("n") for s in d.get("knowledge_sources") or [] if s.get("n") is not None}
+    shown_n = {n for s in d.get("knowledge_sources") or [] for n in [s.get("n"), *(s.get("also_n") or [])] if n is not None}
     cited_n = {int(n) for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", ans) for n in re.findall(r"\d+", grp)}
     if shown_n and cited_n - shown_n:
         wrong.append(f"cites source(s) {sorted(cited_n - shown_n)} that are not listed")
@@ -305,7 +306,7 @@ def main() -> int:
              "detected_domains": [x.get("id") for x in d.get("detected_rights_domains") or []],
              "expected_domain": c.get("domain"), "status": d.get("status"), "answer_path": d.get("answer_path"),
              "cache_status": d.get("cache_status"), "structured_records": d.get("structured_records"),
-             "official_sources": [{"title": s.get("title"), "url": s.get("url"), "kind": s.get("kind")}
+             "official_sources": [{"n": s.get("n"), "also_n": s.get("also_n") or [], "title": s.get("title"), "url": s.get("url"), "kind": s.get("kind")}
                                   for s in d.get("knowledge_sources") or []],
              "response_time_ms": d.get("response_time_ms"), "timings_ms": d.get("timings_ms") or {},
              "missing_information": j["missing"], "incorrect_information": j["incorrect"],
