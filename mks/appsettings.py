@@ -74,7 +74,8 @@ DEFAULT_TEST_INTERFACE = {"enabled": True}
 # a session ends on "thank you", after a quiet period, or (optional, kiosk camera) when nobody is in front of it —
 # motion only, no faces compared, nothing stored.
 DEFAULT_VOICE_SESSION = {"detect_language": "first_question", "max_question_seconds": 15, "end_on_thanks": True,
-                         "end_after_idle_seconds": 60, "end_when_nobody_present": False, "nobody_present_seconds": 20}
+                         "end_after_idle_seconds": 60, "end_when_nobody_present": False, "nobody_present_seconds": 20,
+                         "ask_repeat_when_unclear": True}
 
 DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
             "elevenlabs": DEFAULT_ELEVENLABS, "test_interface": DEFAULT_TEST_INTERFACE,
@@ -186,6 +187,7 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
             if not lo <= v[k] <= hi:
                 raise ValueError(f"{k} must be between {lo} and {hi}")
         v["end_on_thanks"], v["end_when_nobody_present"] = bool(v["end_on_thanks"]), bool(v["end_when_nobody_present"])
+        v["ask_repeat_when_unclear"] = bool(v["ask_repeat_when_unclear"])
         return v
     if key == "test_interface":
         return {"enabled": bool(value.get("enabled", True))}

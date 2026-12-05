@@ -78,7 +78,7 @@ export async function routeRights(question: string, language: string, answer = '
 export const getWelcome = () => getJson<WelcomeConfig>('/api/public/welcome');
 export const getWelcomeMessage = (lang: Lang) => getJson<WelcomeMessage>(`/api/public/welcome/${lang}`);
 
-export async function transcribe(blob: Blob, language: string): Promise<{ text?: string; language?: string }> {
+export async function transcribe(blob: Blob, language: string): Promise<{ text?: string; language?: string; unclear?: boolean }> {
   const fd = new FormData();
   fd.append('audio', blob, 'speech' + (String(blob.type).includes('mp4') ? '.m4a' : '.webm'));
   fd.append('language', language);

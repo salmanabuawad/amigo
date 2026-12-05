@@ -159,8 +159,13 @@ async def transcribe(request: Request, audio: UploadFile = File(...), language: 
             res = sp.transcribe(data, language=lang, hint=hint if hint in VOICE_LANGS else lang)
     except sp.SpeechError as e:
         raise HTTPException(422, str(e)) from e
+    # unclear speech (noise, mumbling): the resident is asked to repeat — never a guessed question answered
+    from ... import appsettings  # noqa: PLC0415
+    why = sp.unclear(res.get("quality")) if appsettings.get("voice_session").get("ask_repeat_when_unclear", True) else None
+    if why:
+        log.info("unclear speech: %s", why)
     return {"text": (res.get("text") or "").strip(), "language": res.get("language"), "seconds": res.get("seconds"),
-            "detected": auto}
+            "detected": auto, "unclear": bool(why), "unclear_reason": why}
 
 
 _EXT_MIME = {"ogg": "audio/ogg", "m4a": "audio/mp4", "mp3": "audio/mpeg"}

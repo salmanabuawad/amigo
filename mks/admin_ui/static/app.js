@@ -2963,6 +2963,7 @@ async function screenVoiceSessions(root) {
                          ['every_question', 'Every question (the language may change during the session)']], v.detect_language || 'first_question');
   const num = (val, min, max) => h('input', { type: 'number', min: String(min), max: String(max), step: '1', value: String(val) });
   const maxQ = num(v.max_question_seconds ?? 15, 5, 30);
+  const unclear = checkbox('When the question is not clear (noise, mumbling), ask the resident to repeat it instead of answering a guess', v.ask_repeat_when_unclear !== false);
   const thanks = checkbox('End the session when the resident says "thank you"', v.end_on_thanks !== false);
   const idle = num(v.end_after_idle_seconds ?? 60, 0, 600);
   const cam = checkbox('End the session when the kiosk camera sees nobody in front of it (motion only — no faces are compared, nothing is stored or sent)', !!v.end_when_nobody_present);
@@ -2970,12 +2971,13 @@ async function screenVoiceSessions(root) {
   const save = btn('Save', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
     await api.put('/api/admin/settings/voice_session', {
       detect_language: detect.value, max_question_seconds: Number(maxQ.value), end_on_thanks: thanks.input.checked,
+      ask_repeat_when_unclear: unclear.input.checked,
       end_after_idle_seconds: Number(idle.value), end_when_nobody_present: cam.input.checked, nobody_present_seconds: Number(camSec.value) });
     toast('Voice session settings saved. Residents get them on their next visit.'); render();
   }) });
   root.append(pageHead('Voice sessions', 'How Amigo listens to a resident and when a session ends (the conversation, its language and the microphone are released and the starting screen returns for the next resident).'),
     card({ title: 'Language' }, field('Detect the spoken language on', detect)),
-    card({ title: 'Question length' }, field('Maximum length of one question, in seconds (recording also stops by itself when the resident finishes speaking)', maxQ)),
+    card({ title: 'Question length and clarity' }, field('Maximum length of one question, in seconds (recording also stops by itself when the resident finishes speaking)', maxQ), unclear.el),
     card({ title: 'Ending a session' }, thanks.el,
       field('End the session after this many seconds with nobody speaking (0 = never)', idle),
       cam.el, field('…after this many seconds with nobody in front of the camera', camSec),

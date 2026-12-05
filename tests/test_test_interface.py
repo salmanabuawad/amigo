@@ -128,3 +128,13 @@ def test_voice_session_settings(client, admin):
     appsettings._cache.clear()
     d = client.get("/api/public/config").json()["voice_session"]
     assert d["detect_language"] == "every_question" and d["max_question_seconds"] == 20 and d["end_after_idle_seconds"] == 0
+
+
+def test_unclear_speech_is_recognised():
+    """Noise / uncertain words → ask to repeat (calibrated thresholds)."""
+    from mks.speech import unclear
+    assert unclear({"words": 0, "events": 1, "mean_logprob": None, "low_share": None, "language_probability": 0.45})
+    assert unclear({"words": 6, "mean_logprob": -0.24, "low_share": 0.5, "language_probability": 1.0})
+    assert unclear({"words": 6, "mean_logprob": -0.09, "low_share": 0.0, "language_probability": 1.0}) is None
+    assert unclear({"words": 11, "mean_logprob": -0.05, "low_share": 0.09, "language_probability": 0.96}) is None
+    assert unclear(None) is None

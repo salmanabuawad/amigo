@@ -125,7 +125,8 @@ def _transcribe_local(data: bytes, hint: str | None, language: str | None) -> di
         return {"text": "", "language": language or hint, "engine": "none", "seconds": seconds}
     if language is None and _permitted(_ELEVEN_STT)[0]:
         text, detected = _ELEVEN_STT.transcribe_detect(audio)
-        return {"text": text, "language": detected or hint or "he", "engine": "elevenlabs", "seconds": seconds}
+        return {"text": text, "language": detected or hint or "he", "engine": "elevenlabs", "seconds": seconds,
+                "quality": getattr(_ELEVEN_STT, "last_quality", None)}
     if language is None:
         language = detect_language(_WHISPER, audio, hint) if _permitted(_WHISPER)[0] else (hint or "he")
     chain = stt_chain(language)
@@ -142,8 +143,27 @@ def _transcribe_local(data: bytes, hint: str | None, language: str | None) -> di
         if p.name != get_settings().stt_provider:
             log.info("speech-to-text for %s ran on %s (configured: %s)", language, p.name, get_settings().stt_provider)
         engine = f"{p.name}:{p.model_name(language)}" if p is _WHISPER else p.name
-        return {"text": text, "language": language, "engine": engine, "seconds": seconds}
+        return {"text": text, "language": language, "engine": engine, "seconds": seconds,
+                "quality": getattr(p, "last_quality", None) if p is _ELEVEN_STT else None}
     raise error if isinstance(error, SpeechError) else SpeechError(f"speech-to-text failed: {type(error).__name__}")
+
+
+def unclear(quality: dict | None) -> str | None:
+    """Why a transcription is too uncertain to answer (noise, mumbling), or None. Calibrated on 2026-12-05 with
+    synthesized questions under rising noise: correct transcriptions had mean word log-probability ≥ -0.11 and ≤ 9 %
+    uncertain words; wrong ones ("באמונה" for "בארנונה") ≤ -0.19 or ≥ 14 %. A wrong question is worse than a repeat."""
+    if not quality:
+        return None
+    if not quality.get("words"):
+        return "no words (noise only)"
+    lp = quality.get("language_probability")
+    if lp is not None and lp < 0.5:
+        return f"language uncertain ({lp:.2f})"
+    if quality.get("mean_logprob") is not None and quality["mean_logprob"] < -0.15:
+        return f"words uncertain (mean {quality['mean_logprob']})"
+    if quality.get("low_share") is not None and quality["low_share"] >= 0.25:
+        return f"words uncertain ({int(quality['low_share'] * 100)} % of them)"
+    return None
 
 
 import threading as _threading

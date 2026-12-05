@@ -322,6 +322,14 @@ class ElevenLabsSTT(STTProvider):
             raise SpeechError(f"ElevenLabs {r.status_code}: {r.text[:200]}")
         j = r.json()
         code = str(j.get("language_code") or "").lower()
+        # how sure ElevenLabs is of what it heard: per word (log-probabilities) and of the language; noise comes back as
+        # an audio event ("[static noise]") with no words
+        words = [w for w in j.get("words") or [] if w.get("type") == "word"]
+        lps = [float(w.get("logprob") or 0) for w in words]
+        self.last_quality = {"words": len(words), "events": sum(1 for w in j.get("words") or [] if w.get("type") == "audio_event"),
+                             "mean_logprob": round(sum(lps) / len(lps), 3) if lps else None,
+                             "low_share": round(sum(1 for v in lps if v < -0.3) / len(lps), 2) if lps else None,
+                             "language_probability": j.get("language_probability")}
         return str(j.get("text") or "").strip(), _EL_LANG.get(code, code if code in self.languages else None)
 
     def transcribe(self, audio, language: str) -> str:

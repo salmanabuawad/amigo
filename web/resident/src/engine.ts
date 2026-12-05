@@ -261,8 +261,16 @@ async function listen() {
     // detect the language on the first question of a conversation only (about 6 s with detection vs under 1 s
     // without); after that the conversation's language - or the flag the resident tapped - is kept
     const detectNow = shouldDetect();
-    const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
+    const { text, language, unclear } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
     setStatus('');
+    // noise or mumbling: ask the resident to repeat — never answer a guessed question (owner's rule, 2026-12-05).
+    // The language is not decided from unclear speech either; hands-free listening resumes after the request.
+    if (unclear) {
+      const msg = t().unclear;
+      caption(msg); lastClarify = true; setAmigo('clarify');
+      if (canSpeak()) speakText(msg); else if (handsFree) setTimeout(() => { if (!busy && !player.busy) void listen(); }, 1500);
+      paintTalk(); return;
+    }
     if (detectNow && language && isLang(language) && language !== lang) switchTo(language);
     // the first question after the opening decides the language: kept for the rest of the session (or, if the
     // administrators chose so, detected again on every question)
