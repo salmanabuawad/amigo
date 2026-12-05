@@ -32,7 +32,7 @@ MAX_TURNS = 12                       # messages kept per session (the conversati
 TIMEOUT_S = 120
 CONCURRENT = 2                       # one GPU: more would only queue inside the model server
 QUEUE_WAIT_S = 20
-PER_IP = 40                          # questions per address per 5 minutes (nginx allows 12 a minute on top)
+PER_IP = 60                          # questions per address per 5 minutes (nginx: 30 a minute on top)
 
 _SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{16,32}$")
 _sessions: "OrderedDict[str, dict]" = OrderedDict()
@@ -49,6 +49,10 @@ class Busy(Exception):
 def enabled() -> bool:
     from . import appsettings
     return bool(appsettings.get("test_interface").get("enabled", True))
+
+
+def truthy(v) -> bool:
+    return str(v).strip().lower() in ("1", "true", "yes", "on")
 
 
 def clean_question(q: str | None) -> str:
@@ -136,7 +140,7 @@ def _domains(db, question: str, answer: str, language: str) -> list[dict]:
         return []
 
 
-def _run(question: str, language: str | None, hist: list[dict]) -> dict:
+def _run(question: str, language: str | None, hist: list[dict], use_cache: bool = True) -> dict:
     from .conversation import chat_events
     from .db import SessionLocal
     db = SessionLocal()
@@ -144,7 +148,8 @@ def _run(question: str, language: str | None, hist: list[dict]) -> dict:
         out: dict = {"sources": []}
         for ev in chat_events(db, question, language=language, history=[{"role": m["role"], "content": m["content"]}
                                                                       for m in hist],
-                              collections=["public"], caller=CALLER, mode="chat", language_locked=language is not None):
+                              collections=["public"], caller=CALLER, mode="chat", language_locked=language is not None,
+                              use_cache=use_cache):
             if ev["type"] == "sources" and ev.get("verified"):
                 out["sources"] = ev["sources"]
             elif ev["type"] == "done":
@@ -166,7 +171,7 @@ NO_ANSWER = {
 }
 
 
-def ask(question: str, *, language: str | None, session_id: str | None, ip: str) -> dict:
+def ask(question: str, *, language: str | None, session_id: str | None, ip: str, bypass_cache: bool = False) -> dict:
     """One question through the production conversation → the testing interface's result (JSON shape)."""
     t0 = time.perf_counter()
     question = clean_question(question)
@@ -175,6 +180,7 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str)
     base = {"question": question, "answer": None, "detected_language": detected, "response_language": None,
             "requested_language": language or "auto", "session_id": sid, "response_time_ms": 0,
             "knowledge_sources": [], "detected_rights_domains": [], "status": "error", "answer_path": None,
+            "bypass_cache": bypass_cache,
             "error_message": None}
     if expired:
         base["notice"] = "The session id was unknown or expired (sessions last 30 minutes); a new session was started."
@@ -195,7 +201,7 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str)
         return fail("busy", "Amigo is answering other questions; please try again in a moment.")
     fut = None
     try:
-        fut = _pool.submit(_run, question, language, hist)
+        fut = _pool.submit(_run, question, language, hist, not bypass_cache)
         r = fut.result(timeout=TIMEOUT_S)
     except FutureTimeout:
         return fail("timeout", f"No answer within {TIMEOUT_S} seconds; please try again.")

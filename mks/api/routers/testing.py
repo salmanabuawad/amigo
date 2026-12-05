@@ -6,7 +6,7 @@ from html import escape
 from urllib.parse import urlencode
 
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from ... import test_interface as T
@@ -36,6 +36,7 @@ class TestChatIn(BaseModel):
     language: str | None = "auto"
     lang: str | None = None
     session_id: str | None = Field(None, max_length=100)
+    bypass_cache: bool | str = False
 
 
 def _json(result: dict) -> JSONResponse:
@@ -45,10 +46,18 @@ def _json(result: dict) -> JSONResponse:
 
 @router.get("/api/test/chat")
 def test_chat_get(request: Request, q: str = "", question: str = "", lang: str = "auto", language: str = "",
-                  session_id: str | None = None):
+                  session_id: str | None = None, bypass_cache: str = ""):
     if not T.enabled():
         return _disabled_json()
-    return _json(T.ask(q or question, language=T.norm_language(language or lang), session_id=session_id, ip=_ip(request)))
+    return _json(T.ask(q or question, language=T.norm_language(language or lang), session_id=session_id, ip=_ip(request),
+                       bypass_cache=T.truthy(bypass_cache)))
+
+
+@router.head("/api/test/chat", include_in_schema=False)
+def test_chat_head():
+    """Web readers check a link with HEAD before fetching it: the headers only, no question is asked."""
+    return Response(status_code=200 if T.enabled() else 503, media_type="application/json",
+                    headers={"Cache-Control": "no-store"})
 
 
 @router.post("/api/test/chat")
@@ -56,7 +65,7 @@ def test_chat_post(body: TestChatIn, request: Request):
     if not T.enabled():
         return _disabled_json()
     return _json(T.ask(body.question or body.q or "", language=T.norm_language(body.lang or body.language),
-                       session_id=body.session_id, ip=_ip(request)))
+                       session_id=body.session_id, ip=_ip(request), bypass_cache=T.truthy(body.bypass_cache)))
 
 
 # ------------------------------------------------------------------------------------------------ HTML
@@ -113,7 +122,8 @@ def _page(*, sid: str | None, lang: str, result: dict | None, status: int = 200,
     opts = "".join(f'<option value="{c}"{" selected" if c == lang else ""}>{escape(n)}</option>' for c, n in LANGS)
     parts = [f'<h1>Amigo Netanya — text testing</h1><p class="sub">Ask in Hebrew, English, French, Spanish, Russian or '
              f'Amharic. Answers come from the live Amigo engine (local AI over the official knowledge base), without '
-             f'voice. Works without JavaScript; questions can also be sent as <code>/test?q=…</code> or to '
+             f'voice. Works without JavaScript; questions can also be sent as <code>/test?q=…</code> (add <code>&amp;session_id=…</code> to continue a '
+             f'conversation, <code>&amp;bypass_cache=true</code> to answer afresh) or to '
              f'<code>/api/test/chat</code> (JSON).</p>',
              '<div class="card warn" role="note"><b>Do not enter personal or sensitive information</b> (names, ID '
              'numbers, phone numbers, addresses, health details), especially in a link: addresses are kept in browser '
@@ -136,6 +146,7 @@ def _page(*, sid: str | None, lang: str, result: dict | None, status: int = 200,
             f'<dt>response language</dt><dd>{escape(str(result.get("response_language")))}</dd>'
             f'<dt>written by</dt><dd>{escape(str(result.get("answer_path")))}</dd>'
             f'<dt>response time</dt><dd>{result["response_time_ms"]} ms</dd>'
+            f'<dt>answer cache</dt><dd>{"bypassed" if result.get("bypass_cache") else "allowed"}</dd>'
             f'<dt>session id</dt><dd><code>{escape(result["session_id"])}</code></dd></dl>'
             f'{_domains_html(result.get("detected_rights_domains") or [])}'
             f'{_sources_html(result.get("knowledge_sources") or [])}</div>')
@@ -165,7 +176,8 @@ def _html(body: str, status: int) -> HTMLResponse:
     return HTMLResponse(doc, status_code=status, headers={"Cache-Control": "no-store"})
 
 
-def _handle(request: Request, q: str, lang: str, session_id: str | None, end: str | None) -> HTMLResponse:
+def _handle(request: Request, q: str, lang: str, session_id: str | None, end: str | None,
+            bypass_cache: bool = False) -> HTMLResponse:
     if not T.enabled():
         return _page(sid=None, lang="auto", result=None, disabled=True)
     lang = lang if any(c == lang for c, _ in LANGS) else "auto"
@@ -175,19 +187,27 @@ def _handle(request: Request, q: str, lang: str, session_id: str | None, end: st
     if not q.strip():
         sid = session_id if session_id and T.history(session_id) else None
         return _page(sid=sid, lang=lang, result=None)
-    r = T.ask(q, language=T.norm_language(lang), session_id=session_id, ip=_ip(request))
+    r = T.ask(q, language=T.norm_language(lang), session_id=session_id, ip=_ip(request), bypass_cache=bypass_cache)
     return _page(sid=r["session_id"], lang=lang, result=r, status=_CODES.get(r["status"], 200))
 
 
 @router.get("/test", response_class=HTMLResponse, include_in_schema=False)
-def test_page(request: Request, q: str = "", lang: str = "auto", session_id: str | None = None):
-    return _handle(request, q, lang, session_id, None)
+def test_page(request: Request, q: str = "", question: str = "", lang: str = "auto", language: str = "",
+              session_id: str | None = None, bypass_cache: str = ""):
+    return _handle(request, q or question, language or lang, session_id, None, T.truthy(bypass_cache))
+
+
+@router.head("/test", include_in_schema=False)
+def test_page_head():
+    """Headers only (web readers check links with HEAD first); no question is asked."""
+    return Response(status_code=200 if T.enabled() else 503, media_type="text/html; charset=utf-8",
+                    headers={"Cache-Control": "no-store"})
 
 
 @router.post("/test", response_class=HTMLResponse, include_in_schema=False)
 async def test_page_post(request: Request):
     form = await request.form()                    # a plain HTML form (application/x-www-form-urlencoded)
-    f = {k: str(form.get(k) or "") for k in ("q", "lang", "session_id", "end")}
+    f = {k: str(form.get(k) or "") for k in ("q", "lang", "session_id", "end", "bypass_cache")}
     from starlette.concurrency import run_in_threadpool
     return await run_in_threadpool(_handle, request, f["q"][:4000], f["lang"] or "auto", f["session_id"] or None,
-                                   f["end"] or None)
+                                   f["end"] or None, T.truthy(f["bypass_cache"]))

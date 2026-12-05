@@ -107,6 +107,8 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         for c, d, src, rank, term_id in db.execute(batch_fts(base, Chunk, [(t, 1.0) for t in tsqs], limit=60)).all():
             e = scored.setdefault(c.id, {"c": c, "d": d, "src": src, "terms": {}})
             e["terms"][term_id] = max(e["terms"].get(term_id, 0.0), float(rank or 0))
+        generic = [bool(_NAMES_CITY.search(w) or _OLIM_PAGE.search(w) or _he_stem(w) in _GENERIC) for w in words]
+        subject_weight = sum(i for i, df, g in zip(idf, dfs, generic) if df and not g)
         # the question's content words in their order, for phrases ("סל קליטה")
         idx = {w: i for i, w in enumerate(words)}
         phrase = [w for w in re.findall(r"\w+", query.lower()) if w in idx]
@@ -125,6 +127,9 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
                     bm += idf[idx[a]] + idf[idx[b]]
             e["rel"] = bm * (cover / weight)
             e["cover"] = cover / weight
+            # the question's subject (its words other than the city's name and "new immigrant"): how much of it the
+            # passage covers; the city's priority applies only to a city passage about the subject
+            e["subject"] = (sum(idf[t] for t in e["terms"] if not generic[t]) / subject_weight) if subject_weight else 1.0
 
     # a question that names the city, its municipality or its integration department asks for the city's own answer
     local_named = s.local_jurisdiction_boost * (1.6 if _NAMES_CITY.search(query) else 1.0)
@@ -141,7 +146,8 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
         list_penalty = 0.85 if _web(e["src"]) and _link_list(e["c"].text or "", e["d"].url or "") else 1.0
         # Amigo is Netanya's assistant: the city's own pages come before national ones on the same subject (a question
         # that does not name a city means Netanya)
-        local_boost = (local_named if (e["src"].jurisdiction or "") == s.local_jurisdiction else 1.0)
+        local_boost = (local_named if (e["src"].jurisdiction or "") == s.local_jurisdiction
+                       and e.get("subject", 1.0) >= 0.34 else 1.0)
         # the national olim rights guide ("עלייה טובה", gov.il) is the reference for national rights
         url = (e["d"].url or "")
         if local_boost == 1.0 and any(p in url for p in s.preferred_reference_urls):
@@ -159,6 +165,12 @@ def retrieve(db: Session, query: str, *, collections: list[str] | None, k: int =
     if ranked:
         top = ranked[0][0]
         ranked = [(sc, e) for sc, e in ranked if e["cover"] >= 0.34 and sc >= 0.35 * top]
+        # a question that names the city asks for the city's answer: the city's passages on its subject come first
+        # (2026-12-05: "What can Netanya's Klita department do for a lone soldier?" ranked the national chapter first)
+        if _NAMES_CITY.search(query):
+            mine = [(sc, e) for sc, e in ranked
+                    if (e["src"].jurisdiction or "") == s.local_jurisdiction and e.get("subject", 1.0) >= 0.34]
+            ranked = mine + [x for x in ranked if x not in mine]
 
     doc_ids = list({e["d"].id for _, e in ranked})
     losers, open_ = suppressed_documents(db, doc_ids)
@@ -260,6 +272,9 @@ _HE_PREFIX = re.compile(r"^(?:ו?(?:ש|כש|מ|ב|ל|כ|ה)|ו)(?=[\u0590-\u05FF
 _NAMES_CITY = re.compile(r"נתניה|עירי(י)?ה|אגף הקליטה|netanya|municipality|klita department|נתני", re.I)
 
 
+# words that say who asks or where, not what about ("new", "resident", "live"): not the question's subject
+_GENERIC = {"חדש", "חדשה", "חדשים", "גר", "גרה", "גרים", "תושב", "תושבת", "תושבים", "new", "live", "living", "resident",
+            "residents", "city"}
 _OLIM_PAGE = re.compile(r"עולים|עולה|עלייה|olim|oleh|aliyah|aliya-tova|repatr|репатри", re.I)
 
 

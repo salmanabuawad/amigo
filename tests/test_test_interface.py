@@ -69,3 +69,15 @@ def test_administrators_can_switch_it_off(client, admin, db):
     client.put("/api/admin/settings/test_interface", headers=admin, json={"enabled": True})
     appsettings._cache.clear()
     assert client.get("/api/test/chat", params={"q": "hello"}).status_code == 200
+
+
+def test_head_does_not_ask(client):
+    assert client.head("/test", params={"q": "hello"}).status_code == 200
+    assert client.head("/api/test/chat", params={"q": "hello"}).status_code == 200
+
+
+def test_bypass_cache_and_utf8_aliases(client):
+    d = client.get("/api/test/chat?question=%D7%A9%D7%9C%D7%95%D7%9D&language=auto&bypass_cache=true").json()
+    assert d["question"] == "שלום" and d["bypass_cache"] is True and d["response_language"] == "he"
+    r = client.get("/test", params={"q": "привет", "bypass_cache": "true"})
+    assert r.status_code == 200 and "bypassed" in r.text and r.headers["cache-control"] == "no-store"

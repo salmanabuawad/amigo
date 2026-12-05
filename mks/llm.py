@@ -160,6 +160,14 @@ def script_ok(sentence: str, language: str | None) -> bool:
     return True
 
 
+_NOT_A_CITATION = re.compile(r"\s*\[(?!\d+(?:\s*,\s*\d+)*\])[^\]\n]{0,40}\]")
+
+
+def _citations(sentence: str) -> str:
+    """Only real citations ([1], [2, 3]) stay: the model's "[No citation]", "[אין מקור]" and the like are removed."""
+    return _NOT_A_CITATION.sub("", sentence).strip()
+
+
 def sentences(pieces: Iterator[str], sources_text: str, language: str | None = None) -> Iterator[str]:
     """Complete, checked sentences from the model's stream; a sentence with an unsupported number, or written partly
     in another script, is dropped."""
@@ -168,14 +176,15 @@ def sentences(pieces: Iterator[str], sources_text: str, language: str | None = N
         buf += p
         parts = _SENT_END.split(buf)
         for s in parts[:-1]:
-            s = s.strip()
+            s = _citations(s)
             if s and grounded(s, sources_text) and script_ok(s, language):
                 yield s
             elif s:
                 log.info("answer sentence dropped (number not in the sources, or another script)")
         buf = parts[-1]
-    if buf.strip() and grounded(buf.strip(), sources_text) and script_ok(buf.strip(), language):
-        yield buf.strip()
+    last = _citations(buf)
+    if last and grounded(last, sources_text) and script_ok(last, language):
+        yield last
 
 
 _he_cache: dict[str, str] = {}
@@ -218,7 +227,11 @@ STANDALONE = ("You rewrite a resident's follow-up message to an olim rights assi
               "the earlier conversation only to resolve what the message refers to (\"it\", \"and for children?\", "
               "\"how long?\"). The subject is what the RESIDENT asked; the assistant's reply only helps resolve a reference: "
               "never add a group, condition or detail from it (e.g. returning residents, an area) that the resident did "
-              "not ask about. Keep the message's language and meaning; do not answer it and do not add facts. If the "
+              "not ask about. Resolve only what the message refers to (\"their phone\" = the department's phone); do not "
+              "repeat the resident's own situation (a lone soldier, a single parent) unless the message is about it. "
+              "A message whose pronoun points back (their, it, they, them, there, that, אותו, אותה, שלהם, הם, שם, он, она, их, "
+              "там, leur, il, ils, y, su, ellos, allí) is NOT complete: replace the pronoun with what it refers to. "
+              "Keep the message's language and meaning; do not answer it and do not add facts. If the "
               "message is already a complete question, or starts a new subject, return it unchanged. Output only the "
               "question.")
 
@@ -238,6 +251,12 @@ _STANDALONE_EXAMPLES = [
          "А для пенсионеров?", "Какая скидка на арнону в Нетании для пенсионеров?"),
     *_ex("Resident: הנחת ארנונה בנתניה\nAssistant: עולה חדש זכאי להנחה [1].",
          "איך ממירים רישיון נהיגה?", "איך ממירים רישיון נהיגה?"),
+    # the resident's situation is not carried into a question about something else
+    *_ex("Resident: I'm a single mother, what help does the Klita department give?",
+         "what is their address?", "What is the address of the Klita department?"),
+    # the resident switches language mid-conversation
+    *_ex("Resident: What does the health fund cover for olim?\nResident: How do I register?",
+         "ומה הטלפון שלהם?", "מה הטלפון של קופת החולים?"),
 ]
 
 
@@ -246,33 +265,43 @@ def standalone(question: str, history: list[dict]) -> str:
     מקבלים את סל הקליטה?"), for the search and for the model. The question itself when there is no earlier question,
     the model is unavailable, or its output does not look like the question rewritten."""
     global _down_until
-    users = [m["content"] for m in history if m["role"] == "user"][-2:]
+    users = [m["content"] for m in history if m["role"] == "user"][-4:]   # enough to reach the named subject
     if not users or not available():
         return question
-    last_answer = next((m["content"] for m in reversed(history) if m["role"] == "assistant"), "")
-    convo = "\n".join([f"Resident: {u}" for u in users] + ([f"Assistant: {re.split(r'(?<=[.!?։።])\s', last_answer)[0][:200]}"] if last_answer else []))
+    # only the resident's own questions: with the assistant's reply the small model resolved fewer follow-ups and
+    # sometimes carried a detail of the reply into the question (measured 2026-12-05: 6/8 with it, 8/8 without)
+    convo = "\n".join(f"Resident: {u}" for u in users)
     key = convo + "\n#\n" + question
     if key in _standalone_cache:
         return _standalone_cache[key]
     import httpx
 
-    s = get_settings()
-    body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
-            "options": {"temperature": 0.0, "num_predict": 80},
-            "messages": [{"role": "system", "content": STANDALONE}, *_STANDALONE_EXAMPLES,
-                         {"role": "user", "content": f"Earlier conversation:\n{convo}\n\nFollow-up message: {question[:600]}"}]}
-    try:
-        r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=20)
-        lines = ((r.json().get("message") or {}).get("content") or "").strip().splitlines()
-        out = lines[0].strip().strip('"«»') if lines else ""
-    except Exception as e:  # noqa: BLE001 - the follow-up is searched together with the earlier question instead
-        log.warning("follow-up rewriting unavailable: %s", e)
-        _down_until = time.monotonic() + 60
-        return question
     from .language import detect
-    # the same language (script) as the message, and not an answer or an essay
-    if not out or len(out) > max(200, 4 * len(question)) or (detect(out) or "") != (detect(question) or detect(out) or ""):
-        out = question
+    s = get_settings()
+    own = detect(question)
+    msg = f"Earlier conversation:\n{convo}\n\nFollow-up message: {question[:600]}"
+    out = question
+    # a rewrite in another language is asked once more, naming the language (naming it from the start resolved fewer
+    # follow-ups: measured 2026-12-05)
+    for hint in ("", f"\n(write the question in {LANGUAGES.get(own or '', 'the language of the follow-up message')})"):
+        body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
+                "options": {"temperature": 0.0, "num_predict": 80},
+                "messages": [{"role": "system", "content": STANDALONE}, *_STANDALONE_EXAMPLES,
+                             {"role": "user", "content": msg + hint}]}
+        try:
+            r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=20)
+            lines = ((r.json().get("message") or {}).get("content") or "").strip().splitlines()
+            got = lines[0].strip().strip('"«»') if lines else ""
+        except Exception as e:  # noqa: BLE001 - the follow-up is searched as asked
+            log.warning("follow-up rewriting unavailable: %s", e)
+            _down_until = time.monotonic() + 60
+            return question
+        # not an answer or an essay, and in the message's language (script)
+        if not got or len(got) > max(200, 4 * len(question)):
+            break
+        if (detect(got) or "") == (own or detect(got) or ""):
+            out = got
+            break
     if len(_standalone_cache) > 5000:
         _standalone_cache.clear()
     _standalone_cache[key] = out

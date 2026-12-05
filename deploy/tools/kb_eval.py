@@ -65,6 +65,13 @@ CASES = [
     ("soldier-en", "I am a lone soldier, what help is there?", "manual:ch13", [r"soldier"], []),
     ("kids-en", "Can my kids get help at school?", "manual:ch11", [r"Hebrew|school"], []),
     ("seniors-he", "אילו זכויות יש לעולים אזרחים ותיקים?", "manual:ch16", [r"אזרח(ים)? ותיק"], []),
+    # a question naming the city on a subject the city's pages do not cover goes to the national guide (2026-12-05:
+    # "האם עולה חדש שגר בנתניה יכול לקבל עזרה בשכר דירה?" got the arnona page and "no information")
+    ("city-rent-he", "האם עולה חדש שגר בנתניה יכול לקבל עזרה בשכר דירה?", "manual:ch07", [r"שכר דירה|שכירות"],
+     [r"אין לי מידע", "81"]),
+    ("city-rent-en", "I live in Netanya as a new oleh, can I get help paying rent?", "manual:ch07", [r"rent"],
+     [r"do not have", "81"]),
+    ("city-ulpan-ru", "Я живу в Нетании, где учить иврит?", "manual:ch06", [r"ульпан|иврит"], [r"нет информации"]),
     # ---------------------------------------------------------------- follow-ups: "earlier question || follow-up"
     # (2026-12-05: "וכמה זמן מקבלים אותו?" after "מה זה סל קליטה?" was answered about driving licenses)
     ("follow-basket-he", "מה זה סל קליטה? || וכמה זמן מקבלים אותו?", ("manual:ch01", "manual:ch03"), [r"שש|6"], [r"רישיון"]),
@@ -75,6 +82,17 @@ CASES = [
      [r"Йоэль|Йоэля|Соломон|יואל סולומון|Yoel"], []),
     ("follow-fair-fr", "Quand a lieu la foire des droits pour les olim ? || Et où ?", "manual:fair-2026",
      [r"Miriam|מרים|Myriam"], []),
+    ("follow-days-he-after-en", "What is the phone number of Netanya's Klita department? || Where is their office? || "
+     "ובאילו ימים הם פתוחים?", ("manual:contact", "manual:olim-dept"), [r"א'.?.?ה'|ראשון.*חמישי"], [r"אין לי מידע"]),
+    ("follow-office-en", "What is the phone number of Netanya's Klita department? || Where is their office?",
+     ("manual:contact", "manual:olim-dept"), [r"Yoel Solomon|יואל סולומון"], [r"do not have"]),
+    ("follow-soldier-phone-en", "I'm a lone soldier. What can Netanya's Klita department do for me? || "
+     "And what is their phone number?", ("manual:contact", "manual:olim-dept"), ["09-9678142"], [r"do not have"]),
+    ("follow-4-turns", "I'm a lone soldier. What can Netanya's Klita department do for me? || And what is their phone "
+     "number? || Where is their office? || ובאילו ימים הם פתוחים?", ("manual:contact", "manual:olim-dept"),
+     [r"א'.?.?ה'|ראשון.*חמישי"], [r"אין לי מידע"]),
+    ("soldier-netanya-en", "I'm a lone soldier. What can Netanya's Klita department do for me?", "manual:idf",
+     [r"lone soldier"], [r"do not specify|does not specify|No citation"]),
     ("follow-new-subject-en", "What arnona discount do olim get in Netanya? || How do I convert my driving license?",
      "manual:ch15", [r"licen[cs]e"], [r"81"]),
 ]

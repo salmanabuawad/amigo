@@ -81,15 +81,17 @@ def _cache_key(db: Session, question: str, language: str | None, locked: bool, c
 
 
 def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
-                collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
-    """The answer events, from the answer cache when the same first question was answered before."""
+                collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False,
+                use_cache: bool = True) -> Iterator[dict]:
+    """The answer events, from the answer cache when the same first question was answered before (use_cache=False:
+    always answered afresh, and the fresh answer replaces the cached one)."""
     key = None
     if not history and get_settings().answer_cache:
         try:
             key = _cache_key(db, question, language, language_locked, collections)
         except Exception:  # noqa: BLE001 - no cache, the regular path
             db.rollback()
-    if key and key in _answer_cache:
+    if key and use_cache and key in _answer_cache:
         _answer_cache.move_to_end(key)
         yield from (dict(e) for e in _answer_cache[key])
         return
