@@ -63,6 +63,8 @@ def main(argv: list[str] | None = None) -> None:
     u.add_argument("username")
     u.add_argument("--role", choices=[r.value for r in Role], required=True)
     u.add_argument("--password")
+    sp = sub.add_parser("set-password", help="set a user's password (asked for twice, never shown or stored in history)")
+    sp.add_argument("username", nargs="?", default="admin")
     c = sub.add_parser("create-client")
     c.add_argument("name")
     c.add_argument("--collections", default="public")
@@ -99,6 +101,21 @@ def main(argv: list[str] | None = None) -> None:
             db.flush()
             audit.record(db, "cli", "user.created", "user", usr.id, username=a.username, role=a.role)
         print(f"created {a.username} ({a.role}); password: {pw if not a.password else '(as given)'}")
+    elif a.cmd == "set-password":
+        import getpass
+        with session_scope() as db:
+            usr = db.scalar(select(User).where(User.username == a.username))
+            if not usr:
+                sys.exit(f"no user '{a.username}'")
+            pw = getpass.getpass(f"New password for {a.username} (at least 12 characters): ")
+            if len(pw) < 12:
+                sys.exit("too short: at least 12 characters")
+            if getpass.getpass("Again: ") != pw:
+                sys.exit("the two entries differ; nothing changed")
+            usr.password_hash = hash_password(pw)
+            usr.active = True
+            audit.record(db, "cli", "user.password_changed", "user", usr.id, username=a.username)
+        print(f"password of '{a.username}' changed")
     elif a.cmd == "create-client":
         full, prefix, hashed = new_api_key()
         with session_scope() as db:
