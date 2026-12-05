@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LANG_ORDER, T, TW, type Lang } from '../i18n';
 import type { WelcomeMessage } from '../api';
-import { applyLang, finishWelcome, isWelcomeTab, lockLang, player, showWelcomeMessage, useUi, welcomeHas } from '../engine';
+import { applyLang, finishWelcome, isWelcomeTab, player, showWelcomeMessage, useUi, welcomeHas } from '../engine';
 import { audioFmt } from '../audio/platform';
 import { output } from '../audio/analysis';
 import { Avatar } from './Avatar';
@@ -126,7 +126,9 @@ function WelcomeMessageView({ msg, autoplay }: { msg: WelcomeMessage; autoplay: 
   };
   const onMute = () => { const m = mediaRef.current; if (!m) return; m.muted = !m.muted; setMuted(m.muted); };
   const onLang = (code: Lang) => {
-    lockLang(); mediaRef.current?.pause(); applyLang(code);
+    // the language of the welcome and of Amigo's opening only: the resident's first question decides the session's
+    // language (owner's rule, 2026-12-05)
+    mediaRef.current?.pause(); applyLang(code);
     if (welcomeHas(code)) void showWelcomeMessage(); else finishWelcome();
   };
 

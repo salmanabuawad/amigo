@@ -188,7 +188,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         if pat.match(question):
             text = _REPLY[kind].get(language, _REPLY[kind]["en"])
             yield {"type": "delta", "text": text}
-            yield {"type": "done", "status": "smalltalk", "answer": text, "language": language}
+            # "smalltalk": which one — the resident app ends the session after a thank-you
+            yield {"type": "done", "status": "smalltalk", "answer": text, "language": language, "smalltalk": kind}
             return
 
     # Reviewed answers: written and approved by staff, returned exactly as approved

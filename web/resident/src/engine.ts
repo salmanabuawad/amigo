@@ -161,6 +161,7 @@ function onPlayerIdle() {
   if (amigoState === 'speaking') setAmigo(busy ? 'thinking' : (lastClarify ? 'clarify' : 'completed'));
   paintTalk();
   if (busy) return;
+  if (endAfterReply) { setTimeout(endSession, 600); return; }      // the thank-you reply has been said
   unwatch();
   if (handsFree && !paused && tab === 'voice') {
     setTimeout(() => { if (handsFree && !paused && tab === 'voice' && !busy && !player.busy) void listen(); }, 350);
@@ -202,6 +203,7 @@ export function lockLang() { langLocked = true; try { sessionStorage.setItem('am
 // every question with a small Whisper model (about 1 s), and the server only switches on strong evidence. A flag
 // tapped by one visitor is released after a pause long enough that the next person at the kiosk is someone else.
 const NEW_VISITOR_MS = 2 * 60 * 1000;
+const QUESTION_MAX_S = 15;   // owner's rule (2026-12-05): one question, at most 15 seconds
 let lastTurnAt = 0;
 function shouldDetect(): boolean {
   const now = Date.now();
@@ -231,7 +233,8 @@ async function listen() {
   set({ fault: false });
   setStatus(t().listening); setAmigo('listening');
   const recording = mic.record({
-    maxSeconds: Math.min(ui.voice?.max_seconds || 45, 60),
+    // one complete question: recording stops on the pause after speech, and never runs longer than 15 seconds
+    maxSeconds: Math.min(ui.voice?.max_seconds || QUESTION_MAX_S, QUESTION_MAX_S),
     onLevel: (l) => { setLevel(l); if (!ui.recording && mic.recording) paintTalk(); },
   });
   paintTalk();   // after record() started, so the talk button shows "stop"
@@ -255,6 +258,8 @@ async function listen() {
     const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
     setStatus('');
     if (detectNow && language && isLang(language) && language !== lang) switchTo(language);
+    // the first question after the opening decides the language: kept for the rest of the session
+    if (detectNow && language && isLang(language)) lockLang();
     if (text && text.trim()) void ask(text.trim(), { via: 'voice' });
     else { setStatus(t().noSpeech); setAmigo('welcoming'); paintTalk(); if (handsFree) setHands(false); }   // not left on "thinking"
   } catch { setStatus(t().voiceErr); set({ fault: true }); setAmigo('welcoming'); if (handsFree) setHands(false); }
@@ -302,6 +307,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
           result.content += ev.text; speaker.push(ev.text);
         } else if (ev.type === 'done') {
           result.status = ev.status; if (ev.answer) result.content = ev.answer; result.followups = ev.followups || [];
+          if ((ev as { smalltalk?: string }).smalltalk === 'thanks') endAfterReply = true;
         }
       });
     if (!r.ok) { result.content = r.status === 429 ? tt.slow : r.status === 503 ? tt.down : tt.error; set({ fault: true }); }
@@ -326,7 +332,24 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   c.messages.push(result);
   saveConv();
   busy = false; paintTalk();
+  if (endAfterReply) { if (!player.busy) setTimeout(endSession, 2500); return; }   // shown, not spoken: a moment to read
   if (!player.busy && handsFree) onPlayerIdle();
+}
+
+// ------------------------------------------------------------------ the end of a session
+// "thank you" from the resident (owner's rule, 2026-12-05): Amigo answers, then the session ends — the conversation,
+// the language and the microphone are released and the starting screen returns for the next resident
+let endAfterReply = false;
+function endSession() {
+  endAfterReply = false;
+  player.stop(); try { mic.finish(); if (!KEEP_MIC) mic.close(); } catch { /* */ }
+  paused = false; idleCycles = 0;
+  langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ }
+  newConversation(); lastAnswer = ''; caption('');
+  set({ graph: { id: ui.graph.id + 1, phase: 'idle', sources: [], verified: false },
+        rightsRun: { id: ui.rightsRun.id + 1, kind: 'none', domains: [], providers: [], lit: false } });
+  setAmigo('welcoming'); setStatus(''); paintTalk();
+  if (ui.welcome?.enabled) void showWelcomeMessage({ autoplay: false }); else { openVoice(); setStatus(t().anyLang); }
 }
 
 // ------------------------------------------------------------------ conversation and screens

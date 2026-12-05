@@ -1000,3 +1000,18 @@ body.typing-mode .tabbar { display: none; }
   .talk-btn svg { width: 22px; height: 22px; }
   .talk-btn .ring { inset: -7px; }
 }
+
+/* the 15 rights domains after a general question (2026-12-05): never push the talk button or the language flags off the
+   screen, and no page scroll — on phones one row that scrolls sideways; on wider screens a bounded, scrollable block */
+.view > .stage { overflow: hidden; }
+.stage > .voice-extra { width: 100%; max-width: 680px; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  max-height: 30vh; }
+.followups.domains { justify-content: center; margin-top: 4px; }
+@media (max-width: 640px) {
+  .stage > .voice-extra { max-height: none; overflow: visible; }
+  .followups.domains { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; gap: 6px;
+    padding: 2px 4px 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); }
+  .followups.domains::-webkit-scrollbar { display: none; }
+  .followups.domains .fu { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; font-size: 13px; padding: 6px 11px; }
+}

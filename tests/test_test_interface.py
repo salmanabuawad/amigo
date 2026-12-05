@@ -106,3 +106,9 @@ def test_stabilization_rules():
     assert "differ" in (AB.conflict_notice(ulpan, "en") or "")
     one = next(r for r in RR.records() if AB.publishable(r) and len(r.get("variants") or []) == 1)
     assert one["name_he"] in AB.render_he(one)
+
+
+def test_thank_you_is_marked_for_ending_the_session(client):
+    """Owner's rule (2026-12-05): a thank-you ends the resident's session; the server marks it."""
+    r = client.post("/api/public/chat/stream", json={"question": "תודה רבה", "history": []})
+    assert '"smalltalk": "thanks"' in r.text
