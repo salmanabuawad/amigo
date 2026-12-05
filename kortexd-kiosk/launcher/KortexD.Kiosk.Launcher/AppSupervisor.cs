@@ -91,6 +91,12 @@ public sealed class AppSupervisor(Func<DateTime>? clock = null)
         var j = File.Exists(f) ? Json.Parse(File.ReadAllText(f)) : null;
         if (j?["until"] is { } u && DateTime.TryParse(u.ToString(), null, System.Globalization.DateTimeStyles.RoundtripKind, out var until) && until > _now())
             return true;
+        // stopped with the exit key: paused until Windows restarts (same boot = boot times within 5 minutes)
+        if (j?["until_boot"] is { } b && DateTime.TryParse(b.ToString(), null, System.Globalization.DateTimeStyles.RoundtripKind, out var stoppedBoot))
+        {
+            var boot = DateTime.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64);
+            if (Math.Abs((boot - stoppedBoot.ToUniversalTime()).TotalMinutes) < 5) return true;
+        }
         if (File.Exists(f)) try { File.Delete(f); } catch (IOException) { }
         return false;
     }

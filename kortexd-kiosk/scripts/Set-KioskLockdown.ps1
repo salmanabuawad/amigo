@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Windows lockdown for the KortexD Kiosk user (run as Administrator; the installer runs it).
 
@@ -43,7 +43,7 @@ $sid = (New-Object Security.Principal.NTAccount($env:COMPUTERNAME, $KioskUser)).
 $edition = (Get-CimInstance Win32_OperatingSystem).Caption
 $shellCmd = "`"$Agent`" -launcher"
 if ($Mode -eq 'auto') { $Mode = if ($edition -match 'Enterprise|Education|IoT') { 'shelllauncher' } else { 'usershell' } }
-Write-Host "Kiosk user $KioskUser ($sid) on $edition — mode $Mode$(if ($Remove) { ' — REMOVE' })"
+Write-Host "Kiosk user $KioskUser ($sid) on $edition - mode $Mode$(if ($Remove) { ' - REMOVE' })"
 
 # ------------------------------------------------------------------------------------------------ the user's hive
 $loaded = $false
@@ -81,7 +81,7 @@ try {
   Set-Values "$hive\Software\Policies\Microsoft\Windows\Explorer" @{ DisableNotificationCenter = 1 }
   Set-Values "$hive\Software\Microsoft\Windows\CurrentVersion\PushNotifications" @{ ToastEnabled = 0 }
   Set-Values "$hive\Software\Microsoft\TabletTip\1.7" @{ EnableDesktopModeAutoInvoke = 1 }      # touch keyboard on text fields
-  Set-Values "$hive\Control Panel\Accessibility\StickyKeys" @{ Flags = '506' }                   # no Shift×5 shortcut
+  Set-Values "$hive\Control Panel\Accessibility\StickyKeys" @{ Flags = '506' }                   # no Shiftx5 shortcut
 
   # ---------------------------------------------------------------------------------------------- shell
   if ($Mode -eq 'usershell' -or $Remove) {

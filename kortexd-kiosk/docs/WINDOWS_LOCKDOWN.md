@@ -53,6 +53,9 @@ from restarting or attaching devices — use the kiosk enclosure, BIOS/UEFI pass
   5 wrong PINs lock it for 5 minutes). Tests (connectivity, touch, microphone, speakers, camera), orientation,
   version, force update, rollback, restart, maintenance, and **Exit to Windows desktop** (the kiosk user's desktop for
   30 minutes; the launcher pauses).
+* **Exit key:** pressing **x** on a keyboard (not while typing in a text field) stops the kiosk and shows the Windows
+  desktop until Windows restarts. The key is set per kiosk in the portal (Kiosks → kiosk → Exit key); clear it for
+  kiosks where visitors can reach a keyboard.
 * **Windows administrator:** restart Windows and hold **Shift** while the automatic sign-in starts → sign in as the
   Administrator. Or remotely through your normal management tools.
 * **Centrally:** portal → Kiosks (configuration, commands, logs, versions).

@@ -3105,6 +3105,7 @@ async function screenKioskDetail(root, kid) {
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const days = dayNames.map((d, i) => checkbox(d, (oh.days || []).includes(i), dis));
   const mic = inp(c.preferred_microphone); const cam = inp(c.preferred_camera); const spk = inp(c.preferred_speaker);
+  const exitKey = inp(c.exit_key ?? 'x', { maxlength: '1' });
   const uw = c.update_window || {};
   const uwStart = inp(uw.start, { type: 'time' }); const uwEnd = inp(uw.end, { type: 'time' });
   const channel = select([['stable', 'Stable'], ['pilot', 'Pilot']], k.channel, dis);
@@ -3122,7 +3123,7 @@ async function screenKioskDetail(root, kid) {
       ...(pinIn.value ? { admin_pin: pinIn.value } : {}),
       config: { orientation: orient.value, volume: Number(vol.value), inactivity_seconds: Number(idle.value),
         presence_detection: presence.input.checked, preferred_microphone: mic.value, preferred_camera: cam.value,
-        preferred_speaker: spk.value, update_window: { start: uwStart.value, end: uwEnd.value },
+        preferred_speaker: spk.value, exit_key: exitKey.value, update_window: { start: uwStart.value, end: uwEnd.value },
         operating_hours: { enabled: ohOn.input.checked, open: ohOpen.value, close: ohClose.value,
           days: days.map((d, i) => (d.input.checked ? i : -1)).filter((i) => i >= 0) } } });
     toast('Saved. The kiosk applies it within a minute.'); render();
@@ -3168,6 +3169,7 @@ async function screenKioskDetail(root, kid) {
       commands, { empty: 'No commands yet.' })),
     card({ title: 'Assignment' }, field('Device name', name), field('Municipality', muni), field('Physical location', loc),
       field('Application URL', url, 'Only approved HTTPS origins are accepted.'), enabled.el, maint.el,
+      field('Exit key (one letter; empty = none)', exitKey, 'Pressing this key on a keyboard (not while typing in a text field) stops the kiosk and shows the Windows desktop until Windows restarts. Anyone with a keyboard can use it: clear it for public kiosks with a keyboard.'),
       field('Local administrator PIN (6–12 digits)', pinIn, 'Opens the hidden administrator mode on the kiosk (long press in the top-left corner). Stored only as a hash.')),
     card({ title: 'Display and devices' }, field('Screen orientation', orient), field('Audio volume (0–100)', vol),
       field('Preferred microphone (part of the device name; empty = Windows default)', mic), field('Preferred camera', cam), field('Preferred speaker', spk)),

@@ -14,6 +14,15 @@
   const activity = () => { const n = Date.now(); if (n - last > 1000) { last = n; post({ type: 'activity' }); } };
   for (const ev of ['pointerdown', 'keydown', 'touchstart', 'wheel']) addEventListener(ev, activity, { capture: true, passive: true });
 
+  // exit key (configured per kiosk; default "x"): stops the kiosk — never while typing in a text field
+  addEventListener('keydown', (e) => {
+    const key = (cfg.exit_key || '').toLowerCase();
+    if (!key || e.ctrlKey || e.altKey || e.metaKey || (e.key || '').toLowerCase() !== key) return;
+    const t = e.target;
+    const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''));
+    if (!typing) post({ type: 'exit' });
+  }, true);
+
   // hidden administrator entry: a 5-second hold in the top-left corner
   let hold = null;
   addEventListener('pointerdown', (e) => {

@@ -19,12 +19,13 @@ public static class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
         {
-            OpLog.Error("app.crash", (e.ExceptionObject as Exception)?.GetType().Name ?? "unknown");
+            var ex = e.ExceptionObject as Exception;
+            OpLog.Error("app.crash", ex is null ? "unknown" : $"{ex.GetType().Name}: {ex.Message} @ {ex.StackTrace?.Split('\n').FirstOrDefault()?.Trim()}");
             StatusWriter.WriteError("crash");
         };
         app.DispatcherUnhandledException += (_, e) =>
         {
-            OpLog.Error("app.exception", $"{e.Exception.GetType().Name}: {e.Exception.Message}");
+            OpLog.Error("app.exception", $"{e.Exception.GetType().Name}: {e.Exception.Message} @ {e.Exception.StackTrace?.Split('\n').FirstOrDefault()?.Trim()}");
             e.Handled = true;                                    // keep serving; the watchdog sees health in the status
         };
         var window = new KioskWindow();

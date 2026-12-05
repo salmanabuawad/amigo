@@ -51,6 +51,7 @@ DEFAULT_CONFIG = {
     "preferred_speaker": "",
     "heartbeat_seconds": 30,
     "update_window": {"start": "02:00", "end": "05:00"},   # updates install only when idle, preferably here
+    "exit_key": "x",                     # this key (no modifier, not while typing in a field) stops the kiosk; "" = off
 }
 
 # commands a kiosk executes; nothing else is ever sent or run (no shell, no scripts)
@@ -255,6 +256,10 @@ def valid_config(value: dict, previous: dict | None = None) -> dict:
         raise ValueError("the update window must be HH:MM")
     v["update_window"] = {"start": uw["start"], "end": uw["end"]}
     v["presence_detection"] = bool(v["presence_detection"])
+    ek = str(v.get("exit_key") or "").strip().lower()
+    if ek and not re.fullmatch(r"[a-z0-9]", ek):
+        raise ValueError("the exit key must be one letter or digit (empty = no exit key)")
+    v["exit_key"] = ek
     for key in ("preferred_microphone", "preferred_camera", "preferred_speaker"):
         v[key] = str(v[key] or "")[:120]
     return v

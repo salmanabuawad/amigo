@@ -56,6 +56,8 @@ public sealed class KioskSettings
     [JsonPropertyName("preferred_speaker")] public string PreferredSpeaker { get; set; } = "";
     [JsonPropertyName("heartbeat_seconds")] public int HeartbeatSeconds { get; set; } = 30;
     [JsonPropertyName("update_window")] public TimeWindow UpdateWindow { get; set; } = new();
+    /// <summary>One letter that stops the kiosk (not while typing in a field); "" = no exit key.</summary>
+    [JsonPropertyName("exit_key")] public string ExitKey { get; set; } = "x";
 }
 
 public sealed class SignedRelease

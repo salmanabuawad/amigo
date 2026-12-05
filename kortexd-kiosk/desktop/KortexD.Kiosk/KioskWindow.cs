@@ -60,6 +60,17 @@ public sealed class KioskWindow : Window
         _adminCorner.PreviewTouchDown += (_, _) => _adminHoldStart = DateTime.UtcNow;
         _adminCorner.PreviewTouchUp += (_, _) => _adminHoldStart = DateTime.MinValue;
         PreviewMouseDown += (_, _) => Activity();
+        // the exit key on the status screens (the page handles it while the site is shown)
+        PreviewKeyDown += (_, e) =>
+        {
+            var k = _cfg.Settings.ExitKey;
+            if (!string.IsNullOrEmpty(k) && Keyboard.Modifiers == ModifierKeys.None
+                && string.Equals(e.Key.ToString(), k, StringComparison.OrdinalIgnoreCase))
+            {
+                e.Handled = true;
+                StopByKey("window");
+            }
+        };
         PreviewTouchDown += (_, _) => Activity();
         Loaded += async (_, _) => await Start();
         Closing += (_, e) => { if (!_allowExit) { e.Cancel = true; OpLog.Warn("app.close_blocked"); } };
@@ -228,6 +239,7 @@ public sealed class KioskWindow : Window
                         SetState(KioskState.USER_DETECTED);
                     break;
                 case "admin": OpenAdmin(); break;
+                case "exit": StopByKey("page"); break;
                 case "devices":
                     _devices = new Dictionary<string, object>
                     {
@@ -265,6 +277,7 @@ public sealed class KioskWindow : Window
             type = "config", kiosk_id = _cfg.KioskId, presence_detection = s.PresenceDetection,
             inactivity_seconds = s.InactivitySeconds, preferred_microphone = s.PreferredMicrophone,
             preferred_camera = s.PreferredCamera, preferred_speaker = s.PreferredSpeaker, orientation = ScreenOrientation(),
+            exit_key = s.ExitKey,
         }));
     }
 
@@ -460,6 +473,16 @@ public sealed class KioskWindow : Window
     {
         OpLog.Info("app.restart", reason);
         Exit(Program.ExitRestart, restoreDesktop: false);
+    }
+
+    /// <summary>The exit key: stop the kiosk and show the Windows desktop until Windows restarts (logged).</summary>
+    void StopByKey(string where)
+    {
+        if (string.IsNullOrEmpty(_cfg.Settings.ExitKey) || _allowExit) return;
+        OpLog.Warn("app.stopped_by_exit_key", where, new { key = _cfg.Settings.ExitKey });
+        var boot = DateTime.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64);
+        Json.WriteAtomic(Path.Combine(Paths.Runtime, "admin-exit.json"), new { until_boot = boot.ToString("O") });
+        Exit(Program.ExitToDesktop, restoreDesktop: true);
     }
 
     internal void ExitToDesktop()
