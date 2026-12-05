@@ -24,7 +24,7 @@ dotnet publish "$ROOT/desktop/KortexD.Kiosk" -c Release -p:Version="$VERSION" -o
 echo "== agent (service + launcher)"
 dotnet publish "$ROOT/watchdog/KortexD.Kiosk.Agent" -c Release -p:Version="$VERSION" -o "$STAGE/agent" --nologo -v q
 cp "$STAGE/agent/KortexD.Kiosk.Agent.exe" "$STAGE/bin/"
-cp "$ROOT"/scripts/*.ps1 "$STAGE/scripts/"
+cp "$ROOT/desktop/KortexD.Kiosk/kiosk.ico" "$STAGE/bin/amigo.ico"     # the desktop / Start menu icon (outside the version folders)
 cp "$ROOT"/docs/*.md "$STAGE/docs/" 2>/dev/null || true
 
 echo "== packages"

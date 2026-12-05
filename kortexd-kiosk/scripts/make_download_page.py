@@ -18,7 +18,7 @@ def page(m: dict) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>KortexD Kiosk — download</title>
+<title>AMIGO for Windows — download</title>
 <style>
   :root {{ --bg:#f4f6f9; --card:#fff; --ink:#1b2430; --muted:#5b6573; --accent:#115293; --line:#e1e6ee; }}
   @media (prefers-color-scheme: dark) {{ :root {{ --bg:#10161f; --card:#18212d; --ink:#e7edf5; --muted:#9aa7b7; --accent:#5aa2ea; --line:#283445; }} }}
@@ -51,10 +51,10 @@ def page(m: dict) -> str:
     <ol>
       <li>In the administration portal open <b>Kiosks → New enrollment code</b> and note the one-time code.</li>
       <li>On the kiosk computer, download <b>setup.exe</b> and run it as Administrator.</li>
-      <li>Enter the enrollment code. Setup registers the kiosk, installs the WebView2 runtime if needed, creates the
-          restricted <b>kiosk</b> user with automatic sign-in, the KortexD Kiosk service and the Windows lockdown.</li>
-      <li>Restart Windows. The kiosk starts full screen and is managed from the portal (Kiosks). Updates install
-          automatically, signed and verified.</li>
+      <li>Enter the enrollment code. Setup registers the computer, installs the WebView2 runtime if needed and the
+          KortexD Kiosk service, and creates the <b>AMIGO</b> icon on the desktop and in the Start menu.</li>
+      <li>AMIGO opens full screen, and again at every sign-in. Close it with Alt+F4 or the x key. It is managed from
+          the portal (Kiosks); updates install automatically, signed and verified.</li>
     </ol>
     <p class="meta">setup.exe is not yet signed with a code-signing certificate, so Windows SmartScreen may warn
       ("More info → Run anyway"). Check the SHA-256 above before running it. Remove: Settings → Apps → KortexD Kiosk,
@@ -65,8 +65,8 @@ def page(m: dict) -> str:
     <ol>
       <li>בפורטל הניהול: <b>Kiosks ← New enrollment code</b> — קוד רישום חד־פעמי.</li>
       <li>במחשב העמדה: להוריד את <b>setup.exe</b> ולהריץ כמנהל מערכת.</li>
-      <li>להזין את קוד הרישום. ההתקנה רושמת את העמדה, יוצרת משתמש מוגבל עם כניסה אוטומטית ונועלת את Windows.</li>
-      <li>להפעיל מחדש את Windows. העמדה עולה במסך מלא ומנוהלת מהפורטל; עדכונים חתומים מותקנים אוטומטית.</li>
+      <li>להזין את קוד הרישום. ההתקנה רושמת את המחשב ויוצרת סמל AMIGO בשולחן העבודה ובתפריט התחל.</li>
+      <li>AMIGO נפתח במסך מלא, וגם בכל כניסה ל-Windows. סוגרים ב-Alt+F4 או במקש x. ניהול מהפורטל; עדכונים חתומים מותקנים אוטומטית.</li>
     </ol>
   </section>
 </main>

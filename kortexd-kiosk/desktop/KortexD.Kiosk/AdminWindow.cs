@@ -30,7 +30,6 @@ public sealed class AdminWindow : Window
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
         WindowState = WindowState.Maximized;
-        Topmost = true;
         ShowInTaskbar = false;
         Background = new SolidColorBrush(Color.FromRgb(0xf4, 0xf6, 0xf9));
         FontFamily = new FontFamily("Segoe UI");
@@ -107,7 +106,7 @@ public sealed class AdminWindow : Window
         buttons.Children.Add(Btn("Maintenance on", () => { _kiosk.SetLocalMaintenance(true); result.Text = "Maintenance screen on."; }));
         buttons.Children.Add(Btn("Maintenance off", () => { _kiosk.SetLocalMaintenance(false); result.Text = "Maintenance screen off."; }));
         buttons.Children.Add(Btn("Restart application", () => { OpLog.Info("admin.restart"); Close(); _kiosk.Restart("local administrator"); }));
-        buttons.Children.Add(Btn("Exit to Windows desktop", ConfirmExit));
+        buttons.Children.Add(Btn("Close AMIGO", ConfirmExit));
         buttons.Children.Add(Btn("Close", Close));
         var panel = new StackPanel { Margin = new Thickness(24) };
         panel.Children.Add(new TextBlock { Text = "Kiosk administration", FontSize = 32, FontWeight = FontWeights.SemiBold });
@@ -188,8 +187,8 @@ public sealed class AdminWindow : Window
 
     void ConfirmExit()
     {
-        var r = MessageBox.Show(this, "Leave the kiosk and show the Windows desktop for 30 minutes? The kiosk restarts after that, or when Windows restarts.",
-                                "Exit to desktop", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        var r = MessageBox.Show(this, "Close AMIGO? It opens again from the AMIGO shortcut or at the next sign-in.",
+                                "Close AMIGO", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (r != MessageBoxResult.Yes) return;
         Close();
         _kiosk.ExitToDesktop();

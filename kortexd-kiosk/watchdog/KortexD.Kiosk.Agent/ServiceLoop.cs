@@ -195,7 +195,7 @@ public sealed class ServiceLoop
     {
         var stale = app is null || DateTime.UtcNow - app.Ts > TimeSpan.FromMinutes(3);
         if (!stale || DateTime.UtcNow - _lastLauncherKick < TimeSpan.FromMinutes(5)) return;
-        if (File.Exists(Path.Combine(Paths.Runtime, "admin-exit.json"))) return;            // authorized pause
+        if (ClosedByUser()) return;                     // the user closed AMIGO: not reopened until they start it
         var userLoggedOn = Process.GetProcessesByName("sihost").Length > 0;
         var launcherRunning = Process.GetProcessesByName("KortexD.Kiosk.Agent").Any(p => p.SessionId != 0);
         if (!userLoggedOn || launcherRunning) return;
@@ -209,13 +209,24 @@ public sealed class ServiceLoop
         catch (Exception ex) { OpLog.Error("watchdog.kick_failed", ex.Message); }
     }
 
+    static bool ClosedByUser()
+    {
+        var j = Json.Parse(File.Exists(Path.Combine(Paths.Runtime, "stopped.json"))
+                           ? File.ReadAllText(Path.Combine(Paths.Runtime, "stopped.json")) : "{}");
+        if (j?["boot"] is not { } b || !DateTime.TryParse(b.ToString(), null, System.Globalization.DateTimeStyles.RoundtripKind, out var stopped))
+            return false;
+        var boot = DateTime.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64);
+        return Math.Abs((boot - stopped.ToUniversalTime()).TotalMinutes) < 5;          // same Windows session
+    }
+
     // ------------------------------------------------------------------------------------------ heartbeat & logs
     object Report(AppStatus? app, DeviceInfo device)
     {
         var fresh = app is not null && DateTime.UtcNow - app.Ts < TimeSpan.FromSeconds(60);
         var v = _versions.State;
-        var state = fresh ? app!.State : (_updateState == "activated" ? KioskState.UPDATING : KioskState.ERROR);
-        var lastError = !fresh ? "the kiosk application is not running" : _lastError is { Length: > 0 } e ? e : app!.LastError;
+        var closed = !fresh && ClosedByUser();
+        var state = fresh ? app!.State : closed ? KioskState.MAINTENANCE : (_updateState == "activated" ? KioskState.UPDATING : KioskState.ERROR);
+        var lastError = closed ? "" : !fresh ? "AMIGO is not running" : _lastError is { Length: > 0 } e ? e : app!.LastError;
         long diskFreeGb = 0;
         try { diskFreeGb = new DriveInfo(Path.GetPathRoot(Paths.DataRoot)!).AvailableFreeSpace / (1L << 30); } catch (Exception) { }
         return new
@@ -230,7 +241,7 @@ public sealed class ServiceLoop
             uptime_s = Environment.TickCount64 / 1000,
             health = new Dictionary<string, object>
             {
-                ["application"] = fresh ? "running" : "not running", ["webview"] = fresh ? app!.WebView : "unknown",
+                ["application"] = fresh ? "running" : closed ? "closed by the user" : "not running", ["webview"] = fresh ? app!.WebView : "unknown",
                 ["page_loaded"] = fresh && app!.PageLoaded, ["app_memory_mb"] = fresh ? app!.MemoryMb : 0,
                 ["update"] = _updateState, ["disk_free_gb"] = diskFreeGb,
                 ["bad_versions"] = string.Join(",", v.BadVersions), ["service_version"] = AppInfo.Version,

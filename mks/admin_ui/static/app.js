@@ -3169,7 +3169,7 @@ async function screenKioskDetail(root, kid) {
       commands, { empty: 'No commands yet.' })),
     card({ title: 'Assignment' }, field('Device name', name), field('Municipality', muni), field('Physical location', loc),
       field('Application URL', url, 'Only approved HTTPS origins are accepted.'), enabled.el, maint.el,
-      field('Exit key (one letter; empty = none)', exitKey, 'Pressing this key on a keyboard (not while typing in a text field) stops the kiosk and shows the Windows desktop until Windows restarts. Anyone with a keyboard can use it: clear it for public kiosks with a keyboard.'),
+      field('Exit key (one letter; empty = none)', exitKey, 'Pressing this key on a keyboard (not while typing in a text field) closes AMIGO, like Alt+F4. It opens again from the AMIGO icon or at the next sign-in.'),
       field('Local administrator PIN (6–12 digits)', pinIn, 'Opens the hidden administrator mode on the kiosk (long press in the top-left corner). Stored only as a hash.')),
     card({ title: 'Display and devices' }, field('Screen orientation', orient), field('Audio volume (0–100)', vol),
       field('Preferred microphone (part of the device name; empty = Windows default)', mic), field('Preferred camera', cam), field('Preferred speaker', spk)),

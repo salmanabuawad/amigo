@@ -41,12 +41,11 @@ public sealed class KioskWindow : Window
 
     public KioskWindow()
     {
-        Title = "KortexD Kiosk";
+        Title = "AMIGO";
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
         WindowState = WindowState.Maximized;
-        Topmost = true;
-        ShowInTaskbar = false;
+        ShowInTaskbar = true;                  // a regular application: Alt+Tab, the taskbar and closing work normally
         Background = Brushes.Black;
         Cursor = Cursors.Arrow;
         _overlay.Background = new SolidColorBrush(Color.FromRgb(0x0f, 0x2a, 0x4a));
@@ -68,13 +67,13 @@ public sealed class KioskWindow : Window
                 && string.Equals(e.Key.ToString(), k, StringComparison.OrdinalIgnoreCase))
             {
                 e.Handled = true;
-                StopByKey("window");
+                StopByUser("exit key");
             }
         };
         PreviewTouchDown += (_, _) => Activity();
         Loaded += async (_, _) => await Start();
-        Closing += (_, e) => { if (!_allowExit) { e.Cancel = true; OpLog.Warn("app.close_blocked"); } };
-        Deactivated += (_, _) => { if (!_allowExit && !AdminOpen) Dispatcher.BeginInvoke(() => { Activate(); Topmost = true; }); };
+        // closing the window (Alt+F4, the taskbar) stops AMIGO until it is started again or the user signs in again
+        Closing += (_, e) => { if (!_allowExit) { e.Cancel = true; Dispatcher.BeginInvoke(() => StopByUser("window closed")); } };
         _tick.Tick += (_, _) => Tick();
     }
 
@@ -86,8 +85,6 @@ public sealed class KioskWindow : Window
         Paths.EnsureDataFolders();
         SetState(KioskState.STARTING);
         ShowOverlay("starting");
-        Native.ShowTaskbar(false);
-        Native.BlockSystemKeys(true);
         LoadConfig(force: true);
         OpLog.Info("app.started", _version, new { version = _version, touch = Native.TouchPoints });
         try
@@ -239,7 +236,7 @@ public sealed class KioskWindow : Window
                         SetState(KioskState.USER_DETECTED);
                     break;
                 case "admin": OpenAdmin(); break;
-                case "exit": StopByKey("page"); break;
+                case "exit": StopByUser("exit key"); break;
                 case "devices":
                     _devices = new Dictionary<string, object>
                     {
@@ -475,29 +472,25 @@ public sealed class KioskWindow : Window
         Exit(Program.ExitRestart, restoreDesktop: false);
     }
 
-    /// <summary>The exit key: stop the kiosk and show the Windows desktop until Windows restarts (logged).</summary>
-    void StopByKey(string where)
+    /// <summary>The user closed AMIGO (window closed, exit key, administrator): it stays closed until started again
+    /// from the shortcut or at the next sign-in (the launcher and the service do not reopen it).</summary>
+    internal void StopByUser(string how)
     {
-        if (string.IsNullOrEmpty(_cfg.Settings.ExitKey) || _allowExit) return;
-        OpLog.Warn("app.stopped_by_exit_key", where, new { key = _cfg.Settings.ExitKey });
+        if (_allowExit) return;
+        OpLog.Info("app.closed_by_user", how);
         var boot = DateTime.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64);
-        Json.WriteAtomic(Path.Combine(Paths.Runtime, "admin-exit.json"), new { until_boot = boot.ToString("O") });
-        Exit(Program.ExitToDesktop, restoreDesktop: true);
+        try { Json.WriteAtomic(Path.Combine(Paths.Runtime, "stopped.json"), new { boot = boot.ToString("O"), how }); }
+        catch (Exception) { }
+        Exit(Program.ExitToDesktop, restoreDesktop: false);
     }
 
-    internal void ExitToDesktop()
-    {
-        OpLog.Warn("admin.exit_to_desktop");
-        Json.WriteAtomic(Path.Combine(Paths.Runtime, "admin-exit.json"), new { until = DateTime.UtcNow.AddMinutes(30) });
-        Exit(Program.ExitToDesktop, restoreDesktop: true);
-    }
+    internal void ExitToDesktop() => StopByUser("administrator");
 
     void Exit(int code, bool restoreDesktop)
     {
         _allowExit = true;
         _tick.Stop();
-        Native.BlockSystemKeys(false);
-        if (restoreDesktop) { Native.ShowTaskbar(true); Native.StartExplorerIfMissing(); }
+        if (restoreDesktop) Native.StartExplorerIfMissing();
         try { _web.Dispose(); } catch (Exception) { }
         Application.Current.Shutdown(code);
     }

@@ -10,8 +10,7 @@ namespace KortexD.Kiosk.Setup;
 
 /// <summary>KortexD Kiosk installer.
 ///   setup.exe                         interactive (asks for the enrollment code)
-///   setup.exe /code=ABCD-EFGH-JKLM [/server=https://amigo.kortexd.com] [/user=kiosk | /no-user] [/lockdown=auto|shelllauncher|usershell|none] [/quiet]
-///   setup.exe /set-kiosk-password [/user=kiosk]   (asks for the kiosk user's new password; updates automatic sign-in too)
+///   setup.exe /code=ABCD-EFGH-JKLM [/server=https://amigo.kortexd.com] [/remove-kiosk-user] [/quiet]
 ///   setup.exe /uninstall [/remove-user]
 /// </summary>
 public static class Program
@@ -36,8 +35,7 @@ public static class Program
             if (!Environment.Is64BitOperatingSystem || Environment.OSVersion.Version.Build < 17763)
                 return Fail("KortexD Kiosk needs 64-bit Windows 10 (1809 or later) or Windows 11.");
             OpLog.Component = "setup";
-            if (a.ContainsKey("uninstall")) return Uninstall(a.ContainsKey("remove-user"));
-            if (a.ContainsKey("set-kiosk-password")) return SetKioskPassword(a.GetValueOrDefault("user", "kiosk"), a.GetValueOrDefault("kiosk-password"));
+            if (a.ContainsKey("uninstall")) return Uninstall(a.ContainsKey("remove-user") || a.ContainsKey("remove-kiosk-user"));
             return Install(a).GetAwaiter().GetResult();
         }
         catch (Exception ex)
@@ -71,7 +69,7 @@ public static class Program
         if (payload is null) return Fail("this setup.exe has no application payload (build error)");
 
         // 1. folders and permissions
-        Say("1/8 Preparing folders…");
+        Say("1/7 Preparing folders…");
         Paths.EnsureDataFolders();
         Directory.CreateDirectory(Paths.ProgramRoot);
         SecureFolders();
@@ -81,7 +79,7 @@ public static class Program
         if (device is null || SecretStore.Load() is null || a.ContainsKey("code"))
         {
             var code = a.TryGetValue("code", out var c) ? c : Ask("Enrollment code (from the administration portal → Kiosks)");
-            Say("2/8 Registering this kiosk with " + server + "…");
+            Say("2/7 Registering this kiosk with " + server + "…");
             var (w, h, touch) = WinApi.Screen();
             using var client = new ServerClient(server);
             var (kid, secret, cfg) = await client.Register(code, new
@@ -96,14 +94,14 @@ public static class Program
             Json.WriteAtomic(Paths.ConfigCache, cfg);
             Say($"    registered as {kid} ({cfg.Name})");
         }
-        else Say($"2/8 Already registered as {device.KioskId}");
+        else Say($"2/7 Already registered as {device.KioskId}");
 
         // 3. WebView2 runtime
-        Say("3/8 Checking the Microsoft WebView2 runtime…");
+        Say("3/7 Checking the Microsoft WebView2 runtime…");
         if (!WebView2Installed()) await InstallWebView2();
 
         // 4. files
-        Say("4/8 Installing files…");
+        Say("4/7 Installing files…");
         StopRunning();
         var tmp = Path.Combine(Path.GetTempPath(), "kortexd-kiosk-" + Guid.NewGuid().ToString("N"));
         using (var z = new ZipArchive(payload)) z.ExtractToDirectory(tmp, overwriteFiles: true);
@@ -120,108 +118,99 @@ public static class Program
         File.Copy(Environment.ProcessPath!, Path.Combine(Paths.Bin, "setup.exe"), overwrite: true);   // for uninstall
         RegisterUninstall(version);
 
-        // 5. kiosk user
-        string? kioskUser = a.ContainsKey("no-user") ? null : a.GetValueOrDefault("user", "kiosk");
-        if (kioskUser is not null)
-        {
-            Say($"5/8 Creating the restricted kiosk user '{kioskUser}' with automatic sign-in…");
-            // the administrator may choose the kiosk user's password (to sign in as that user for maintenance);
-            // empty = a random one nobody knows. Never written to disk in plain text: the account and the LSA secret.
-            var pw = a.TryGetValue("kiosk-password", out var given) ? given
-                   : _quiet ? "" : AskSecret($"Password for the Windows user '{kioskUser}' (Enter = random, unknown to anyone)");
-            if (string.IsNullOrEmpty(pw)) pw = WinApi.RandomPassword();
-            var rc = WinApi.CreateOrResetUser(kioskUser, pw, "KortexD Kiosk (restricted)");
-            if (rc != 0) return Fail($"could not create the kiosk user (error {rc})");
-            if (!WinApi.StoreAutoLogonSecret(pw)) return Fail("could not store the automatic sign-in secret");
-            using (var wl = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"))
-            {
-                wl.SetValue("AutoAdminLogon", "1");
-                wl.SetValue("DefaultUserName", kioskUser);
-                wl.SetValue("DefaultDomainName", Environment.MachineName);
-                wl.DeleteValue("DefaultPassword", false);
-                wl.DeleteValue("AutoLogonCount", false);
-            }
-            WinApi.EnsureProfile(kioskUser);
-        }
-        else Say("5/8 No kiosk user created (/no-user): the launcher starts for any user who signs in.");
+        // 5. a computer installed earlier in locked-down kiosk mode becomes a regular computer again: no automatic
+        //    sign-in into the "kiosk" account, its restrictions removed (the account itself stays unless asked)
+        Say("5/7 Checking for an earlier kiosk-mode installation…");
+        UndoKioskMode(a.ContainsKey("remove-kiosk-user"));
 
-        // 6. service (SYSTEM) with automatic restart on failure
-        Say("6/8 Installing the KortexD Kiosk service…");
+        // 6. service (SYSTEM): configuration, heartbeat, signed updates; restarts on failure
+        Say("6/7 Installing the KortexD Kiosk service…");
         var agent = Path.Combine(Paths.Bin, "KortexD.Kiosk.Agent.exe");
         Run("sc.exe", $"stop {ServiceName}", ignore: true);
         Run("sc.exe", $"delete {ServiceName}", ignore: true);
         Thread.Sleep(1500);
         Run("sc.exe", $"create {ServiceName} binPath= \"\\\"{agent}\\\" -service\" start= auto DisplayName= \"KortexD Kiosk Service\"");
-        Run("sc.exe", $"description {ServiceName} \"KortexD Kiosk: configuration, heartbeat, signed updates and watchdog\"");
+        Run("sc.exe", $"description {ServiceName} \"KortexD Kiosk: configuration, heartbeat, signed updates\"");
         Run("sc.exe", $"failure {ServiceName} reset= 86400 actions= restart/5000/restart/15000/restart/60000");
         Run("sc.exe", $"start {ServiceName}", ignore: true);
 
-        // 7. launcher at sign-in (restarted by Task Scheduler if it ever stops)
-        Say("7/8 Registering the launcher at sign-in…");
+        // 7. a regular application: starts at sign-in for every user, AMIGO shortcuts on the desktop and Start menu
+        Say("7/7 Start at sign-in and shortcuts…");
         var xml = Path.Combine(Path.GetTempPath(), "kortexd-launcher-task.xml");
-        File.WriteAllText(xml, TaskXml(agent, kioskUser), System.Text.Encoding.Unicode);
+        File.WriteAllText(xml, TaskXml(agent, null), System.Text.Encoding.Unicode);
         Run("schtasks.exe", $"/Create /TN \"{TaskName}\" /XML \"{xml}\" /F");
         File.Delete(xml);
+        var shortcuts = CreateShortcuts(agent, Paths.AppExe(version));
 
-        // 8. Windows lockdown for the kiosk user (OS level: policies, shell, power, notifications)
-        var mode = a.GetValueOrDefault("lockdown", kioskUser is null ? "none" : "auto");
-        if (mode != "none" && kioskUser is not null)
-        {
-            Say($"8/8 Applying the Windows lockdown ({mode})…");
-            var script = Path.Combine(Paths.ProgramRoot, "scripts", "Set-KioskLockdown.ps1");
-            Run(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
-                $"-NoProfile -ExecutionPolicy Bypass -File \"{script}\" -KioskUser \"{kioskUser}\" -Mode {mode} -Agent \"{agent}\"");
-        }
-        else Say("8/8 Lockdown skipped (see docs\\WINDOWS_LOCKDOWN.md).");
-
-        OpLog.Info("setup.installed", version, new { version, user = kioskUser ?? "", lockdown = mode });
+        OpLog.Info("setup.installed", version, new { version });
         Console.ForegroundColor = ConsoleColor.Green;
-        Say($"\nKortexD Kiosk {version} is installed. Restart Windows to start the kiosk" +
-            (kioskUser is null ? "." : $" (it signs in as '{kioskUser}' automatically)."));
+        Say($"\nKortexD Kiosk (AMIGO) {version} is installed. It starts when anyone signs in to Windows, or from the AMIGO shortcut.");
         Console.ResetColor();
+        if (!_quiet && shortcuts.Count > 0)
+            try { Process.Start(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), $"\"{shortcuts[0]}\""); }
+            catch (Exception) { }                     // started through Explorer: runs as the signed-in user, not elevated
         return 0;
     }
 
-    /// <summary>Read a secret from the console without showing it.</summary>
-    static string AskSecret(string question)
+    /// <summary>AMIGO shortcuts (all users' desktop and Start menu) to the launcher.</summary>
+    static List<string> CreateShortcuts(string agent, string appExe)
     {
-        while (true)
+        var made = new List<string>();
+        foreach (var dir in new[] { Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory),
+                                    Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms) })
         {
-            Console.Write(question + ": ");
-            var first = ReadHidden();
-            if (first.Length == 0) return "";
-            Console.Write("Again: ");
-            if (ReadHidden() == first) return first;
-            Say("    the two entries differ; try again");
+            try
+            {
+                var path = Path.Combine(dir, "AMIGO.lnk");
+                dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")!)!;
+                dynamic lnk = shell.CreateShortcut(path);
+                lnk.TargetPath = agent;
+                lnk.Arguments = "-launcher";
+                lnk.WorkingDirectory = Paths.Bin;
+                var ico = Path.Combine(Paths.Bin, "amigo.ico");      // survives updates (version folders change)
+                lnk.IconLocation = (File.Exists(ico) ? ico : appExe) + ",0";
+                lnk.Description = "AMIGO";
+                lnk.Save();
+                made.Add(path);
+            }
+            catch (Exception ex) { Say($"    shortcut in {dir} not created: {ex.Message}"); }
         }
+        return made;
     }
 
-    static string ReadHidden()
+    static void RemoveShortcuts()
     {
-        var sb = new System.Text.StringBuilder();
-        while (true)
-        {
-            var k = Console.ReadKey(intercept: true);
-            if (k.Key == ConsoleKey.Enter) { Console.WriteLine(); return sb.ToString(); }
-            if (k.Key == ConsoleKey.Backspace) { if (sb.Length > 0) sb.Length--; continue; }
-            if (!char.IsControl(k.KeyChar)) sb.Append(k.KeyChar);
-        }
+        foreach (var dir in new[] { Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory),
+                                    Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms) })
+            try { File.Delete(Path.Combine(dir, "AMIGO.lnk")); } catch (Exception) { }
     }
 
-    /// <summary>Change the kiosk user's password and the automatic sign-in secret together.</summary>
-    static int SetKioskPassword(string user, string? given)
+    /// <summary>Remove what versions before 1.1.0 set up for a locked-down kiosk: automatic sign-in into the kiosk
+    /// account (and its stored secret) and that account's restrictions. Deletes the account only when asked.</summary>
+    static void UndoKioskMode(bool removeUser)
     {
-        var pw = given ?? AskSecret($"New password for the Windows user '{user}'");
-        if (string.IsNullOrEmpty(pw)) return Fail("no password entered; nothing changed");
-        var rc = WinApi.CreateOrResetUser(user, pw, "KortexD Kiosk (restricted)");
-        if (rc != 0) return Fail($"could not set the password (Windows error {rc}; a password policy may require a longer or more complex one)");
-        using (var wl = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"))
-            if (string.Equals(wl?.GetValue("DefaultUserName") as string, user, StringComparison.OrdinalIgnoreCase)
-                && !WinApi.StoreAutoLogonSecret(pw))
-                return Fail("the password was changed but the automatic sign-in secret could not be updated");
-        OpLog.Info("setup.kiosk_password_changed", user);
-        Say($"The password of '{user}' was changed (automatic sign-in updated).");
-        return 0;
+        string? user;
+        using (var wl = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon", writable: true))
+        {
+            user = wl?.GetValue("DefaultUserName") as string;
+            var ours = wl?.GetValue("AutoAdminLogon") as string == "1" && string.Equals(user, "kiosk", StringComparison.OrdinalIgnoreCase);
+            if (!ours) { Say("    none found"); return; }
+            wl!.SetValue("AutoAdminLogon", "0");
+        }
+        WinApi.StoreAutoLogonSecret(null);
+        Say($"    automatic sign-in into '{user}' turned off");
+        var script = Path.Combine(Paths.ProgramRoot, "scripts", "Set-KioskLockdown.ps1");
+        if (File.Exists(script))
+        {
+            Run(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
+                $"-NoProfile -ExecutionPolicy Bypass -File \"{script}\" -KioskUser \"{user}\" -Remove", ignore: true);
+            Say($"    restrictions of '{user}' removed");
+        }
+        try { Directory.Delete(Path.Combine(Paths.ProgramRoot, "scripts"), true); } catch (Exception) { }
+        if (removeUser && !string.IsNullOrEmpty(user))
+            Say($"    Windows user '{user}' {(WinApi.DeleteUser(user) == 0 ? "removed" : "could not be removed")}");
+        else
+            Say($"    the Windows user '{user}' was kept (setup.exe /remove-kiosk-user deletes it)");
     }
 
     static bool WebView2Installed()
@@ -346,23 +335,13 @@ public static class Program
     static int Uninstall(bool removeUser)
     {
         Say("Removing KortexD Kiosk…");
-        string? user = null;
-        using (var wl = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon", writable: true))
-        {
-            user = wl?.GetValue("DefaultUserName") as string;
-            wl?.SetValue("AutoAdminLogon", "0");
-        }
-        WinApi.StoreAutoLogonSecret(null);
-        var script = Path.Combine(Paths.ProgramRoot, "scripts", "Set-KioskLockdown.ps1");
-        if (File.Exists(script) && !string.IsNullOrEmpty(user))
-            Run(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
-                $"-NoProfile -ExecutionPolicy Bypass -File \"{script}\" -KioskUser \"{user}\" -Remove", ignore: true);
+        UndoKioskMode(removeUser);                     // only what an earlier kiosk-mode installation set up
+        RemoveShortcuts();
         StopRunning();
         Run("sc.exe", $"delete {ServiceName}", ignore: true);
         Run("schtasks.exe", $"/Delete /TN \"{TaskName}\" /F", ignore: true);
         Registry.LocalMachine.DeleteSubKeyTree(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\KortexDKiosk", false);
         Native.ShowTaskbarAgain();
-        if (removeUser && !string.IsNullOrEmpty(user)) Say($"    removing user {user}: {(WinApi.DeleteUser(user) == 0 ? "done" : "failed")}");
         // the running setup.exe may live in bin: delete everything else now, the rest at the next restart
         foreach (var dir in new[] { Paths.DataRoot, Paths.ProgramRoot })
             try { Directory.Delete(dir, true); } catch (Exception) { Say($"    some files in {dir} are removed after a restart"); }

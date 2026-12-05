@@ -20,19 +20,19 @@ touchscreen was available to the build machine, which is Linux).
 
 | Test | Procedure |
 |---|---|
-| Clean installation | Fresh Windows 11 Pro: run `setup.exe`, enter a code, restart → signs in as `kiosk`, AMIGO full screen. Portal → Kiosks shows it online. |
-| Automatic startup | Restart Windows; the kiosk returns without a touch. |
-| Full screen, no taskbar / title bar / browser controls | Visual; try Win key, Alt+Tab, Alt+F4, right-click, F12, Ctrl+P, edge swipes → nothing happens. |
+| Clean installation | Fresh Windows 11 Pro: run `setup.exe`, enter a code → AMIGO opens full screen; AMIGO icon on the desktop and in the Start menu. Portal → Kiosks shows it online. |
+| Automatic startup | Sign out and in (or restart): AMIGO opens by itself. |
+| Full screen, no title bar / browser controls | Visual; right-click, F12, Ctrl+P, zoom → nothing happens in the page. Alt+Tab and the Windows key work (regular application). |
 | Portrait and landscape | Portal: orientation portrait / landscape → the screen rotates within a minute; AMIGO layout adapts (the AMIGO site's kiosk-portrait 1080×1920 layout was verified earlier with Playwright). |
 | Touch, multi-touch, touch keyboard | Admin mode → Test touchscreen (multi-point drawing); tap a text field → the touch keyboard opens. |
 | Microphone, speakers, camera | Admin mode → hardware tests; then a spoken AMIGO question in Hebrew and Russian. |
 | Camera permission only for AMIGO | Admin can't navigate elsewhere; any other origin is blocked before loading. |
 | Hebrew RTL | AMIGO in Hebrew; status screens (unplug the network) show Hebrew right-to-left. |
-| Unauthorized exit prevention | As a visitor try every key combination and gesture; Ctrl+Alt+Del shows only Cancel (Shell Launcher / user shell mode). |
-| Administrator access | 5-second corner hold → PIN; wrong PIN ×5 → locked 5 min; exit to desktop → back after 30 min or restart. |
+| Closing | Alt+F4 or x → AMIGO closes and stays closed (not reopened by the service); the AMIGO icon opens it again. |
+| Administrator access | 5-second corner hold → PIN; wrong PIN ×5 → locked 5 min; Close AMIGO from the panel. |
 | Session privacy and reset | Ask a question, wait the inactivity time → welcome screen, language reset, no previous conversation (storage cleared). |
 | Network loss and recovery | Unplug the network → multilingual "service unavailable"; plug back → AMIGO returns by itself. |
-| Crash recovery | Task Manager is disabled for the kiosk user: from an admin session `taskkill /im KortexD.Kiosk.exe /f` → the launcher restarts it; repeat quickly → backoff grows (logs). |
+| Crash recovery | `taskkill /im KortexD.Kiosk.exe /f` → the launcher restarts it; repeat quickly → backoff grows (logs). |
 | Remote configuration | Change volume, inactivity time, URL, operating hours in the portal → applied within a minute. |
 | Automatic update | Publish 1.0.1 → staged, installed between visitors, health-checked; portal shows 1.0.1. |
 | Failed update rollback | Publish a build whose application exits at start → after 3 minutes the kiosk returns to 1.0.0 and reports it; the bad version is not retried. |

@@ -3,76 +3,13 @@ using System.Runtime.InteropServices;
 
 namespace KortexD.Kiosk;
 
-/// <summary>Windows calls the kiosk application needs. Application-level measures only: the keyboard filter and the
-/// hidden taskbar make casual exit hard, but they are NOT a Windows lockdown — that is the restricted kiosk user,
-/// Shell Launcher / the per-user shell and the policies applied by scripts\Set-KioskLockdown.ps1
-/// (docs\WINDOWS_LOCKDOWN.md). Ctrl+Alt+Del can never be blocked by an application, by design.</summary>
+/// <summary>Windows calls the application needs: touch points, display orientation, master volume.</summary>
 internal static class Native
 {
-    // ---------------------------------------------------------------------------------------- taskbar
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string cls, string? name);
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string? name);
-    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int cmd);
-
-    public static void ShowTaskbar(bool show)
-    {
-        var cmd = show ? 5 : 0;   // SW_SHOW / SW_HIDE
-        foreach (var cls in new[] { "Shell_TrayWnd", "Shell_SecondaryTrayWnd" })
-        {
-            var h = IntPtr.Zero;
-            while ((h = FindWindowEx(IntPtr.Zero, h, cls, null)) != IntPtr.Zero) ShowWindow(h, cmd);
-        }
-    }
-
-    // ---------------------------------------------------------------------------------------- keyboard filter
-    delegate IntPtr HookProc(int code, IntPtr wParam, IntPtr lParam);
-    [DllImport("user32.dll", SetLastError = true)] static extern IntPtr SetWindowsHookEx(int id, HookProc proc, IntPtr mod, uint thread);
-    [DllImport("user32.dll")] static extern bool UnhookWindowsHookEx(IntPtr h);
-    [DllImport("user32.dll")] static extern IntPtr CallNextHookEx(IntPtr h, int code, IntPtr w, IntPtr l);
-    [DllImport("user32.dll")] static extern short GetAsyncKeyState(int vk);
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern IntPtr GetModuleHandle(string? name);
-
-    [StructLayout(LayoutKind.Sequential)]
-    struct KbdLL { public uint vk, scan, flags, time; public IntPtr extra; }
-
-    static IntPtr _hook = IntPtr.Zero;
-    static HookProc? _proc;
-    public static bool KeyboardFilterOn => _hook != IntPtr.Zero;
-
-    /// <summary>Swallow Windows keys, Alt+Tab, Alt+Esc, Ctrl+Esc, Alt+F4 and Ctrl+Shift+Esc while the kiosk runs.</summary>
-    public static void BlockSystemKeys(bool on)
-    {
-        if (on && _hook == IntPtr.Zero)
-        {
-            _proc = (code, w, l) =>
-            {
-                if (code >= 0)
-                {
-                    var k = Marshal.PtrToStructure<KbdLL>(l);
-                    var alt = (k.flags & 0x20) != 0;
-                    var ctrl = (GetAsyncKeyState(0x11) & 0x8000) != 0;
-                    var shift = (GetAsyncKeyState(0x10) & 0x8000) != 0;
-                    var block = k.vk is 0x5B or 0x5C or 0x5D                    // LWin, RWin, Apps
-                                || (alt && k.vk is 0x09 or 0x1B or 0x73)       // Alt+Tab, Alt+Esc, Alt+F4
-                                || (ctrl && k.vk == 0x1B)                       // Ctrl+Esc (Start), Ctrl+Shift+Esc
-                                || (ctrl && shift && k.vk == 0x1B);
-                    if (block) return 1;
-                }
-                return CallNextHookEx(_hook, code, w, l);
-            };
-            _hook = SetWindowsHookEx(13, _proc, GetModuleHandle(null), 0);      // WH_KEYBOARD_LL
-        }
-        else if (!on && _hook != IntPtr.Zero)
-        {
-            UnhookWindowsHookEx(_hook);
-            _hook = IntPtr.Zero;
-        }
-    }
-
-    // ---------------------------------------------------------------------------------------- display
     [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
     public static int TouchPoints => GetSystemMetrics(95);      // SM_MAXIMUMTOUCHES (0 = no touch screen)
 
+    // ---------------------------------------------------------------------------------------- display
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     struct DEVMODE
     {

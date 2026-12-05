@@ -15,9 +15,10 @@ Kiosk computer (Windows 10/11 x64)
      config → ProgramData\KortexD\Kiosk\state\config.json (read by the app)
      signed updates → Program Files\KortexD\Kiosk\versions\<v>, state\active.json
      heartbeat / commands / logs ↔ server; control file → the application
-     watchdog: restarts the launcher task when the application stops reporting
-  kiosk user session ── KortexD.Kiosk.Agent.exe -launcher  (logon task, or the user's shell)
-     starts versions\<active>\KortexD.Kiosk.exe; restarts it (backoff 2 s → 5 min), kills a hung one
+     watchdog: restarts the launcher task when AMIGO stopped without being closed by the user
+  user session ── KortexD.Kiosk.Agent.exe -launcher  (sign-in task for every user, AMIGO desktop / Start menu icon)
+     starts versions\<active>\KortexD.Kiosk.exe; restarts it after a crash (backoff 2 s → 5 min), kills a hung one;
+     ends when the user closes AMIGO (Alt+F4, exit key) — the service does not reopen a closed AMIGO
   KortexD.Kiosk.exe (WPF + WebView2) ── https://amigo.kortexd.com/
      writes runtime\app-status.json every 3 s; reads runtime\control.json
 ```
