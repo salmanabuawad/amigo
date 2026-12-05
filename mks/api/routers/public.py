@@ -161,7 +161,8 @@ async def transcribe(request: Request, audio: UploadFile = File(...), language: 
         raise HTTPException(422, str(e)) from e
     # unclear speech (noise, mumbling): the resident is asked to repeat — never a guessed question answered
     from ... import appsettings  # noqa: PLC0415
-    why = sp.unclear(res.get("quality")) if appsettings.get("voice_session").get("ask_repeat_when_unclear", True) else None
+    vs = appsettings.get("voice_session")
+    why = sp.unclear(res.get("quality"), vs.get("noise_sensitivity", "low")) if vs.get("ask_repeat_when_unclear", True) else None
     if why:
         log.info("unclear speech: %s", why)
     return {"text": (res.get("text") or "").strip(), "language": res.get("language"), "seconds": res.get("seconds"),

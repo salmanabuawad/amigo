@@ -75,7 +75,7 @@ DEFAULT_TEST_INTERFACE = {"enabled": True}
 # motion only, no faces compared, nothing stored.
 DEFAULT_VOICE_SESSION = {"detect_language": "first_question", "max_question_seconds": 15, "end_on_thanks": True,
                          "end_after_idle_seconds": 60, "end_when_nobody_present": False, "nobody_present_seconds": 20,
-                         "ask_repeat_when_unclear": True}
+                         "ask_repeat_when_unclear": True, "noise_sensitivity": "low"}
 
 # answers of verified structured rights written from the record's fields (no model call); off → the model writes them
 DEFAULT_ANSWERS = {"structured_deterministic": True}
@@ -193,6 +193,8 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
                 raise ValueError(f"{k} must be between {lo} and {hi}")
         v["end_on_thanks"], v["end_when_nobody_present"] = bool(v["end_on_thanks"]), bool(v["end_when_nobody_present"])
         v["ask_repeat_when_unclear"] = bool(v["ask_repeat_when_unclear"])
+        if v["noise_sensitivity"] not in ("low", "medium", "high"):
+            raise ValueError("noise_sensitivity must be low, medium or high")
         return v
     if key == "test_interface":
         return {"enabled": bool(value.get("enabled", True))}

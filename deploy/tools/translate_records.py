@@ -45,7 +45,8 @@ TERMS = """Official names (write them like this):
 - street names: keep the Hebrew and add the Latin reading (Cyrillic for Russian) in brackets"""
 PROMPT = ("You translate official Israeli rights information from Hebrew into {lang} for new immigrants. Translate "
           "faithfully and plainly: keep every number, amount, date, percentage, phone number and condition exactly; add "
-          "nothing, drop nothing, no explanations.\n" + TERMS + "\nYou get a JSON object {{\"1\": hebrew, \"2\": hebrew, "
+          "nothing, drop nothing, no explanations. Write every number and date exactly as in the Hebrew (1.1.2022 stays "
+          "1.1.2022, 09-9678142 stays 09-9678142); do not turn words into numbers.\n" + TERMS + "\nYou get a JSON object {{\"1\": hebrew, \"2\": hebrew, "
           "...}}. Answer with the same keys and the {lang} translations: {{\"1\": translation, ...}}.")
 
 _HEB = re.compile(r"[א-ת]")
@@ -127,6 +128,9 @@ def main() -> None:
     for lang in a.lang.split(","):
         path = OUT / f"{lang}.json"
         done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        for t in all_texts:                 # nothing to translate (an amount, a percentage, a phone number)
+            if t not in done and not re.search(r"[\u05d0-\u05ea]", t):
+                done[t] = t
         todo = [t for t in all_texts if t not in done]
         rejected: dict[str, str] = {}
         t0 = time.time()

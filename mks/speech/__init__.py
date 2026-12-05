@@ -148,20 +148,26 @@ def _transcribe_local(data: bytes, hint: str | None, language: str | None) -> di
     raise error if isinstance(error, SpeechError) else SpeechError(f"speech-to-text failed: {type(error).__name__}")
 
 
-def unclear(quality: dict | None) -> str | None:
-    """Why a transcription is too uncertain to answer (noise, mumbling), or None. Calibrated on 2026-12-05 with
-    synthesized questions under rising noise: correct transcriptions had mean word log-probability ≥ -0.11 and ≤ 9 %
-    uncertain words; wrong ones ("באמונה" for "בארנונה") ≤ -0.19 or ≥ 14 %. A wrong question is worse than a repeat."""
+# how readily a transcription counts as unclear: (language probability below, mean word log-probability below, share of
+# uncertain words at least). "high" is the 2026-12-05 calibration (correct transcriptions: mean ≥ -0.11, ≤ 9 % uncertain
+# words); "low" (the default since the owner asked for less sensitivity) asks to repeat only for clearly garbled speech
+# (noisy test recordings: mean -1.1 and below).
+NOISE_SENSITIVITY = {"low": (0.3, -0.5, 0.5), "medium": (0.4, -0.3, 0.35), "high": (0.5, -0.15, 0.25)}
+
+
+def unclear(quality: dict | None, sensitivity: str = "low") -> str | None:
+    """Why a transcription is too uncertain to answer (noise, mumbling), or None."""
     if not quality:
         return None
     if not quality.get("words"):
         return "no words (noise only)"
+    lp_min, mean_min, share_max = NOISE_SENSITIVITY.get(sensitivity, NOISE_SENSITIVITY["low"])
     lp = quality.get("language_probability")
-    if lp is not None and lp < 0.5:
+    if lp is not None and lp < lp_min:
         return f"language uncertain ({lp:.2f})"
-    if quality.get("mean_logprob") is not None and quality["mean_logprob"] < -0.15:
+    if quality.get("mean_logprob") is not None and quality["mean_logprob"] < mean_min:
         return f"words uncertain (mean {quality['mean_logprob']})"
-    if quality.get("low_share") is not None and quality["low_share"] >= 0.25:
+    if quality.get("low_share") is not None and quality["low_share"] >= share_max:
         return f"words uncertain ({int(quality['low_share'] * 100)} % of them)"
     return None
 

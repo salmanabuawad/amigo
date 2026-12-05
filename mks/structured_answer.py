@@ -111,7 +111,8 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str]) 
     # the main rules first (special groups after), at most three
     # the resident's general rules; a special group's rule (soldiers, seniors, low income…) only when they said they
     # belong to it, or when the right has no general rule (external QA d02-09: unnecessary military information)
-    shown = main[:3]
+    mine = [v for v in variants if RR.resident_group_variant(v, told)]
+    shown = (mine or main)[:3]          # the resident's own group's rule, when they said which
     out: list[str] = []
     omitted: set[str] = set()       # facts left out on purpose: the question asks about something else
     name = _tr(rec.get("name_he"), lang)
@@ -152,8 +153,9 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str]) 
             elif v.get("duration_he"):
                 omitted.add(str(v["duration_he"]))
             # a condition with a deadline or a period is a key fact of the right ("within 12 months of aliyah")
-            conds = [e for e in v.get("eligibility_he") or []
-                     if "eligibility" in asked or intent == "personal" or re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e))]
+            conds = [e for e in v.get("eligibility_he") or [] if str(e) != str(v.get("duration_he"))
+                     and str(e) not in parts and (
+                     "eligibility" in asked or intent == "personal" or re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e)))]
             if conds:
                 parts.append(f"{L['conditions'][lang]}: {_tr(conds, lang)}")
             excl = [e for e in v.get("exclusions_he") or [] if e and str(e) != "None"]

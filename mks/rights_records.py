@@ -427,17 +427,31 @@ def known_facts(texts: list[str]) -> set[str]:
 
 
 _EXCEPTION = r"הכנסה נמוכה|קצבאות? קיום|הבטחת הכנסה"
+_ORIGIN = r"אתיופיה|מתימן|תימן|בני מנשה|חבר העמים|מזרח אירופה"
+_ORIGIN_SAID = (r"אתיופ|תימן|מנשה|ethiop|[ée]thiop|etiop|эфиоп|ኢትዮጵ|yemen|y[ée]men|йемен|menash|менаше|"
+                r"חבר העמים|ussr|cis\b|ex-urss|снг|советск")
+
+
+def resident_group_variant(v: dict, told: list[str]) -> bool:
+    """A variant for a special group or origin the resident said they belong to (their own rule)."""
+    group = re.sub(r"\([^)]*\)|כולל[^,;]*", "", str(v.get("group_he") or ""))
+    if any(re.search(pat, group) and mentions_group(told, key) for key, (pat, _) in SPECIAL_GROUPS.items()):
+        return True
+    return bool(re.search(_ORIGIN, group)) and bool(re.search(_ORIGIN_SAID, " ".join(told), re.I))
 
 
 def _exception_variant(v: dict, told: list[str]) -> bool:
     """A variant for a special group (soldiers, seniors, disability, students, single parents, low income) that the
     resident has not said they belong to."""
-    text = " ".join(str(x) for x in [v.get("group_he"), *(v.get("eligibility_he") or [])] if x)
+    # "(כולל מקבלי הבטחת הכנסה)" widens a general group; it does not make it a special one
+    group = re.sub(r"\([^)]*\)|כולל[^,;]*", "", str(v.get("group_he") or ""))
+    said = " ".join(told)
     for key, (rec_pat, _) in SPECIAL_GROUPS.items():
-        if re.search(rec_pat, str(v.get("group_he") or "")) and not mentions_group(told, key):
+        if re.search(rec_pat, group) and not mentions_group(told, key):
             return True
-    return bool(re.search(_EXCEPTION, str(v.get("group_he") or ""))) and not re.search(
-        r"הכנסה|קצב|income|revenu|ingreso|доход|ገቢ", " ".join(told), re.I)
+    if re.search(_ORIGIN, group) and not re.search(_ORIGIN_SAID, said, re.I):
+        return True                     # a rule for olim from particular countries, for a resident who did not say so
+    return bool(re.search(_EXCEPTION, group)) and not re.search(r"הכנסה|קצב|income|revenu|ingreso|доход|ገቢ", said, re.I)
 
 
 def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
