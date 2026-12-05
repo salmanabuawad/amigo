@@ -5,7 +5,9 @@ export interface Category {
   id: string; icon?: string; color?: string; enabled?: boolean;
   labels?: Partial<Record<string, string>>; prompts?: Partial<Record<string, string>>;
 }
-export interface PublicConfig { categories: Category[]; voice_answers_default?: boolean }
+export interface VoiceSession { detect_language: 'first_question' | 'every_question'; max_question_seconds: number; end_on_thanks: boolean;
+  end_after_idle_seconds: number; end_when_nobody_present: boolean; nobody_present_seconds: number }
+export interface PublicConfig { categories: Category[]; voice_answers_default?: boolean; voice_session?: VoiceSession }
 export interface VoiceInfo { stt?: Partial<Record<string, boolean>>; tts?: Partial<Record<string, boolean>>; max_seconds?: number }
 export interface Visemes { url: string; levels: number; cols: number; tile_w: number; tile_h: number; box?: [number, number, number, number] }
 export interface AvatarConfig { mode: 'orb' | 'illustrated' | 'video' | string; clips?: Record<string, string>; visemes?: Visemes; aspect?: number }

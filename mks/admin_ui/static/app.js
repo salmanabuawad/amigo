@@ -521,6 +521,7 @@ const NAV = [
   { section: 'Assistant', any: ['dashboard.read'] },
   { id: 'assistant/categories', label: 'Categories & translations', perm: 'dashboard.read' },
   { id: 'assistant/welcome', label: "Mayor's welcome", perm: 'dashboard.read' },
+  { id: 'assistant/voice', label: 'Voice sessions', perm: 'dashboard.read' },
   { id: 'assistant/graph', label: 'Knowledge graph', perm: 'dashboard.read' },
   { id: 'assistant/rights', label: 'Rights providers', perm: 'dashboard.read' },
   { id: 'assistant/reviewed', label: 'Reviewed answers', perm: 'dashboard.read' },
@@ -605,6 +606,7 @@ const ROUTES = [
   { re: /^\/translations$/, nav: 'translations', perm: 'sources.read', render: (r) => screenTranslations(r) },
   { re: /^\/assistant\/categories$/, nav: 'assistant/categories', perm: 'dashboard.read', render: (r, m, q) => screenCategories(r, q) },
   { re: /^\/assistant\/welcome$/, nav: 'assistant/welcome', perm: 'dashboard.read', render: (r) => screenWelcome(r) },
+  { re: /^\/assistant\/voice$/, nav: 'assistant/voice', perm: 'dashboard.read', render: (r) => screenVoiceSessions(r) },
   { re: /^\/assistant\/graph$/, nav: 'assistant/graph', perm: 'dashboard.read', render: (r) => screenKnowledgeGraph(r) },
   { re: /^\/assistant\/rights$/, nav: 'assistant/rights', perm: 'dashboard.read', render: (r, m, q) => screenRightsProviders(r, q) },
   { re: /^\/assistant\/reviewed$/, nav: 'assistant/reviewed', perm: 'dashboard.read', render: (r, m, q) => screenReviewedAnswers(r, q) },
@@ -2950,3 +2952,33 @@ async function screenReviewedAnswers(root, q) {
 /* =========================================================================================== start */
 
 boot();
+
+
+/* =========================================================================================== voice sessions */
+async function screenVoiceSessions(root) {
+  const st = await api.get('/api/admin/settings/voice_session');
+  const v = st.value || {};
+  const editable = can('collections.manage');
+  const detect = select([['first_question', "The resident's first question after Amigo's opening; that language is kept for the session (recommended)"],
+                         ['every_question', 'Every question (the language may change during the session)']], v.detect_language || 'first_question');
+  const num = (val, min, max) => h('input', { type: 'number', min: String(min), max: String(max), step: '1', value: String(val) });
+  const maxQ = num(v.max_question_seconds ?? 15, 5, 30);
+  const thanks = checkbox('End the session when the resident says "thank you"', v.end_on_thanks !== false);
+  const idle = num(v.end_after_idle_seconds ?? 60, 0, 600);
+  const cam = checkbox('End the session when the kiosk camera sees nobody in front of it (motion only — no faces are compared, nothing is stored or sent)', !!v.end_when_nobody_present);
+  const camSec = num(v.nobody_present_seconds ?? 20, 5, 300);
+  const save = btn('Save', { variant: 'primary', onClick: (ev) => withBusy(ev.currentTarget, async () => {
+    await api.put('/api/admin/settings/voice_session', {
+      detect_language: detect.value, max_question_seconds: Number(maxQ.value), end_on_thanks: thanks.input.checked,
+      end_after_idle_seconds: Number(idle.value), end_when_nobody_present: cam.input.checked, nobody_present_seconds: Number(camSec.value) });
+    toast('Voice session settings saved. Residents get them on their next visit.'); render();
+  }) });
+  root.append(pageHead('Voice sessions', 'How Amigo listens to a resident and when a session ends (the conversation, its language and the microphone are released and the starting screen returns for the next resident).'),
+    card({ title: 'Language' }, field('Detect the spoken language on', detect)),
+    card({ title: 'Question length' }, field('Maximum length of one question, in seconds (recording also stops by itself when the resident finishes speaking)', maxQ)),
+    card({ title: 'Ending a session' }, thanks.el,
+      field('End the session after this many seconds with nobody speaking (0 = never)', idle),
+      cam.el, field('…after this many seconds with nobody in front of the camera', camSec),
+      h('p', { class: 'muted' }, 'No biometrics: Amigo never compares voices or faces to tell one resident from another.')),
+    editable ? h('div', { class: 'row' }, save) : h('p', { class: 'muted' }, 'You can view these settings; changing them needs the collections.manage permission.'));
+}

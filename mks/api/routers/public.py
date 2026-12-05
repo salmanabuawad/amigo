@@ -294,7 +294,7 @@ def config():
 
     cats = [c for c in appsettings.get("assistant.categories")["categories"] if c.get("enabled", True)]
     return {"languages": [{"code": k, "name": v} for k, v in LANGUAGES.items()], "categories": cats,
-            "voice_answers_default": True}
+            "voice_answers_default": True, "voice_session": appsettings.get("voice_session")}
 
 
 @router.get("/rights")

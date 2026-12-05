@@ -70,8 +70,15 @@ DEFAULT_ELEVENLABS = {"api_key_enc": "", "voice_id": "", "voices": {}}   # voice
 # The public text testing page (/test, /api/test/chat; mks/test_interface.py): on unless an administrator turns it off.
 DEFAULT_TEST_INTERFACE = {"enabled": True}
 
+# Resident voice sessions (owner, 2026-12-05): language detection, question length, how a session ends. No biometrics:
+# a session ends on "thank you", after a quiet period, or (optional, kiosk camera) when nobody is in front of it —
+# motion only, no faces compared, nothing stored.
+DEFAULT_VOICE_SESSION = {"detect_language": "first_question", "max_question_seconds": 15, "end_on_thanks": True,
+                         "end_after_idle_seconds": 60, "end_when_nobody_present": False, "nobody_present_seconds": 20}
+
 DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
             "elevenlabs": DEFAULT_ELEVENLABS, "test_interface": DEFAULT_TEST_INTERFACE,
+            "voice_session": DEFAULT_VOICE_SESSION,
             # the resident app's municipal knowledge graph (mks/knowledge_graph.py; generator deploy/tools/build_knowledge_graph.py)
             "knowledge_graph": _graph_seed()}
 SECRET_FIELDS: dict[str, tuple[str, ...]] = {"elevenlabs": ("api_key_enc",)}
@@ -165,6 +172,20 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
         v["enabled"], v["show_photo"] = bool(v["enabled"]), bool(v["show_photo"])
         if v["spoken"] not in ("he", "each"):
             raise ValueError("spoken must be 'he' or 'each'")
+        return v
+    if key == "voice_session":
+        v = {**DEFAULT_VOICE_SESSION, **{k: (previous or {})[k] for k in DEFAULT_VOICE_SESSION if k in (previous or {})},
+             **{k: value[k] for k in DEFAULT_VOICE_SESSION if k in value}}
+        if v["detect_language"] not in ("first_question", "every_question"):
+            raise ValueError("detect_language must be first_question or every_question")
+        for k, lo, hi in (("max_question_seconds", 5, 30), ("end_after_idle_seconds", 0, 600), ("nobody_present_seconds", 5, 300)):
+            try:
+                v[k] = int(v[k])
+            except (TypeError, ValueError) as e:
+                raise ValueError(f"{k} must be a whole number") from e
+            if not lo <= v[k] <= hi:
+                raise ValueError(f"{k} must be between {lo} and {hi}")
+        v["end_on_thanks"], v["end_when_nobody_present"] = bool(v["end_on_thanks"]), bool(v["end_when_nobody_present"])
         return v
     if key == "test_interface":
         return {"enabled": bool(value.get("enabled", True))}

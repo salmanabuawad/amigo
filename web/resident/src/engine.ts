@@ -203,7 +203,10 @@ export function lockLang() { langLocked = true; try { sessionStorage.setItem('am
 // every question with a small Whisper model (about 1 s), and the server only switches on strong evidence. A flag
 // tapped by one visitor is released after a pause long enough that the next person at the kiosk is someone else.
 const NEW_VISITOR_MS = 2 * 60 * 1000;
-const QUESTION_MAX_S = 15;   // owner's rule (2026-12-05): one question, at most 15 seconds
+const QUESTION_MAX_S = 15;   // owner's rule (2026-12-05): one question, at most 15 seconds (admin: Voice sessions)
+// the administrators' voice-session settings (portal → Assistant → Voice sessions), with the owner's defaults
+const vs = () => ({ detect_language: 'first_question', max_question_seconds: QUESTION_MAX_S, end_on_thanks: true,
+  end_after_idle_seconds: 60, end_when_nobody_present: false, nobody_present_seconds: 20, ...(ui.config?.voice_session || {}) });
 let lastTurnAt = 0;
 function shouldDetect(): boolean {
   const now = Date.now();
@@ -234,7 +237,7 @@ async function listen() {
   setStatus(t().listening); setAmigo('listening');
   const recording = mic.record({
     // one complete question: recording stops on the pause after speech, and never runs longer than 15 seconds
-    maxSeconds: Math.min(ui.voice?.max_seconds || QUESTION_MAX_S, QUESTION_MAX_S),
+    maxSeconds: Math.min(ui.voice?.max_seconds || 60, vs().max_question_seconds || QUESTION_MAX_S),
     onLevel: (l) => { setLevel(l); if (!ui.recording && mic.recording) paintTalk(); },
   });
   paintTalk();   // after record() started, so the talk button shows "stop"
@@ -242,6 +245,9 @@ async function listen() {
   const continuing = handsFree && !paused && tab === 'voice';
   if (blob) { if (!KEEP_MIC && (isApple || !handsFree)) mic.close(); idleCycles = 0; }
   if (!blob) {
+    // nobody spoke for the quiet period after a conversation: the resident has left — end the session
+    const idleS = vs().end_after_idle_seconds;
+    if (idleS > 0 && conv && conv.messages.length && Date.now() - lastActivityAt > idleS * 1000) { endSession(); return; }
     if (continuing && ++idleCycles < 15) {      // nobody spoke yet: keep listening (about 2 minutes), no button needed
       setStatus(''); paintTalk();
       setTimeout(() => { if (handsFree && !paused && tab === 'voice' && !busy && !player.busy) void listen(); }, 150);
@@ -258,9 +264,11 @@ async function listen() {
     const { text, language } = await api.transcribe(blob, detectNow ? `auto:${lang}` : lang);
     setStatus('');
     if (detectNow && language && isLang(language) && language !== lang) switchTo(language);
-    // the first question after the opening decides the language: kept for the rest of the session
-    if (detectNow && language && isLang(language)) lockLang();
-    if (text && text.trim()) void ask(text.trim(), { via: 'voice' });
+    // the first question after the opening decides the language: kept for the rest of the session (or, if the
+    // administrators chose so, detected again on every question)
+    if (detectNow && language && isLang(language) && vs().detect_language === 'first_question') lockLang();
+    lastActivityAt = Date.now();
+    if (text && text.trim()) { void presence.start(); presence.seen(); void ask(text.trim(), { via: 'voice' }); }
     else { setStatus(t().noSpeech); setAmigo('welcoming'); paintTalk(); if (handsFree) setHands(false); }   // not left on "thinking"
   } catch { setStatus(t().voiceErr); set({ fault: true }); setAmigo('welcoming'); if (handsFree) setHands(false); }
 }
@@ -307,7 +315,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
           result.content += ev.text; speaker.push(ev.text);
         } else if (ev.type === 'done') {
           result.status = ev.status; if (ev.answer) result.content = ev.answer; result.followups = ev.followups || [];
-          if ((ev as { smalltalk?: string }).smalltalk === 'thanks') endAfterReply = true;
+          if ((ev as { smalltalk?: string }).smalltalk === 'thanks' && vs().end_on_thanks) endAfterReply = true;
         }
       });
     if (!r.ok) { result.content = r.status === 429 ? tt.slow : r.status === 503 ? tt.down : tt.error; set({ fault: true }); }
@@ -336,12 +344,42 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   if (!player.busy && handsFree) onPlayerIdle();
 }
 
+// ------------------------------------------------------------------ presence in front of the kiosk (optional)
+// Motion only: the camera picture is reduced to 32×24 grey dots twice a second and compared with the previous one;
+// nothing is stored, sent or compared with anyone. Nobody moving in front of the kiosk for the set time ends the session.
+const presence = (() => {
+  let stream: MediaStream | null = null, timer = 0, last: Uint8ClampedArray | null = null, seenAt = Date.now();
+  const canvas = document.createElement('canvas'); canvas.width = 32; canvas.height = 24;
+  const video = document.createElement('video'); video.muted = true; video.playsInline = true;
+  async function start() {
+    if (stream || !vs().end_when_nobody_present || !navigator.mediaDevices?.getUserMedia) return;
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { width: 160, height: 120, facingMode: 'user' }, audio: false }); }
+    catch { stream = null; return; }                       // no camera or refused: the other session rules still apply
+    video.srcObject = stream; void video.play(); seenAt = Date.now();
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    timer = window.setInterval(() => {
+      if (!ctx || video.readyState < 2) return;
+      ctx.drawImage(video, 0, 0, 32, 24);
+      const px = ctx.getImageData(0, 0, 32, 24).data;
+      const grey = new Uint8ClampedArray(32 * 24);
+      for (let i = 0; i < grey.length; i++) grey[i] = (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3;
+      if (last) { let d = 0; for (let i = 0; i < grey.length; i++) d += Math.abs(grey[i] - last[i]); if (d / grey.length > 3) seenAt = Date.now(); }
+      last = grey;
+      if (conv && conv.messages.length && !busy && !player.busy && Date.now() - seenAt > vs().nobody_present_seconds * 1000) endSession();
+    }, 500);
+  }
+  function stop() { clearInterval(timer); timer = 0; last = null; stream?.getTracks().forEach((t) => t.stop()); stream = null; }
+  addEventListener('pagehide', stop);
+  return { start, stop, seen: () => { seenAt = Date.now(); } };
+})();
+
 // ------------------------------------------------------------------ the end of a session
 // "thank you" from the resident (owner's rule, 2026-12-05): Amigo answers, then the session ends — the conversation,
 // the language and the microphone are released and the starting screen returns for the next resident
 let endAfterReply = false;
+let lastActivityAt = Date.now();
 function endSession() {
-  endAfterReply = false;
+  endAfterReply = false; presence.stop(); lastActivityAt = Date.now();
   player.stop(); try { mic.finish(); if (!KEEP_MIC) mic.close(); } catch { /* */ }
   paused = false; idleCycles = 0;
   langLocked = false; try { sessionStorage.removeItem('amigo.langLocked'); } catch { /* */ }

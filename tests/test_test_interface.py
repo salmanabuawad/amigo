@@ -112,3 +112,19 @@ def test_thank_you_is_marked_for_ending_the_session(client):
     """Owner's rule (2026-12-05): a thank-you ends the resident's session; the server marks it."""
     r = client.post("/api/public/chat/stream", json={"question": "תודה רבה", "history": []})
     assert '"smalltalk": "thanks"' in r.text
+
+
+def test_voice_session_settings(client, admin):
+    """Portal → Assistant → Voice sessions: validated, and given to the resident app."""
+    d = client.get("/api/public/config").json()["voice_session"]
+    assert d["detect_language"] == "first_question" and d["max_question_seconds"] == 15 and d["end_on_thanks"] is True
+    assert d["end_when_nobody_present"] is False
+    r = client.put("/api/admin/settings/voice_session", headers=admin, json={"max_question_seconds": 60})
+    assert r.status_code == 422
+    r = client.put("/api/admin/settings/voice_session", headers=admin,
+                   json={"detect_language": "every_question", "max_question_seconds": 20, "end_after_idle_seconds": 0})
+    assert r.status_code == 200, r.text
+    from mks import appsettings
+    appsettings._cache.clear()
+    d = client.get("/api/public/config").json()["voice_session"]
+    assert d["detect_language"] == "every_question" and d["max_question_seconds"] == 20 and d["end_after_idle_seconds"] == 0
