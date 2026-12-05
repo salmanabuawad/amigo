@@ -72,7 +72,7 @@ Rules:
 - When a reference says official sources differ: if it is resolved, give the applicable value and why in a few words
   (e.g. Netanya's own rate); if UNRESOLVED, say the sources differ and whom to verify with."""
 
-REFS_BUDGET = 4200     # characters of references per request (measured: ~3,000 tokens with the instructions)
+REFS_BUDGET = 8000     # characters of references per request (~5,000 tokens with the instructions; 8k context on the 16 GB GPU)
 
 TASK = {
     "specific": "Answer in 3 or 4 short sentences (it may be read aloud): what the right is, who may qualify, the benefit, "
