@@ -1,0 +1,206 @@
+[
+ {
+  "id": "d02-01",
+  "question": "עליתי באפריל 2025. מאיזה חודש ועד מתי אקבל סיוע בשכר דירה?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "expect": [
+   [
+    "\\b7\\b",
+    "השביעי",
+    "שביעי"
+   ],
+   [
+    "\\b30\\b"
+   ]
+  ],
+  "forbid": [
+   "(סוף )?השנה החמישית"
+  ],
+  "critical": true,
+  "basis": "kz-rent-olim: \"מי שעלו החל מתאריך ה-1.3.2024 זכאים אוטומטית ... החל מהחודש השביעי לעלייתם\"; \"הסיוע ניתן עד לחודש ה-30 לעלייתם לארץ\""
+ },
+ {
+  "id": "d02-02",
+  "question": "I made aliyah in 2022. Until when do I get rent assistance?",
+  "language": "en",
+  "intent": "personal",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "expect": [
+   [
+    "(?i)\\b8\\b",
+    "(?i)eighth",
+    "(?i)8th"
+   ],
+   [
+    "(?i)fifth year",
+    "(?i)5th year",
+    "(?i)five years",
+    "(?i)\\b5 years"
+   ]
+  ],
+  "forbid": [
+   "(?i)\\b30(th)? months?"
+  ],
+  "critical": true,
+  "basis": "kz-rent-olim: \"מי שעלו עד תאריך ה-29.2.2024 ... החל מהחודש השמיני לעלייתם\"; \"ברוב המקרים הסיוע ניתן עד לסוף השנה החמישית בארץ\""
+ },
+ {
+  "id": "d02-03",
+  "question": "Нужно ли подавать заявление на пособие на съём квартиры после סל קליטה, или его платят сами?",
+  "language": "ru",
+  "intent": "procedure",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "expect": [
+   [
+    "(?i)автоматич"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "kz-rent-olim: \"לאחר מכן העולים זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון\"; \"במרבית המקרים קצבת שכר הדירה משולמת באופן אוטומטי\""
+ },
+ {
+  "id": "d02-04",
+  "question": "טלפון מוקד שכר דירה לעולים",
+  "language": "he",
+  "intent": "specific",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "expect": [
+   [
+    "2310"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-rent-hotline-olim: \"ניתן להתקשר למוקד בטלפון *2310\""
+ },
+ {
+  "id": "d02-05",
+  "question": "כמה שנים עולה יכול להיות זכאי לדיור ציבורי?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "2",
+  "record": "public-housing-olim",
+  "expect": [
+   [
+    "\\b15\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-public-housing-olim: \"תקופת הזכאות לעולים היא 15 שנה מיום עלייתם\""
+ },
+ {
+  "id": "d02-06",
+  "question": "Quels documents faut-il présenter à la banque pour le certificat d'éligibilité au prêt immobilier des olim ?",
+  "language": "fr",
+  "intent": "procedure",
+  "domain": "2",
+  "record": "mortgage-olim",
+  "expect": [
+   [
+    "(?i)certificat d.ol",
+    "(?i)teoudat ol",
+    "(?i)teudat ol",
+    "(?i)תעודת עולה",
+    "(?i)certificat d.immigr",
+    "(?i)carte de nouvel immigrant",
+    "(?i)carte d.immigrant"
+   ],
+   [
+    "(?i)mariage"
+   ],
+   [
+    "(?i)arm[ée]e",
+    "(?i)tsahal",
+    "(?i)militaire",
+    "(?i)צה\\\"ל"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-mortgage-olim: \"תעודת עולה, תעודות זהות, אישור שירות בצה\\\"ל, תעודת נישואין (לזוגות נשואים)\""
+ },
+ {
+  "id": "d02-07",
+  "question": "¿Hasta cuántos años después de la aliá puedo pedir la hipoteca para olim?",
+  "language": "es",
+  "intent": "specific",
+  "domain": "2",
+  "record": "mortgage-olim",
+  "expect": [
+   [
+    "(?i)\\b15\\b",
+    "(?i)quince"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-mortgage-olim: \"תקופת הזכאות נמשכת 15 שנה מיום העלייה לארץ\""
+ },
+ {
+  "id": "d02-08",
+  "question": "אני אמא חד הורית, עליתי ב-2023. עד מתי מקבלים סיוע בשכר דירה?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "expect": [
+   [
+    "השישית",
+    "שישית",
+    "\\b6 שנים",
+    "שש שנים"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-rent-olim (מי שעלו עד 29.2.2024): \"הורים עצמאיים (הורים יחידים) זכאים לסיוע עד לסוף השנה השישית בארץ\""
+ },
+ {
+  "id": "d02-09",
+  "question": "אני גר בדיור ציבורי. מגיע לי גם סיוע בשכר דירה לעולים?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "expect": [
+   [
+    "אינם זכאים",
+    "אינך זכאי",
+    "אינך זכאית",
+    "לא זכאי",
+    "לא זכאית",
+    "לא מגיע",
+    "לא ניתן",
+    "אינו ניתן",
+    "לא תהיה זכאי"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-rent-olim (מי לא זכאי): \"מי שמתגוררים בשכירות מסובסדת ב דיור הציבורי\"; govil-ch03: \"בתנאי שאין בבעלותכם דירה בארץ ואינכם מתגוררים בדיור ציבורי\""
+ },
+ {
+  "id": "d02-10",
+  "question": "ለአዲስ ገቢዎች የቤት ኪራይ እርዳታ የጥሪ ማዕከል ስልክ ቁጥር ስንት ነው?",
+  "language": "am",
+  "intent": "specific",
+  "domain": "2",
+  "record": "rent-assistance-olim",
+  "expect": [
+   [
+    "2310"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-rent-hotline-olim: \"ניתן להתקשר למוקד בטלפון *2310\""
+ }
+]

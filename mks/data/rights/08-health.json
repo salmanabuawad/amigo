@@ -1,0 +1,674 @@
+[
+ {
+  "id": "health-fund-registration-olim",
+  "domain": "8",
+  "name_he": "רישום לקופת חולים לעולים חדשים",
+  "description_he": "כדי לקבל שירותי בריאות חובה להיות רשומים לאחת מ-4 קופות החולים, לפי בחירתכם. עולה חדש נרשם בשדה התעופה, בסניף דואר או באתר הביטוח הלאומי; אחרי 90 יום מהעלייה – רק בסניף הביטוח הלאומי.",
+  "variants": [
+   {
+    "group_he": "עולה שנקלט כעולה בשדה התעופה",
+    "eligibility_he": [
+     "עולה חדש"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "רישום לקופת חולים מיד עם ההגעה לישראל במשרד הקליטה בשדה התעופה; מי שלא נרשם שם – בכל סניף דואר, ואחרי שלושה שבועות מההגעה גם באתר הביטוח הלאומי",
+    "duration_he": "רישום שלא נעשה בתוך 90 יום מיום העלייה נעשה רק בסניף הביטוח הלאומי הקרוב למקום המגורים",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "מי שנכנס לישראל כתייר ושינה את מעמדו לעולה דרך רשות האוכלוסין וההגירה",
+    "eligibility_he": [
+     "לא חלפו 90 יום ממועד העלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "רישום לקופת חולים בעת הנפקת תעודת העולה במשרד העלייה והקליטה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "בחירת אחת מ-4 קופות החולים",
+   "בשדה התעופה: רישום במשרד הקליטה מיד עם ההגעה לישראל",
+   "מי שלא נרשם בשדה התעופה: רישום בכל סניף של רשות הדואר (יש להגיע למקום)",
+   "לאחר שלושה שבועות מיום ההגעה לישראל: אפשר להירשם באתר הביטוח הלאומי",
+   "מי שלא נרשם בתוך 90 יום מיום העלייה: הרישום נעשה רק בסניף הביטוח הלאומי הקרוב למקום המגורים",
+   "מעבר לקופת חולים אחרת: דרך אתר הביטוח הלאומי או באחד מסניפי הדואר"
+  ],
+  "authority_he": "המוסד לביטוח לאומי (רישום לקופות החולים)",
+  "apply_url": null,
+  "info_url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx",
+  "links": [
+   {
+    "label_he": "רישום לקופת חולים ותשלום דמי ביטוח – עולים חדשים (ביטוח לאומי)",
+    "url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "מעבר בין קופות חולים (שירות מקוון של הביטוח הלאומי)",
+    "url": "https://b2b.btl.gov.il/BTL.ILG.Payments/MaavarKupotCholimInfo.aspx",
+    "kind": "form"
+   },
+   {
+    "label_he": "ביטוח בריאות וביטוח לאומי – מדריך זכויות לעולה (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=5",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים). בעיה ברישום: מרכז המידע באגף הקליטה של עיריית נתניה, טלפון 099678142",
+  "geography": "national",
+  "source_authority": "המוסד לביטוח לאומי; משרד העלייה והקליטה",
+  "source_version": "נשלף 2026-12-05",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "procedure",
+    "values": [
+     "מדריך משרד העלייה והקליטה: מי שלא נרשם בנתב\"ג נרשם בסניפי הדואר, ואחרי 3 שבועות באתר הביטוח הלאומי (בלי מגבלת זמן)",
+     "הביטוח הלאומי: אם הרישום לא בוצע בתוך 90 יום מיום העלייה – רק בסניף הביטוח הלאומי הקרוב למקום המגורים"
+    ],
+    "resolution_he": "הביטוח הלאומי הוא הגוף שרושם לקופות החולים ודף העולים שלו מפרט יותר: בתוך 90 יום מהעלייה – דואר או אתר הביטוח הלאומי; אחרי 90 יום – רק בסניף הביטוח הלאומי.",
+    "resolved": true,
+    "verify_with_he": "מוקד הביטוח הלאומי *6050 או 04-8812345"
+   }
+  ],
+  "related": [
+   "health-tax-exemption-olim",
+   "health-waiting-period-returning-residents",
+   "health-copay-ceiling-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "רישום לקופת חולים לנקלט כעולה בשדה התעופה",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "description_he",
+    "quote": "שימו לב, כדי לקבל את שירותי הבריאות חובה להיות רשומים לאחת מקופות החולים!",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "description_he",
+    "quote": "ישנן 4 קופות חולים ויש להירשם לאחת מהן, לפי בחירתכם.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "עולה חדש יכול להירשם לקופת חולים מיד עם הגיעו לישראל במשרד הקליטה בשדה התעופה.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "אם העולה לא ביצע רישום במשרד הקליטה, הוא יוכל להירשם לקופת חולים באמצעות כל סניף של רשות הדוא ר.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לאחר שלושה שבועות מיום הגיעו לישראל, עם קליטת נתוניו ממשרד הפנים בביטוח הלאומי, יוכל העולה לבצע את הרישום באתר הביטוח הלאומי .",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "אם העולה לא יבצע את הרישום בתוך 90 יום מיום העלייה, הרישום יעשה אך ורק בסניף הביטוח הלאומי הקרוב למקום מגוריו.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מי שנכנס לישראל כתייר, ושינה את מעמדו לעולה באמצעות רשות האוכלוסין וההגירה- יוכל להירשם לקופת חולים בעת הנפקת תעודת העולה במשרד העלייה והקליטה, בתנאי שלא חלפו 90 יום ממועד העלייה.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מי שלא נרשם לקופת חולים בנתב\"ג עליו להירשם בהקדם באחד מסניפי הדואר (יש להגיע למקום).",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לאחר 3 שבועות מהעלייה לישראל ניתן להירשם באתר הביטוח הלאומי.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "במקרה הצורך ניתן לעבור לקופת חולים אחרת בקלות דרך אתר הביטוח הלאומי או באחד מסניפי הדואר.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רישום לקופת חולים ותשלום דמי ביטוח - עולים חדשים | ביטוח לאומי",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "contact_he",
+    "quote": "אם קיימת בעיה עם הליך הרישום ניתן לפנות אלינו להכוונה.",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Phone: 099678142",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ },
+ {
+  "id": "health-tax-exemption-olim",
+  "domain": "8",
+  "name_he": "פטור מדמי ביטוח בריאות לעולים חדשים",
+  "description_he": "עולה חדש בלי הכנסה או עם הכנסה נמוכה פטור מדמי ביטוח בריאות 6 חודשים מיום העלייה, ועוד 6 חודשים (עד 12) בחודשים שבהם משולמים לו דמי קיום ממשרד הקליטה. בסיום הפטור מתחילים לשלם.",
+  "variants": [
+   {
+    "group_he": "עולה חדש (כולל קטין חוזר או אזרח עולה) בלי הכנסה או עם הכנסה נמוכה",
+    "eligibility_he": [
+     "אין לו הכנסה או שהכנסתו נמוכה מ-688 ש\"ח בחודש (החל ב-01.01.2026)"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "פטור מתשלום דמי ביטוח בריאות",
+    "duration_he": "6 חודשים מיום העלייה לארץ",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "עולה שמשולמים לו דמי קיום ממשרד העלייה והקליטה",
+    "eligibility_he": [
+     "משולמים לו דמי קיום ממשרד הקליטה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "פטור לעוד 6 חודשים (בסך הכול 12 חודשים)",
+    "duration_he": "רק עבור החודשים שבהם משולמים דמי הקיום",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "אישור על קבלת דמי קיום ממשרד הקליטה (לפטור הנוסף, לפי דף העולים של הביטוח הלאומי)"
+  ],
+  "procedure_he": [
+   "הפטור ניתן באופן אוטומטי",
+   "לפטור הנוסף: לפי דף העולים של הביטוח הלאומי שולחים למחלקת הגבייה בסניף הקרוב אישור על קבלת דמי קיום (אפשר גם דרך האתר); לפי דף דמי ביטוח בריאות המידע מועבר אוטומטית ואין צורך לפנות",
+   "בסיום תקופת הפטור מתחילים לשלם: לשכירים דמי הביטוח מנוכים אוטומטית מהמשכורת; עצמאים ומי שאינם עובדים מסדירים את התשלום מול הביטוח הלאומי",
+   "מי שאינו עובד ואין לו הכנסות משלם דמי ביטוח בריאות מינימליים של 123 ש\"ח (החל ב-01.01.2026)"
+  ],
+  "authority_he": "המוסד לביטוח לאומי",
+  "apply_url": "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx",
+  "info_url": "https://www.btl.gov.il/Insurance/Health_Insurance/Pages/%d7%97%d7%95%d7%91%d7%aa%20%d7%aa%d7%a9%d7%9c%d7%95%d7%9d%20%d7%93%d7%9e%d7%99%20%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%91%d7%a8%d7%99%d7%90%d7%95%d7%aa.aspx",
+  "links": [
+   {
+    "label_he": "מי צריך לשלם דמי ביטוח בריאות? (ביטוח לאומי)",
+    "url": "https://www.btl.gov.il/Insurance/Health_Insurance/Pages/%d7%97%d7%95%d7%91%d7%aa%20%d7%aa%d7%a9%d7%9c%d7%95%d7%9d%20%d7%93%d7%9e%d7%99%20%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%91%d7%a8%d7%99%d7%90%d7%95%d7%aa.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "רישום לקופת חולים ותשלום דמי ביטוח – עולים חדשים",
+    "url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "שליחת מסמכים לביטוח הלאומי (מקוון)",
+    "url": "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים)",
+  "geography": "national",
+  "source_authority": "המוסד לביטוח לאומי; משרד העלייה והקליטה",
+  "source_version": "סכומים החל מ-01.01.2026 (ביטוח לאומי)",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "procedure",
+    "values": [
+     "מדריך משרד העלייה והקליטה: הפטור ניתן באופן אוטומטי",
+     "דף העולים של הביטוח הלאומי: לקבלת הפטור הנוסף יש לשלוח לסניף אישור על קבלת דמי קיום",
+     "דף דמי ביטוח בריאות של הביטוח הלאומי: המידע על דמי הקיום מועבר אוטומטית ואין צורך לפנות"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מוקד הביטוח הלאומי *6050 או 04-8812345 – לשאול אם הפטור הנוסף (חודשים 7-12) נרשם אוטומטית; אם לא, לשלוח אישור דמי קיום דרך שירות שליחת המסמכים"
+   },
+   {
+    "field": "eligibility",
+    "values": [
+     "דף העולים של הביטוח הלאומי: הכנסה נמוכה מ-688 ש\"ח בחודש",
+     "דף דמי ביטוח בריאות של הביטוח הלאומי: הכנסה שלא מעבודה נמוכה מ-688 ש\"ח",
+     "מדריך משרד העלייה והקליטה: עולים שאינם עובדים ואין להם הכנסה או שהכנסתם נמוכה"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מוקד הביטוח הלאומי *6050 או 04-8812345 (מחלקת גבייה בסניף)"
+   }
+  ],
+  "related": [
+   "ni-contributions-exemption-olim",
+   "health-fund-registration-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "פטור מדמי ביטוח בריאות ומדמי ביטוח לאומי",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולה חדש (כולל קטין חוזר או אזרח עולה) שאין לו הכנסה או שהכנסתו נמוכה מ- 688 ש\"ח (החל ב- 01.01.2026) בחודש- זכאי לפטור מתשלום דמי ביטוח לאומי לתקופה של 12 חודשים מיום עלייתו לארץ, ולפטור מתשלום דמי ביטוח בריאות לתקופה של 6 חודשים מיום עלייתו לארץ.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "description_he",
+    "quote": "ניתן לקבל פטור מתשלום די ביטוח בריאות לתקופה של 6 חודשים נוספים (בסך הכול 12 חודשים) אם משולמים לו דמי קיום ממשרד הקליטה.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "description_he",
+    "quote": "בסיום תקופת הפטור יש להתחיל לשלם דמי ביטוח.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "הפטור הנוסף יינתן רק עבור החודשים שבהם משולמים דמי הקיום.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "documents_he",
+    "quote": "לקבלת הפטור הנוסף יש לשלוח למחלקת גבייה בסניף הקרוב למקום מגוריו אישור על קבלת דמי קיום.",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הפטור ניתן באופן אוטומטי.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לשלוח את האישור גם באמצעות האתר .",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ה מידע על קבלת דמי קיום ממשרד הקליטה מועבר אלינו באופן אוטומטי ולכן אין צורך לפנות אלינו לקבלת הפטור.",
+    "snapshot": "btl-health-tax-who-pays"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שכירים – דמי הביטוח מנוכים אוטומטית ממשכורתם.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עצמאים או מי שאינם עובדים צריכים להסדיר את התשלום מול המוסד לביטוח לאומי.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מי שאינו עובד ואין לו הכנסות ישלם דמי ביטוח בריאות מינימליים בסך 123 ש\"ח (החל ב- 01.01.2026) .",
+    "snapshot": "btl-health-tax-who-pays"
+   },
+   {
+    "field": "authority_he",
+    "quote": "הביטוח הלאומי מעניק פטור מדמי ביטוח במקרים הבאים:",
+    "snapshot": "btl-health-tax-who-pays"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולה חדש - מי שעלה לישראל, ו אין לו הכנסה או שהכנסתו שלא מעבוד ה נמוכה מ- 688 ש\"ח (החל ב- 01.01.2026) , ז כאי לפטור מתשלום דמי ביטוח בריאות לתקופה של 6 חודשים מיום עלייתו לארץ.",
+    "snapshot": "btl-health-tax-who-pays"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים חדשים שאינם עובדים ואין להם הכנסה או שהכנסתם נמוכה זכאים לפטור מדמי ביטוח לאומי ומדמי ביטוח בריאות.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ },
+ {
+  "id": "health-copay-ceiling-olim",
+  "domain": "8",
+  "name_he": "הפחתה של 50% בתקרת ההשתתפות העצמית הרבעונית בקופות החולים לעולים חדשים",
+  "description_he": "על ביקור אצל רופא מומחה, במרפאת חוץ או במכון משלמים השתתפות עצמית עד תקרה רבעונית למשפחה. משפחה של עולה חדש בשנתו הראשונה בארץ זכאית להפחתה של 50% בתקרה.",
+  "variants": [
+   {
+    "group_he": "עולה חדש בשנתו הראשונה בארץ ומשפחתו",
+    "eligibility_he": [
+     "עולה חדש בשנתו הראשונה בארץ ומשפחתו"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הפחתה של 50% בתקרת התשלום הרבעונית של המשפחה עבור רופא מומחה (מלבד רופא פנימי ורופא נשים), מרפאות חוץ ומכונים",
+    "duration_he": "עד תום שנה מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "משפחות של אזרחים ותיקים (עולים)",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "הפחתה של 50% בתקרה הרבעונית",
+    "duration_he": "ללא הגבלת זמן",
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "ההטבה ניתנת אוטומטית: כשהמשפחה מגיעה לתקרה, הקופה לא אמורה לגבות תשלום על שירותים נוספים באותו רבעון",
+   "אם לא קיבלתם את ההנחה – פנו לקופת החולים שלכם"
+  ],
+  "authority_he": "קופות החולים (לפי חוק ביטוח בריאות ממלכתי)",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%A4%D7%97%D7%AA%D7%94_%D7%91%D7%AA%D7%A7%D7%A8%D7%AA_%D7%94%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "ביטוח בריאות וביטוח לאומי – מדריך זכויות לעולה (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=5",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "קופת החולים שבה אתם רשומים",
+  "geography": "national",
+  "source_authority": "כל-זכות; משרד העלייה והקליטה",
+  "source_version": "כל-זכות, נשלף 2026-12-05",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "health-fund-registration-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "עולים חדשים זכאים להפחתה של 50% בתקרת התשלום הרבעונית עבור שירותי בריאות שונים בשנתם הראשונה בארץ",
+    "snapshot": "kz-health-ceiling-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "בעת ביקור אצל רופא מומחה (מלבד רופא פנימי ורופא נשים) וכן בעת ביקור במרפאת חוץ או מכון יש לשלם דמי השתתפות עצמית. לדמי ההשתתפות העצמית יש תקרה רבעונית למשפחה.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "description_he",
+    "quote": "משפחה של עולה חדש בשנתו הראשונה בישראל זכאית להפחתת תקרת התשלום הרבעונית בשיעור של 50%.",
+    "snapshot": "kz-health-ceiling-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולה חדש בשנתו הראשונה בארץ ומשפחתו.",
+    "snapshot": "kz-health-ceiling-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "עולים זכאים להנחה של 50% בתקרה הרבעונית עבור שירותים אלו.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות: עד תום שנה מהעלייה. משפחות של אזרחים ותיקים זכאיות להטבה זו ללא הגבלת זמן.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההטבה ניתנת אוטומטית. כאשר משפחה מגיעה לסכום התקרה, המערכת אמורה לא לגבות ממנה תשלום עבור שירותים נוספים באותו רבעון.",
+    "snapshot": "kz-health-ceiling-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההטבה ניתנת אוטומטית. אם לא קיבלתם את ההנחה פנו לקופת החולים שלכם.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "authority_he",
+    "quote": "בקופות החולים קבועה תקרה מקסימלית לתשלומי ההשתתפות העצמית של משפחה עבור שירותים רפואיים בכל רבעון.",
+    "snapshot": "kz-health-ceiling-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "אם לא קיבלתם את ההנחה פנו לקופת החולים שלכם.",
+    "snapshot": "govil-ch05"
+   }
+  ]
+ },
+ {
+  "id": "health-waiting-period-returning-residents",
+  "domain": "8",
+  "name_he": "תקופת המתנה לשירותי בריאות – תושבים חוזרים (עולים פטורים)",
+  "description_he": "תושב חוזר ששהה בחו\"ל 18 חודשים רצופים או יותר ולא שילם דמי ביטוח בריאות 12 חודשים לפחות, ממתין עד 6 חודשים לשירותי בריאות. עולים לפי חוק השבות ואזרחים עולים פטורים מתקופת ההמתנה.",
+  "variants": [
+   {
+    "group_he": "עולה לפי חוק השבות, אזרח עולה, או בעל אשרה א/1 שהוכר לראשונה כעולה חדש",
+    "eligibility_he": [
+     "עולים לפי חוק השבות",
+     "מי שהוכרו כאזרח עולה על-ידי משרד הקליטה",
+     "בעלי אשרה מסוג א/1 שהוכרו לראשונה כעולה חדש"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "פטורים מתקופת ההמתנה – זכאים לשירותי בריאות עם הרישום לקופת חולים",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "תושב חוזר",
+    "eligibility_he": [
+     "שהה בחו\"ל 18 חודשים רצופים או יותר",
+     "לא שילם דמי ביטוח בריאות עבור 12 חודשים לפחות"
+    ],
+    "exclusions_he": [
+     "קטינים",
+     "חיילים משוחררים בתוך 24 חודשים מיום השחרור",
+     "תושבים ששילמו את דמי הביטוח"
+    ],
+    "benefit_he": "תקופת המתנה של חודש אחד לכל שנת היעדרות, עד 6 חודשים; אפשר לפדות אותה בתשלום של 16,860 ₪ (נכון ל-2026), בתשלום אחד או עד 6 תשלומים",
+    "duration_he": "עד 6 חודשים; חודש המתנה = 25 ימי שהייה רצופים בישראל",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "טופס רישום לקופת חולים (ממלאים מול פקיד הביטוח הלאומי)",
+   "בקשת עובד שכיר / עובד עצמאי / בשל טיפולים רפואיים לחישוב תקופת המתנה (למי שיצא לחו\"ל לעבודה או לטיפול)"
+  ],
+  "procedure_he": [
+   "פונים לסניף הביטוח הלאומי לקביעת תושבות",
+   "אחרי קביעת התושבות ממלאים מול הפקיד טופס רישום לקופת חולים ומציינים את הקופה הרצויה",
+   "פקיד הביטוח הלאומי מחשב את תקופת ההמתנה",
+   "אפשר לפדות את תקופת ההמתנה בתשלום ולקבל שירותים רפואיים עם סיום התשלום"
+  ],
+  "authority_he": "המוסד לביטוח לאומי",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%95%D7%AA_%D7%AA%D7%95%D7%A9%D7%91_%D7%97%D7%95%D7%96%D7%A8_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA",
+  "links": [
+   {
+    "label_he": "בקשת עובד שכיר לחישוב תקופת המתנה",
+    "url": "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T109.pdf",
+    "kind": "form"
+   },
+   {
+    "label_he": "בקשת עובד עצמאי לחישוב תקופת המתנה",
+    "url": "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T110.pdf",
+    "kind": "form"
+   },
+   {
+    "label_he": "בקשה לחישוב תקופת המתנה בשל טיפולים רפואיים",
+    "url": "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T111.pdf",
+    "kind": "form"
+   },
+   {
+    "label_he": "תשלום עבור פדיון תקופת ההמתנה",
+    "url": "https://b2b.btl.gov.il/BTL.ILG.Payments/PidionTkufatHamtanaInfo.aspx",
+    "kind": "form"
+   },
+   {
+    "label_he": "סניפי הביטוח הלאומי",
+    "url": "https://www.btl.gov.il/snifim/Pages/default.aspx",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים)",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי הביטוח הלאומי)",
+  "source_version": "סכום הפדיון נכון ל-2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "variants",
+    "values": [
+     "עולים לפי חוק השבות / אזרח עולה: בלי תקופת המתנה",
+     "תושב חוזר: תקופת המתנה עד 6 חודשים או פדיון 16,860 ₪"
+    ],
+    "resolution_he": "אין סתירה בין המקורות – הכלל תלוי בקבוצה: מי שהוכר כעולה (חוק השבות, אזרח עולה, א/1 שהוכר לראשונה כעולה) פטור; תושב חוזר ששהה בחו\"ל 18 חודשים רצופים ולא שילם דמי ביטוח 12 חודשים – ממתין. יש לברר את המעמד שנקבע.",
+    "resolved": true,
+    "verify_with_he": "סניף הביטוח הלאומי (קביעת תושבות) או מוקד *6050"
+   }
+  ],
+  "related": [
+   "health-fund-registration-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "תושב חוזר שפיגר ביותר מ-12 תשלומים למוסד לביטוח לאומי יהיה זכאי לשירותי בריאות בארץ רק לאחר תקופת המתנה של עד 6 חודשים",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "description_he",
+    "quote": "תושב ישראל ששהה בחו\"ל במשך 18 חודשים רצופים או יותר ולא שילם דמי ביטוח בריאות למוסד לביטוח לאומי בארץ עבור תקופה של 12 חודשים לפחות, או שחדל להיות תושב ישראל, אינו זכאי לקבל שירותי בריאות לתקופה של עד 6 חודשים לאחר חזרתו לארץ",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים לפי חוק השבות",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מי שהוכרו כאזרח עולה על-ידי משרד הקליטה",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בעלי אשרה מסוג א/1 שהוכרו לראשונה כעולה חדש",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "האוכלוסיות הבאות פטורות מתקופת ההמתנה:",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[1].exclusions_he",
+    "quote": "חיילים משוחררים משירות חובה או קבע בתקופה של 24 חודשים מיום השחרור",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "עבור כל שנה של היעדרות מהארץ, תחושב תקופת המתנה של חודש אחד, כאשר תקופת ההמתנה המירבית היא 6 חודשים .",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "יכול לפדות את תקופת ההמתנה תמורת סכום של 16,860 ₪ (נכון ל-2026), שאותו יוכל לשלם באמצעות תשלום אחד או עד 6 תשלומים שווים.",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "חודש המתנה הוא תקופה של 25 ימי שהייה רצופים בישראל.",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "documents_he",
+    "quote": "לאחר קביעת התושבות יש למלא מול הפקיד טופס רישום לקופת חולים. בטופס יש לציין את קופת החולים שאליה מעוניינים להצטרף.",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "documents_he",
+    "quote": "למי שיצא לחו\"ל במסגרת עבודתו או לצורך קבלת טיפולים רפואיים, יילקחו בחשבון גם ימי השהייה בחו\"ל",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לצורך קביעת תושבות במוסד לביטוח לאומי.",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "פקיד הביטוח הלאומי יחשב את תקופת ההמתנה הנדרשת.",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עם סיום התשלום או התשלומים הוא יוכל לקבל את השירותים הרפואיים.",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "authority_he",
+    "quote": "יש לפנות לאחד מסניפי המוסד לביטוח לאומי",
+    "snapshot": "kz-returning-resident-health"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ }
+]

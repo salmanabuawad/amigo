@@ -22,7 +22,13 @@ _CODES = {"invalid": 400, "rate_limited": 429, "busy": 503, "timeout": 504, "err
 
 
 def _ip(request: Request) -> str:
-    return request.headers.get("x-real-ip") or (request.client.host if request.client else "?")
+    """The caller's address (nginx sets X-Real-IP on every public request). A request made on the AI PC itself,
+    without that header (the QA runner), is "local": the per-address limit does not apply to it."""
+    real = request.headers.get("x-real-ip")
+    if real:
+        return real
+    host = request.client.host if request.client else "?"
+    return "local" if host in ("127.0.0.1", "::1") else host
 
 
 def _disabled_json() -> JSONResponse:
@@ -41,7 +47,7 @@ class TestChatIn(BaseModel):
 
 def _json(result: dict) -> JSONResponse:
     return JSONResponse(result, status_code=_CODES.get(result["status"], 200),
-                        headers={"Cache-Control": "no-store"})
+                        headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Expires": "0"})
 
 
 @router.get("/api/test/chat")
@@ -57,7 +63,7 @@ def test_chat_get(request: Request, q: str = "", question: str = "", lang: str =
 def test_chat_head():
     """Web readers check a link with HEAD before fetching it: the headers only, no question is asked."""
     return Response(status_code=200 if T.enabled() else 503, media_type="application/json",
-                    headers={"Cache-Control": "no-store"})
+                    headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Expires": "0"})
 
 
 @router.post("/api/test/chat")
@@ -93,6 +99,8 @@ def _sources_html(sources: list[dict]) -> str:
     for s in sources:
         title = escape(s.get("title") or "")
         link = f'<a href="{escape(s["url"])}" rel="noopener nofollow">{title}</a>' if s.get("url") else title
+        if s.get("kind") == "form":
+            link = f'application form: {link}'
         auth = f' — {escape(s["authority"])}' if s.get("authority") else ""
         items.append(f'<li dir="auto">{link}{auth}</li>')
     return f'<div class="meta">Official sources used:</div><ol>{"".join(items)}</ol>'
@@ -114,6 +122,13 @@ def _turn_html(q: str, a: dict, latest: bool) -> str:
             f'<div class="meta">{meta}</div>{_domains_html(a.get("domains") or [])}{_sources_html(a.get("sources") or [])}</div>')
 
 
+def _version_html() -> str:
+    v = T.version_info()
+    rows = "".join(f"<dt>{escape(k.replace('_', ' '))}</dt><dd>{escape(str(x))}</dd>" for k, x in v.items())
+    return f'<details class="card" id="version"><summary><b>Version</b> · {escape(v["application_version"])} · ' \
+           f'{escape(v["git_commit"])} · deployed {escape(v["deployed_at_utc"])}</summary><dl>{rows}</dl></details>'
+
+
 def _page(*, sid: str | None, lang: str, result: dict | None, status: int = 200, disabled: bool = False) -> HTMLResponse:
     hist = T.history(sid) if sid else []
     turns = []
@@ -125,6 +140,8 @@ def _page(*, sid: str | None, lang: str, result: dict | None, status: int = 200,
              f'voice. Works without JavaScript; questions can also be sent as <code>/test?q=…</code> (add <code>&amp;session_id=…</code> to continue a '
              f'conversation, <code>&amp;bypass_cache=true</code> to answer afresh) or to '
              f'<code>/api/test/chat</code> (JSON).</p>',
+             '<p><a href="/test/suite"><b>QA suite: 150 test questions (10 per rights domain) and the latest results →</b></a></p>',
+             _version_html(),
              '<div class="card warn" role="note"><b>Do not enter personal or sensitive information</b> (names, ID '
              'numbers, phone numbers, addresses, health details), especially in a link: addresses are kept in browser '
              'history and server logs. Test conversations are kept in memory for 30 minutes and are not stored.</div>']
@@ -145,9 +162,15 @@ def _page(*, sid: str | None, lang: str, result: dict | None, status: int = 200,
             f'<dt>detected language</dt><dd>{escape(str(result.get("detected_language")))}</dd>'
             f'<dt>response language</dt><dd>{escape(str(result.get("response_language")))}</dd>'
             f'<dt>written by</dt><dd>{escape(str(result.get("answer_path")))}</dd>'
+            f'<dt>intent</dt><dd>{escape(str(result.get("detected_intent")))}</dd>'
+            f'<dt>cache</dt><dd>{escape(str(result.get("cache_status")))}</dd>'
+            f'<dt>timings</dt><dd>{escape(", ".join(f"{k} {v}" for k, v in (result.get("timings_ms") or {}).items()))}</dd>'
             f'<dt>response time</dt><dd>{result["response_time_ms"]} ms</dd>'
             f'<dt>answer cache</dt><dd>{"bypassed" if result.get("bypass_cache") else "allowed"}</dd>'
-            f'<dt>session id</dt><dd><code>{escape(result["session_id"])}</code></dd></dl>'
+            f'<dt>session id</dt><dd><code>{escape(result["session_id"])}</code></dd>'
+            f'<dt>request id</dt><dd><code>{escape(str(result.get("request_id")))}</code></dd>'
+            f'<dt>generated at</dt><dd>{escape(str(result.get("generated_at_utc")))} UTC</dd>'
+            f'<dt>records used</dt><dd>{escape(", ".join(result.get("structured_records") or []) or "-")}</dd></dl>'
             f'{_domains_html(result.get("detected_rights_domains") or [])}'
             f'{_sources_html(result.get("knowledge_sources") or [])}</div>')
     hidden = f'<input type="hidden" name="session_id" value="{escape(sid)}">' if sid else ""
@@ -173,7 +196,7 @@ def _html(body: str, status: int) -> HTMLResponse:
     doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
            'content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
            f'<title>Amigo Netanya — text testing</title><style>{CSS}</style></head><body><main>{body}</main></body></html>')
-    return HTMLResponse(doc, status_code=status, headers={"Cache-Control": "no-store"})
+    return HTMLResponse(doc, status_code=status, headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Expires": "0"})
 
 
 def _handle(request: Request, q: str, lang: str, session_id: str | None, end: str | None,
@@ -201,7 +224,7 @@ def test_page(request: Request, q: str = "", question: str = "", lang: str = "au
 def test_page_head():
     """Headers only (web readers check links with HEAD first); no question is asked."""
     return Response(status_code=200 if T.enabled() else 503, media_type="text/html; charset=utf-8",
-                    headers={"Cache-Control": "no-store"})
+                    headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Expires": "0"})
 
 
 @router.post("/test", response_class=HTMLResponse, include_in_schema=False)
@@ -211,3 +234,83 @@ async def test_page_post(request: Request):
     from starlette.concurrency import run_in_threadpool
     return await run_in_threadpool(_handle, request, f["q"][:4000], f["lang"] or "auto", f["session_id"] or None,
                                    f["end"] or None, T.truthy(f["bypass_cache"]))
+
+
+# ------------------------------------------------------------------------------------------------ QA suite
+def _qa_dirs() -> list:
+    from pathlib import Path
+    here = Path(__file__).resolve()
+    return [p / "deploy" / "tools" / "qa" for p in (here.parents[3], Path.cwd(), Path.cwd() / "app")]
+
+
+def _suite_cases() -> list[dict]:
+    import json
+    for d in _qa_dirs():
+        files = sorted(d.glob("cases_domain_*.json"))
+        if files:
+            out = []
+            for f in files:
+                out += json.loads(f.read_text(encoding="utf-8"))
+            return out
+    return []
+
+
+def _results_file(ext: str):
+    from ...config import get_settings
+    return get_settings().storage_dir / "qa" / f"latest.{ext}"
+
+
+@router.get("/test/suite", response_class=HTMLResponse, include_in_schema=False)
+def test_suite():
+    """150 clickable questions (10 per rights domain) and the latest QA run's results, without JavaScript."""
+    if not T.enabled():
+        return _page(sid=None, lang="auto", result=None, disabled=True)
+    import json
+    cases = _suite_cases()
+    try:
+        from ...db import SessionLocal
+        from ...rights_records import domain_labels
+        db = SessionLocal()
+        try:
+            he, en = dict(domain_labels(db, "he")), dict(domain_labels(db, "en"))
+        finally:
+            db.close()
+    except Exception:  # noqa: BLE001 - names are decoration
+        he, en = {}, {}
+    meta = ""
+    f = _results_file("json")
+    if f.exists():
+        try:
+            m = json.loads(f.read_text(encoding="utf-8")).get("meta", {})
+            meta = (f'<p>Latest production QA run: <b>{m.get("passed")} of {m.get("cases")} passed</b>, finished '
+                    f'{escape(str(m.get("run_finished", ""))[:16])} UTC. Download the answers: '
+                    f'<a href="/test/suite/results.csv">CSV</a> · <a href="/test/suite/results.json">JSON</a></p>')
+        except Exception:  # noqa: BLE001
+            meta = ""
+    groups: dict[str, list[dict]] = {}
+    for c in cases:
+        groups.setdefault(str(c.get("domain")), []).append(c)
+    parts = ['<h1>Amigo Netanya — QA suite</h1><p class="sub">Each question opens the live answer on '
+             '<a href="/test">/test</a> (the production pipeline; works without JavaScript). The same questions are '
+             'asked by the QA runner, whose results can be downloaded below.</p>',
+             f'<div class="card">{meta or "<p>No QA run has been published yet.</p>"}</div>']
+    for did in sorted(groups, key=lambda x: int(x) if x.isdigit() else 99):
+        items = "".join(
+            f'<li dir="auto"><a href="/test?{escape(urlencode({"q": c["question"], "bypass_cache": "true"}))}">'
+            f'{escape(c["question"])}</a> <span class="meta">({escape(c.get("language") or "")}, '
+            f'{escape(c.get("intent") or "")})</span></li>' for c in groups[did])
+        title = f'{did}. {escape(en.get(did, ""))} · <span dir="rtl">{escape(he.get(did, ""))}</span>'
+        parts.append(f'<section class="card"><h2>{title}</h2><ol>{items}</ol></section>')
+    return _html("".join(parts), 200)
+
+
+@router.get("/test/suite/results.{ext}", include_in_schema=False)
+def test_suite_results(ext: str):
+    if ext not in ("json", "csv") or not T.enabled():
+        return Response(status_code=404)
+    f = _results_file(ext)
+    if not f.exists():
+        return Response("No QA run has been published yet.", status_code=404, media_type="text/plain")
+    media = "application/json" if ext == "json" else "text/csv; charset=utf-8"
+    return Response(f.read_bytes(), media_type=media, headers={
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Content-Disposition": f'attachment; filename="amigo-qa-results.{ext}"'})

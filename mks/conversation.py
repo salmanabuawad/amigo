@@ -74,10 +74,26 @@ def kb_version(db: Session) -> str:
     return _kb_version[1]
 
 
+CACHE_FORMAT = "3"       # bump to drop every cached answer (answer format or pipeline changed)
+CACHEABLE_INTENTS = {"overview", "ambiguous", "specific", "procedure", "municipal"}
+
+
 def _cache_key(db: Session, question: str, language: str | None, locked: bool, collections: list[str]) -> str:
+    """Question, requested language, collections, the knowledge base's version (documents) and the structured
+    records' version: any knowledge change makes every earlier answer unreachable."""
     from .reviewed_answers import norm
-    raw = "|".join([norm(question), language or "", str(locked), ",".join(sorted(collections)), kb_version(db)])
+    from .rights_records import version as records_version
+    raw = "|".join([CACHE_FORMAT, norm(question), language or "", str(locked), ",".join(sorted(collections)),
+                    kb_version(db), records_version()])
     return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def cacheable(done: dict) -> bool:
+    """Only a complete, verified, general answer is replayed: never an incomplete or unverified one, one with an
+    unresolved conflict, a personal-eligibility answer, one that asks the resident a question, or a follow-up."""
+    return (done.get("type") == "done" and done.get("status") == "answered" and bool(done.get("answer"))
+            and done.get("intent") in CACHEABLE_INTENTS and not done.get("followup") and not done.get("conflict")
+            and not done.get("clarification") and done.get("answer_path") in ("llm", "registry"))
 
 
 def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
@@ -101,8 +117,9 @@ def chat_events(db: Session, question: str, *, language: str | None, history: li
         events.append(ev)
         yield ev
     done = events[-1] if events else {}
-    if key and done.get("type") == "done" and done.get("status") in ("answered", "partial") and done.get("answer"):
-        _answer_cache[key] = [e for e in events if e["type"] != "done"] + [{**done, "answer_path": "cache"}]
+    if key and cacheable(done):
+        _answer_cache[key] = [e for e in events if e["type"] != "done"] + [
+            {**done, "answer_path": "cache", "timings": {"total_ms": 0}}]
         while len(_answer_cache) > CACHE_MAX:
             _answer_cache.popitem(last=False)
 
@@ -139,9 +156,20 @@ def search_question(question: str, history: list[dict]) -> str:
 
 def _chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
                  collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False) -> Iterator[dict]:
-    """Events: {"type": "language"} → {"type": "sources", ...} → {"type": "delta", "text"} → {"type": "done", ...}."""
-    language = resolve_language(question, language, locked=language_locked)
+    """Events: {"type": "language"} → {"type": "sources", ...} → {"type": "delta", "text"} → {"type": "done", ...}.
+
+    The pipeline: language → conversation context (follow-ups) → intent and rights domains → (general question: the
+    15 domains from the registry) → structured rights records + retrieved passages → conflict and eligibility checks
+    → the local model's answer, each sentence validated → clarifying question / further details offered."""
+    timer = Timer()
     hist = _clean_history(history)
+    # a follow-up that does not show its language ("3", "Llegué en mayo de 2024") continues in the conversation's
+    from .language import detect
+    if not language_locked and not language and hist and not detect(question):
+        last_user = next((m["content"] for m in reversed(hist) if m["role"] == "user" and detect(m["content"])), "")
+        language = detect(last_user) or None
+    language = resolve_language(question, language, locked=language_locked)
+    timer.mark("language_ms")
     yield {"type": "language", "language": language}
     for kind, pat in _SMALLTALK.items():
         if pat.match(question):
@@ -178,23 +206,65 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         yield from smart_faq.events(entry, source, question)
         return
 
+    from . import intent as I
     from . import llm
-    # a follow-up ("and how long do I get it?") is rewritten by the model as a question that stands on its own, for the
-    # search and for the answer; without the model it is searched together with the earlier question
+    from . import rights_records as RR
+    t = timer
+    # 1. conversation context: a follow-up ("and how long do I get it?") is rewritten by the model as a question that
+    # stands on its own; a bare number after the overview picks that rights domain
     resolved = question
-    if hist and llm.available():
+    picked = I.picked_domain(question, hist)
+    if picked:
+        names = dict(RR.domain_labels(db, "he"))
+        resolved = names.get(picked, question)
+    elif hist and llm.available():
         resolved = llm.standalone(question, hist)
-        query = search_question(resolved, [])
-    else:
-        query = search_question(question, hist)
+    t.mark("context_ms")
+    # 2. intent and rights domains (deterministic: the registry's keywords and word patterns)
+    it = I.Intent("specific", [picked], True) if picked else I.classify(db, resolved, hist)
+    t.mark("intent_ms")
+    meta = {"intent": it.kind, "domains": it.domains, "followup": it.followup or bool(hist)}
+
+    # 3. a general rights question: the 15 rights domains, from the registry (not a similarity search)
+    if it.kind in ("overview", "ambiguous"):
+        text = RR.overview(db, language, ambiguous=it.kind == "ambiguous")
+        yield {"type": "sources", "verified": True, "language": language, "under_review": False, "query": resolved,
+               "sources": [{"n": 1, "title": RR.OVERVIEW_TITLE.get(language, RR.OVERVIEW_TITLE["en"]),
+                            "url": "https://www.gov.il/he/pages/new-olim-rights-guide", "kind": "info",
+                            "authority": "\u05DE\u05E9\u05E8\u05D3 \u05D4\u05E2\u05DC\u05D9\u05D9\u05D4 \u05D5\u05D4\u05E7\u05DC\u05D9\u05D8\u05D4", "authority_level": 3, "effective_date": None,
+                            "excerpt": "", "under_review": False, "source_id": None, "document_id": None,
+                            "category": "overview"}]}
+        yield {"type": "delta", "text": text}
+        yield {"type": "done", "status": "answered", "answer": text, "language": language, "answer_path": "registry",
+               **meta, "timings": t.done()}
+        return
+
+    # 4. retrieval: the structured records of the right, and the official passages that explain it
+    query = search_question(resolved, [] if resolved != question or picked else hist)
     if language != "he" and not re.search(r"[\u0590-\u05FF]", resolved):
         query = f"{query} {llm.to_hebrew(query)}".strip()      # the sources are Hebrew: search in Hebrew too
+    from .retrieval import _NAMES_CITY
+    recs = RR.find(query, it.domains, city_named=bool(_NAMES_CITY.search(f"{question} {resolved}")))
+    if recs:                                 # the record is more precise than the keywords about the domain
+        it.domains = list(dict.fromkeys([str(recs[0].get("domain"))] + it.domains))
+        if it.kind == "unknown" or (it.kind == "municipal" and not str(recs[0].get("geography", "")).endswith("netanya")):
+            it.kind = "specific"
+        meta.update(intent=it.kind, domains=it.domains)
+    # 6. eligibility by aliyah date: when the resident said when they immigrated, only the variants for that date
+    told_texts = [question] + [m["content"] for m in hist if m["role"] == "user"]
+    aliyah = RR.aliyah_date(told_texts)
+    if aliyah:
+        recs = [RR.for_aliyah_date(r, aliyah) for r in recs]
+        meta["aliyah_date"] = f"{aliyah[0].isoformat()}..{aliyah[1].isoformat()}"
+    local = get_settings().local_jurisdiction
+    recs.sort(key=lambda r: 0 if r.get("geography") == local else 1)      # Netanya's own record first
     hits = retrieve(db, query, collections=collections, k=K, language=language, strict_freshness=True)
+    t.mark("retrieval_ms")
     # a conflict among the leading passages is material: say nothing rather than quote a disputed text
-    material_conflict = any(h.open_conflicts for h in hits[:2])
+    material_conflict = any(h.open_conflicts for h in hits[:2]) and not recs
     hits = [h for h in hits if not h.pending and not h.open_conflicts and (
         h.curated_record or h.source_type not in ("url", "website_section") or not _link_list(h.text, h.url or ""))]
-    if material_conflict or not hits:
+    if material_conflict or (not hits and not recs):
         if caller not in NO_GAP_CALLERS:
             record_gap(db, query, language=language, best_score=hits[0].score if hits else None, reported_by=caller,
                        category="unresolved_source_conflict" if material_conflict else "no_approved_evidence")
@@ -202,42 +272,77 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         yield {"type": "sources", "verified": False, "sources": [], "under_review": material_conflict,
                "query": query, "language": language}
         yield {"type": "done", "status": "no_knowledge", "answer": None, "language": language,
-               "outcome": "missing_information"}
+               "outcome": "missing_information", **meta, "timings": t.done()}
         return
     shown = hits[:3]
     # Netanya first (the owner's rule): when the best passage is the city's own, the answer and its sources use only
     # the city's passages, so another site's figures on the same subject cannot creep in
-    local = get_settings().local_jurisdiction
-    if shown[0].jurisdiction == local:
+    if shown and shown[0].jurisdiction == local:
         shown = [h for h in shown if h.jurisdiction == local]
-    refs = _sources(shown)
+    if recs:
+        shown = shown[:2]                                     # the records carry the facts; passages add context
+    refs = RR.sources(recs) + [{**s, "n": s["n"] + len(recs)} for s in _sources(shown)]
+    conflict = RR.unresolved(recs)
     yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs),
            "query": query, "language": language}
-    partial = any(getattr(h, "verification_status", None) == "partial" for h in shown)
-    # the local model writes the answer from these passages (each sentence checked); without it, they are quoted
+    partial = conflict or any(getattr(h, "verification_status", None) == "partial" for h in shown)
+    told = [question] + [m["content"] for m in hist if m["role"] == "user"]
+    ask = RR.clarification(recs, told, language) if it.kind == "personal" else None
+    more = None if ask else RR.more_offer(recs, it.kind, language)
+    extra = [x for x in (ask, more) if x]
+    meta.update(records=[r["id"] for r in recs], conflict=conflict, clarification=bool(ask))
+
+    # 5. the local model writes the answer from the records and passages; every sentence is checked
     if llm.available():
         written = []
+        timing: dict = {}
         try:
-            sources_text = question + "\n" + resolved + "\n" + "\n".join(f"{h.title}\n{h.text}" for h in shown)
-            for sentence in llm.sentences(llm.stream(resolved, language, shown), sources_text, language):
+            sources_text = "\n".join([question, resolved, RR.text_for_grounding(recs)]
+                                     + [f"{h.title}\n{h.text}" for h in shown])
+            for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind),
+                                          sources_text, language, timing=timing):
                 written.append(sentence)
                 yield {"type": "delta", "text": sentence + " "}
         except Exception:  # noqa: BLE001 - the model failed mid-way: the quoted passages follow
             log.warning("answer writing failed; quoting the passages")
+        t.add(timing)
         if written:
             answer = " ".join(written)
-            if partial:
+            for x in extra:
+                answer += "\n\n" + x
+                yield {"type": "delta", "text": "\n\n" + x}
+            if partial and not conflict:
                 answer += "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])
                 yield {"type": "delta", "text": "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])}
             yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer,
-                   "language": language, "answer_path": "llm"}
+                   "language": language, "answer_path": "llm", **meta, "timings": t.done()}
             return
-    answer = extract_answer(shown)
+    answer = RR.fallback_text(recs) if recs else extract_answer(shown)
     if partial:
         answer += "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])
     yield {"type": "delta", "text": answer}
     yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer, "language": language,
-           "answer_path": "quoted"}
+           "answer_path": "quoted", **meta, "timings": t.done()}
+
+
+class Timer:
+    """Milliseconds per pipeline stage (language, context, intent, retrieval, model, validation, total)."""
+
+    def __init__(self):
+        self.t0 = self.last = perf_counter()
+        self.ms: dict = {}
+
+    def mark(self, name: str) -> None:
+        now = perf_counter()
+        self.ms[name] = round((now - self.last) * 1000, 1)
+        self.last = now
+
+    def add(self, d: dict) -> None:
+        self.ms.update(d)
+        self.last = perf_counter()
+
+    def done(self) -> dict:
+        return {**self.ms, "total_ms": round((perf_counter() - self.t0) * 1000, 1)}
 
 
 def chat_once(db: Session, question: str, **kw) -> dict:
@@ -250,5 +355,7 @@ def chat_once(db: Session, question: str, **kw) -> dict:
         elif ev["type"] == "done":
             out.update(status=ev["status"], answer=ev["answer"], language=ev["language"],
                        followups=ev.get("followups", []), outcome=ev.get("outcome", "answered"),
-                       answer_path=ev.get("answer_path", "standard"))
+                       answer_path=ev.get("answer_path", "standard"),
+                       **{k: ev.get(k) for k in ("intent", "domains", "followup", "records", "conflict",
+                                                 "clarification", "timings") if k in ev})
     return out

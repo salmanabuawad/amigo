@@ -1,0 +1,1201 @@
+[
+ {
+  "id": "social-services-dept-netanya",
+  "domain": "12",
+  "name_he": "המחלקה לשירותים חברתיים – אגף הרווחה בנתניה (כולל עולים חדשים)",
+  "description_he": "בכל רשות מקומית פועלת מחלקה לשירותים חברתיים שמעניקה שירותים לפרטים, משפחות וקהילות הזקוקים לסיוע, ובהם שירותים לעולים חדשים. בנתניה פועל באגף הרווחה תחום \"עולים חדשים בקהילה\".",
+  "variants": [
+   {
+    "group_he": "תושבי נתניה הזקוקים לסיוע בתחום הרווחה",
+    "eligibility_he": [
+     "פרטים, משפחות וקהילות הזקוקים לסיוע בתחום הרווחה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מניעה, איתור, אבחון, טיפול, תמיכה, הגנה ושיקום; תחומים כמו אלימות במשפחה, הכנסה נמוכה וקשיים כלכליים, זיקנה, משפחות חד הוריות",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "עולים חדשים בנתניה",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "מענה במסגרת תחום \"עולים חדשים בקהילה\" באגף הרווחה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים למחלקה לשירותים חברתיים באזור המגורים",
+   "אפשר להגיש טופס פנייה מקוון למחלקה לשירותים חברתיים (קיים רק בחלק מהמחלקות)"
+  ],
+  "authority_he": "עיריית נתניה – אגף רווחה וביטחון חברתי (במסגרת משרד הרווחה והביטחון החברתי)",
+  "apply_url": "https://www.gov.il/he/service/apply-for-help-from-the-department-of-social-services",
+  "info_url": "https://www.netanya.muni.il/Residents/Welfare/NewImmigrants/Pages/default.aspx",
+  "links": [
+   {
+    "label_he": "רווחה וביטחון חברתי – עיריית נתניה",
+    "url": "https://www.netanya.muni.il/Residents/Welfare/Pages/default.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "עולים חדשים בקהילה – עיריית נתניה",
+    "url": "https://www.netanya.muni.il/Residents/Welfare/NewImmigrants/Pages/default.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "איתור המחלקה לשירותים חברתיים הקרובה",
+    "url": "https://www.gov.il/he/departments/dynamiccollectors/molsa-social-departmentsd-list?skip=0",
+    "kind": "contact"
+   },
+   {
+    "label_he": "טופס פנייה מקוון למחלקה לשירותים חברתיים",
+    "url": "https://www.gov.il/he/service/apply-for-help-from-the-department-of-social-services",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "אגף הקליטה בעיריית נתניה: טלפון 099678142, רח' יואל סולומון 4, קומה 1 (קבלת קהל בתיאום טלפוני מראש, א'-ה' 8:00-15:30)",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה; כל-זכות",
+  "source_version": "כל-זכות: עודכן 23 בספטמבר 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "seniors-welfare-netanya",
+   "family-care-center-netanya",
+   "moia-welfare-unit-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "המחלקות לשירותים חברתיים פועלות במסגרת משרד הרווחה והביטחון החברתי ומעניקות שירותים חברתיים לפרטים, משפחות וקהילות, הזקוקים לסיוע בתחום הרווחה.",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "description_he",
+    "quote": "בכל רשות מקומית פועלת מחלקה לשירותים חברתיים עבור המתגוררים בה וניתן לפנות אליה במידת הצורך.",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "description_he",
+    "quote": "מתן שירותים לעולים חדשים.",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים חדשים בקהילה",
+    "snapshot": "netanya-welfare"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מניעה, איתור, אבחון, טיפול, תמיכה, הגנה ושיקום של נזקקים לסיוע ותמיכה.",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "- אלימות במשפחה - הכנסה נמוכה וקשיים כלכליים",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "- משפחות שבראשן הורה עצמאי (משפחות חד הוריות)",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "עולים חדשים בקהילה",
+    "snapshot": "netanya-welfare"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לטופס פנייה מקוון למחלקה לשירותים חברתיים [https://www.gov.il/he/service/apply-for-help-from-the-department-of-social-services] (קיים רק בחלק מהמחלקות) .",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רווחה וביטחון חברתי | עיריית נתניה",
+    "snapshot": "netanya-welfare"
+   },
+   {
+    "field": "authority_he",
+    "quote": "שיוך: משרד הרווחה והביטחון החברתי",
+    "snapshot": "kz-social-services-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Phone: 099678142",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "4 Yoel Salomon St., 1st floor",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Public reception by prior phone appointment only (Sun–Thu)",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Reception hours: Sun–Thu 8:00–15:30",
+    "snapshot": "netanya-en-absorption-dept"
+   }
+  ]
+ },
+ {
+  "id": "moia-welfare-unit-olim",
+  "domain": "12",
+  "name_he": "ליווי סוציאלי וסיוע כלכלי ממשרד העלייה והקליטה (היחידה לשירותי רווחה)",
+  "description_he": "משרד העלייה והקליטה מסייע לעולים בזיהוי צורכיהם ובמיצוי זכויותיהם, מעניק ליווי סוציאלי בתוכנית \"קליטה מיטיבה\" וסיועים כלכליים לפי הצורך.",
+  "variants": [
+   {
+    "group_he": "עולים (כללי)",
+    "eligibility_he": [
+     "עד 10 שנים מהעלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "ליווי סוציאלי (מיצוי זכויות, התמודדות עם קשיים כלכליים, השתלבות בתעסוקה) וסיועים ותמיכות כלכליות במקרה הצורך",
+    "duration_he": "עד 10 שנים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "עולי אתיופיה, תימן ובני מנשה",
+    "eligibility_he": [
+     "עד 15 שנים מהעלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "ליווי סוציאלי וסיועים כלכליים במקרה הצורך",
+    "duration_he": "עד 15 שנים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "מגישים בקשה ליועץ הקליטה או דרך האזור האישי באתר משרד העלייה והקליטה"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12",
+  "links": [
+   {
+    "label_he": "שירותי רווחה – מדריך זכויות לעולה (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12",
+    "kind": "info"
+   },
+   {
+    "label_he": "לשכות משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/departments/Bureaus?OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מרכז המידע של משרד העלייה והקליטה: *2994 או 03-9733333; יועץ הקליטה בלשכת המשרד הקרובה למקום המגורים",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "crisis-grant-olim",
+   "supported-olim-income-guarantee",
+   "social-services-dept-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "היחידה לשירותי רווחה",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "description_he",
+    "quote": "משרד העלייה והקליטה מסייע לעולים בזיהוי צורכיהם ובמיצוי זכויותיהם מול הרשויות השונות.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "description_he",
+    "quote": "במקרה הצורך משרדנו מעניק לעולים ליווי סוציאלי באמצעות תוכנית \"קליטה מיטיבה\".",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "במסגרת התוכנית ניתן לקבל סיוע בתחומים כמו מיצוי זכויות, התמודדות עם קשיים כלכליים, השתלבות בתעסוקה ועוד.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "במקרה הצורך המשרד מעניק סיועים ותמיכות כלכליות.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות לסיוע ברווחה: עד 10 שנים מהעלייה.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "לעולי אתיופיה, תימן ובני מנשה – עד 15 שנים מהעלייה.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להגיש בקשה ליועץ הקליטה או דרך האזור האישי.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד העלייה והקליטה מסייע לעולים",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "contact_he",
+    "quote": "יש לפנות ללשכת משרד העלייה והקליטה הקרובה",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן גם להתקשר למרכז המידע של משרד העלייה והקליטה בטלפון *2994 *2994 או 03-9733333 03-9733333 .",
+    "snapshot": "kz-crisis-grant-olim"
+   }
+  ]
+ },
+ {
+  "id": "crisis-grant-olim",
+  "domain": "12",
+  "name_he": "מענק לעולים במצב משבר או מצוקה זמנית (קרן מנהל המחוז)",
+  "description_he": "עולים ותושבים חוזרים שנקלעו למצב קשה או למשבר וזקוקים לסיוע כספי עשויים לקבל מענק ממשרד העלייה והקליטה, בנוסף לסיועים אחרים ולהבטחת הכנסה. הסיוע מותנה בקיום תקציב.",
+  "variants": [
+   {
+    "group_he": "עולים (כולל מקבלי הבטחת הכנסה) שנקלעו למצב קשה או למשבר",
+    "eligibility_he": [
+     "עד 10 שנים מיום קבלת מעמד כעולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד שני מענקים, כל אחד בסכום שבין 1,000 ₪ ל-2,500 ₪, לפי קבוצת האוכלוסייה",
+    "duration_he": "עד 10 שנים מיום קבלת מעמד כעולה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "עולים מאתיופיה, מתימן ובני מנשה",
+    "eligibility_he": [
+     "עד 15 שנים מיום קבלת מעמד כעולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד שני מענקים, כל אחד בסכום שבין 1,000 ₪ ל-2,500 ₪",
+    "duration_he": "עד 15 שנים מיום קבלת מעמד כעולה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "תושבים חוזרים",
+    "eligibility_he": [
+     "עד 24 חודשים מקביעת המעמד כתושב חוזר"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד שני מענקים, כל אחד בסכום שבין 1,000 ₪ ל-2,500 ₪",
+    "duration_he": "עד 24 חודשים מקביעת המעמד",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "מכתב הצהרה שמפרט את הסיבות לבקשה (פרטים על המשבר)",
+   "תדפיס בנק של חשבון העו\"ש ב-3 חודשים"
+  ],
+  "procedure_he": [
+   "פונים ליועץ הקליטה במרחב או ללשכת משרד העלייה והקליטה הקרובה עם המסמכים",
+   "משפחות של חיילים או נפגעי פעולות איבה שנפצעו קשה או נהרגו לא צריכות להגיש את המסמכים"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A6%D7%91%D7%99_%D7%9E%D7%A9%D7%91%D7%A8_%28%D7%A0%D7%96%D7%A7%D7%A7%D7%99%D7%9D%29",
+  "links": [
+   {
+    "label_he": "לשכות משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/departments/Bureaus?OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3",
+    "kind": "contact"
+   },
+   {
+    "label_he": "שירותי רווחה – מדריך זכויות לעולה (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מרכז המידע של משרד העלייה והקליטה: *2994 או 03-9733333; יועץ הקליטה בלשכת המשרד הקרובה למקום המגורים",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי נוהל משרד העלייה והקליטה 4.063); משרד העלייה והקליטה",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "benefit",
+    "values": [
+     "מדריך משרד העלייה והקליטה (פרק רווחה): סיוע מקרן מנהל המחוז הוא חד-פעמי",
+     "כל-זכות (לפי נוהל 4.063): ניתן לקבל עד שני מענקים, 1,000-2,500 ₪ כל אחד"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מרכז המידע של משרד העלייה והקליטה *2994 או 03-9733333, או יועץ הקליטה בלשכה"
+   }
+  ],
+  "related": [
+   "moia-welfare-unit-olim",
+   "supported-olim-income-guarantee"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "סיוע מיוחד לעולים במצב של מצוקה זמנית – קרן מנהל המחוז",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים ו תושבים חוזרים (כולל מקבלי הבטחת הכנסה ) שנקלעו למצב קשה או למשבר וזקוקים לסיוע כספי.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "המענק ניתן בנוסף לשאר סוגי הסיוע שמקבלים ממשרד העלייה והקליטה, וגם למקבלי הבטחת הכנסה מהביטוח הלאומי.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "הסיוע מותנה בקיום תקציב.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ניתן לקבל עד שני מענקים. כל מענק יהיה בסכום שבין 1,000 ₪ ל- 2,500 ₪, בהתאם לאוכלוסיות שמפורטות בטבלה זו",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "לעולים משאר המדינות - עד 10 שנים מיום קבלת מעמד כעולה.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "לעולים מאתיופיה, מתימן ובני מנשה - עד 15 שנים מיום קבלת מעמד כעולה.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[2].duration_he",
+    "quote": "לתושבים חוזרים - עד 24 חודשים מקביעת מעמדם כ תושב חוזר .",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "מכתב הצהרה שמפרט את הסיבות לבקשה (פרטים על המשבר/המצב הקשה).",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תדפיס בנק של חשבון העו\"ש ב-3 חודשים.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "במקרה של מצוקה זמנית ניתן לפנות אל יועץ הקליטה במרחב או בסניף של המשרד ולבקש סיוע כספי מיוחד מקרן מנהל המחוז.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "משפחות של חיילים שנפצעו קשה או נפלו ומשפחות של נפגעי פעולת איבה שנפצעו קשה או נהרגו לא צריכות להגיש את המסמכים שצוינו",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "עשויים לקבל מענקים ממשרד העלייה והקליטה",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "יש לפנות ללשכת משרד העלייה והקליטה הקרובה",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן גם להתקשר למרכז המידע של משרד העלייה והקליטה בטלפון *2994 *2994 או 03-9733333 03-9733333 .",
+    "snapshot": "kz-crisis-grant-olim"
+   }
+  ]
+ },
+ {
+  "id": "supported-olim-income-guarantee",
+  "domain": "12",
+  "name_he": "הבטחת קיום לעולים \"נתמכים\" (משרד העלייה והקליטה)",
+  "description_he": "משרד העלייה והקליטה מעניק הבטחת קיום לעולים שאינם יכולים לעבוד מסיבות גיל, בריאות, מצב משפחתי או סיבות סוציאליות. הסיוע ניתן עד 6 חודשים במחצית השנייה של שנת העלייה הראשונה, אחרי סל הקליטה.",
+  "variants": [
+   {
+    "group_he": "עולים בגילי \"טרום פנסיה\" (נשים בנות 60-55, גברים בני 65-60)",
+    "eligibility_he": [
+     "בשנת העלייה הראשונה",
+     "הם ובני זוגם לא עובדים ולא לומדים בקורס",
+     "לא קיבלו סיוע מאחת הקרנות ליזמים",
+     "אין בבעלותם רכב, למעט זכאות לקצבת ניידות",
+     "אינם מסוגלים להשתלב בתעסוקה ואינם מקבלים קצבת זקנה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סיוע חודשי בין 1,730 ₪ ל-4,400 ₪ לפי מספר הנפשות (נכון לשנת 2021)",
+    "duration_he": "עד 6 חודשים – מהחודש ה-7 ועד החודש ה-12 בשנת העלייה הראשונה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "הורה עצמאי (משפחה חד-הורית) עולה",
+    "eligibility_he": [
+     "בשנת העלייה הראשונה",
+     "בגיל שבין 18 לגיל פרישה",
+     "גיל הילד הצעיר עד 7 שנים",
+     "הילדים גרים עם ההורה",
+     "גרוש, אלמן, רווק, או נשוי שבן הזוג אינו בארץ, במאסר, עזב, או נשואה המוכרת כנפגעת אלימות במשפחה וגרה בנפרד",
+     "אינו דורש עבודה, אינו לומד בקורס ואין לו רכב (אלא אם זכאי לגמלת ניידות)"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סיוע חודשי לפי הרכב המשפחה (נכון לשנת 2021) – ראו סתירה בסכום המינימלי",
+    "duration_he": "עד 6 חודשים – מהחודש ה-7 לעלייה עד סוף השנה הראשונה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status",
+     "children"
+    ]
+   },
+   {
+    "group_he": "עולה חולה או מאושפז",
+    "eligibility_he": [
+     "בשנת העלייה הראשונה",
+     "רופא קבע שאינו מסוגל לעבוד לפחות 30 ימים ברציפות, או שהוא מאושפז יותר מ-30 ימים רצופים",
+     "בגיל שבין 18 לגיל פרישה",
+     "אישור \"בלתי ניתן להשמה בעבודה\" משירות התעסוקה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סיוע חודשי בין 1,730 ₪ ל-4,400 ₪ לפי מספר הנפשות (נכון לשנת 2021)",
+    "duration_he": "עד 6 חודשים – מהחודש ה-7 לעלייה עד סוף השנה הראשונה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "health_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת זהות",
+   "תעודת עולה (להורה עצמאי – תעודת עולה שבה רשומים הילדים)",
+   "בעלי רכב הזכאים לקצבת ניידות – אישור מהביטוח הלאומי",
+   "לעולה חולה: אישור משירות התעסוקה כ\"בלתי ניתן להשמה\" ואישור מבית-חולים או מרופא שאינו יכול לעבוד"
+  ],
+  "procedure_he": [
+   "פונים ליועץ הקליטה האישי במרחב משרד העלייה והקליטה הקרוב למקום המגורים, לבירור תנאי הזכאות המלאים והגשת הבקשה",
+   "מציגים את המסמכים הנדרשים",
+   "הסיוע מועבר ישירות לחשבון הבנק",
+   "בקשה שהוגשה אחרי החודש ה-7 לעלייה – אפשר תשלום רטרואקטיבי עבור חודש אחד בלבד, בהמלצת הלשכה",
+   "בתום השנה הראשונה מומלץ לפנות לביטוח הלאומי לבדיקת זכאות (למשל להבטחת הכנסה)"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65",
+  "links": [
+   {
+    "label_he": "הבטחת קיום לעולים מתחת לגיל 65 (כל-זכות)",
+    "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65",
+    "kind": "info"
+   },
+   {
+    "label_he": "הבטחת קיום להורה עצמאי עולה (כל-זכות)",
+    "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%A9%D7%91%D7%A8%D7%90%D7%A9%D7%9F_%D7%94%D7%95%D7%A8%D7%94_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%28%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%97%D7%93_%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA%29",
+    "kind": "info"
+   },
+   {
+    "label_he": "הבטחת קיום לעולים חולים או מאושפזים (כל-זכות)",
+    "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%95%D7%9C%D7%99%D7%9D_%D7%90%D7%95_%D7%9E%D7%90%D7%95%D7%A9%D7%A4%D7%96%D7%99%D7%9D",
+    "kind": "info"
+   },
+   {
+    "label_he": "לשכות משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/departments/Bureaus?OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה: *2994; יועץ הקליטה בלשכה הקרובה למקום המגורים",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי נוהל משרד העלייה והקליטה 9.165); משרד העלייה והקליטה",
+  "source_version": "סכומים נכון לשנת 2021 (כל-זכות, עודכן 2 במרץ 2025) – ייתכן שאינם עדכניים",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "variants[1].benefit_he",
+    "values": [
+     "כל-זכות, תקציר הדף: 1,730-4,400 ₪ בחודש",
+     "כל-זכות, פרק גובה הסיוע באותו דף: 2,897-4,400 ₪ בחודש"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "משרד העלייה והקליטה *2994 או יועץ הקליטה בלשכה (טבלת סכומי הבטחת קיום לנתמכים)"
+   }
+  ],
+  "related": [
+   "income-support-olim",
+   "crisis-grant-olim",
+   "moia-welfare-unit-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הבטחת קיום לעולים ״נתמכים״",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "description_he",
+    "quote": "משרד העלייה והקליטה מעניק הבטחת קיום לעולים ״נתמכים״ שאינם יכולים לעבוד מסיבות גיל, מצב בריאותי, מצב משפחתי או מסיבות סוציאליות.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "description_he",
+    "quote": "הסיוע ניתן במחצית השנייה של שנת העלייה הראשונה, לאחר סיום קבלת סל הקליטה .",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "עולים (נשים בנות 60-55 וגברים בני 65-60) עשוים להיות זכאים לסיוע כלכלי במחצית השנייה של שנת העלייה הראשונה",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הם ובני זוגם (אם ישנם) לא עובדים ולא לומדים בקורס.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הם לא קיבלו סיוע מאחת הקרנות ליזמים.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "אין בבעלות בני הזוג רכב, מלבד למקרים של זכאות ל קצבת ניידות מהמוסד לביטוח לאומי.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הסיוע ניתן לעולים שאינם מסוגלים להשתלב בתעסוקה או להשתכר מעבודה ואינם מקבלים קצבת זקנה",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "גובה הסיוע החודשי נע בין 1,730 ₪ ל-4,400 ₪ (נכון לשנת 2021) ונקבע לפי מספר הנפשות במשפחה",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "הסיוע ניתן לתקופה של עד 6 חודשים (מהחודש ה-7 ועד החודש ה-12 בשנת העלייה הראשונה)",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "הם בגיל שבין 18 לגיל פרישה (65-62 לנשים לפי תאריך לידתן ו-67 לגברים).",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "גיל הילד הצעיר במשפחה הוא עד 7 שנים.",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "הילדים גרים עם ההורה.",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "נשואות שמוכרות כנפגעות אלימות במשפחה ומתגוררות בנפרד מבן הזוג.",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "ההורים לא מוגדרים כדורשי עבודה, לא מתייצבים בלשכת התעסוקה, לא לומדים בקורס ולא קיבלו סיוע מהקרנות ליזמים.",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "סכום הסיוע בין 1,730 ₪ ל-4,400 ₪ בחודש (נכון לשנת 2021) ונקבע לפי מספר הנפשות במשפחה",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "סכום הסיוע החודשי נע בין 2,897 ₪ ל-4,400 ₪ (נכון לשנת 2021) ונקבע לפי הרכב המשפחה.",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "הסיוע ניתן למשך עד 6 חודשים (מהחודש ה-7 לעלייה עד סוף השנה הראשונה)",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "רופא קבע שהם לא מסוגלים לעבוד לפחות 30 ימים ברציפות או שהם מאושפזים בבית-חולים יותר מ-30 ימים רצופים.",
+    "snapshot": "kz-supported-sick-olim"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "יש להם אישור \"בלתי ניתן להשמה בעבודה\" משירות התעסוקה.",
+    "snapshot": "kz-supported-sick-olim"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "סכום הסיוע החודשי נע בין 1,730 ₪ ל-4,400 ₪ (נכון לשנת 2021) ונקבע לפי הרכב המשפחה (מספר הנפשות).",
+    "snapshot": "kz-supported-sick-olim"
+   },
+   {
+    "field": "variants[2].duration_he",
+    "quote": "הסיוע ניתן למשך עד 6 חודשים (מהחודש ה-7 לעלייה עד סוף השנה הראשונה)",
+    "snapshot": "kz-supported-sick-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודת עולה בה רשומים הילדים.",
+    "snapshot": "kz-supported-single-parent-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "בעלי רכב הזכאים לקצבת ניידות יציגו אישור על כך",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור משירות התעסוקה כ\"בלתי ניתן להשמה\".",
+    "snapshot": "kz-supported-sick-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור מבית-חולים או מרופא על כך שאינם יכולים לעבוד.",
+    "snapshot": "kz-supported-sick-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "- תעודת זהות. - תעודת עולה.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לקבלת תנאי הזכאות המלאים והגשת הבקשה, יש לפנות ליועץ הקליטה האישי במרחב משרד העלייה והקליטה הקרוב למקום המגורים",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הסיוע יועבר לזכאים ישירות לחשבון הבנק.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם הבקשה הוגשה לאחר תחילת תקופת הזכאות (אחרי החודש ה-7 לעלייה), יתאפשר תשלום עבור חודש אחד רטרואקטיבי בהמלצת הלשכה/באישור יועץ הקליטה, או עו\"ס מחוזי.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בתום השנה הראשונה לעלייה, מומלץ לפנות למוסד לביטוח לאומי ולבדוק אפשרות לקבלת זכויות בהתאם לתנאי הזכאות.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד העלייה והקליטה מעניק סיוע כלכלי לתקופה של עד 6 חודשים",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-supported-under65-olim"
+   }
+  ]
+ },
+ {
+  "id": "moia-mental-support-hotline",
+  "domain": "12",
+  "name_he": "מוקד סיוע ותמיכה נפשית לעולים (*3201)",
+  "description_he": "מוקד של משרד העלייה והקליטה שבו אנשי מקצוע נותנים סיוע ותמיכה נפשית לעולים באמהרית, רוסית, צרפתית, ספרדית ואנגלית.",
+  "variants": [
+   {
+    "group_he": "עולים",
+    "eligibility_he": [
+     "עולים"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סיוע ותמיכה נפשית מקצועית בטלפון *3201 או בצ'אט, בשפות אמהרית, רוסית, צרפתית, ספרדית ואנגלית",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "מתקשרים ל-*3201 או פונים בצ'אט, בימים א'-ה' 16:00-21:00",
+   "מחוץ לשעות הפעילות אפשר להשאיר הודעה והמוקד חוזר בשעות הפעילות"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%95%D7%A7%D7%93_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%95%D7%AA%D7%9E%D7%99%D7%9B%D7%94_%D7%A0%D7%A4%D7%A9%D7%99%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "שירותי רווחה – מדריך זכויות לעולה (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "*3201, בימים א'-ה' 16:00-21:00 (טלפון או צ'אט)",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה; כל-זכות",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "welfare-hotline-118"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "מוקד סיוע ותמיכה נפשית מקצועית לעולים",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "description_he",
+    "quote": "המוקד פועל על ידי אנשי מקצוע. המענה ניתן בשפות: אמהרית, רוסית, צרפתית, ספרדית, ואנגלית בטלפון - 3201*.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מוקד שירות מספק סיוע ותמיכה נפשית ומקצועית לעולים בשפות אמהרית, רוסית, אנגלית, צרפתית וספרדית",
+    "snapshot": "kz-moia-mental-support"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "המוקד פועל בימים א'-ה' מהשעה 16:00 ועד 21:00 בטלפון *3201 *3201 או בצ'אט",
+    "snapshot": "kz-moia-mental-support"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "במהלך השעות שבהן המוקד לא פעיל, אפשר להשאיר הודעה והמוקד יחזור לפונה בשעות הפעילות",
+    "snapshot": "kz-moia-mental-support"
+   },
+   {
+    "field": "authority_he",
+    "quote": "מוקד משרד העלייה והקליטה לסיוע ותמיכה נפשית לעולים",
+    "snapshot": "kz-moia-mental-support"
+   },
+   {
+    "field": "contact_he",
+    "quote": "המוקד פועל בימים א'-ה' מהשעה 16:00 ועד 21:00 בטלפון *3201 *3201 או בצ'אט",
+    "snapshot": "kz-moia-mental-support"
+   }
+  ]
+ },
+ {
+  "id": "welfare-hotline-118",
+  "domain": "12",
+  "name_he": "מוקד משרד הרווחה והביטחון החברתי – 118",
+  "description_he": "מוקד מידע וסיוע ראשוני של משרד הרווחה והביטחון החברתי, 24/7, בשיחת חינם, בעברית, רוסית, ערבית ואמהרית.",
+  "variants": [
+   {
+    "group_he": "כל אדם הזקוק למידע או לסיוע בתחום הרווחה",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "מידע וסיוע ראשוני 24/7 בטלפון 118 (שיחת חינם), בטלפון קווי 077-9208560 או בהודעת טקסט ל-055-7000128",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "מתקשרים ל-118 או לטלפון 077-9208560, או שולחים הודעת טקסט ל-055-7000128"
+  ],
+  "authority_he": "משרד הרווחה והביטחון החברתי",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%95%D7%A7%D7%93_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A8%D7%95%D7%95%D7%97%D7%94",
+  "links": [
+   {
+    "label_he": "שירותי רווחה – מדריך זכויות לעולה (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=12",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "118 (24/7, חינם); 077-9208560; הודעת טקסט 055-7000128; בעברית, רוסית, ערבית ואמהרית",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה; כל-זכות",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "moia-mental-support-hotline",
+   "social-services-dept-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "המוקד הטלפוני של משרד הרווחה והביטחון החברתי",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "description_he",
+    "quote": "מוקד משרד הרווחה והביטחון החברתי מספק מידע וסיוע ראשוני 24/7 בטלפון 118 118 (בשיחת חינם)",
+    "snapshot": "kz-welfare-hotline"
+   },
+   {
+    "field": "description_he",
+    "quote": "המענה ניתן בשפות עברית, רוסית, ערבית ואמהרית.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ניתן לפנות אל מוקד החירום באמצעות שיחת טלפון לקו שמספרו 118 או לטלפון קווי שמספרו: 077-9208560.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ניתן גם לפנות למוקד באמצעות שליחת הודעת טקסט למספר 055-7000128.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לפנות אל מוקד החירום באמצעות שיחת טלפון לקו שמספרו 118 או לטלפון קווי שמספרו: 077-9208560.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "authority_he",
+    "quote": "מוקד משרד הרווחה והביטחון החברתי מספק מידע וסיוע ראשוני",
+    "snapshot": "kz-welfare-hotline"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן גם לפנות למוקד באמצעות שליחת הודעת טקסט למספר 055-7000128.",
+    "snapshot": "govil-ch12"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד משרד הרווחה והביטחון החברתי מספק מידע וסיוע ראשוני 24/7 בטלפון 118 118 (בשיחת חינם)",
+    "snapshot": "kz-welfare-hotline"
+   }
+  ]
+ },
+ {
+  "id": "seniors-welfare-netanya",
+  "domain": "12",
+  "name_he": "סיוע לאזרחים ותיקים עולים – רווחה והכוונה בנתניה",
+  "description_he": "אזרחים ותיקים יכולים לפנות למחלקה לשירותים חברתיים ולקבל תמיכה וטיפול סוציאלי, מטפל אישי וסיוע חומרי, לפי תנאים ותקציב. מרכז המידע באגף הקליטה בנתניה מכוון עולים אזרחים ותיקים בנושאי קצבאות, דיור וזכויות.",
+  "variants": [
+   {
+    "group_he": "אזרחים ותיקים שהגיעו לגיל פרישה ועומדים במבחני הכנסה",
+    "eligibility_he": [
+     "הגיעו לגיל פרישה (65-62 לנשים לפי תאריך לידתן ו-67 לגברים)",
+     "עומדים במבחני הכנסה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "תמיכה וטיפול סוציאלי, שירותי מטפל אישי וסיוע חומרי – לפי החלטת הרשות ומגבלות התקציב; עדיפות לבודדים, תשושים או סיעודיים, נפגעי הזנחה או התעללות ומקבלי קצבה עם תוספת השלמת הכנסה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "עולה חדש שהוא אזרח ותיק בנתניה",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "מידע, ייעוץ והכוונה במרכז המידע של אגף הקליטה: קצבאות, דיור, זכויות אזרח ותיק, זכויות ותיקי מלחמת העולם השנייה ופעילויות בשפות שונות",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [
+   "טופס בקשה לקבלת תמיכה, טיפול או סעד במחלקה לשירותים חברתיים"
+  ],
+  "procedure_he": [
+   "ממלאים טופס בקשה במחלקה לשירותים חברתיים שבאזור המגורים",
+   "מנהל המחלקה רשאי לבקש פרטים או מסמכים נוספים; העובד הסוציאלי בודק את הזכאות",
+   "לעולים: פונים למרכז המידע של אגף הקליטה בעיריית נתניה להכוונה"
+  ],
+  "authority_he": "המחלקה לשירותים חברתיים באזור המגורים; אגף הקליטה בעיריית נתניה (מרכז המידע)",
+  "apply_url": null,
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/SeniorCitizens.aspx",
+  "links": [
+   {
+    "label_he": "הכוונה לעולים אזרחים ותיקים – אגף הקליטה נתניה",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/SeniorCitizens.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "אזרחים ותיקים – רווחה עיריית נתניה",
+    "url": "https://www.netanya.muni.il/Residents/Welfare/SeniorCitizens/Pages/default.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "קבלת סיוע לאזרחים ותיקים מהרשויות המקומיות (כל-זכות)",
+    "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%A1%D7%99%D7%95%D7%A2_%D7%9C%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D_%D7%9E%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "אגף הקליטה בעיריית נתניה: טלפון 099678142, רח' יואל סולומון 4, קומה 1 (קבלת קהל בתיאום טלפוני מראש, א'-ה' 8:00-15:30)",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה; כל-זכות",
+  "source_version": "דף אגף הקליטה: 22/09/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "special-old-age-benefit-olim",
+   "social-services-dept-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הכוונה לעולים אזרחים ותיקים",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "description_he",
+    "quote": "אזרחים ותיקים יכולים לפנות למחלקה לשירותים חברתיים באזור מגוריהם ולקבל סיוע בהתאם לתנאים.",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "description_he",
+    "quote": "מתן מידע, ייעוץ והכוונה לעולה החדש במיצוי זכויותיו וחובותיו הייחודיות כעולה חדש שהוא אזרח ותיק.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מי שהגיעו לגיל פרישה (65-62 לנשים לפי תאריך לידתן ו-67 לגברים) ועומדים במבחני הכנסה.",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "- תמיכה וטיפול סוציאלי - שירותי מטפל אישי - סיוע חומרי",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "אופי ורמת הסיוע עשויים להשתנות, בהתאם להחלטת הרשות ולמגבלות התקציב.",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הם בודדים, ללא משפחה או קשר עם המשפחה.",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הם מתקיימים מקצבה של הביטוח הלאומי עם תוספת השלמת הכנסה .",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "הגוף העיקרי האמון על מתן קצבאות בישראל הוא המוסד לביטוח לאומי, לפיכך מרכז המידע מספק הכוונה לעולה החדש בנושא קצבאות בישראל.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מתן מידע בדבר הסיוע המוענק למי שהוכרו כ'ותיקי מלחמת העולם השנייה' (וטרנים) תוך שיתוף פעולה מול משרד הקליטה.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "האגף מקיים פעילויות חברתיות, הרצאות ועוד בשפות שונות לכל אורך השנה עבור עולים אזרחים ותיקים.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש למלא טופס בקשה לקבלת תמיכה, טיפול או סעד במחלקה לשירותים חברתיים",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מנהל המחלקה לשירותים חברתיים רשאי לבקש פרטים או מסמכים נוספים מעבר לאלה המפורטים בטופס הבקשה",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מרכז המידע וצוות אגף הקליטה ​​מסייע בהכוונתו של העולה בנושא חשוב זה.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אזרחים ותיקים יכולים לפנות למחלקה לשירותים חברתיים באזור מגוריהם",
+    "snapshot": "kz-seniors-local-aid"
+   },
+   {
+    "field": "authority_he",
+    "quote": "מרכז המידע וצוות אגף הקליטה",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Phone: 099678142",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "4 Yoel Salomon St., 1st floor",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Public reception by prior phone appointment only (Sun–Thu)",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Reception hours: Sun–Thu 8:00–15:30",
+    "snapshot": "netanya-en-absorption-dept"
+   }
+  ]
+ },
+ {
+  "id": "family-care-center-netanya",
+  "domain": "12",
+  "name_he": "המרכז לשלום המשפחה בנתניה (כולל מרכז להורות עצמאית)",
+  "description_he": "מרכז עירוני של אגף הרווחה בנתניה שמאגד מרכזים טיפוליים ליחידים, זוגות, משפחות, הורים וילדים: טיפול אישי, זוגי ומשפחתי, טיפול ומניעת אלימות במשפחה, טיפול בטראומה מינית ומרכז להורות עצמאית.",
+  "variants": [
+   {
+    "group_he": "יחידים, זוגות, משפחות, הורים וילדים במצוקה אישית או משפחתית",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "טיפול אישי, זוגי ומשפחתי (כולל תיאום הורי וטיפול במצבי שכול); מרכז אזורי לטיפול ומניעת אלימות במשפחה; מרכז הורים-ילדים; מרכז קשר",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "הורים המגדלים את ילדיהם בגפם (הורים עצמאיים)",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "מרכז להורות עצמאית – מענה חברתי, תמיכתי והדרכתי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "family_status",
+     "children"
+    ]
+   },
+   {
+    "group_he": "נפגעי תקיפה וניצול מיני – נשים וגברים בני 18 ומעלה",
+    "eligibility_he": [
+     "בני 18 ומעלה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מרכז הילה לטיפול בטראומה מינית",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [],
+  "authority_he": "עיריית נתניה – אגף רווחה וביטחון חברתי",
+  "apply_url": null,
+  "info_url": "https://www.netanya.muni.il/Residents/Welfare/Administration/Pages/TheFamilyCareCenter.aspx",
+  "links": [
+   {
+    "label_he": "המרכז לשלום המשפחה – עיריית נתניה",
+    "url": "https://www.netanya.muni.il/Residents/Welfare/Administration/Pages/TheFamilyCareCenter.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "ימי פעילות: א'-ד' 8:00-19:00, יום ה' 8:00-17:30 (הכתובת והטלפון אינם בדף העירייה שנשמר)",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "social-services-dept-netanya",
+   "welfare-hotline-118"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "המרכז לשלום המשפחה מהווה בית למספר מרכזים טיפוליים אשר נותנים מענה ליחידים, זוגות, משפחות, הורים וילדים.",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "description_he",
+    "quote": "מטרת המרכז הינה לתת מענה טיפולי למצבים אישיים ומשפחתיים הדורשים התערבות מקצועית טיפולית לשם הקלה במצוקה.",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "תחנה לטיפול אישי, זוגי ומשפחתי - בתחנה ניתנים טיפול אישי, זוגי ומשפחתי וכן קיימות יחידה לתיאום הורי ויחידה לטיפול במצבי שכול.",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "המרכז האזורי לטיפול ומניעת אלימות במשפחה - המטפל בנשים, גברים וילדים המצויים במעגל האלימות המשפחתי.",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מרכז הורים-ילדים - לטיפול בקשרים שבין הורים וילדים",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מרכז קשר - לקיום מפגשים שאינם מתקיימים באופן עצמאי בין הורים וילדים",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מרכז להורות עצמאית - מרכז הנותן מענה חברתי, תמיכתי והדרכתי להורים המגדלים את ילדיהם בגפם..",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "מרכז הילה לטיפול בטראומה מינית - מטפל בנפגעי תקיפה וניצול מינ​י - נשים וגברים בני 18 ומעלה.",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רווחה וביטחון חברתי [https://www.netanya.muni.il/Residents/Welfare/Pages/default.aspx] יחידות רווחה",
+    "snapshot": "netanya-family-care-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "​ימים א'-ד', בשעות: 8:00-19:00. יום ה', בשעות: 8:00-17:30",
+    "snapshot": "netanya-family-care-center"
+   }
+  ]
+ }
+]

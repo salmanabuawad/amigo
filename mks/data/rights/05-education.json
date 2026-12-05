@@ -1,0 +1,1516 @@
+[
+ {
+  "id": "netanya-kindergarten-registration",
+  "domain": "5",
+  "name_he": "רישום לגני הילדים העירוניים בנתניה",
+  "description_he": "הרישום לגני הילדים העירוניים בנתניה לשנת הלימודים תשפ״ח מתבצע באתר הרישום העירוני בלבד, בין 10.01.2027 ל-30.01.2027; עולים חדשים שמגיעים לעיר נרשמים ברישום חריג.",
+  "variants": [
+   {
+    "group_he": "ילדים בגילאי 3-5 (רישום בתקופת הרישום)",
+    "eligibility_he": [
+     "גילאי 5 – חובה: ילידי 1 בינואר 2022 עד 31 בדצמבר 2022",
+     "גילאי 4 – רשות: ילידי 1 בינואר 2023 עד 31 בדצמבר 2023",
+     "גילאי 3 – טרום רשות: ילידי 1 בינואר 2024 עד 31 בדצמבר 2024",
+     "גם ילד שלומד השנה בגן עירוני צריך להירשם מחדש לשנה הבאה"
+    ],
+    "exclusions_he": [
+     "לא מתאפשר רישום למי שלא מלאו לו 3 לפי חוק לימוד חובה",
+     "לא יתאפשר רישום ילדים שנולדו מ-01.01.2025 עד 15.01.2025 (כולל)"
+    ],
+    "benefit_he": "שיבוץ בגן עירוני; בחירת הגנים היא בקשה בלבד ולא כל הקודם זוכה; המאחרים ישובצו על בסיס מקום פנוי",
+    "duration_he": null,
+    "applicable_dates_he": "שנת הלימודים תשפ״ח: רישום מ-10.01.2027 עד 30.01.2027",
+    "clarify": [
+     "children"
+    ]
+   },
+   {
+    "group_he": "עולים חדשים (רישום חריג)",
+    "eligibility_he": [
+     "עולה חדש שמתגורר בנתניה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "רישום חריג לגן עירוני גם מחוץ לתקופת הרישום הרגילה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [
+   "עולים חדשים: צילום דרכון / תעודות זהות של שני ההורים שבהם רשום הילד",
+   "עולים חדשים: אישור מאגף ההכנסות על כתובת המגורים",
+   "ברישום במחלקה: צילום תעודת זהות של שני ההורים עם הכתובת המעודכנת, בצירוף ספח"
+  ],
+  "procedure_he": [
+   "נרשמים באתר הרישום העירוני בתקופת הרישום (10.01.2027-30.01.2027); ההרשמה באמצעות האתר העירוני בלבד",
+   "ילדי שנתון 2022 נרשמים בפעימה אחת (בחירת מגמה וגנים יחד); ילדי שנתונים 2023 ו-2024 נרשמים ב-2 שלבים: שלב א׳ – בחירת מגמה (ממלכתי, ממלכתי דתי, מוכר שאינו רשמי), שלב ב׳ – בחירת גנים באזור המגורים",
+   "בסיום הרישום מוודאים שאישור נשלח לדוא״ל ושומרים עותק של אישור הרישום",
+   "מי שצריכים עזרה ברישום אונליין פונים למוקדי הסיוע במתנ״סים ובמרכזי הגיל הרך בנתניה, בשעות 09:00-13:00 בתקופת הרישום",
+   "עולים חדשים (רישום חריג): ממלאים טופס מקוון מתאים ומעבירים את המסמכים לכתובת המייל של מנהלת האזור"
+  ],
+  "authority_he": "עיריית נתניה – מחלקת רישום גני ילדים",
+  "apply_url": "https://edu.onecity.co.il/edu-registration-site/intro?customerId=274000",
+  "info_url": "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/GeneralInfo.aspx",
+  "links": [
+   {
+    "label_he": "אתר הרישום העירוני (רישום אונליין)",
+    "url": "https://edu.onecity.co.il/edu-registration-site/intro?customerId=274000",
+    "kind": "form"
+   },
+   {
+    "label_he": "רישום אונליין לגן ילדים – מועדים וגילאים",
+    "url": "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/OnlineRegistration.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "טפסים ורישום חריגים (כולל עולים חדשים)",
+    "url": "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/Forms.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "רישום במחלקת רישום לגני ילדים",
+    "url": "https://www.netanya.muni.il/Residents/Education/Preschool/KRegistration/Pages/OnsiteRegistration.aspx",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מחלקת רישום גני הילדים, רחוב טשרניחובסקי 12, נתניה, קומת הכניסה. רישום חריג: ימים א׳, ב׳, ד׳, ה׳ 08:30-13:30, יום ג׳ 08:30-15:30. לאחר תקופת הרישום: קבלת קהל א׳, ג׳, ה׳ 8:30-11:30; מענה טלפוני א׳, ג׳, ה׳ 13:00-15:00",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "דף מידע כללי: 09/07/2026; רישום אונליין: 22/11/2026; טפסים ורישום חריגים: 29/11/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-school-registration-olim",
+   "daycare-subsidy-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "רישום לגניי ילדים לשנת הלימודים תשפ\"ח",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "description_he",
+    "quote": "הרישום לגני הילדים יתקיים בין התאריכים: ב' בשבט 10.01.2027 יום ראשון – כ\"ב בשבט 30.01.2027 יום שבת, באמצעות האתר העירוני בלבד.",
+    "snapshot": "netanya-kg-general-info"
+   },
+   {
+    "field": "description_he",
+    "quote": "רישום חריגים מיועד לתושבים העונים לקריטריונים המפורטים להלן:",
+    "snapshot": "netanya-kg-forms"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "גילאי 5 –חובה",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "1 בינואר 2022",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "31 בדצמבר 2022",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "גילאי 4- רשות",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "1 בינואר 2023 31 בדצמבר 2023",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "גילאי 3 – טרום רשות",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "1 בינואר 2024 31 בדצמבר 2024",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "לתשומת לבם של הורים שילדיהם לומדים השנה בגן עירוני: על אף שילדכם מבקר השנה בגן עירוני עליכם לדאוג לרישומו מחדש לשנה הבאה.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "לא מתאפשר רישום למי שלא מלאו לו 3 לפי חוק לימוד חובה.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "ויובהר, לא יתאפשר רישום ילדים שנולדו מ-01.01.2025 עד 15.01.2025 (כולל)",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לתשומת ליבכם, אופצית בחירת הגנים היא בגדר בקשה בלבד ולא על בסיס העיקרון של כל הקודם זוכה.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "המאחרים לרישום ישובצו על בסיס מקום פנוי ובהתאם לשיקולי המערכת.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "הרישום יחל ביום ראשון ב' בשבט תשפ\"ז 10.01.2027 וימשך עד ליום שבת כ\"ב בשבט תשפ\"ז 30.01.2027.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "עולים ​​חדשים",
+    "snapshot": "netanya-kg-forms"
+   },
+   {
+    "field": "documents_he",
+    "quote": "צילום דרכון / תעודות זהות של שני ההורים בהם רשום בנכם/בתכם",
+    "snapshot": "netanya-kg-forms"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור מאגף ההכנסות* על כתובת המגורים",
+    "snapshot": "netanya-kg-forms"
+   },
+   {
+    "field": "documents_he",
+    "quote": "חובה בעת הרישום לצרף צילום תעודת זהות של שני ההורים עם הכתובת המעודכנת, בצירוף ספח.",
+    "snapshot": "netanya-kg-onsite-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההרשמה באמצעות האתר העירוני בלבד.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הרישום עבור ילדי שנתון 2022 הרישום מתבצע בפעימה אחת, בחירת מגמה ובחירת גנים יחד.",
+    "snapshot": "netanya-kg-general-info"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אופן הרישום עבור ילדי שנתון 2023 ושנת 2024 מתבצע ב-2 שלבים:",
+    "snapshot": "netanya-kg-general-info"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שלב ב'- בחירת גנים באזור מגוריכם, הודעה על שלב זה תצא בסמיכות לתחילת שלב ב'.",
+    "snapshot": "netanya-kg-general-info"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בתום תהליך הרישום יש לוודא כי המערכת קלטה את פרטי הרישום ואישור נשלח לכתובת המייל שהזנתם.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לשמור על עותק אישור הרישום שנעשה באתר",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הורים הזקוקים לסיוע והדרכה ברישום לגני ילדים באמצעות אתר האינטרנט מוזמנים לפנות למוקדי הסיוע הפועלים במתנ\"סים ובמרכזי הגיל הרך בנתניה.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בין השעות 13:00-09:00.",
+    "snapshot": "netanya-kg-online-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "תושבים אלה מתבקשים למלא טופס מקוון מתאים ולהעביר את המסמכים הדרושים לכתובת המייל של מנהלת האזור.",
+    "snapshot": "netanya-kg-forms"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רישום במחלקת רישום לגני ילדים",
+    "snapshot": "netanya-kg-onsite-registration"
+   },
+   {
+    "field": "contact_he",
+    "quote": "במחלקת רישום גני הילדים, בכתובת- רחוב טשרניחובסקי 12, נתניה, בקומת הכניסה.",
+    "snapshot": "netanya-kg-onsite-registration"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בין השעות 13:30-08:30 וביום ג’ בין השעות 15:30-08:30",
+    "snapshot": "netanya-kg-onsite-registration"
+   },
+   {
+    "field": "contact_he",
+    "quote": "קבלת קהל: ימים א', ג', ה' בין השעות: 11:30-8:30.",
+    "snapshot": "netanya-kg-onsite-registration"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מענה טלפוני של צוות הרישום בימים א', ג', ה' בין השעות: 15:00-13:00.",
+    "snapshot": "netanya-kg-onsite-registration"
+   },
+   {
+    "field": "authority_he",
+    "quote": "ההרשמה באמצעות האתר העירוני בלבד.",
+    "snapshot": "netanya-kg-online-registration"
+   }
+  ]
+ },
+ {
+  "id": "netanya-school-registration-olim",
+  "domain": "5",
+  "name_he": "רישום ילדי עולים חדשים לבתי הספר בנתניה (יסודי ועל-יסודי)",
+  "description_he": "עולים חדשים ותושבים חוזרים שמגיעים מחו״ל, וגם בעלי דרכון ללא תעודת זהות, רושמים את ילדיהם לבית ספר בנתניה בהגשת המסמכים הדרושים באופן מקוון בטופס העירוני. בישראל כל ילד חייב ללמוד מגיל 3 ועד סוף כיתה י״ב, והלימודים ללא תשלום (למעט ספרי לימוד, טיולים וכדומה).",
+  "variants": [
+   {
+    "group_he": "עולים חדשים / תושבים חוזרים המגיעים מחו״ל (עם תעודת זהות)",
+    "eligibility_he": [
+     "עולה חדש או תושב חוזר המגיע מחו״ל ומתגורר בנתניה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "רישום הילד למסגרת חינוכית בעיר; הלימודים ללא תשלום",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "children"
+    ]
+   },
+   {
+    "group_he": "בעלי דרכון ללא תעודת זהות המגיעים מחו״ל",
+    "eligibility_he": [
+     "בעלי דרכון שאין ברשותם תעודת זהות"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "רישום הילד למסגרת חינוכית בעיר",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [
+   "עם תעודת זהות: תעודות זהות מעודכנות של שני ההורים וספח פתוח הכולל את פרטי התלמיד וכתובת מעודכנת בעיר",
+   "אישור מחזיק נכס/חשבון ארנונה על שם הורי התלמיד, התואם את הכתובת בתעודת הזהות",
+   "אם הארנונה אינה על שם ההורים (למשל מגורים אצל קרובי משפחה): תצהיר חתום בפני עו״ד על מקום המגורים והעתק מחשבון הארנונה האחרון על שם בעל הנכס",
+   "צילום דף ההורים ודף הילדים בתעודת עולה/תושב חוזר",
+   "תעודה מבית הספר הקודם (ביסודי – לא חובה; בטופס לעל-יסודי מופיעה ללא סימון ׳לא חובה׳)",
+   "בעלי דרכון ללא תעודת זהות: צילום דרכוני ההורים ודרכון התלמיד, כל אחד עם כרטיס אישור כניסה לארץ מביקורת הגבולות"
+  ],
+  "procedure_he": [
+   "ממלאים את הטופס הדיגיטלי של עיריית נתניה: ׳רישום עולים חדשים/תושבים חוזרים המגיעים מחו״ל בבית ספר יסודי׳ (גם לכיתה א׳) או ׳...לעל יסודי׳, ישירות למחלקת החינוך",
+   "מצרפים לטופס את כל המסמכים הנדרשים",
+   "לייעוץ והכוונה בבחירת מסגרת (ממלכתי, ממלכתי-דתי, חרדי וכדומה) ובתהליך הרישום אפשר לפנות לאגף הקליטה בעירייה, המקשר בין מינהל החינוך לעולים החדשים"
+  ],
+  "authority_he": "עיריית נתניה – מינהל החינוך",
+  "apply_url": "https://www.netanya.muni.il/sites/support/Pages/form315.aspx",
+  "info_url": "https://www.netanya.muni.il/Residents/Education/PrimaryEducation/SRGP/Pages/default.aspx",
+  "links": [
+   {
+    "label_he": "טופס רישום עולים חדשים לבית ספר יסודי",
+    "url": "https://www.netanya.muni.il/sites/support/Pages/form315.aspx",
+    "kind": "form"
+   },
+   {
+    "label_he": "טופס רישום עולים חדשים לבית ספר על-יסודי",
+    "url": "https://www.netanya.muni.il/sites/support/Pages/form318.aspx",
+    "kind": "form"
+   },
+   {
+    "label_he": "הכוונה לעולים בנושא חינוך ילדים ונוער – אגף הקליטה",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/Education.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "אגף הקליטה – פרטי קשר (אנגלית)",
+    "url": "https://www.netanya.muni.il/en/Pages/AbsorptionDepartment.aspx",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "אגף הקליטה בעיריית נתניה (מקשר בין מינהל החינוך לעולים): טלפון 099678142, רח׳ יואל סולומון 4, קומה 1, נתניה; קבלת קהל א׳-ה׳ 8:00-15:30 בתיאום טלפוני מראש",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-kindergarten-registration",
+   "netanya-grade1-registration",
+   "hebrew-support-olim-pupils"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "עולים חדשים או תושבים חוזרים המגיעים מחו\"ל , יגישו את המסמכים הדרושים באופן מקוון, להגשה לחץ כאן [https://www.netanya.muni.il/sites/support/Pages/form315.aspx].",
+    "snapshot": "netanya-school-registration-rules"
+   },
+   {
+    "field": "description_he",
+    "quote": "תלמידים בעלי דרכון/ללא תעודת זהות המגיעים מחול יגישו את המסמכים הדרושים באופן מקוון, להגשה לחץ כאן [https://www.netanya.muni.il/sites/support/Pages/form315.aspx].",
+    "snapshot": "netanya-school-registration-rules"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים חדשים או תושבים חוזרים המגיעים מחו\"ל ומבקשים לרשום את ילדיהם לכיתה א' , יגישו את המסמכים הדרושים באופן מקוון",
+    "snapshot": "netanya-grade1-rules"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תלמידים בעלי דרכון/ללא תעודת זהות המגיעים מחול יגישו את המסמכים הדרושים באופן מקוון",
+    "snapshot": "netanya-school-registration-rules"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עולים חדשים או תושבים חוזרים המגיעים מחו\"ל ומבקשים לרשום את ילדיהם לכיתה א' , יגישו את המסמכים הדרושים באופן מקוון, להגשה לחץ כאן [https://www.netanya.muni.il/sites/support/Pages/form315.aspx].",
+    "snapshot": "netanya-grade1-rules"
+   },
+   {
+    "field": "authority_he",
+    "quote": "עולים חדשים או תושבים חוזרים המגיעים מחו\"ל , יגישו את המסמכים הדרושים באופן מקוון",
+    "snapshot": "netanya-school-registration-rules"
+   },
+   {
+    "field": "description_he",
+    "quote": "בישראל קיים חוק לימוד חובה ולפיו כל ילד בישראל חייב ללמוד במסגרת חינוך מגיל 3 ועד סוף כיתה י״ב (יש יוצאים מן הכלל). הלימודים ניתנים ללא תשלום (למעט תשלומים עבור ספרי לימוד, טיולים וכדומה).",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אגף הקליטה מהווה גוף המקשר בין מינהל חינוך לבין העולים החדשים",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מתן ייעוץ, מידע והכוונה על המסגרות החינוכיות השונות הקיימות לילדים ונוער בנתניה, תוך התייחסות לאופי המסגרות, כגון: חינוך ממלכתי, חינוך ממלכתי-דתי, חינוך חרדי וכדומה",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Phone: 099678142",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "4 Yoel Salomon St., 1st floor",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Public reception by prior phone appointment only (Sun–Thu)",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Reception hours: Sun–Thu 8:00–15:30",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודות זהות מעודכנות של שני ההורים +ספח פתוח הכולל את פרטי התלמיד וכתובת מעודכנת בעיר.",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור מחזיק נכס/חשבון ארנונה על שם הורי התלמיד, התואם את הכתובת הרשומה בתעודת הזהות.",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "documents_he",
+    "quote": "במקרים והארנונה אינה על שם הורי התלמיד (לדוגמא מגורים אצל קרובי משפחה) יש להגיש תצהיר חתום בפני עו\"ד על מקום המגורים + העתק מחשבון ארנונה אחרון על שם בעל הנכס.",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "documents_he",
+    "quote": "צילום דף ההורים ודף הילדים בתעודת עולה/תושב חוזר-צילום דף ההורים ודף הילדים.",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודת מבית הספר הקודם (לא חובה).",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "documents_he",
+    "quote": "5. תעודת מבית הספר הקודם .",
+    "snapshot": "netanya-form318-olim-secondary"
+   },
+   {
+    "field": "documents_he",
+    "quote": "צילום דרכונים של הורי התלמיד + כרטיס אישור כניסה לארץ מביקורת הגבולות",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "documents_he",
+    "quote": "צילום דרכון של התלמיד + כרטיס אישור כניסה לארץ מביקורת הגבולות",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "description_he",
+    "quote": "אנו מזמינים אתכם להגיש בקשה לרישום ילדיכם למערכת החינוך בעיר בטופס דיגיטלי ישירות למחלקת החינוך.",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "על מנת שנוכל לטפל בפנייתכם ביעילות, שימו לב למלא את הטופס ולצרף את כל המסמכים כנדרש.",
+    "snapshot": "netanya-form315-olim-registration"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "רישום עולים חדשים/תושבים חוזרים המגיעים מחו\"ל לעל יסודי",
+    "snapshot": "netanya-form318-olim-secondary"
+   }
+  ]
+ },
+ {
+  "id": "netanya-grade1-registration",
+  "domain": "5",
+  "name_he": "רישום לכיתה א׳ בנתניה",
+  "description_he": "הרישום לכיתה א׳ בנתניה מתבצע באתר האינטרנט העירוני בלבד ובתקופת הרישום; בחירת בית הספר היא בקשה בלבד והשיבוץ לפי כתובת המגורים המעודכנת.",
+  "variants": [
+   {
+    "group_he": "כיתה א׳ (שנת הלימודים תשפ״ז)",
+    "eligibility_he": [
+     "ילדים שנולדו בין 1.1.2020 ל-31.12.2020"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "שיבוץ לבית ספר יסודי במרחב הרישום לפי כתובת המגורים; תינתן עדיפות לנרשמים בתקופת הרישום, והמאחרים ישובצו על בסיס מקום פנוי",
+    "duration_he": null,
+    "applicable_dates_he": "תקופת הרישום: 19.1.2026 עד 8.2.2026",
+    "clarify": [
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "נכנסים לאתר הרישום העירוני ומקלידים את תעודת הזהות של ההורה",
+   "בוחרים שיטת הזדהות: SMS, דואר אלקטרוני, מספר נכס על שם הורי התלמיד (מתלוש הארנונה) או סיסמה במכתב הרישום",
+   "בוחרים את התלמיד ובודקים את כתובתו – שיוך המרחב החינוכי לפי כתובת המגורים המעודכנת במערכת",
+   "אם הכתובת שגויה – מפסיקים את הרישום, פונים בטופס יצירת קשר ומצרפים מסמכים לשינוי כתובת; רק אחרי עדכון הכתובת אפשר להירשם",
+   "בוחרים את זרם החינוך המבוקש"
+  ],
+  "authority_he": "עיריית נתניה – מינהל החינוך",
+  "apply_url": "https://edu.onecity.co.il/edu-registration-site/intro?customerId=274000",
+  "info_url": "https://www.netanya.muni.il/Residents/Education/PrimaryEducation/FCR/Pages/DatesEligibility.aspx",
+  "links": [
+   {
+    "label_he": "אתר הרישום העירוני",
+    "url": "https://edu.onecity.co.il/edu-registration-site/intro?customerId=274000",
+    "kind": "form"
+   },
+   {
+    "label_he": "הליך הרישום לכיתה א׳",
+    "url": "https://www.netanya.muni.il/Residents/Education/PrimaryEducation/FCR/Pages/RegistrationProcedure.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מוקד טלפוני או טופס יצירת קשר באתר העירוני",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "variants[0].group_he",
+    "values": [
+     "דף ׳מועדי רישום וזכאים׳: ׳חייבי הרישום לכיתה א׳ לשנת הלימודים תשפ״ו הם הילדים שנולדו... 1.1.2020 ועד... 31.12.2020׳, רישום 19.1.2026-8.2.2026",
+     "אותו דף: תקופת הרישום 19.1.2026-8.2.2026 (כלומר לשנת הלימודים שמתחילה בספטמבר 2026, תשפ״ז)"
+    ],
+    "resolution_he": "מועדי הרישום (ינואר-פברואר 2026) ושנתון הלידה 2020 מתאימים לשנת הלימודים תשפ״ז; ׳תשפ״ו׳ בדף הוא כנראה טעות. מועדי הרישום לתשפ״ח (ילידי 2021) לא פורסמו עדיין בדפים שנבדקו.",
+    "resolved": false,
+    "verify_with_he": "מוקד הטלפוני של העירייה או טופס יצירת קשר באתר העירוני; אגף הקליטה 099678142"
+   }
+  ],
+  "related": [
+   "netanya-school-registration-olim",
+   "netanya-kindergarten-registration"
+  ],
+  "evidence": [
+   {
+    "field": "description_he",
+    "quote": "הרישום ייערך באמצעות אתר האינטרנט העירוני בלבד!",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "description_he",
+    "quote": "לא כל הקודם זוכה . בחירת בית הספר המבוקש היא בגדר בקשה בלבד.",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "description_he",
+    "quote": "שיוך המרחב החינוכי הינו על פי כתובת מגורי התלמיד המעודכנת במערכת.",
+    "snapshot": "netanya-grade1-procedure"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "1.1.2020 ועד ט\"ז בטבת תשפ\"א, 31.12.2020.",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "תינתן עדיפות לנרשמים בתקופת הרישום, המאחרים ישובצו על בסיס מקום פנוי ושיקולי מערכת.",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "מיום שני א' בשבט תשפ\"ו, 19.1.2026 ועד יום ראשון כ\"א בשבט תשפ\"ו, 8.2.2026.",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מקלידים את תעודת הזהות של ההורה",
+    "snapshot": "netanya-grade1-procedure"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בוחרים שיטת הזדהות באמצעות, הודעת SMS/ דואר אלקטרוני/ מספר נכס על שם הורי התלמיד (מופיע בתלוש הארנונה)/ סיסמה במכתב הרישום",
+    "snapshot": "netanya-grade1-procedure"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בודקים את כתובת התלמיד . שימו לב! שיוך המרחב החינוכי הינו על פי כתובת מגורי התלמיד המעודכנת במערכת.",
+    "snapshot": "netanya-grade1-procedure"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מפסיקים את תהליך הרישום, פונים באמצעות טופס יצירת קשר (מופיע בצידו השמאלי של עמוד זה) ומצרפים את המסמכים המתאימים לשינוי כתובת",
+    "snapshot": "netanya-grade1-procedure"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "רק לאחר עדכון הכתובת במערכת ניתן לבצע רישום באינטרנט.",
+    "snapshot": "netanya-grade1-procedure"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בוחרים את זרם החינוך המבוקש",
+    "snapshot": "netanya-grade1-procedure"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן לקבל מענה במוקד הטלפוני או באמצעות טופס יצירת קשר באתר העירוני",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "conflicts",
+    "quote": "חייבי הרישום לכיתה א‘ לשנת הלימודים תשפ״ו הם הילדים שנולדו בין התאריכים",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "name_he",
+    "quote": "מועדי רישום וזכאים",
+    "snapshot": "netanya-grade1-dates"
+   },
+   {
+    "field": "authority_he",
+    "quote": "הרישום ייערך באמצעות אתר האינטרנט העירוני בלבד!",
+    "snapshot": "netanya-grade1-dates"
+   }
+  ]
+ },
+ {
+  "id": "daycare-subsidy-olim",
+  "domain": "5",
+  "name_he": "סבסוד מעונות יום ומשפחתונים להורים עולים חדשים",
+  "description_he": "הורים עולים חדשים עשויים להיות זכאים להשתתפות המדינה בשכר הלימוד במעון יום או משפחתון מוכר בדרגה 3, ללא מבחן הכנסות, עבור כל אחד מילדיהם.",
+  "variants": [
+   {
+    "group_he": "הורים עולים חדשים",
+    "eligibility_he": [
+     "בפתיחת שנת הלימודים ההורה נמצא בארץ עד שנתיים מיום עלייתו",
+     "שני ההורים לומדים באולפן לפחות 24 שעות שבועיות, או ששניהם רשומים כדורשי עבודה בשירות התעסוקה או במשרד העלייה והקליטה, או שאחד לומד באולפן לפחות 24 שעות שבועיות והשני רשום כדורש עבודה",
+     "הילד רשום למעון או משפחתון מוכר (בעל סמל של משרד העבודה)",
+     "ב-1 בספטמבר של שנת הלימודים טרם מלאו לילד שנתיים ו-9 חודשים",
+     "הילד שוהה במסגרת לפחות 5 ימים בשבוע, עד השעה 16:00"
+    ],
+    "exclusions_he": [
+     "אם אחד ההורים אינו עומד בתנאים – הדרגה תחושב לפי הכללים הרגילים",
+     "החל משנת הלימודים תשפ״ז לא יינתן סבסוד אם אחד ההורים הוכרז כמשתמט על-ידי צה״ל"
+    ],
+    "benefit_he": "דרגה 3 בטבלת שכר הלימוד עבור כל אחד מהילדים, ללא תלות במבחן הכנסות; גובה הסבסוד לפי הדרגה נע בין כ-400 ל-2,500 ₪ לחודש; אפשר לבקש בדיקה לפי מבחן הכנסה אם היא מזכה בהשתתפות גבוהה יותר",
+    "duration_he": "עד שנתיים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status",
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת עולה חדש – רק אם המידע אינו מעודכן בנתוני הביטוח הלאומי"
+  ],
+  "procedure_he": [
+   "רושמים את הילד למעון בטופס מקוון באתר משרד העבודה, או למשפחתון אצל רכזות המשפחתונים ברשות המקומית",
+   "לאחר אישור הקבלה מגישים בטופס מקוון ׳בקשה לקבלת דרגה והשתתפות בשכר לימוד׳ באתר משרד העבודה (כניסה דרך מערכת ההזדהות הלאומית); הגשת הטופס חובה גם למי שאינו מבקש סבסוד",
+   "שני ההורים מאשרים את השימוש בנתוני הביטוח הלאומי",
+   "מעמד העולה מתעדכן לפי נתוני הביטוח הלאומי",
+   "מגישים את הבקשה מחדש בכל שנה שבה הילד רשום למסגרת"
+  ],
+  "authority_he": "משרד העבודה – אגף עידוד תעסוקת הורים",
+  "apply_url": "https://www.gov.il/he/service/daycare-center-parents-request-degree-of-subsidy",
+  "info_url": "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%9C%D7%94%D7%95%D7%A8%D7%99%D7%9D_%D7%A9%D7%94%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%99%D7%95%D7%9D_%D7%95%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%95%D7%A0%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "בקשה לקבלת דרגה והשתתפות בשכר לימוד (טופס מקוון)",
+    "url": "https://www.gov.il/he/service/daycare-center-parents-request-degree-of-subsidy",
+    "kind": "form"
+   },
+   {
+    "label_he": "רישום למעון יום (טופס מקוון)",
+    "url": "https://www.gov.il/he/service/daycare-registration",
+    "kind": "form"
+   },
+   {
+    "label_he": "איתור מעונות ומשפחתונים בפיקוח",
+    "url": "https://daycareclasssearch.labor.gov.il/",
+    "kind": "info"
+   },
+   {
+    "label_he": "בירור דרגת זכאות",
+    "url": "https://daycareeligibilitycheck.labor.gov.il/",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מוקד מעונות יום, משפחתונים וצהרונים: *2969 או 073-2458356 (עברית, ערבית, רוסית ואמהרית)",
+  "geography": "national",
+  "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "variants[0].eligibility_he",
+    "values": [
+     "gov.il: עולים זכאים לדרגה ללא קשר להכנסתם ׳בתנאי שאינם עובדים או שהם לומדים באולפן לפחות 24 שעות שבועיות׳",
+     "כל-זכות: שני ההורים צריכים ללמוד באולפן 24 שעות שבועיות לפחות או להיות רשומים כדורשי עבודה בשירות התעסוקה או במשרד העלייה והקליטה (או שילוב)"
+    ],
+    "resolution_he": "אין סתירה בתקופה (עד שנתיים) ובהיקף (24 שעות). כל-זכות מפרט יותר: התנאי חל על שני ההורים, והורה שאינו עובד צריך להיות רשום כדורש עבודה. נקבע הנוסח המפורט.",
+    "resolved": true,
+    "verify_with_he": "מוקד מעונות יום *2969"
+   }
+  ],
+  "related": [
+   "netanya-kindergarten-registration",
+   "ulpan-government-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "המדינה מסייעת לעולים חדשים במימון מעונות יום ומשפחתונים לילדיהם",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולה חדש עשוי להיות זכאי (בהתאם לתנאים שיפורטו בהמשך) ל השתתפות בדרגה 3 בטבלת שכר הלימוד עבור כל אחד מילדיו - ללא תלות במבחן הכנסות .",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הורה שהוא עולה חדש, שבפתיחת שנת הלימודים שעבורה מבוקש הסיוע הוא נמצא בארץ עד שנתיים מיום עלייתו לארץ, בתנאי ששני ההורים עונים על אחד מהתנאים הבאים:",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "שניהם לומדים באולפן בהיקף של לפחות 24 שעות שבועיות.",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "שניהם רשומים כ דורשי עבודה בשירות התעסוקה או ב משרד העלייה והקליטה .",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "אחד מהם לומד באולפן בהיקף של לפחות 24 שעות שבועיות, והשני רשום כדורש עבודה בשירות התעסוקה או במשרד העלייה והקליטה.",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הורים שרשמו את ילדיהם למעון או משפחתון מוכרים (בעלי סמל של משרד העבודה), ומתקיימים התנאים הבאים:",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "ב-1 בספטמבר של שנת הלימודים שאליה נרשמו טרם מלאו לילדים שנתיים ו-9 חודשים",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הילדים שוהים במעון או במשפחתון לפחות 5 ימים בשבוע, עד השעה 16:00",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "אם אחד מההורים אינו עומד בתנאים - דרגת הזכאות תחושב לפי הכללים הרגילים (כפי שמחושבת למי שאינם עולים חדשים).",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "החל משנת הלימודים תשפ\"ז הסבסוד ניתן בתנאי שכל אחד מההורים הסדיר את מעמדו מול צה\"ל.",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "גובה הסבסוד שהמדינה מעניקה נקבע לפי דרגת הזכאות שנקבעה להורים, והוא נע בין כ-400 ל- 2,500 ₪ לחודש.",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ההורים רשאים לבקש את בחינת זכאותם בהתאם למבחן הכנסה , אם הוא יאפשר להם השתתפות גבוהה יותר מהמדינה.",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות: עד שנתיים מהעלייה.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אם המידע אינו מעודכן בנתוני הביטוח הלאומי יש לצרף לבקשה תעודת עולה חדש.",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הרישום למעון מתבצע באמצעות טופס מקוון [https://www.gov.il/he/service/daycare-registration] באתר משרד העבודה.",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "רישום למשפחתון מתבצע אצל רכזות המשפחתונים ברשות המקומית.",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להגיש את הבקשה בטופס מקוון [https://www.gov.il/he/service/daycare-center-parents-request-degree-of-subsidy] באתר משרד העבודה. הכניסה לטופס היא באמצעות מערכת ההזדהות הלאומית.",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההנחה ניתנת באמצעות מילוי טופס \"בקשה לקבלת דרגה והשתתפות בשכר לימוד\".",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "גם מי שאינו מעוניין בסבסוד של שכר הלימוד חייב למלא את טופס הבקשה",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שני ההורים צריכים לאשר את השימוש בנתוני הביטוח הלאומי",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מעמדו של ההורה כעולה חדש יעודכן על-פי המידע בנתוני הביטוח הלאומי.",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להגיש את הבקשה בכל שנה שבה הילד רשום למעון או למשפחתון.",
+    "snapshot": "kz-daycare-subsidy"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף עידוד תעסוקת הורים אתר [https://www.gov.il/he/departments/Units/day-care-centers] *2969",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד מידע טלפוני בנושא ההרשמה למעונות: *2969 *2969 או 073-2458356 (השירות ניתן בשפות עברית, ערבית, רוסית ואמהרית)",
+    "snapshot": "kz-olim-daycare"
+   },
+   {
+    "field": "conflicts",
+    "quote": "עולים זכאים לדרגה ללא קשר להכנסתם, בתנאי שאינם עובדים או שהם לומדים באולפן לפחות 24 שעות שבועיות.",
+    "snapshot": "govil-ch11"
+   }
+  ]
+ },
+ {
+  "id": "hebrew-support-olim-pupils",
+  "domain": "5",
+  "name_he": "שעות לימוד עברית ותגבור לתלמידים עולים בבית הספר",
+  "description_he": "משרד החינוך מקצה לבתי הספר שעות ללימוד עברית כשפה שנייה ולתגבור תלמידים עולים, לפי תאריך העלייה ומספר התלמידים העולים; כל תלמיד עולה לומד עברית לפחות 6 שעות שבועיות.",
+  "variants": [
+   {
+    "group_he": "תלמידים עולים (שאינם מאתיופיה או בני המנשה)",
+    "eligibility_he": [
+     "גן (קדם יסודי) ויסודי: עלו לאחר 01.01.2024",
+     "חטיבת ביניים: עלו לאחר 01.01.2023",
+     "חטיבה עליונה: עלו לאחר 01.01.2023 (עולים חדשים); עולים ותיקים שעלו בין 01.01.2020 ל-31.12.2022 – תגבור של שעה שבועית"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "לימוד עברית כשפה שנייה לפחות 6 שעות שבועיות, שיעורים קבועים במערכת ותוכנית עבודה אישית; לימוד בקבוצה, ועולה יחיד – באופן פרטני",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "children"
+    ]
+   },
+   {
+    "group_he": "תלמידים עולים מאתיופיה או בני המנשה",
+    "eligibility_he": [
+     "גן (קדם יסודי): התלמידים או הוריהם עלו לאחר 01.01.2020",
+     "יסודי: עלו לאחר 01.01.2021; עולים ותיקים שעלו בין 01.01.2014 ל-31.12.2020 – תגבור של חצי שעה בשבוע",
+     "חטיבת ביניים: עלו לאחר 01.01.2020; עולים ותיקים שעלו בין 01.01.2014 ל-31.12.2019 – חצי שעה בשבוע",
+     "חטיבה עליונה: עלו לאחר 01.01.2023; עולים ותיקים שעלו בין 01.01.2012 ל-31.12.2022 – שעתיים שבועיות"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "שעות עברית כשפה שנייה ותגבור",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "השעות ניתנות במסגרת בית הספר; בודקים מול מוסד החינוך",
+   "בשאלות פונים למזכירות בית הספר, ולאחר מכן לאגף לפניות ותלונות הציבור במשרד החינוך"
+  ],
+  "authority_he": "משרד החינוך",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%9B%D7%A9%D7%A4%D7%94_%D7%A9%D7%A0%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%A6%D7%90%D7%AA_%D7%A9%D7%A2%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "זכויות תלמידים עולים – אתר משרד החינוך",
+    "url": "https://parents.education.gov.il/prhnet/gov-education/studies/newcomers-rights",
+    "kind": "info"
+   },
+   {
+    "label_he": "האגף לפניות ותלונות הציבור במשרד החינוך",
+    "url": "https://www.gov.il/he/departments/Units/public-inquiries-complaints",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מוקד שירות ומידע ארצי של משרד החינוך: *6552",
+  "geography": "national",
+  "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "variants",
+    "values": [
+     "gov.il: שעות תגבור בעברית – גני ילדים ויסודי: שנה מהעלייה; חטיבת ביניים: שנתיים; תיכון: 6 שנים (לפי שנה קלנדרית); לעולי אתיופיה, תימן ובני מנשה – שנים נוספות",
+     "כל-זכות (לפי חוזר מנכ״ל): זכאות לפי תאריכי עלייה – גן ויסודי אחרי 01.01.2024, חטיבת ביניים אחרי 01.01.2023, חטיבה עליונה אחרי 01.01.2023 ועולים ותיקים 2020-2022 (שעה שבועית); לאתיופיה ובני המנשה תאריכים אחרים (תימן אינה מוזכרת)"
+    ],
+    "resolution_he": "המקורות מנוסחים אחרת (משך בשנים מול תאריכי עלייה), ולא מצוין לאיזו שנת לימודים תקפים התאריכים בכל-זכות, ולכן לא ניתן לקבוע אם הם תואמים. גם קבוצת עולי תימן מופיעה רק ב-gov.il.",
+    "resolved": false,
+    "verify_with_he": "מזכירות בית הספר; האגף לקליטת תלמידים עולים במשרד החינוך 073-3931543; מוקד משרד החינוך *6552"
+   }
+  ],
+  "related": [
+   "olim-pupils-yael-pele",
+   "bagrut-adjustments-olim",
+   "netanya-school-registration-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "תלמידים עולים זכאים לשעות תגבור ללימוד עברית במסגרת הלימודים.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "description_he",
+    "quote": "משרד החינוך מקצה לבתי הספר שעות עבור תלמידים עולים על-פי תאריך עלייתם ועל-פי מספר התלמידים במוסד החינוכי",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "description_he",
+    "quote": "כל תלמיד עולה בבית הספר ילמד עברית כשפה שנייה במשך 6 שעות שבועיות לכל הפחות.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בחינוך קדם יסודי (הגיל הרך) - תלמידים שעלו לאחר 01.01.2024",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בחינוך היסודי - תלמידים שעלו לאחר 01.01.2024",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בחטיבות הביניים - תלמידים שעלו לאחר 01.01.2023",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "תלמידים שעלו לאחר 01.01.2023 (עולים חדשים)",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "תלמידים שעלו בין התאריכים 31.12.2022-01.01.2020 (עולים ותיקים) זכאים לתגבור של שעה שבועית.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לכל תלמיד יהיו שיעורים קבועים במערכת השעות לרכישת השפה ותוכנית עבודה אישית.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לשם למידה מיטבית, לימודי השפה ייעשו באופן קבוצתי, ובמקרה של עולה אחד – באופן פרטני.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "בחינוך קדם יסודי (הגיל הרך) - תלמידים שהם או הוריהם עלו לאחר 01.01.2020",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תלמידים שעלו לאחר 01.01.2021 (עולים חדשים)",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תלמידים שעלו בין התאריכים 31.12.2020-01.01.2014 (עולים ותיקים) זכאים לתגבור של חצי שעה בשבוע.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תלמידים שעלו לאחר 01.01.2020 (עולים חדשים)",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תלמידים שעלו בין התאריכים 31.12.2019-01.01.2014 (עולים ותיקים) זכאים לתגבור של חצי שעה בשבוע.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תלמידים שעלו בין התאריכים 31.12.2022-01.01.2012 (עולים ותיקים) זכאים לתגבור של שעתיים שבועיות.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לבדוק במוסד החינוך.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בשאלות ובירורים ניתן לפנות אל מזכירות בית הספר, ולאחר מכן אל האגף לפניות ותלונות הציבור במשרד החינוך",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד החינוך מקצה שעות מיוחדות להוראת העברית כשפה שנייה ולהשלמת הפערים במקצועות הלימוד לתלמידים עולים.",
+    "snapshot": "kz-hebrew-hours-pupils"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד שירות ומידע ארצי בטלפון *6552",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "conflicts",
+    "quote": "תקופת הזכאות: גני ילדים ויסודי – שנה מהעלייה. חטיבת ביניים – שנתיים. תיכון – 6 שנים (מחושב לפי שנה קלנדרית).",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "conflicts",
+    "quote": "לעולי אתיופיה, תימן ובני מנשה – למשך שנים נוספות.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "conflicts",
+    "quote": "טלפון: 073-3931543",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   }
+  ]
+ },
+ {
+  "id": "olim-pupils-yael-pele",
+  "domain": "5",
+  "name_he": "תוכניות יע״ל ופל״א לתלמידים עולים (גם בנתניה)",
+  "description_he": "תוכניות תגבור לימודי לתלמידים עולים אחרי שעות הלימודים: יע״ל לבתי ספר יסודיים ופל״א לחטיבות ביניים ותיכון. בנתניה פועלת יע״ל בחלק מבתי הספר היסודיים משנת 2018 ופל״א בחלק מבתי הספר העל-יסודיים משנת 2008.",
+  "variants": [
+   {
+    "group_he": "תלמידים עולים עד 4 שנים מהעלייה",
+    "eligibility_he": [
+     "תלמיד עולה עד 4 שנים מהעלייה",
+     "יע״ל – תלמידי בית ספר יסודי; פל״א – תלמידי חטיבת ביניים ותיכון"
+    ],
+    "exclusions_he": [
+     "הפרויקט אינו קיים בכל הרשויות המקומיות"
+    ],
+    "benefit_he": "השלמת פערים בעברית, שיפור הישגים והעצמה, בבית הספר או במרכז קהילתי אחרי שעות הלימודים, כולל ארוחה",
+    "duration_he": "עד 4 שנים מהעלייה; במקרה הצורך תיבחן הארכה לפי מצבו האישי של התלמיד",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "שואלים בבית הספר אם התוכנית קיימת בו"
+  ],
+  "authority_he": "משרד העלייה והקליטה (פל״א ויע״ל) ומשרד החינוך (יע״ל), בשיתוף אגף הקליטה ומינהל החינוך בעיריית נתניה",
+  "apply_url": null,
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/EAIYC.aspx",
+  "links": [],
+  "contact_he": "אגף הקליטה בעיריית נתניה: טלפון 099678142",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": "תאריך בדף העירייה: 22/09/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "hebrew-support-olim-pupils"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "תוכניות תגבור לימודי – פל\"א ויע\"ל",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "description_he",
+    "quote": "תוכנית יע\"ל מיועדת לתלמידי בתי ספר יסודיים ותוכנית פל\"א לתלמידי חטיבות ביניים ותיכון.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "description_he",
+    "quote": "בחלק מבתי הספר היסודיים בעיר פועלת משנת 2018 תוכנית יע\"ל (ילדים עולים לומדים), ובחלק מבתי הספר העל-יסודיים פועלת משנת 2008 תוכנית פל\"א (פעילות לימודית אחרת)",
+    "snapshot": "netanya-olim-children-activities"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "משרדנו מפעיל תוכניות לתלמידים עולים – להשלמת פערים בעברית, לשיפור הישגיהם ולהעצמתם.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "התוכניות פועלות בבתי הספר או במרכזים קהילתיים לאחר שעות הלימודים ובמסגרתן מקבלים הילדים גם ארוחה.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "הפרויקט אינו קיים בכל הרשויות המקומיות.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות: עד 4 שנים מהעלייה. במקרה הצורך תיבחן אפשרות להארכה בהתאם למצבו האישי של התלמיד.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שאלו בבית הספר שלכם אם הפרויקט קיים.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "authority_he",
+    "quote": "התוכניות הן באחריות משרד הקליטה (פל\"א ויע\"ל) ומשרד החינוך (יע\"ל) ובמימונם, תוך שיתוף פעולה עם אגף הקליטה ומינהל החינוך העירוני.",
+    "snapshot": "netanya-olim-children-activities"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Phone: 099678142",
+    "snapshot": "netanya-en-absorption-dept"
+   }
+  ]
+ },
+ {
+  "id": "bagrut-adjustments-olim",
+  "domain": "5",
+  "name_he": "התאמות והקלות בבחינות הבגרות לתלמידים עולים",
+  "description_he": "תלמידים שעלו לארץ ולומדים בכיתה י׳ ומעלה זכאים להקלות והתאמות בבחינות הבגרות, לפי 3 רמות זכאות שנקבעות לפי הכיתה שבה התחילו ללמוד בארץ.",
+  "variants": [
+   {
+    "group_he": "תלמידים עולים (משאר המדינות)",
+    "eligibility_he": [
+     "תלמידי כיתה י׳ ומעלה שנולדו בחו״ל ועלו לישראל (כולל מי שנולדו בחו״ל להורים ישראלים ועלו)"
+    ],
+    "exclusions_he": [
+     "אין תוספת ניקוד באנגלית לתלמידים שהגיעו ממדינות שהשפה הרשמית בהן היא אנגלית"
+    ],
+    "benefit_he": "שאלון לעולה החדש במקצועות החובה; תוספת זמן של 25% לכל הבחינות בכתב; התעלמות משגיאות כתיב; הקראת שאלון; מילון שפת-אם; תוספת ניקוד בשאלון רגיל חיצוני (רמה א׳: 10 נקודות, רמות ב׳ ו-ג׳: 15 נקודות; באנגלית 10 נקודות); ברמות ב׳ ו-ג׳ בחינות דו-לשוניות (רוסית, אמהרית, אנגלית, צרפתית, ספרדית); ברמה ג׳ היבחנות בעל-פה",
+    "duration_he": "10 שנים או עד גיל 23 (המאוחר מביניהם)",
+    "applicable_dates_he": "החל משנת הלימודים התשע״ה (2015)",
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "תלמידים שעלו מאתיופיה",
+    "eligibility_he": [
+     "תלמידי כיתה י׳ ומעלה שעלו מאתיופיה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "אותן התאמות; ברמה ב׳ גם שאלון חדש במקצועות העברית לעולים חדשים שעלו מאתיופיה",
+    "duration_he": "12 שנים או עד גיל 25 (המאוחר מביניהם)",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "הזכאות אמורה להינתן באופן אוטומטי; מומלץ לבקש את ההתאמות מבית הספר מראש",
+   "לקבלת מידע פונים למדריך/מדריכת העולים או לגורם המוסמך בבית הספר",
+   "אם המוסד מסרב – פונים לאגף לקליטת תלמידים עולים במשרד החינוך או לאגף לפניות ותלונות הציבור"
+  ],
+  "authority_he": "משרד החינוך – האגף לקליטת תלמידים עולים",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%91%D7%92%D7%A8%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "שאלוני בגרות מתורגמים – האגף לקליטת תלמידים עולים",
+    "url": "https://edu.gov.il/minhalpedagogy/olim/Educationalintegration/Pages/Bagrut.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "טופס מקוון לפנייה או תלונה – משרד החינוך",
+    "url": "https://pnzportal.education.gov.il/?machoz",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "האגף לקליטת תלמידים עולים במשרד החינוך: 073-3931543, א׳-ה׳ 10:00-14:00; מוקד משרד החינוך *6552 (א׳-ה׳ 07:30-17:00)",
+  "geography": "national",
+  "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "variants[1].group_he",
+    "values": [
+     "gov.il: ׳לעולי אתיופיה, תימן ובני מנשה – עד 12 שנים מהעלייה או עד גיל 25, המאוחר מביניהם׳",
+     "כל-זכות (לפי חוזר מנכ״ל תשעח/5): ׳תלמידים שעלו מאתיופיה יהיו זכאים להקלות למשך 12 שנים, או עד גיל 25׳ – תימן ובני מנשה אינם מוזכרים"
+    ],
+    "resolution_he": "לגבי עולי אתיופיה המקורות מסכימים. לגבי עולי תימן ובני מנשה רק gov.il מעניק 12 שנים/גיל 25; לא ניתן להכריע מהדפים.",
+    "resolved": false,
+    "verify_with_he": "האגף לקליטת תלמידים עולים במשרד החינוך 073-3931543"
+   },
+   {
+    "field": "procedure_he",
+    "values": [
+     "כל-זכות: הזכאות להקלות אמורה להינתן באופן אוטומטי",
+     "gov.il: יש לבקש מבית הספר, וחשוב לבקש מראש"
+    ],
+    "resolution_he": "אין סתירה מעשית: ההתאמות אמורות להינתן אוטומטית, ולכן כדאי לבקש אותן מבית הספר מראש כדי שלא יוחמצו.",
+    "resolved": true,
+    "verify_with_he": "מדריך/מדריכת העולים בבית הספר"
+   }
+  ],
+  "related": [
+   "hebrew-support-olim-pupils"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "התאמות בבחינות הבגרות לתלמידים עולים (זכות) – כל-זכות",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "החל משנת הלימודים התשע\"ה (2015), תלמידים שעלו לארץ ולומדים בכיתה י' ומעלה זכאים להקלות והתאמות בבחינות הבגרות, בהתאם למפורט להלן",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "ההתאמות בבחינות הבגרות נקבעות בהתאם ל- 3 רמות:",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הם נולדו בחו\"ל ועלו לישראל",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הם נולדו בחו\"ל להורים ישראלים ועלו לישראל",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "לא ניתנת תוספת נקודות לתלמידים שהגיעו ממדינות שהשפה הרשמית בהן היא אנגלית.",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "תוספת זמן של 25% לכל הבחינות בכתב.",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "זכאות ברמה א': 10 נקודות.",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "זכאות ברמה ב' ו-ג': 15 נקודות.",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בכל רמות הזכאות (א', ב', ו-ג') ניתנת תוספת של 10 נקודות לציון הסופי המשוקלל.",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ברמות ב' ו-ג' ישנה זכאות להיבחן בכתב בבחינות דו-לשוניות",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ברמה ג' ישנה זכאות להיבחן בעל-פה בשפה העברית",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תלמידים שעלו משאר המדינות יהיו זכאים להקלות למשך 10 שנים, או עד גיל 23 (לפי המאוחר מביניהם).",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "החל משנת הלימודים התשע\"ה (2015)",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "תלמידים שעלו מאתיופיה יהיו זכאים להקלות למשך 12 שנים, או עד גיל 25 (לפי המאוחר מביניהם).",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "שאלון חדש במקצועות העברית (הבנה, הבעה ולשון) לעולים חדשים ברמה ב' שעלו מאתיופיה בלבד.",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הזכאות להקלות אמורה להינתן לתלמידים באופן אוטומטי.",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "חשוב לבקש את ההתאמות מראש כדי שלא תחמיצו אותן.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לקבלת מידע על ההתאמות, על העולה לפנות למדריך/מדריכת העולים או לגורם המוסמך לעניין בבית ספרו.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לבירורים בנושא, או לתלונה במקרה שהמוסד החינוכי מסרב לאפשר לתלמיד להיבחן עם הקלות, ניתן לפנות אל:",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף לקליטת תלמידים עולים במשרד החינוך",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 073-3931543 073-3931543 , בימים א'-ה' בין השעות 14:00-10:00",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד שירות ומידע ארצי בטלפון *6552 *6552 (בימים א'-ה' בשעות 07:30 -17:00)",
+    "snapshot": "kz-bagrut-adjustments-olim"
+   },
+   {
+    "field": "conflicts",
+    "quote": "לעולי אתיופיה, תימן ובני מנשה – עד 12 שנים מהעלייה או עד גיל 25, המאוחר מביניהם.",
+    "snapshot": "govil-ch11"
+   }
+  ]
+ },
+ {
+  "id": "education-fee-olim-pupils",
+  "domain": "5",
+  "name_he": "אגרת חינוך (סל קליטה) לתלמידים עולים חדשים",
+  "description_he": "תלמידים עולים חדשים מקבלים סיוע במימון חלק מהוצאות החינוך שבדרך כלל ממומנות על ידי ההורים – ציוד לימודי, ספרי לימוד, ׳סל תרבות׳, טיולים ואירועים.",
+  "variants": [
+   {
+    "group_he": "תלמידים עולים חדשים ממדינות אחרות (לא אתיופיה ולא בני המנשה)",
+    "eligibility_he": [
+     "תלמיד עולה חדש"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סכום לפי תאריך העלייה והכיתה: עלו 01.09.2023-31.08.2024 – יסודי 626 ₪, חטיבת ביניים 907 ₪, חטיבה עליונה 1125 ₪; עלו 01.09.2022-31.08.2023 – 498 ₪, 728 ₪, 896 ₪; עלו 01.09.2021-31.08.2022 – חטיבת ביניים 448 ₪, חטיבה עליונה 562 ₪",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "children"
+    ]
+   },
+   {
+    "group_he": "תלמידים עולים חדשים מאתיופיה",
+    "eligibility_he": [
+     "תלמיד עולה חדש מאתיופיה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עלו 01.01.2021-31.4.2025 – 800 ₪ לשנה; עלו 01.01.2009-31.12.2020 – 400 ₪ לשנה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "תלמידים עולים חדשים בני המנשה",
+    "eligibility_he": [
+     "תלמיד עולה חדש מבני המנשה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עלו 01.09.2023-31.08.2024 – יסודי 626 ₪, חטיבת ביניים 907 ₪, חטיבה עליונה 1,126 ₪; עלו 01.09.2022-31.08.2023 – 498 ₪, 728 ₪, 896 ₪; עלו 01.09.2009-31.08.2022 – 400 ₪",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "האגרה משולמת אוטומטית דרך המוסד החינוכי: הסכום מועבר לרשות המקומית או לבעלות בית הספר",
+   "בית הספר צריך ליידע את ההורים ולפרט את הנושאים שעבורם הוצאו הכספים; ההורים חותמים על קבלת האגרה (מומלץ לבקש מכתב בשפת ההורים)",
+   "אם בית הספר גבה כסף מההורים ונותרה יתרה בסוף השנה – עליו להחזיר אותה להורים"
+  ],
+  "authority_he": "משרד החינוך, באמצעות הרשויות המקומיות ובתי הספר",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%90%D7%92%D7%A8%D7%AA_%D7%97%D7%99%D7%A0%D7%95%D7%9A_%28%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94%29_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "סל קליטה – אתר משרד החינוך",
+    "url": "https://parents.education.gov.il/prhnet/gov-education/studies/absorption_basket",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "הנהלת בית הספר",
+  "geography": "national",
+  "source_authority": "כל-זכות",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "hebrew-support-olim-pupils"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "תשלום הוצאות חינוך אלו עבור תלמידים עולים חדשים, נקרא \"אגרת חינוך\" או \"סל קליטה\" .",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "הכסף מיועד לרכישת ציוד לימודי, רכישת ספרי לימוד, מימון \"סל תרבות\", טיולים ואירועים שונים הממומנים בדרך כלל על-ידי ההורים",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "תלמידים שהם עולים חדשים",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "01.09.2023 - 31.08.2024 626 ₪ 907 ₪ 1125 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "01.09.2022 - 31.08.2023 498 ₪ 728 ₪ 896 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "01.09.2021 - 31.08.2022 ---- 448 ₪ 562 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מ-01.01.2021 עד 31.4.2025 800 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מ-01.01.2009 עד 31.12.2020 400 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "מ-01.09.2023 עד 31.08.2024 626 ₪ 907 ₪ 1,126 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "מ-01.09.2022 עד 31.08.2023 498 ₪ 728 ₪ 896 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "מ-01.09.2009 עד 31.08.2022 400 ₪ 400 ₪ 400 ₪",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אגרת החינוך אמורה להיות משולמת באופן אוטומטי על-ידי המוסד החינוכי - לצורך מימון הוצאות החינוך.",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "סכום האגרה (סל הקליטה) מועבר לרשויות המקומויות או לבעלויות של בתי הספר, שיעבירו את הסכומים לבתי הספר.",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בתי הספר צריכים ליידע את הורי התלמידים בנוגע לאגרת חינוך \"סל קליטה\", ולפרט את הנושאים שעבורם הוצאו הכספים.",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההורים יחתמו על קבלת האגרה. מומלץ לבקש את המכתב בשפת ההורים, כדי להבטיח את הבנתו.",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם בית הספר גבה כסף מההורים לפני קבלת אגרת החינוך (סל הקליטה), ובסוף שנת הלימודים נותרה יתרה לזכות התלמיד, על בית הספר להעביר את סכום היתרה להורים .",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "למידע רשמי ראו אתר משרד החינוך [https://parents.education.gov.il/prhnet/gov-education/studies/absorption_basket]",
+    "snapshot": "kz-education-fee-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "למידע ושאלות בנושא סל הקליטה ניתן לפנות להנהלת בית הספר.",
+    "snapshot": "kz-education-fee-olim"
+   }
+  ]
+ }
+]

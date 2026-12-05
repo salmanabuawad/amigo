@@ -1,0 +1,202 @@
+[
+ {
+  "id": "d15-01",
+  "question": "במה עוזר אגף הקליטה בעיריית נתניה?",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "15",
+  "record": "netanya-klita-department",
+  "expect": [
+   [
+    "ייעוץ",
+    "הכוונה"
+   ],
+   [
+    "חינוך",
+    "צה\"ל",
+    "צבא",
+    "ארנונה",
+    "אזרחים ותיקים"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-klita-about: \"אגף הקליטה מסייע בקליטת העולים והכוונתם למסגרות ולגורמים המקצועיים\"; netanya-klita-infocenter list"
+ },
+ {
+  "id": "d15-02",
+  "question": "הבן שלי עולה ומתגייס בקרוב, העירייה בנתניה יכולה לעזור?",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "15",
+  "record": "netanya-klita-idf-guidance",
+  "expect": [
+   [
+    "אגף הקליטה",
+    "אגף קליטה"
+   ],
+   [
+    "גיוס",
+    "מלש\"ב",
+    "צה\"ל"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-klita-military: \"צעירים עולים העומדים בפני גיוס מוזמנים ליצור עמנו קשר\""
+ },
+ {
+  "id": "d15-03",
+  "question": "באיזה שפות מדברים באגף הקליטה בנתניה",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "15",
+  "record": "netanya-klita-department",
+  "expect": [
+   [
+    "רוסית"
+   ],
+   [
+    "צרפתית"
+   ],
+   [
+    "אמהרית"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-klita-about: \"לרבות: אנגלית, צרפתית, רוסית ואמהרית\""
+ },
+ {
+  "id": "d15-04",
+  "question": "איפה נרשמים לאולפן בנתניה ומה להביא?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "15",
+  "record": "netanya-ulpan-registration",
+  "expect": [
+   [
+    "שמעון ברכה"
+   ],
+   [
+    "וואוצ'ר",
+    "ואוצ'ר",
+    "שובר"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-olim2netanya-step3: \"ברחוב הרב שמעון ברכה 12 (מתנ\\\"ס נאות הרצל) ... וואוצ'ר לרישום שניתן לכם על ידי יועץ הקליטה\""
+ },
+ {
+  "id": "d15-05",
+  "question": "איך קובעים תור במשרד הקליטה בנתניה",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "15",
+  "record": "netanya-olim-first-steps",
+  "expect": [
+   [
+    "1599-?500905"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-olim2netanya-step2: \"ניתן לזמן תור בטלפון 1599-500905 או במערכת זימון תורים – MyVisit\""
+ },
+ {
+  "id": "d15-06",
+  "question": "מה צריך כדי לרשום ילד לבית ספר בנתניה, עולים חדשים",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "15",
+  "record": "netanya-klita-education-guidance",
+  "expect": [
+   [
+    "מחזיק נכס"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-olim2netanya-step3: \"יש להנפיק 'אישור מחזיק נכס' מאגף הכנסות (ללא אישור זה לא ניתן יהיה לקיים את הרישום)\""
+ },
+ {
+  "id": "d15-07",
+  "question": "What's the phone number and address of the olim integration department in Netanya?",
+  "language": "en",
+  "intent": "municipal",
+  "domain": "15",
+  "record": "netanya-klita-department",
+  "expect": [
+   [
+    "09-?9678142"
+   ],
+   [
+    "Yoel Solomon",
+    "Solomon",
+    "יואל סולומון"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-contact-klita: \"טלפון: 09-9678142 כתובת: יואל סולומון 4, קומה 1, נתניה ימי קבלה: ימים א'-ה' בתיאום מראש בלבד\""
+ },
+ {
+  "id": "d15-08",
+  "question": "Je suis olé, j'ai 70 ans, la mairie de Netanya peut m'aider pour mes allocations ?",
+  "language": "fr",
+  "intent": "personal",
+  "domain": "15",
+  "record": "netanya-klita-seniors-guidance",
+  "expect": [
+   [
+    "Bitoua[hj] Leoumi",
+    "Bitouah Leumi",
+    "Sécurité sociale",
+    "assurance nationale",
+    "Institut national d'assurance",
+    "ביטוח לאומי"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-klita-seniors: \"הגוף העיקרי האמון על מתן קצבאות בישראל הוא המוסד לביטוח לאומי, לפיכך מרכז המידע מספק הכוונה לעולה החדש בנושא קצבאות\""
+ },
+ {
+  "id": "d15-09",
+  "question": "Где в Нетании поменять адрес в теудат зеут?",
+  "language": "ru",
+  "intent": "procedure",
+  "domain": "15",
+  "record": "netanya-olim-first-steps",
+  "expect": [
+   [
+    "Бен[- ]Цви",
+    "בן צבי"
+   ],
+   [
+    "\\b18\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-olim2netanya-step1: \"ולקבוע תור בסניף נתניה (שדרות בן צבי 18, נתניה)\""
+ },
+ {
+  "id": "d15-10",
+  "question": "¿Hasta cuándo puedo registrarme en la kupat jolim por correo después de la aliá?",
+  "language": "es",
+  "intent": "personal",
+  "domain": "15",
+  "record": "netanya-olim-first-steps",
+  "expect": [
+   [
+    "\\b90\\b",
+    "noventa"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-olim2netanya-step4: \"יש להירשם עד 90 יום מיום העלייה, לאחר מכן יש לפנות לסניף הביטוח הלאומי ברחוב הרצל 68, נתניה\""
+ }
+]

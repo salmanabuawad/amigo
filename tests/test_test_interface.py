@@ -38,7 +38,7 @@ def test_limits(client):
 
 
 def test_unanswered_questions_are_not_recorded(client, db):
-    d = client.get("/api/test/chat", params={"q": "מה מספר תעודת הזהות שלי 123456789"}).json()
+    d = client.get("/api/test/chat", params={"q": "zzqx קקקק unknown topic 123456789"}).json()
     assert d["status"] == "no_knowledge" and d["answer"]
     assert db.scalar(select(func.count()).select_from(KnowledgeGap)) == 0
 
@@ -80,4 +80,10 @@ def test_bypass_cache_and_utf8_aliases(client):
     d = client.get("/api/test/chat?question=%D7%A9%D7%9C%D7%95%D7%9D&language=auto&bypass_cache=true").json()
     assert d["question"] == "שלום" and d["bypass_cache"] is True and d["response_language"] == "he"
     r = client.get("/test", params={"q": "привет", "bypass_cache": "true"})
-    assert r.status_code == 200 and "bypassed" in r.text and r.headers["cache-control"] == "no-store"
+    assert r.status_code == 200 and "bypassed" in r.text and r.headers["cache-control"].startswith("no-store") and "request id" in r.text and "/test/suite" in r.text
+
+
+def test_a_stated_aliyah_date_is_answered(client):
+    """Regression (QA 2026-12-05): a question with an aliyah date crashed the pipeline."""
+    d = client.get("/api/test/chat", params={"q": "עליתי באפריל 2025. מאיזה חודש אקבל סיוע בשכר דירה?"}).json()
+    assert d["status"] != "error" and d["answer"]

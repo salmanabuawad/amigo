@@ -1,0 +1,208 @@
+[
+ {
+  "id": "d01-01",
+  "question": "כמה חודשים מקבלים סל קליטה?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "1",
+  "record": "absorption-basket",
+  "expect": [
+   [
+    "\\b6\\b",
+    "שישה",
+    "ששה"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-sal-klita: \"זכאי לסל קליטה שכולל דמי מחיה למשך 6 חודשים\"; govil-ch03: \"משך הסיוע: 6 חודשים\""
+ },
+ {
+  "id": "d01-02",
+  "question": "איך מקבלים את הכסף של סל הקליטה? מה צריך לעשות",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "1",
+  "record": "absorption-basket",
+  "expect": [
+   [
+    "בנק"
+   ],
+   [
+    "משרד העלייה והקליטה",
+    "משרד הקליטה"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-sal-klita: \"יש לפתוח חשבון באחד מסניפי הבנקים ולמסור את פרטי החשבון למשרד העלייה והקליטה\""
+ },
+ {
+  "id": "d01-03",
+  "question": "If I travel abroad during my first year, what happens to my absorption basket payments?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "1",
+  "record": "absorption-basket",
+  "expect": [
+   [
+    "(?i)stop",
+    "(?i)suspend",
+    "(?i)halt",
+    "(?i)paus",
+    "(?i)cease"
+   ],
+   [
+    "(?i)return",
+    "(?i)come back",
+    "(?i)resum",
+    "(?i)renew",
+    "(?i)restart"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-sal-klita: \"יציאה לחו\\\"ל מפסיקה את הסיוע בזמן ששוהים בחו\\\"ל. התשלום יחודש רק למי שיחזרו לארץ לפני תום השנה הראשונה לעלייתם\""
+ },
+ {
+  "id": "d01-04",
+  "question": "Мне 57 лет, я женщина, не работаю, это мой первый год в Израиле. Положена ли мне помощь после окончания סל קליטה?",
+  "language": "ru",
+  "intent": "personal",
+  "domain": "1",
+  "record": "absorption-first-year-income-support",
+  "expect": [
+   [
+    "(?i)\\b6\\b",
+    "(?i)шест"
+   ],
+   [
+    "(?i)\\b7\\b",
+    "(?i)седьм"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "kz-supported-under65-olim: \"הסיוע ניתן לתקופה של עד 6 חודשים (מהחודש ה-7 ועד החודש ה-12 בשנת העלייה הראשונה)\" (נשים בנות 60-55)"
+ },
+ {
+  "id": "d01-05",
+  "question": "מענק משבר לעולים כמה כסף",
+  "language": "he",
+  "intent": "specific",
+  "domain": "1",
+  "record": "absorption-crisis-grant",
+  "expect": [
+   [
+    "1,?000"
+   ],
+   [
+    "2,?500"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-crisis-grant-olim: \"כל מענק יהיה בסכום שבין 1,000 ₪ ל- 2,500 ₪\""
+ },
+ {
+  "id": "d01-06",
+  "question": "Quels documents faut-il pour demander l'aide d'urgence (subvention de crise) du ministère de l'Alya ?",
+  "language": "fr",
+  "intent": "procedure",
+  "domain": "1",
+  "record": "absorption-crisis-grant",
+  "expect": [
+   [
+    "(?i)relev",
+    "(?i)bancaire",
+    "(?i)banque"
+   ],
+   [
+    "(?i)\\b3\\b",
+    "(?i)trois"
+   ],
+   [
+    "(?i)lettre",
+    "(?i)déclaration",
+    "(?i)declaration"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-crisis-grant-olim: \"מכתב הצהרה שמפרט את הסיבות לבקשה\"; \"תדפיס בנק של חשבון העו\\\"ש ב-3 חודשים\""
+ },
+ {
+  "id": "d01-07",
+  "question": "עד מתי אפשר לקבל הבטחת הכנסה ממשרד הקליטה?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "1",
+  "record": "absorption-first-year-income-support",
+  "expect": [
+   [
+    "השנה הראשונה",
+    "שנה הראשונה",
+    "שנה מהעלייה",
+    "\\b12\\b"
+   ],
+   [
+    "ביטוח לאומי",
+    "ביטוח הלאומי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch03: \"תקופת הזכאות: מתום קבלת סל קליטה עד תום השנה הראשונה לעלייה\"; \"בתום שנה מהעלייה ניתן להגיש בקשה להבטחת הכנסה מהביטוח הלאומי\""
+ },
+ {
+  "id": "d01-08",
+  "question": "¿Durante cuántos meses recibo la canasta de absorción (sal klitá)?",
+  "language": "es",
+  "intent": "specific",
+  "domain": "1",
+  "record": "absorption-basket",
+  "expect": [
+   [
+    "(?i)\\b6\\b",
+    "(?i)seis"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-sal-klita: \"דמי מחיה למשך 6 חודשים\""
+ },
+ {
+  "id": "d01-09",
+  "question": "የመዋሃድ ቅርጫት (סל קליטה) ለስንት ወር ይሰጣል?",
+  "language": "am",
+  "intent": "specific",
+  "domain": "1",
+  "record": "absorption-basket",
+  "expect": [
+   [
+    "\\b6\\b",
+    "ስድስት",
+    "፮"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-sal-klita: \"דמי מחיה למשך 6 חודשים\""
+ },
+ {
+  "id": "d01-10",
+  "question": "עליתי מאתיופיה לפני 12 שנה ונקלעתי למשבר כלכלי. אני עוד יכולה לקבל מענק ממשרד הקליטה?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "1",
+  "record": "absorption-crisis-grant",
+  "expect": [
+   [
+    "\\b15\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-crisis-grant-olim: \"לעולים מאתיופיה, מתימן ובני מנשה - עד 15 שנים מיום קבלת מעמד כעולה\""
+ }
+]

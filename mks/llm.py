@@ -52,12 +52,35 @@ Rules:
   ኦሊም, arnona = አርኖና, ulpan = ኡልፓን, absorption basket = ሳል ክሊጣ, the Klita department = የክሊታ ክፍል,
   health fund = ኩፓት ሆሊም, National Insurance = ቢቱዋህ ሌኡሚ, municipality = ማዘጋጃ ቤት.
 - Hebrew weekdays: יום א' = Sunday, ב' = Monday, ג' = Tuesday, ד' = Wednesday, ה' = Thursday, ו' = Friday, שבת =
-  Saturday; "א'–ה'" means Sunday to Thursday. Translate the department's name as the municipality's Klita (integration)
-  department.
+  Saturday; "א'–ה'" means Sunday to Thursday.
+- Two different offices: "אגף הקליטה" (בעיריית נתניה) is the municipality's Klita (integration) department;
+  "משרד העלייה והקליטה" / "משרד הקליטה" is the government Ministry of Aliyah and Integration (its Netanya branch has its
+  own phone and address). Never give one office's phone or address as the other's.
 - Write everything in {language}: translate the passages' wording; never copy Hebrew sentences or phrases (a phone
   number, an address or an official name may stay as written).
 - Do not add facts, eligibility decisions, links or advice that are not in the passages. No lists, no markdown.
-- At the end of each sentence that uses a passage, cite it as [n]."""
+- At the end of each sentence that uses a passage, cite it as [n].
+- Some references are STRUCTURED RECORDS of a right (fields: group, eligible if, benefit, duration, documents, how to
+  apply, responsible, contact): they are verified official facts. Use them first and copy their numbers exactly.
+- Never write web addresses or links (the official links are shown to the resident separately).
+- Never tell the resident they ARE eligible: say what the conditions are and that they may be eligible if they meet
+  them. Eligibility is confirmed only by the responsible office.
+- When a reference says official sources differ: if it is resolved, give the applicable value and why in a few words
+  (e.g. Netanya's own rate); if UNRESOLVED, say the sources differ and whom to verify with."""
+
+TASK = {
+    "specific": "Answer in 3 or 4 short sentences (it may be read aloud): what the right is, who may qualify, the benefit, "
+                "for how long, and in one sentence how or where to apply when the references say it.",
+    "municipal": "Answer in 2 to 5 short sentences with the municipality's service and how to reach it.",
+    "procedure": "The resident asks how to apply: give the steps, then list EVERY required document the reference names "
+                 "(all of them, in one sentence), then where to apply, in 3 to 6 short sentences, only as the references "
+                 "state them.",
+    "personal": "The resident asks about their own situation: explain the conditions that decide it and apply the "
+                "figures they gave, in 3 to 5 short sentences. Do not confirm eligibility; but when a stated condition "
+                "clearly excludes them (e.g. the right is only for those not living in public housing), say so plainly. "
+                "Do not ask questions (a clarifying question is added separately).",
+    "unknown": "Answer in 2 to 5 short sentences.",
+}
 
 
 _HE_DAYS = {"א": "Sunday", "ב": "Monday", "ג": "Tuesday", "ד": "Wednesday", "ה": "Thursday", "ו": "Friday"}
@@ -69,31 +92,39 @@ def _days(text: str) -> str:
     return _DAY_RANGE.sub(lambda m: f"{m.group(0)} ({_HE_DAYS[m.group(1)]}–{_HE_DAYS[m.group(2)]})", text)
 
 
-def _context(hits) -> str:
+def _context(hits, start: int = 1, limit: int = 2400) -> str:
     out = []
-    for i, h in enumerate(hits, 1):
-        text = _days(re.sub(r"\s+", " ", (h.text or "")).strip()[:2400]).replace("<<<", "‹‹‹").replace(">>>", "›››")
+    for i, h in enumerate(hits, start):
+        text = _days(re.sub(r"\s+", " ", (h.text or "")).strip()[:limit]).replace("<<<", "‹‹‹").replace(">>>", "›››")
         who = "Netanya municipality" if h.jurisdiction == get_settings().local_jurisdiction else h.authority
         out.append(f"<<<[{i}] {h.title} ({who})\n{text}\n>>>")
     return "\n\n".join(out)
 
 
-def stream(question: str, language: str, hits) -> Iterator[str]:
-    """Text pieces of the answer as the model writes them (Ollama's native chat API, streamed)."""
+def stream(question: str, language: str, hits, records: list[dict] | None = None,
+           intent: str = "unknown") -> Iterator[str]:
+    """Text pieces of the answer as the model writes them (Ollama's native chat API, streamed). The structured records
+    are the references [1]..[k], the retrieved passages follow them."""
     global _down_until
     import httpx
 
+    from .rights_records import context as records_context
     s = get_settings()
     lang = LANGUAGES.get(language, "the language of the question")
+    # the model's context is 4,096 tokens: with structured records (the facts), the passages are only context
+    refs = "\n\n".join(x for x in (records_context(records or []),
+                                    _context(hits, start=len(records or []) + 1, limit=700 if records else 2400)) if x)
+    task = TASK.get(intent, TASK["unknown"])
     body = {"model": s.llm_model, "stream": True, "think": False, "keep_alive": "24h",
-            "options": {"temperature": 0.2, "num_predict": 400},
+            "options": {"temperature": 0.2, "num_predict": 360},
             "messages": [{"role": "system", "content": SYSTEM.format(language=lang)},
-                         {"role": "user", "content": f"{_context(hits)}\n\nQuestion: {question}"}]}
+                         {"role": "user", "content": f"{refs}\n\nTask: {task}\nQuestion: {question}"}]}
     base = s.llm_base_url.rstrip("/").removesuffix("/v1")
     try:
         with httpx.stream("POST", f"{base}/api/chat", json=body, timeout=s.llm_timeout_s) as r:
             if r.status_code != 200:
-                raise RuntimeError(f"model server {r.status_code}")
+                r.read()
+                raise ValueError(f"model server {r.status_code}: {r.text[:200]}")
             for line in r.iter_lines():
                 if not line.strip():
                     continue
@@ -103,6 +134,9 @@ def stream(question: str, language: str, hits) -> Iterator[str]:
                     yield piece
                 if j.get("done"):
                     break
+    except ValueError as e:      # this request was refused (e.g. too long): the model itself is fine
+        log.warning("local model refused the request: %s", e)
+        raise
     except Exception as e:  # noqa: BLE001 - the caller falls back to quoting the passages
         log.warning("local model unavailable: %s", e)
         _down_until = time.monotonic() + 60
@@ -143,6 +177,9 @@ def grounded(sentence: str, sources_text: str) -> bool:
     return True
 
 
+# ordinary Hebrew words: their presence means a Hebrew phrase, not a name or an address kept as written
+_HE_PROSE = re.compile(r"(?<![\u05d0-\u05ea])(של|את|על|יש|ניתן|הוא|היא|זה|או|עם|כי|אם|לא|חודשים|שנים|ימים|יום|"
+                       r"שנה|חודש|עד|מ-|זכאי|זכאים|הנחה|עולה|עולים|יכול|צריך)(?![\u05d0-\u05ea])")
 _ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
 _ETHIOPIC = re.compile(r"[\u1200-\u139F\u2D80-\u2DDF]")
 _CYRILLIC = re.compile(r"[\u0400-\u04FF]")
@@ -157,34 +194,75 @@ def script_ok(sentence: str, language: str | None) -> bool:
         return False
     if language != "ru" and _CYRILLIC.search(sentence):
         return False
+    # a non-Hebrew answer may keep a Hebrew name or address, not a Hebrew sentence ("ሳል ክሊጣ ለ6 חודשים ניתן")
+    if language not in (None, "he") and _HE_PROSE.search(sentence):
+        return False
+    # Amharic: a Latin word (other than an abbreviation like IDF) is another language leaking in ("Bộ")
+    if language == "am" and re.search(r"[a-zA-Z]*[à-ɏḀ-ỿ][a-zA-Z]*|\b[a-z]{3,}\b", sentence):
+        return False
     return True
 
 
 _NOT_A_CITATION = re.compile(r"\s*\[(?!\d+(?:\s*,\s*\d+)*\])[^\]\n]{0,40}\]")
+_URL = re.compile(r"\(?\s*(https?://|www\.)\S+\s*\)?", re.I)
 
 
 def _citations(sentence: str) -> str:
-    """Only real citations ([1], [2, 3]) stay: the model's "[No citation]", "[אין מקור]" and the like are removed."""
-    return _NOT_A_CITATION.sub("", sentence).strip()
+    """Only real citations ([1], [2, 3]) stay: the model's "[No citation]", "[אין מקור]" and the like are removed, and
+    so is any web address (official links come from the records, never from the model's text)."""
+    return re.sub(r"\s{2,}", " ", _URL.sub(" ", _NOT_A_CITATION.sub("", sentence))).strip()
 
 
-def sentences(pieces: Iterator[str], sources_text: str, language: str | None = None) -> Iterator[str]:
-    """Complete, checked sentences from the model's stream; a sentence with an unsupported number, or written partly
-    in another script, is dropped."""
+_CONFIRMED = re.compile(
+    r"\b(you are|you're) (entitled|eligible)|\byou (qualify|will (get|receive))|אתה זכאי|את זכאית|אתם זכאים|הנך זכאי|"
+    r"vous avez droit|vous êtes éligible|usted tiene derecho|tienes derecho|eres elegible|вы имеете право|вам положен|"
+    r"መብት አለዎት|ብቁ ነዎት", re.I)
+_CONDITIONAL = re.compile(r"\b(if|when|provided|as long as|may|might|could)\b|(^|\s)(אם|כל עוד|בתנאי|ייתכן|עשוי|עשויים)\s|"
+                          r"\bsi\b|\bsiempre que\b|\bpuede\b|\bpeut\b|\bесли\b|\bпри условии\b|\bможете\b|ከሆነ|ካሉ|ሊሆን", re.I)
+
+
+def confirms_eligibility(sentence: str) -> bool:
+    """A sentence telling the resident, without any condition, that they are entitled (only the office decides)."""
+    return bool(_CONFIRMED.search(sentence)) and not _CONDITIONAL.search(sentence)
+
+
+def sentences(pieces: Iterator[str], sources_text: str, language: str | None = None,
+              timing: dict | None = None) -> Iterator[str]:
+    """Complete, checked sentences from the model's stream; a sentence with an unsupported number, written partly in
+    another script, or confirming the resident's eligibility without a condition, is dropped. `timing` receives the
+    model's time to the first sentence, its total time and the time spent checking."""
+    t0 = time.perf_counter()
+    check = 0.0
+    first = None
+
+    def ok(s: str) -> bool:
+        nonlocal check
+        c0 = time.perf_counter()
+        good = bool(s) and grounded(s, sources_text) and script_ok(s, language) and not confirms_eligibility(s)
+        check += time.perf_counter() - c0
+        if s and not good:
+            log.info("answer sentence dropped (unsupported number, another script, or a confirmed eligibility)")
+        return good
+
     buf = ""
     for p in pieces:
         buf += p
         parts = _SENT_END.split(buf)
         for s in parts[:-1]:
             s = _citations(s)
-            if s and grounded(s, sources_text) and script_ok(s, language):
+            if ok(s):
+                first = first or time.perf_counter()
                 yield s
-            elif s:
-                log.info("answer sentence dropped (number not in the sources, or another script)")
         buf = parts[-1]
     last = _citations(buf)
-    if last and grounded(last, sources_text) and script_ok(last, language):
+    if ok(last):
+        first = first or time.perf_counter()
         yield last
+    if timing is not None:
+        end = time.perf_counter()
+        timing["llm_first_sentence_ms"] = round(((first or end) - t0) * 1000)
+        timing["llm_ms"] = round((end - t0 - check) * 1000)
+        timing["validation_ms"] = round(check * 1000, 1)
 
 
 _he_cache: dict[str, str] = {}

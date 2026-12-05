@@ -1,0 +1,642 @@
+[
+ {
+  "id": "ulpan-government-olim",
+  "domain": "7",
+  "name_he": "לימוד עברית באולפן לעולים חדשים (אולפן א׳) ללא תשלום",
+  "description_he": "עולים חדשים זכאים ללמוד עברית באולפנים של משרד החינוך ללא תשלום, בהיקף של 420 עד 450 שעות לימוד (אולפן בסיסי/ראשוני/א׳).",
+  "variants": [
+   {
+    "group_he": "עולה חדש מגיל 17 ומעלה",
+    "eligibility_he": [
+     "עולה חדש מגיל 17 ומעלה",
+     "תוך 18 חודשים (שנה וחצי) מיום העלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "לימודים באולפן ללא תשלום, 420 עד 450 שעות לימוד; אולפן בוקר נמשך בדרך כלל כ-5 חודשים (5 ימים בשבוע) ואולפן ערב עד 10 חודשים (3 ימים בשבוע); למקבלי סל קליטה דמי הנסיעה לאולפן נכללים בסל",
+    "duration_he": "18 חודשים (שנה וחצי) מיום העלייה; מי שדחו את הלימודים בעקבות היריון ולידה, טיפול בילדים, שינוי מקום המגורים, מצוקה משפחתית או מחלה יכולים לבקש הארכה בסניף משרד העלייה והקליטה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "עולים שנתמכים או מקבלים הבטחת הכנסה מהמוסד לביטוח לאומי",
+    "eligibility_he": [
+     "עולה שנתמך או מקבל הבטחת הכנסה מהמוסד לביטוח לאומי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "לימודים באולפן ללא תשלום",
+    "duration_he": "24 חודשים (שנתיים) מיום העלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים לסניף משרד העלייה והקליטה הקרוב, או מבקשים הפניה לאולפן באמצעות האזור האישי במערכת ההזדהות הלאומית",
+   "יועצי הקליטה מספקים מידע על האולפנים באזור המגורים ומפנים לאולפן המתאים",
+   "פתיחת כיתה מותנית במספר המועמדים באותו זמן ובאותו אזור; אם אין כיתה פנויה וקרובה, העולה יופנה לאזור אחר"
+  ],
+  "authority_he": "משרד העלייה והקליטה, משרד החינוך והסוכנות היהודית (אחריות משותפת)",
+  "apply_url": "https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents",
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "רשימת האולפנים של משרד החינוך",
+    "url": "https://www.gov.il/he/Departments/General/ulpanim_list",
+    "kind": "info"
+   },
+   {
+    "label_he": "האזור האישי לעולים – בקשת הפניה לאולפן",
+    "url": "https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents",
+    "kind": "form"
+   },
+   {
+    "label_he": "סניפי משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/departments/Bureaus?OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3",
+    "kind": "contact"
+   },
+   {
+    "label_he": "לימוד עברית – משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/Departments/General/ulpan_main",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": "כל-זכות: עודכן לאחרונה 10 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "duration",
+    "values": [
+     "gov.il (מדריך זכויות העולים, פרק לימוד עברית): ׳תקופת הזכאות: שנה וחצי מהעלייה. על פי הוראת השעה הנוכחית: עד 10 שנים מהעלייה׳ – בלי לפרט לאיזה מסלול חלים 10 השנים ועד מתי בתוקף הוראת השעה",
+     "כל-זכות (עודכן 10.3.2025): אולפן משרד החינוך – 18 חודשים מיום העלייה (24 חודשים למקבלי הבטחת הכנסה); 10 שנים מקבלת מעמד עולה (15 לעולי אתיופיה, תימן ובני מנשה) – רק למסלול שוברים ללימוד באולפן פרטי"
+    ],
+    "resolution_he": "שני המקורות מסכימים על 18 חודשים לאולפן הבסיסי ללא תשלום. 10 השנים שב-gov.il מתאימות למסלול השוברים לאולפן פרטי שבכל-זכות (שם מופנה גם להוראת שעה 372 – ׳סיוע נוסף בלימוד השפה העברית לעולים׳). אף מקור אינו מציין עד מתי בתוקף הוראת השעה, ולכן לא ניתן לקבוע אם 10 השנים יחולו גם בהמשך.",
+    "resolved": false,
+    "verify_with_he": "יועץ הקליטה בסניף משרד העלייה והקליטה, מוקד *2994"
+   }
+  ],
+  "related": [
+   "ulpan-private-voucher",
+   "netanya-international-ulpan"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "עולים חדשים זכאים ללמוד עברית באולפנים של משרד החינוך [https://www.gov.il/he/Departments/General/ulpanim_list] - ללא תשלום",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "description_he",
+    "quote": "הזכאות היא ללימודים בהיקף שבין 420 ל-450 שעות לימוד (אולפן בסיסי/אולפן ראשוני/אולפן א').",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים חדשים מגיל 17 ומעלה.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות ללמוד באולפן נמשכת 18 חודשים (שנה וחצי) מיום העלייה.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "מי שדחו את הלימודים בעקבות היריון ולידה , טיפול בילדים, שינוי מקום המגורים, מצוקה משפחתית או מחלה , יכולים לפנות לסניף משרד העלייה והקליטה",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בדרך כלל, אולפן בוקר נמשך כ-5 חודשים (5 ימים בשבוע) ואולפן ערב נמשך עד 10 חודשים (3 ימים בשבוע).",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לעולים שמקבלים סל קליטה דמי הנסיעה לאולפן נכללים בסל.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "עולים שנתמכים או מקבלים הבטחת הכנסה מהמוסד לביטוח לאומי זכאים ללמוד באולפן בתקופה של 24 חודשים (שנתיים) מיום העלייה.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות לסניף משרד העלייה והקליטה הקרוב",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן גם לבקש הפניה לאולפן באמצעות האזור האישי [https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents] במערכת ההזדהות הלאומית.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יועצי הקליטה בסניפים מספקים מידע על האולפנים שקיימים באזור המגורים ומפנים את העולים לאולפן המתאים.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "פתיחת הכיתות באולפן מותנית בכמות העולים שמועמדים ללמוד עברית באותו הזמן ובאותו אזור. אם אין כיתת לימוד פנויה וקרובה, העולה יופנה לאזור אחר.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "authority_he",
+    "quote": "העולים זכאים לקבל מימון ללימודים באולפנים שנמצאים באחריות משותפת של משרד העלייה והקליטה , משרד החינוך ו הסוכנות היהודית .",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "conflicts",
+    "quote": "תקופת הזכאות: שנה וחצי מהעלייה. על פי הוראת השעה הנוכחית: עד 10 שנים מהעלייה.",
+    "snapshot": "govil-ch06"
+   },
+   {
+    "field": "conflicts",
+    "quote": "הוראת שעה מס' 372 - משרד העלייה והקליטה [https://www.gov.il/BlobFolder/policy/ulpanim_procedures/he/372.pdf] - סיוע נוסף בלימוד השפה העברית לעולים",
+    "snapshot": "kz-ulpan-hebrew"
+   }
+  ]
+ },
+ {
+  "id": "ulpan-private-voucher",
+  "domain": "7",
+  "name_he": "שוברים ללימוד עברית באולפן פרטי לעולים",
+  "description_he": "משרד העלייה והקליטה נותן שוברי השתתפות במימון לימודי עברית במסגרת פרטית מאושרת – לפני אולפן א׳, אחריו או במקומו.",
+  "variants": [
+   {
+    "group_he": "עולים מגיל 17 ומעלה",
+    "eligibility_he": [
+     "מגיל 17 ומעלה",
+     "טרם חלפו 10 שנים מהיום שקיבלו מעמד עולה",
+     "לומדים לפחות 320 שעות בקבוצה של עד 8 תלמידים, או 260 שעות בקבוצה של עד 6 תלמידים, או 150 שעות בקבוצה של עד 4 תלמידים (לבוגרי אולפן א׳, בוגרי מכינות נתיב 555, בוגרי אולפן 300 של ׳אופק ישראלי׳ או מי ששולטים בעברית ברמת אולפן א׳)",
+     "לומדים במוסד מתוך רשימת המוסדות המאושרים על ידי המשרד"
+    ],
+    "exclusions_he": [
+     "מי שנרשמו לקורס לפני שקיבלו אישור זכאות מיועץ הקליטה"
+    ],
+    "benefit_he": "שובר בסכום ששולם לקורס בפועל, ולא יותר מ-5,000 ₪; משולם ב-3 תשלומים לחשבון הבנק: 40% עם אישור ההרשמה והקבלה, 30% אחרי מחצית הקורס עם לפחות 60% נוכחות, 30% בגמר הקורס עם תעודה על מבחן סיום ולפחות 80% נוכחות",
+    "duration_he": "הקורס נמשך עד 6 חודשים (במקרים חריגים עד 8 חודשים באישור מראש ובכתב); הזכאות להחזר בתוקף שנה ממועד סיום הלימודים",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "עולים מאתיופיה, מתימן ובני מנשה",
+    "eligibility_he": [
+     "מגיל 17 ומעלה",
+     "טרם חלפו 15 שנים מהיום שקיבלו מעמד עולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "שובר בסכום ששולם לקורס בפועל, ולא יותר מ-5,000 ₪",
+    "duration_he": "עד 15 שנים מקבלת מעמד עולה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "מכתב אישור זכאות מיועץ הקליטה (תקף 3 חודשים)",
+   "אישור ההרשמה למוסד הלימוד",
+   "הקבלה המקורית על כל התשלום",
+   "אישור על התחלת הלימודים",
+   "דוחות נוכחות של מוסד הלימוד (לתשלום השני)",
+   "תעודה על השתתפות במבחן סיום ועל לפחות 80% נוכחות (לתשלום השלישי)"
+  ],
+  "procedure_he": [
+   "לפני ההרשמה מגיעים לסניף משרד העלייה והקליטה לבדיקת הזכאות, או מגישים בקשה לאישור זכאות עקרונית באזור האישי",
+   "מי שנמצאו זכאים מקבלים מיועץ הקליטה מכתב שמאשר את הזכאות, בתוקף 3 חודשים",
+   "פונים עם האישור למוסד מאושר; המוסד בודק את רמת העברית ורושם לקבוצה מתאימה",
+   "משלמים למוסד את עלות הקורס כנגד קבלה ואישור רישום בכתב",
+   "מציגים ליועץ הקליטה את אישור ההרשמה, הקבלה המקורית ואישור התחלת הלימודים (אפשר גם דרך האזור האישי)",
+   "ההשתתפות מועברת ב-3 תשלומים; עולים מעל גיל 60 יכולים לקבל פטור מהבחינה בסיום עם תעודה על לפחות 80% נוכחות"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": "https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents",
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "רשימת המוסדות ללימוד עברית בשוברים",
+    "url": "https://www.gov.il/he/Departments/DynamicCollectors/hebrew_language_institutions?skip=0",
+    "kind": "info"
+   },
+   {
+    "label_he": "שוברי סיוע בלימוד השפה העברית – משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/departments/general/heb_studies",
+    "kind": "info"
+   },
+   {
+    "label_he": "האזור האישי לעולים",
+    "url": "https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": "כל-זכות: עודכן לאחרונה 10 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "duration",
+    "values": [
+     "gov.il: ׳על פי הוראת השעה הנוכחית: עד 10 שנים מהעלייה׳ (הזכאות הקבועה: שנה וחצי)",
+     "כל-זכות: שוברים לעולים שטרם חלפו 10 שנים מקבלת מעמד עולה (15 שנים לעולי אתיופיה, תימן ובני מנשה), בלי לציין שמדובר בהוראת שעה"
+    ],
+    "resolution_he": "אותה תקופה (10 שנים), אבל gov.il מציג אותה כהוראת שעה וכל-זכות לא; מועד סיום הוראת השעה אינו מופיע באף מקור, וגם הספירה שונה (מהעלייה / מקבלת מעמד עולה).",
+    "resolved": false,
+    "verify_with_he": "יועץ הקליטה בסניף משרד העלייה והקליטה, מוקד *2994"
+   }
+  ],
+  "related": [
+   "ulpan-government-olim",
+   "netanya-international-ulpan"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "יש אפשרות לקבל ממשרד העלייה והקליטה שוברי השתתפות במימון לימודים במסגרת פרטית.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "description_he",
+    "quote": "ניתן ללמוד במסגרת הפרטית לפני הלימודים באולפן א', אחריהם או במקומם.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים מגיל 17 ומעלה שטרם חלפו 10 שנים מהיום שקיבלו מעמד עולה.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "320 שעות לימוד לפחות אם לומדים בקבוצה עד 8 תלמידים.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "260 שעות לימוד לפחות אם לומדים בקבוצה עד 6 תלמידים.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "150 שעות לימוד לפחות אם לומדים בקבוצה עד 4 תלמידים בוגרי אולפן א', בוגרי מכינות נתיב 555, בוגרי אולפן 300 של \"אופק ישראלי\", או שולטים בעברית ברמת אולפן א'.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "לפני הרשמה לאולפן פרטי יש לבחור אולפן רק מתוך רשימת מוסדות המאושרים על ידי המשרד.",
+    "snapshot": "govil-ch06"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "אין להירשם לקורס לפני שמקבלים אישור זכאות מיועץ הקליטה.",
+    "snapshot": "govil-ch06"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "השובר ללימוד השפה העברית יהיה בסכום ששולם לקורס בפועל, ולא יותר מ-5,000 ₪.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "40% מההשתתפות יועברו עם קבלת אישור ההרשמה ולאחר הצגת הקבלה על התשלום.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "30% מההשתתפות יועברו אחרי שתושלם מחצית מהקורס ויוגשו דוחות נוכחות של מוסד הלימוד שמעידים על לפחות 60% נוכחות בשיעורים בתקופה זו",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "30% שנותרו יועברו בגמר הקורס אחרי שתוצג תעודה שמעידה על השתתפות במבחן סיום מטעם המשרד ועל לפחות 80% נוכחות בקורס",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "הקורס יימשך עד 6 חודשים. במקרים חריגים משרד העלייה והקליטה עשוי לאשר תקופה של עד 8 חודשים (יש לקבל את האישור מראש ובכתב).",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "הזכאות לקבלת ההחזר הכספי תהיה בתוקף במשך שנה ממועד סיום הלימודים.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "למי שעלו מאתיופיה או מתימן ולבני מנשה - טרם חלפו 15 שנים מהיום שקיבלו מעמד עולה.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "documents_he",
+    "quote": "מי שיימצאו זכאים יקבלו מיועצי הקליטה מכתב שמאשר את זכאותם. האישור יהיה תקף למשך 3 חודשים.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש להציג ליועץ הקליטה את אישור ההרשמה למוסד הלימוד, הקבלה המקורית על כל התשלום ואישור על התחלת הלימודים",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לפני שנרשמים לאולפן פרטי יש להגיע לסניף משרד העלייה והקליטה [https://www.gov.il/he/departments/Bureaus?OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3] באזור המגורים לבדיקת הזכאות לסיוע במסלול השוברים.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן גם להגיש בקשה לקבלת אישור זכאות עקרונית באמצעות האזור האישי [https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents] במערכת ההזדהות הלאומית.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מוסד הלימוד יבדוק את רמת השליטה של העולה בשפה העברית וירשום את העולה לקבוצת לימוד ברמה המתאימה.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אחרי שמקבלים אישור הרשמה והשתתפות יש לשלם למוסד הלימוד את עלות הקורס, כנגד קבלה ואישור רישום בכתב.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההשתתפות במימון לימודי העברית תועבר ב-3 תשלומים לחשבון הבנק של הזכאים",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עולים מעל גיל 60 יוכלו לקבל פטור מהבחינה אחרי סיום הקורס אם יציגו תעודה שמעידה על לפחות 80% שעות נוכחות בקורס.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "authority_he",
+    "quote": "יש אפשרות לקבל ממשרד העלייה והקליטה שוברי השתתפות במימון לימודים במסגרת פרטית.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "conflicts",
+    "quote": "על פי הוראת השעה הנוכחית: עד 10 שנים מהעלייה.",
+    "snapshot": "govil-ch06"
+   }
+  ]
+ },
+ {
+  "id": "netanya-international-ulpan",
+  "domain": "7",
+  "name_he": "האולפן הבינלאומי נתניה",
+  "description_he": "אולפן להוראת העברית בפיקוח משרד החינוך, בשיתוף משרד הקליטה ואגף הקליטה בעיריית נתניה, שמופעל ע״י החברה למתנ״סים; הלימודים באולפן הראשוני ללא תשלום לבעלי הפניה בתוקף ממשרד הקליטה.",
+  "variants": [
+   {
+    "group_he": "עולים חדשים עם הפניה בתוקף ממשרד הקליטה – אולפן ראשוני",
+    "eligibility_he": [
+     "הפניה בתוקף ממשרד הקליטה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "לימודים באולפן הראשוני (בוקר, ערב וכיתות מבוגרים) ללא תשלום; תוכנית של כ-500 שעות לימוד, כשתי רמות עברית",
+    "duration_he": "אולפן ראשוני בוקר: כ-5 חודשים, ימים א׳-ה׳, 8:30-13:00; אולפן ראשוני ערב: כ-10 חודשים, 2-3 פעמים בשבוע, 17:00-20:15",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "כיתות מבוגרים (גיל 60+)",
+    "eligibility_he": [
+     "גיל 60 ומעלה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "כיתות מבוגרים ברמות שונות; ללא תשלום לבעלי הפניה בתוקף ממשרד הקליטה",
+    "duration_he": "כ-10 חודשים, 2-3 פעמים בשבוע, 8:30-13:00",
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "כיתות תעסוקתיות – עולים חדשים עד 10 שנים בארץ ועד גיל 62 שסיימו אולפן ב׳",
+    "eligibility_he": [
+     "עד 10 שנים בארץ",
+     "עד גיל 62",
+     "סיימו אולפן ב׳"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קורס עברית תעסוקתית של 150 שעות, בבוקר (5-4 פעמים בשבוע) או בערב (פעמיים בשבוע)",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "כיתות מקצועיות – אנשי רפואה ופסיכולוגים שסיימו עברית ברמה א׳",
+    "eligibility_he": [
+     "אנשי צוות רפואה או פסיכולוגים",
+     "סיימו לימודי עברית ברמה א׳"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קורס בן 300 שעות עם דגש על מונחים מקצועיים",
+    "duration_he": "כ-5 חודשים, ימים א׳-ה׳, 8:30-13:00",
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "הפניה בתוקף ממשרד הקליטה"
+  ],
+  "procedure_he": [
+   "מקבלים הפניה לאולפן ממשרד העלייה והקליטה",
+   "תלמיד ללא ידע קודם בעברית משובץ בכיתה מתחילה; בעלי ידע קודם עוברים מבחני מיון בכתב ובעל-פה",
+   "בסיום הלימודים מתקיימים מבחן ארצי בכתב ומבחן בדיבור; מי שנכח לפחות ב-80% מימי הלימוד זכאי לגשת למבחן",
+   "מי שניגש לשני המבחנים מקבל תעודה עם רמה וציון ואישור השתתפות, המוכר לוותק לפנסיה במוסדות ציבור ולהשתלבות בעבודה במשרדי ממשלה"
+  ],
+  "authority_he": "משרד החינוך (פיקוח ואחריות פדגוגית), בשיתוף משרד הקליטה ואגף הקליטה בעיריית נתניה; מופעל ע״י החברה למתנ״סים",
+  "apply_url": null,
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/default.aspx",
+  "links": [
+   {
+    "label_he": "הקורסים של האולפן",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/Courses.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "מבחן מיון",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Ulpan/Pages/ClassificationTest.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "משרד האולפן: מתנ״ס נאות הרצל, רח׳ שמעון ברכה 12, נתניה; קבלת קהל בימי שלישי וחמישי 9:00-10:00 ו-10:30-12:30. מקום לימוד נוסף: בניין המכללה העירונית, רח׳ הרב קוק 18",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "תאריך בדף: 04/10/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "variants[1]",
+    "values": [
+     "דף האולפן הראשי: ׳אולפן כיתות מבוגרים (גיל 60+)׳, 2-3 פעמים בשבוע, כ-10 חודשים",
+     "דף ׳עברית ברמה א׳׳: ׳כיתות פנסיונרים (לתלמידים מעל גיל 65)׳, פעמיים בשבוע, 10 חודשים"
+    ],
+    "resolution_he": "שני דפים של אותו אולפן נותנים גיל סף שונה (60+ / מעל 65) ותדירות שונה; הדפים אינם מציינים איזה עדכני יותר (רק הדף הראשי נושא תאריך 04/10/2026).",
+    "resolved": false,
+    "verify_with_he": "משרד האולפן במתנ״ס נאות הרצל, רח׳ שמעון ברכה 12, בימי שלישי וחמישי"
+   },
+   {
+    "field": "contact_he",
+    "values": [
+     "דף האולפן בעברית: קבלת קהל במשרד האולפן במתנ״ס נאות הרצל, רח׳ שמעון ברכה 12, שלישי וחמישי 9:00-10:00 ו-10:30-12:30",
+     "דף אגף הקליטה באנגלית: Netanya International Ulpan, 18 Harav Kook St., Tue, Thu 9:00–12:30"
+    ],
+    "resolution_he": "דף האולפן בעברית (מתאריך 04/10/2026) מפרט ששני הרחובות הם שני מקומות לימוד ושהמשרד וקבלת הקהל במתנ״ס נאות הרצל; הוא המקור המפורט ולכן נקבע בשדה הקשר.",
+    "resolved": true,
+    "verify_with_he": "אגף הקליטה בעיריית נתניה, טלפון 099678142"
+   }
+  ],
+  "related": [
+   "ulpan-government-olim",
+   "ulpan-private-voucher"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "אולפן \"הבינלאומי\" נתניה הוא אולפן להוראת הלשון העברית, הנמצא בפיקוחו ובאחריותו הפדגוגית של משרד החינוך.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "description_he",
+    "quote": "האולפן פועל בשיתוף פעולה עם משרד הקליטה ועם אגף הקליטה בעיריית נתניה ומתופעל ע\"י החברה למתנ״סים.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "description_he",
+    "quote": "הלימודים באולפן הראשוני (בוקר וערב וכיתות מבוגרים) הם ללא תשלום לבעלי הפניה בתוקף ממשרד הקליטה.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "תכנית הלימודים באולפן כוללת כ- 500 שעות לימוד, במהלכן לומדים תלמידי האולפן כשתי רמות עברית.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "אולפן ראשוני בוקר: כיתות מתחילים ומתקדמים - הלימודים מתקיימים במשך כ- 5 חודשים, בימים א'-ה', בשעות 8:30 – 13:00",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "אולפן ראשוני ערב: כיתות מתחילים ומתקדמים - הלימודים מתקיימים במשך כ- 10 חודשים, 2 - 3 פעמים בשבוע, בימים א'-ה', בשעות 17:00 – 20:15",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "אולפן כיתות מבוגרים (גיל 60+) ברמות שונות : הלימודים מתקיימים במשך כ- 10 חודשים, 2 - 3 פעמים בשבוע, בימים א'-ה', בשעות 8:30 – 13:00.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "כיתות תעסוקתיות - מיועדות לעולים חדשים (עד 10 שנים בארץ ועד גיל 62) שסיימו אולפן ב' ומעוניינים להעמיק את ידיעותיהם בשפה העברית. משך הקורס הוא 150 שעות, בשעות הבוקר (5-4 פעמים בשבוע) או הערב (פעמיים בשבוע)",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "variants[3].benefit_he",
+    "quote": "כיתות מקצועיות – מקצועות הרפואה, פסיכולוגיה: הלימודים מתקיימים במשך כ- 5 חודשים, בימים א'-ה', בשעות 8:30 – 13:00. קורס בן 300 שעות.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "variants[3].eligibility_he",
+    "quote": "הקורס מיועד לאנשי צוות רפואה שסיימו לימודי עברית ברמה א' ומעוניינים/ות בהכנה לחיפוש עבודה בישראל.",
+    "snapshot": "netanya-ulpan-courses"
+   },
+   {
+    "field": "variants[3].eligibility_he",
+    "quote": "הקורס מיועד לפסיכולוגים/יות שסיימו לימודי עברית ברמה א' ומעוניינים/ות בהכנה לחיפוש עבודה בישראל.",
+    "snapshot": "netanya-ulpan-courses"
+   },
+   {
+    "field": "documents_he",
+    "quote": "ללא תשלום לבעלי הפניה בתוקף ממשרד הקליטה",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יועצי הקליטה בסניפים מספקים מידע על האולפנים שקיימים באזור המגורים ומפנים את העולים לאולפן המתאים.",
+    "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "תלמיד שאינו בעל ידע קודם בעברית ישובץ בכיתה מתחילה.",
+    "snapshot": "netanya-ulpan-classification"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "תלמידים בעלי ידע קודם יעברו מבחני מיון בכתב ובעל-פה",
+    "snapshot": "netanya-ulpan-classification"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בסיום הלימודים מתקיימים שני מבחנים: מבחן ארצי בכתב ומבחן בדיבור ב-4 רמות: א', ב', ג', ד'. לומד שנכח באולפן ב-80% לפחות מימי הלימוד, זכאי לגשת למבחן.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "האישור מוכר לוותק לפנסיה במוסדות ציבור, ולהשתלבות בעבודה במשרדי ממשלה.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "authority_he",
+    "quote": "האולפן פועל בשיתוף פעולה עם משרד הקליטה ועם אגף הקליטה בעיריית נתניה ומתופעל ע\"י החברה למתנ״סים.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "contact_he",
+    "quote": "קבלת קהל מתקיימת במשרד האולפן, שנמצא במתנ\"ס נאות הרצל ברח' שמעון ברכה 12, נתניה בימי שלישי וחמישי בין השעות 9:00-10:00 ו- 10:30-12:30.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בתחומי בניין המכללה העירונית ברח' הרב קוק 18, נתניה.",
+    "snapshot": "netanya-ulpan"
+   },
+   {
+    "field": "conflicts",
+    "quote": "כיתות פנסיונרים (לתלמידים מעל גיל 65) - הלימודים מתקיימים במשך 10 חודשים, פעמיים בשבוע",
+    "snapshot": "netanya-ulpan-level-a"
+   },
+   {
+    "field": "conflicts",
+    "quote": "Absorption Department – Netanya International Ulpan",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "conflicts",
+    "quote": "Phone: 099678142",
+    "snapshot": "netanya-en-absorption-dept"
+   }
+  ]
+ }
+]

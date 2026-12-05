@@ -1,0 +1,1201 @@
+[
+ {
+  "id": "arnona-olim-netanya",
+  "domain": "3",
+  "name_he": "הנחה בארנונה לעולים חדשים – עיריית נתניה",
+  "description_he": "עולה חדש בנתניה זכאי להנחה של 81% בארנונה על עד 100 מ\"ר משטח הדירה, למשך שנה אחת מתוך 24 החודשים הראשונים מיום רישומו כעולה לפי חוק השבות.",
+  "variants": [
+   {
+    "group_he": "עולה חדש על פי חוק השבות, רשום במשרד הפנים כתושב נתניה",
+    "eligibility_he": [
+     "עולה חדש על פי חוק השבות",
+     "רשום במשרד הפנים כתושב נתניה",
+     "חשבון הארנונה על שם מבקש ההנחה (אחרת יש להציג חוזה שכירות/רכישה להסבת החיוב)"
+    ],
+    "exclusions_he": [
+     "עולה שנרשם בתעודת העולה שלו \"אינו עולה על פי חוק השבות\" אינו זכאי להנחה"
+    ],
+    "benefit_he": "81% לדירה, עד 100 מ\"ר משטח הדירה (על כל מטר מעל 100 מ\"ר תשולם ארנונה מלאה). מי שגר עם בני משפחה נוספים – הנחה על חלקו היחסי בשטח הדירה",
+    "duration_he": "שנה אחת מתוך 24 חודשים המתחילים ביום הרישום במרשם האוכלוסין כעולה על פי חוק השבות",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "housing_status",
+     "apartment_size"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת זהות",
+   "תעודת עולה",
+   "מי שהתגורר באולפן/מרכז קליטה: אישור מגורים במרכז הקליטה",
+   "מי שהתגורר בעיר אחרת: אישור מהרשות המקומית הקודמת על אי-ניצול או ניצול חלקי של הנחת עולה חדש",
+   "אם חשבון הארנונה אינו על שם המבקש: חוזה שכירות/רכישה להסבת החיוב"
+  ],
+  "procedure_he": [
+   "להירשם במשרד הפנים כתושב נתניה",
+   "למלא את הטופס המקוון \"הנחת עולה חדש\" באתר העירייה ולצרף את האישורים הנדרשים",
+   "לציין את מספר השותפים בדירה (אם יש)",
+   "מומלץ לבדוק גם זכאות להנחה גבוהה יותר מטעמי הכנסה",
+   "להכוונה וסיוע ניתן לפנות לאגף הקליטה בעירייה"
+  ],
+  "authority_he": "עיריית נתניה – מחלקת הנחות ותשלומי ארנונה",
+  "apply_url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=63",
+  "info_url": "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx",
+  "links": [
+   {
+    "label_he": "טופס הנחת עולה חדש (מקוון)",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=63",
+    "kind": "form"
+   },
+   {
+    "label_he": "הנחה על פי מבחן הכנסה – עיריית נתניה",
+    "url": "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/ByIncome.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "מיצוי זכויות – ארנונה (אגף הקליטה)",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PropertyTax.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה: טלפון 076-5300943, פקס 09-8649000, הצורן 4, קומה 2 מעלית 7, נתניה; קבלת קהל א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00, ג' סגור; מענה טלפוני א'-ה' 8:00-20:00, ו' 8:00-12:00. אגף הקליטה, עיריית נתניה (הכוונה וסיוע במיצוי הזכאות): טלפון 09-9678142, יואל סולומון 4, קומה 1, נתניה; ימים א'-ה' בתיאום מראש בלבד",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "תאריך בעמוד: 08/07/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "benefit",
+    "values": [
+     "81% עד 100 מ\"ר (עיריית נתניה)",
+     "עד 90% עבור 100 מ\"ר (כל-זכות ומדריך gov.il פרק 10 – תקרה ארצית; גובה ההנחה נקבע בכל רשות)"
+    ],
+    "resolution_he": "החלטת עיריית נתניה חלה על תושבי נתניה: \"זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר\". 90% הוא התקרה הארצית בלבד – כל-זכות: \"גובה ההנחה ניתן על-פי החלטת הרשות המקומית ועשוי להשתנות מרשות לרשות\". הערה: בנתניה עולה בעל הכנסה נמוכה יכול לקבל 90% במסלול נפרד – \"טבלת קריטריונים מיוחדת\" במבחן הכנסה לעולים ועיוורים (ראו arnona-income-test-netanya).",
+    "resolved": true,
+    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה 076-5300943"
+   }
+  ],
+  "related": [
+   "arnona-olim-national",
+   "arnona-income-test-netanya",
+   "arnona-disability-nursing-netanya",
+   "arnona-single-parent-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הנחות לעולים חדשים | עיריית נתניה",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולה חדש, למשך שנה אחת מתוך 24 חודשים המתחילים ביום שנרשם במרשם האוכלוסין כעולה על פי חוק השבות",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר (מטר רבוע) משטח דירתו",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "לקבלת ההנחה יש להירשם במשרד הפנים כתושב נתניה",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "אם חשבון הארנונה אינו מופיע על שם מבקש ההנחה, יש להציג חוזה שכירות/רכישה לשם הסבת חיוב הארנונה על שם מבקש ההנחה",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "עולה שנרשם בתעודת העולה שלו ''אינו עולה על פי חוק השבות'' אינו זכאי להנחה מארנונה",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר (מטר רבוע) משטח דירתו (על כל מטר מעל 100 מ\"ר תשולם ארנונה מלאה).",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "אם העולה מתגורר עם בני משפחה נוספים, תינתן הנחה על חלקו היחסי בשטח הדירה.",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "עולה חדש, למשך שנה אחת מתוך 24 חודשים המתחילים ביום שנרשם במרשם האוכלוסין כעולה על פי חוק השבות",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישורים נדרשים: תעודת זהות+תעודת עולה וכן אישור מגורים במרכז קליטה ו/או אישור הרשות המקומית שבתחומה התגורר עד כה על כי לא קיבל בה הנחת עולה חדש.",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "עולה חדש אשר התגורר באולפן/מרכז קליטה, ימציא אישור על כך, על מנת להוכיח שלא ניצל את זכאותו להנחה מארנונה",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "עולה חדש שהתגורר בעיר אחרת, ימציא אישור על ניצול חלקי או על אי ניצול של ההנחה בעיר שבה התגורר בעבר",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "רצ\"ב קישור לטופס הנחת עולה חדש",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "חשוב לציין את מספר השותפים בדירה (אם יש).",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "המלצה: מומלץ לבדוק זכאות להנחה גבוהה יותר מטעמי הכנסה",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "להכוונה וסיוע במיצוי הזכאות ניתן לפנות לאגף הקליטה בעיריית נתניה",
+    "snapshot": "netanya-klita-arnona"
+   },
+   {
+    "field": "authority_he",
+    "quote": "פרטי התקשרות המוצגים בעמוד https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/OlimDiscounts.aspx",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "עולים חדשים זכאים להנחה של עד 90% מתשלום הארנונה עבור שטח של 100 מ\"ר מדירתם, לתקופה של שנה",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "גובה ההנחה ניתן על-פי החלטת הרשות המקומית ועשוי להשתנות מרשות לרשות",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לאוכלוסיית זכאים להנחה הכוללת עיוורים, עולים).",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 076-5300943",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "פקס: 09-8649000",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "כתובת: הצורן 4 , קומה 2 מעלית 7, נתניה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימי קבלה: ימים א',ב',ד',ה': 8:30-13:00, יום ד': 16:30-18:00, יום ג': סגור לקבלת קהל",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שעות קבלה: מענה טלפוני: בימים א' -ה' בין השעות 8:00-20:00 יום ו' בין השעות 8:00-12:00",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "להכוונה וסיוע במיצוי הזכאות ניתן לפנות לאגף הקליטה בעיריית נתניה",
+    "snapshot": "netanya-klita-arnona"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 09-9678142",
+    "snapshot": "netanya-contact-klita"
+   },
+   {
+    "field": "contact_he",
+    "quote": "כתובת: יואל סולומון 4, קומה 1, נתניה",
+    "snapshot": "netanya-contact-klita"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימי קבלה: ימים א'-ה' בתיאום מראש בלבד",
+    "snapshot": "netanya-contact-klita"
+   }
+  ]
+ },
+ {
+  "id": "arnona-olim-national",
+  "domain": "3",
+  "name_he": "הנחה בארנונה לעולים חדשים – הכלל הארצי",
+  "description_he": "לפי התקנות, רשות מקומית רשאית לתת לעולים הנחה של עד 90% בארנונה עבור 100 מ\"ר, ל-12 חודשים מתוך 24 החודשים הראשונים; גובה ההנחה נקבע בכל רשות. לתושבי נתניה – ראו את החלטת העירייה (81%).",
+  "variants": [
+   {
+    "group_he": "עולים על-פי חוק השבות או אזרחים עולים",
+    "eligibility_he": [
+     "עולה על-פי חוק השבות או אזרח עולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד 90% מתשלום הארנונה עבור שטח של 100 מ\"ר מהדירה (הגובה בפועל לפי החלטת הרשות המקומית)",
+    "duration_he": "12 חודשים מתוך 24 החודשים שמתחילים ביום הרישום כעולה במרשם האוכלוסין, או מהיום שקיבל תעודת אזרח עולה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "עולים שתלויים בעזרת הזולת (מקבלי קצבה לעולה עם נכות קשה או גמלת סיעוד לעולה)",
+    "eligibility_he": [
+     "זכאים לקצבה לעולה עם נכות קשה או לגמלת סיעוד לעולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד 80% בתשלום הארנונה, לכל שטח הדירה (לפי החלטת הרשות המקומית)",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "health_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "צילום תעודת הזהות והספח שרשומה בו הכתובת",
+   "צילום תעודת עולה על פי חוק השבות ממשרד הפנים, או צילום תעודת אזרח עולה מהמשרד לקליטת העלייה",
+   "מי שגר קודם ברשות מקומית אחרת: אישור מאותה רשות שלא קיבל בה הנחה כעולה חדש",
+   "מקבלי גמלת סיעוד או קצבת נכות בגלל תלות בזולת: אישור עדכני על הזכאות מהמוסד לביטוח לאומי"
+  ],
+  "procedure_he": [
+   "לפנות לאגף לגביית ארנונה ברשות המקומית שבתחומה מתגוררים ולמלא טופס לבקשת הנחה בארנונה",
+   "לצרף את המסמכים",
+   "ערעור: השגה לגזבר הרשות המקומית תוך 90 ימים מקבלת חשבון הארנונה; על תשובת מנהל הארנונה – ערר תוך 30 ימים לוועדת הערר",
+   "בתום תקופת ההנחה כעולה ניתן לבדוק הנחה מסיבה אחרת (כגון הכנסה נמוכה)"
+  ],
+  "authority_he": "הרשות המקומית (לפי תקנות ההסדרים במשק המדינה (הנחה מארנונה))",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "ארנונה – אתר משרד הפנים",
+    "url": "https://www.gov.il/he/departments/guides/tax?chapterIndex=2",
+    "kind": "info"
+   },
+   {
+    "label_he": "אישורים מהמוסד לביטוח לאומי",
+    "url": "https://www.btl.gov.il/טפסים%20ואישורים/אישורים/Pages/default.aspx",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה *2994",
+  "geography": "national",
+  "source_authority": "כל-זכות; מדריך זכויות לעולים החדשים, gov.il (פרק 10)",
+  "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "benefit",
+    "values": [
+     "עד 90% (ארצי)",
+     "81% (עיריית נתניה)"
+    ],
+    "resolution_he": "90% הוא תקרה ארצית – \"גובה ההנחה ניתן על-פי החלטת הרשות המקומית ועשוי להשתנות מרשות לרשות\". לתושבי נתניה חלה החלטת העירייה: 81% עד 100 מ\"ר (arnona-olim-netanya).",
+    "resolved": true,
+    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה 076-5300943"
+   }
+  ],
+  "related": [
+   "arnona-olim-netanya",
+   "arnona-disability-nursing-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הנחה בארנונה לעולים חדשים (זכות)",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים חדשים זכאים להנחה של עד 90% מתשלום הארנונה עבור שטח של 100 מ\"ר מדירתם, לתקופה של שנה",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "ההנחה תינתן במשך 12 חודשים מתוך 24 החודשים שמתחילים ביום שהעולה נרשם במרשם האוכלוסין כעולה על פי חוק השבות",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "גובה ההנחה ניתן על-פי החלטת הרשות המקומית ועשוי להשתנות מרשות לרשות",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "זכאי להנחה בשיעור של 81% לדירה",
+    "snapshot": "netanya-arnona-olim"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "עולים על-פי חוק השבות או אזרחים עולים",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הזכאות היא להנחה של עד 90% מתשלום הארנונה עבור שטח של 100 מ\"ר מהדירה.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "ההנחה תינתן במשך 12 חודשים מתוך 24 החודשים שמתחילים ביום שהעולה נרשם במרשם האוכלוסין כעולה על פי חוק השבות, או מהיום שקיבל תעודת אזרח עולה ממשרד העלייה והקליטה.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[1].group_he",
+    "quote": "עולים שתלויים בעזרת הזולת",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "ההנחה תינתן למי שזכאים ל קצבה לעולה עם נכות קשה או ל גמלת סיעוד לעולה.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "הזכאות היא להנחה של עד 80% בתשלום הארנונה (לכל שטח הדירה).",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "עולה התלוי בעזרת הזולת עשוי לקבל הנחה של עד 80% על כל שטח הדירה. קבלת ההנחה וגובהה תלויה בהחלטת הרשות המקומית.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "documents_he",
+    "quote": "צילום של תעודת הזהות והספח שרשומה בו הכתובת.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "צילום תעודת עולה על פי חוק השבות ממשרד הפנים, או צילום תעודת אזרח עולה מהמשרד לקליטת העלייה.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "מי שהתגוררו ברשות מקומית אחרת לפני כן, יצרפו אישור מאותה רשות על כך שלא קיבלו בה הנחה כעולים חדשים.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "מקבלי גמלת סיעוד או קצבת נכות בגלל תלות בזולת יצרפו אישור עדכני על הזכאות מהמוסד לביטוח לאומי",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות לאגף לגביית ארנונה ברשות המקומית",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שבתחומה מתגוררים, ולמלא טופס לבקשת הנחה בארנונה.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "צריך להגיש את ההשגה לגזבר הרשות המקומית תוך 90 ימים מקבלת חשבון הארנונה.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם רוצים לערער על תשובת מנהל הארנונה, אפשר לפנות תוך 30 ימים לוועדת הערר שליד הרשות המקומית.",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בתום תקופת הזכאות להנחה כעולה חדש ניתן לבדוק את האפשרות לקבל הנחה בארנונה על סיבה אחרת (כגון הכנסה נמוכה",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "תקנות ההסדרים במשק המדינה (הנחה מארנונה)",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994",
+    "snapshot": "kz-arnona-olim"
+   }
+  ]
+ },
+ {
+  "id": "arnona-income-test-netanya",
+  "domain": "3",
+  "name_he": "הנחה בארנונה לפי מבחן הכנסה – עיריית נתניה (כולל טבלה מיוחדת לעולים)",
+  "description_he": "הנחה בארנונה למגורים לפי מספר הנפשות בדירה והכנסתן. בנתניה יש טבלת קריטריונים מיוחדת לעולים ולעיוורים, עם הנחה של 90%. ההנחה ניתנת עבור 130 מ\"ר בלבד.",
+  "variants": [
+   {
+    "group_he": "עולים (וכן עיוורים) – טבלת קריטריונים מיוחדת לשנת 2026",
+    "eligibility_he": [
+     "הכנסה חודשית ממוצעת ברוטו בשנת 2025 עד: נפש אחת 6,500 ₪; 2 נפשות 9,700 ₪; 3 – 11,300 ₪; 4 – 12,800 ₪; 5 – 16,400 ₪; 6 – 19,900 ₪; 7 – 23,500 ₪; 8 – 27,100 ₪; 9 – 30,600 ₪; 10 ומעלה – 3,400 ₪ לנפש",
+     "מחזיק בנכס ורשום בנתניה (משרד הפנים / ביטוח לאומי)"
+    ],
+    "exclusions_he": [
+     "מי שבבעלותו שני נכסי מקרקעין"
+    ],
+    "benefit_he": "90%, עבור 130 מ\"ר בלבד משטח הנכס",
+    "duration_he": "לשנת הכספים 2026 בלבד (לא תינתן הנחה בגין שנים עברו)",
+    "applicable_dates_he": "בקשה לשנת 2026 – עד 31/10/2026",
+    "clarify": [
+     "family_status",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "כלל התושבים – טבלת הקריטריונים הכללית לשנת 2026",
+    "eligibility_he": [
+     "לפי מספר הנפשות וההכנסה החודשית הממוצעת ברוטו בשנת 2025 (למשל לנפש אחת: עד 3,513 ₪ – 81%; עד 4,295 ₪ – 63%; עד 5,076 ₪ – 45%; עד 5,857 ₪ – 27%)",
+     "מחזיק בנכס ורשום בנתניה"
+    ],
+    "exclusions_he": [
+     "מי שבבעלותו שני נכסי מקרקעין"
+    ],
+    "benefit_he": "81%, 63%, 45% או 27%, עבור 130 מ\"ר בלבד",
+    "duration_he": "לשנת הכספים 2026 בלבד",
+    "applicable_dates_he": "בקשה לשנת 2026 – עד 31/10/2026",
+    "clarify": [
+     "family_status",
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "טופס בקשה להנחה - 2026",
+   "צילום תעודת זהות + ספח (כולל ילדים וכתובת נתניה)",
+   "כל מקורות ההכנסה לחודשים ינואר עד דצמבר 2025 (כגון טופס 106, תלושי שכר, תשלום בגין שכירות, מלגה)",
+   "עו\"ש של כל חשבונות הבנק לחודשים ינואר עד דצמבר 2025",
+   "אישור מביטוח לאומי \"תקופות עיסוק\" לכל בוגר מעל גיל 18",
+   "פירוט קצבאות לכל שנת 2025 מביטוח לאומי",
+   "חייל / שירות לאומי: תעודת חוגר או אישור שירות",
+   "עצמאי: גם דו\"ח שומה מאושר ממס הכנסה עבור שנת 2025",
+   "מי שאינו רשום בנתניה: אישור מהרשות הקודמת על \"אי מתן הנחה\" / \"הפסקת הנחה\""
+  ],
+  "procedure_he": [
+   "לוודא שחשבון הארנונה רשום על שם המבקש",
+   "להגיש באתר העירוני (טופס מקוון, קבצי PDF בלבד) או פרונטלית: פנסקר 18 קומה 2 חדר 202, או הצורן 4 א' מעלית 7 קומה 2 חדר 43 – מחלקת הנחות; ימים א', ב', ד', ה' 08:00-13:00",
+   "לצרף את כל המסמכים יחד",
+   "שותפים הזכאים להנחה – כדאי להגיש יחד; ההנחה לפי החלק היחסי בשטח",
+   "הגשת הבקשה אינה דוחה את מועד התשלום"
+  ],
+  "authority_he": "עיריית נתניה – מחלקת הנחות ותשלומי ארנונה",
+  "apply_url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=93",
+  "info_url": "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/ByIncome.aspx",
+  "links": [
+   {
+    "label_he": "בקשה להנחה עפ\"י מבחן הכנסות (מקוון)",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=93",
+    "kind": "form"
+   },
+   {
+    "label_he": "בקשה להנחה עפ\"י מבחן הכנסות – קישור נוסף באתר העירוני",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=26",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "מוקד טלפוני 0765300943. מחלקת הנחות ותשלומי ארנונה, עיריית נתניה: טלפון 076-5300943, פקס 09-8649000, הצורן 4, קומה 2 מעלית 7, נתניה; קבלת קהל א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00, ג' סגור; מענה טלפוני א'-ה' 8:00-20:00, ו' 8:00-12:00",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "קריטריונים לשנת 2026; תאריך בעמוד: 08/07/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "contact",
+    "values": [
+     "הגשה פרונטלית: ימים א, ב, ד ו-ה' 08:00-13:00 (עמוד מבחן ההכנסה)",
+     "קבלת קהל: א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00 (פרטי ההתקשרות של מחלקת הנחות ותשלומי ארנונה)"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה 076-5300943"
+   }
+  ],
+  "related": [
+   "arnona-olim-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "בקשות להנחה לפי מבחן הכנסות – קריטריונים לשנת 2026 | עיריית נתניה",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "description_he",
+    "quote": "הנחה על תשלום ארנונה למגורים מטעמי הכנסה, מוענקת בהתאם למספר הנפשות המתגוררות בדירה ולרמת הכנסותיהן.",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "description_he",
+    "quote": "תינתן בגין 130 מ\"ר בלבד משטחו של הנכס, הן לשכיר והן לעצמאי.",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "טבלת קריטריונים מיוחדת לשנת 2026",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "1 עד 6,500",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עד 9,700",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "3 עד 11,300",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "4 עד 12,800",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "5 עד 16,400",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "6 עד 19,900",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "7 עד 23,500",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "8 עד 27,100",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "9 עד 30,600",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "10 ומעלה עד – 3,400 ₪ לנפש",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הכנסה חודשית ממוצעת ברוטו בשקלים חדשים בשנת הכספים 2025",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הזכאי להנחה חייב להיות רשום בנתניה המשרד הפנים / ביטוח לאומי",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "10 ומעלה עד – 3,400 ₪ לנפש\n90%",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "מבקש הנחה בעל שני נכסי מקרקעין בבעלתו לא יהיה זכאי להכנס בגדרי הנחה זו",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "הבקשה להנחה תידון לגבי השנה הנוכחית בלבד, ולא תינתן הנחה בגין שנים עברו",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "ניתן להגיש בקשה להנחה לשנת הכספים 2026 לא יאוחר מתאריך : 31/10/2026",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "עד 3,513 מעל 3,513 עד 4,295 מעל 4,295 עד 5,076 מעל 5,076 עד 5,857",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "שעור הנחה 81% 63% 45% 27%",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "טופס בקשה להנחה - 2026",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "צילום תעודת זהות + ספח ) כולל ילדים וכתובת נתניה(",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "כל מקורות הכנסה חודשים : ינואר עד דצמבר 2025 ) כגון :טופס 106 שנת 2025 ,תלושי שכר ,תשלום בגין שכירות , מלגה מהכולל ועוד...(",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "עו\"ש חשבונות כל הבנקים - חודשים : ינואר עד דצמבר 2025",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור מביטוח לאומי: \" תקופות עיסוק \" ) ולא אישור מעמד לא עובד! עבור כל בוגר מעל גיל 18 )",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "פירוט קצבאות לכל שנת 2025 מביטוח לאומי",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "חייל / שירות לאומי – יש להביא תעודת חוגר / או משרת בשירות לאומי / צבאי",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "דו\"ח שומה מאושר ממס הכנסה עבור שנת 2025",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "documents_he",
+    "quote": "במידה והזכאי להנחה אינו רשום בנתניה , יש להביא אישור מהרשות הקודמת על \" אי מתן הנחה \" / \" הפסקת הנחה \" לטובת עיריית נתניה",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "טרם הגשת הבקשה, יש לוודא שחשבון הארנונה רשום על שם המבקש/ים",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לצורך הגשת בקשה פרונטלית ניתן להגיע בימים: א, ב, ד ו ה' בין השעות 08:00 - 13:00",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בכתובת: פנסקר 18 קומה 2 , חדר 202",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בכתובת: הצורן 4 א', מעלית 7 קומה 2 , חדר 43 מחלקת הנחות",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לשלוח בקובצי PDF בלבד",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם בדירה מחזיקים מספר שותפים הזכאים להנחה, כדאי להגיש את בקשות ההנחה של כל השותפים ביחד, והנחה תינתן לכל זכאי לפי חלקו היחסי בשטח הדירה.",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הגשת בקשה להנחה אינה דוחה את מועד התשלום",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "authority_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לשאלות נוספות ניתן לפנות למוקד הטלפוני במס' : 0765300943",
+    "snapshot": "netanya-arnona-byincome"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 076-5300943",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "פקס: 09-8649000",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "כתובת: הצורן 4 , קומה 2 מעלית 7, נתניה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימי קבלה: ימים א',ב',ד',ה': 8:30-13:00, יום ד': 16:30-18:00, יום ג': סגור לקבלת קהל",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שעות קבלה: מענה טלפוני: בימים א' -ה' בין השעות 8:00-20:00 יום ו' בין השעות 8:00-12:00",
+    "snapshot": "netanya-contact-arnona-discounts"
+   }
+  ]
+ },
+ {
+  "id": "arnona-disability-nursing-netanya",
+  "domain": "3",
+  "name_he": "הנחות בארנונה בנתניה למקבלי גמלת סיעוד, קצבת נכות ובעלי תעודת עיוור",
+  "description_he": "עיריית נתניה נותנת הנחות בארנונה למקבלי גמלת סיעוד, לנכים מקבלי קצבה מביטוח לאומי, לבעלי תעודת עיוור, לנכים בשיעור 90% ומעלה ולהורים לילד נכה.",
+  "variants": [
+   {
+    "group_he": "מקבלי גמלת סיעוד (פרק ו' לחוק הביטוח הלאומי)",
+    "eligibility_he": [
+     "זכאי לגמלת סיעוד מביטוח לאומי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "63%",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "health_status"
+    ]
+   },
+   {
+    "group_he": "מקבלי קצבת נכות מלאה מביטוח לאומי עם אי כושר השתכרות של 75% ומעלה",
+    "eligibility_he": [
+     "קצבה חודשית מלאה (סעיף 127 לו)",
+     "דרגת אי כושר השתכרות 75% ומעלה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "80% לדירה עד 130 מ\"ר (מעל 130 מ\"ר – ארנונה מלאה)",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "health_status",
+     "apartment_size"
+    ]
+   },
+   {
+    "group_he": "בעלי תעודת עיוור",
+    "eligibility_he": [
+     "תעודת עיוור לפי חוק שירותי הסעד"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "81%",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "health_status"
+    ]
+   },
+   {
+    "group_he": "נכה בדרגת נכות רפואית של 90% ומעלה",
+    "eligibility_he": [
+     "דרגת נכות רפואית מוכחת 90% ומעלה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "40%",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "health_status"
+    ]
+   },
+   {
+    "group_he": "הורה לילד נכה שמשתלמת בעדו גמלה מביטוח לאומי",
+    "eligibility_he": [
+     "משתלמת בעד הילד גמלה בשל נכותו מהמוסד לביטוח לאומי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "33% בעד כל זכאי לגבי 100 מ\"ר, ובלבד שההנחה הכוללת לא תעלה על 90%",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "children",
+     "health_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "גמלת סיעוד: אישור מביטוח לאומי על קבלת גמלת סיעוד",
+   "קצבת נכות: אישור מביטוח לאומי על דרגת אי כושר השתכרות של 75% ומעלה וקבלת קצבת נכות בשיעור 100%",
+   "עיוור: צילום תעודת עיוור משני צדדיה",
+   "נכות 90% ומעלה: אישור מוכר על דרגת הנכות מביטוח לאומי או משרד האוצר"
+  ],
+  "procedure_he": [
+   "להגיש בקשה בטופס המקוון המתאים באתר העירייה",
+   "אישורים מביטוח לאומי ניתן לקבל באתר הביטוח הלאומי (שירות אישי), במוקד 6050* או באפליקציה",
+   "מומלץ לבדוק גם זכאות להנחה גבוהה יותר מטעמי הכנסה"
+  ],
+  "authority_he": "עיריית נתניה – מחלקת הנחות ותשלומי ארנונה",
+  "apply_url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=102&SUG=13",
+  "info_url": "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/BenefitCause.aspx",
+  "links": [
+   {
+    "label_he": "בקשה – גמלת סיעוד / הורה לילד נכה",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=102&SUG=13",
+    "kind": "form"
+   },
+   {
+    "label_he": "בקשה – קצבת נכות מביטוח לאומי",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=56",
+    "kind": "form"
+   },
+   {
+    "label_he": "בקשה – נכה בשיעור 90% ומעלה",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=57",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה: טלפון 076-5300943, פקס 09-8649000, הצורן 4, קומה 2 מעלית 7, נתניה; קבלת קהל א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00, ג' סגור; מענה טלפוני א'-ה' 8:00-20:00, ו' 8:00-12:00",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "תאריך בעמוד: 08/07/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "benefit",
+    "values": [
+     "עד 80% לכל שטח הדירה לעולים התלויים בעזרת הזולת (כל-זכות; מדריך gov.il פרק 10)",
+     "63% למקבלי גמלת סיעוד; 80% עד 130 מ\"ר לנכים עם 75% אי כושר (עיריית נתניה – עמוד כללי, ללא התייחסות לעולים)"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה 076-5300943"
+   }
+  ],
+  "related": [
+   "arnona-olim-national",
+   "arnona-olim-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הנחה למקבלי גמלת סיעוד",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "description_he",
+    "quote": "הנחות בארנונה למגורים מטעמי נכות",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הנחה בשיעור של 63% תוענק לזכאי לגמלת סיעוד לפי פרק ו' לחוק הביטוח הלאומי.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "נכה הזכאי לקצבה חודשית מלאה כמשמעותה בסעיף 127 (לו) לחוק הביטוח הלאומי, אשר דרגת אי כושר השתכרותו היא בשיעור של 75% ומעלה זכאי להנחה בארנונה בשיעור של 80% לדירה, עד גודל 130 מ\"ר. (על כל מטר מעל 130 מ\"ר, תשולם ארנונה מלאה)",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "בעל תעודת עיוור לפי חוק שירותי הסעד, התשי''ח 1958, זכאי להנחה בארנונה בשיעור של 81%.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[3].benefit_he",
+    "quote": "לנכה אשר דרגת נכותו הרפואית המוכחת על-פי כל דין היא בשיעור 90% ומעלה, או מי שטרם קבלת קצבת הזקנה נקבעה לו נכות כאמור תוענק הנחה בשיעור של 40%.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[4].benefit_he",
+    "quote": "הנחה בשיעור 33% בעד כל אחד מהזכאים לגבי 100 מ\"ר משטח הנכס ובלבד ששיעור ההנחה הכולל לא יעלה על 90%",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[4].eligibility_he",
+    "quote": "שמשתלמת בעדו ובשל נכותו גמלה על ידי המוסד לביטוח לאומי",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הזכאות היא להנחה של עד 80% בתשלום הארנונה (לכל שטח הדירה).",
+    "snapshot": "kz-arnona-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור נדרש: אישור מביטוח לאומי על קבלת גמלת סיעוד.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור נדרש: אישור מהביטוח הלאומי על דרגת אי כושר השתכרות בשיעור של 75% ומעלה וקבלת קצבת נכות בשיעור 100%.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור נדרש: צילום תעודת עיוור משני צדדיה.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור נדרש: אישור מוכר על דרגת הנכות מביטוח לאומי או משרד האוצר.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "רצ\"ב לינק להגשת הבקשה",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "באמצעות המוקד הממוחשב בטלפון 6050* (האישור המבוקש יישלח בדואר)",
+    "snapshot": "netanya-arnona-otherdiscounts"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "באמצעות אפליקציית \"ביטוח לאומי\" לסמארטפון",
+    "snapshot": "netanya-arnona-otherdiscounts"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "המלצה: מומלץ לבדוק זכאות להנחה גבוהה יותר מטעמי הכנסה",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "authority_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 076-5300943",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "פקס: 09-8649000",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "כתובת: הצורן 4 , קומה 2 מעלית 7, נתניה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימי קבלה: ימים א',ב',ד',ה': 8:30-13:00, יום ד': 16:30-18:00, יום ג': סגור לקבלת קהל",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שעות קבלה: מענה טלפוני: בימים א' -ה' בין השעות 8:00-20:00 יום ו' בין השעות 8:00-12:00",
+    "snapshot": "netanya-contact-arnona-discounts"
+   }
+  ]
+ },
+ {
+  "id": "arnona-single-parent-netanya",
+  "domain": "3",
+  "name_he": "הנחה בארנונה להורה עצמאי – עיריית נתניה (כולל עולה שבן זוגו לא עלה)",
+  "description_he": "הורה יחיד כהגדרתו בחוק זכאי בנתניה להנחה של 18% בארנונה. ההגדרה כוללת עולה חדש שנמצא בארץ יותר משנה ופחות משנתיים ובן זוגו לא עלה לארץ.",
+  "variants": [
+   {
+    "group_he": "עולה חדש שבן זוגו לא עלה לארץ",
+    "eligibility_he": [
+     "הורה שבהחזקתו ילד הנמצא עמו",
+     "עולה חדש שנמצא בארץ למעלה משנה ופחות משנתיים",
+     "בן זוגו לא עלה לארץ ואינו שוהה בה, ואין לו בן זוג אחר"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "18%",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status",
+     "children"
+    ]
+   },
+   {
+    "group_he": "הורה עצמאי (לא נשוי, גרוש, פרוד, אלמן)",
+    "eligibility_he": [
+     "הורה יחיד כהגדרתו בחוק סיוע למשפחות שבראשן הורה עצמאי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "18%",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "family_status",
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [
+   "טופס בקשה",
+   "צילום תעודת זהות הכולל ספח ילדים מתחת לגיל 18",
+   "גרוש/ה: הסכם ותעודת גירושים",
+   "פרוד/ה: אישור הרבנות על פתיחת תיק מלפני שנתיים או אישור מעורך הדין המטפל",
+   "אלמנ/ה: תעודת פטירה",
+   "רווק/ה: צילום ת.ז כולל פרטי הילדים"
+  ],
+  "procedure_he": [
+   "להגיש בקשה בטופס המקוון באתר העירייה ולצרף את האישורים",
+   "אם חשבון הארנונה אינו על שם המבקש – להסב אותו במחלקת השומה"
+  ],
+  "authority_he": "עיריית נתניה – מחלקת הנחות ותשלומי ארנונה",
+  "apply_url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=60",
+  "info_url": "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/BenefitCause.aspx",
+  "links": [
+   {
+    "label_he": "בקשה להנחת הורה עצמאי (מקוון)",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=60",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה: טלפון 076-5300943, פקס 09-8649000, הצורן 4, קומה 2 מעלית 7, נתניה; קבלת קהל א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00, ג' סגור; מענה טלפוני א'-ה' 8:00-20:00, ו' 8:00-12:00",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "תאריך בעמוד: 08/07/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "arnona-olim-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הנחה להורה עצמאי",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "description_he",
+    "quote": "הורה יחיד כהגדרתו בחוק סיוע למשפחות שבראשן הורה עצמאי, התשנ''ב-1992, זכאי להנחה בארנונה בשיעור של 18%.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "description_he",
+    "quote": "הוא עולה חדש שנמצא בארץ למעלה משנה ופחות משנתיים ובן-זוגו לא עלה לארץ ואף אינו שוהה בה ובתנאי שאין לו בן זוג אחר",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "''הורה עצמאי'' – תושב ישראל אשר בהחזקתו ילד הנמצא עמו ואשר נתקיים בו אחד מאלה:",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הוא עולה חדש שנמצא בארץ למעלה משנה ופחות משנתיים ובן-זוגו לא עלה לארץ ואף אינו שוהה בה ובתנאי שאין לו בן זוג אחר",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "זכאי להנחה בארנונה בשיעור של 18%.",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "הורה יחיד כהגדרתו בחוק סיוע למשפחות שבראשן הורה עצמאי",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש למלא טופס בקשה ולצרף את האישורים הבאים:",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש לצרף צילום תעודת זהות הכולל ספח ילדים שטרם מלאו להם 18 שנים",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "גרוש/ה: הסכם ותעודת גירושים",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "פרוד/ה: אישור הרבנות על פתיחת תיק מלפני שנתיים או אישור מעורך הדין המטפל",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אלמנ/ה: תעודת פטירה",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "documents_he",
+    "quote": "רווק/ה: צילום ת.ז כולל פרטי הילדים",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "רצ\"ב לינק להגשת הבקשה",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם חשבון הארנונה אינו מופיע על שם מבקש ההנחה, יש להסב את חיוב הארנונה על שם מבקש ההנחה על ידי רישום במחלקת השומה",
+    "snapshot": "netanya-arnona-benefitcause"
+   },
+   {
+    "field": "authority_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 076-5300943",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "פקס: 09-8649000",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "כתובת: הצורן 4 , קומה 2 מעלית 7, נתניה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימי קבלה: ימים א',ב',ד',ה': 8:30-13:00, יום ד': 16:30-18:00, יום ג': סגור לקבלת קהל",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שעות קבלה: מענה טלפוני: בימים א' -ה' בין השעות 8:00-20:00 יום ו' בין השעות 8:00-12:00",
+    "snapshot": "netanya-contact-arnona-discounts"
+   }
+  ]
+ }
+]

@@ -1,0 +1,176 @@
+[
+ {
+  "id": "d07-01",
+  "question": "כמה זמן מהעלייה אפשר ללמוד באולפן בחינם?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "7",
+  "record": "ulpan-government-olim",
+  "expect": [
+   [
+    "18 חודשים|שנה וחצי|1\\.5"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "תקופת הזכאות ללמוד באולפן נמשכת 18 חודשים (שנה וחצי) מיום העלייה."
+ },
+ {
+  "id": "d07-02",
+  "question": "אני מקבל הבטחת הכנסה ועליתי לפני 20 חודש, אני עדיין יכול להתחיל אולפן?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "7",
+  "record": "ulpan-government-olim",
+  "expect": [
+   [
+    "24|שנתיים"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "עולים שנתמכים או מקבלים הבטחת הכנסה מהמוסד לביטוח לאומי זכאים ללמוד באולפן בתקופה של 24 חודשים (שנתיים) מיום העלייה."
+ },
+ {
+  "id": "d07-03",
+  "question": "whats the max amount of the private ulpan voucher?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "7",
+  "record": "ulpan-private-voucher",
+  "expect": [
+   [
+    "5,?000"
+   ]
+  ],
+  "forbid": [
+   "10,?000"
+  ],
+  "critical": true,
+  "basis": "השובר ללימוד השפה העברית יהיה בסכום ששולם לקורס בפועל, ולא יותר מ-5,000 ₪."
+ },
+ {
+  "id": "d07-04",
+  "question": "Я репатриировался 7 лет назад, могу ли получить ваучер на частный ульпан?",
+  "language": "ru",
+  "intent": "personal",
+  "domain": "7",
+  "record": "ulpan-private-voucher",
+  "expect": [
+   [
+    "10"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "עולים מגיל 17 ומעלה שטרם חלפו 10 שנים מהיום שקיבלו מעמד עולה."
+ },
+ {
+  "id": "d07-05",
+  "question": "איפה האולפן בנתניה ומתי קבלת קהל",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "7",
+  "record": "netanya-international-ulpan",
+  "expect": [
+   [
+    "שמעון ברכה|נאות הרצל"
+   ],
+   [
+    "שלישי"
+   ],
+   [
+    "חמישי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "קבלת קהל מתקיימת במשרד האולפן, שנמצא במתנ\"ס נאות הרצל ברח' שמעון ברכה 12, נתניה בימי שלישי וחמישי"
+ },
+ {
+  "id": "d07-06",
+  "question": "מה צריך לעשות כדי לקבל שובר לאולפן פרטי",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "7",
+  "record": "ulpan-private-voucher",
+  "expect": [
+   [
+    "יועצ?י? הקליטה|סניף|האזור האישי|אישור זכאות"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "לפני שנרשמים לאולפן פרטי יש להגיע לסניף משרד העלייה והקליטה באזור המגורים לבדיקת הזכאות לסיוע במסלול השוברים."
+ },
+ {
+  "id": "d07-07",
+  "question": "Combien d'heures dure l'oulpan Aleph gratuit ?",
+  "language": "fr",
+  "intent": "specific",
+  "domain": "7",
+  "record": "ulpan-government-olim",
+  "expect": [
+   [
+    "420"
+   ],
+   [
+    "450"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "הזכאות היא ללימודים בהיקף שבין 420 ל-450 שעות לימוד (אולפן בסיסי/אולפן ראשוני/אולפן א')."
+ },
+ {
+  "id": "d07-08",
+  "question": "በናታንያ ኡልፓን የጠዋት ትምህርት ስንት ወር ነው?",
+  "language": "am",
+  "intent": "municipal",
+  "domain": "7",
+  "record": "netanya-international-ulpan",
+  "expect": [
+   [
+    "\\b5\\b|አምስት"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "אולפן ראשוני בוקר: כיתות מתחילים ומתקדמים - הלימודים מתקיימים במשך כ- 5 חודשים"
+ },
+ {
+  "id": "d07-09",
+  "question": "אולפן ערב נתניה שעות",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "7",
+  "record": "netanya-international-ulpan",
+  "expect": [
+   [
+    "17:00"
+   ],
+   [
+    "20:15"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "אולפן ראשוני ערב: ... בשעות 17:00 – 20:15"
+ },
+ {
+  "id": "d07-10",
+  "question": "Llegué de Etiopía hace 12 años, ¿puedo recibir el bono para ulpán privado?",
+  "language": "es",
+  "intent": "personal",
+  "domain": "7",
+  "record": "ulpan-private-voucher",
+  "expect": [
+   [
+    "15"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "למי שעלו מאתיופיה או מתימן ולבני מנשה - טרם חלפו 15 שנים מהיום שקיבלו מעמד עולה."
+ }
+]

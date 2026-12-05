@@ -1,0 +1,983 @@
+[
+ {
+  "id": "ni-contributions-exemption-olim",
+  "domain": "9",
+  "name_he": "פטור מדמי ביטוח לאומי לעולים חדשים",
+  "description_he": "עולה חדש בלי הכנסה או עם הכנסה נמוכה פטור מתשלום דמי ביטוח לאומי 12 חודשים מיום העלייה. מינואר 2026 עולים מארצות הברית שמשלמים ביטוח סוציאלי בארצות הברית פטורים על אותן הכנסות ב-5 השנים הראשונות.",
+  "variants": [
+   {
+    "group_he": "עולה חדש (כולל קטין חוזר או אזרח עולה) בלי הכנסה או עם הכנסה נמוכה",
+    "eligibility_he": [
+     "אין לו הכנסה או שהכנסתו נמוכה מ-688 ש\"ח בחודש (החל ב-01.01.2026)"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "פטור מתשלום דמי ביטוח לאומי",
+    "duration_he": "12 חודשים מיום העלייה לארץ",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "עולה מארצות הברית שמשלם על הכנסותיו מעבודה דמי ביטוח סוציאלי בארצות הברית",
+    "eligibility_he": [
+     "עלה לארץ מארצות הברית",
+     "משלם על הכנסותיו מעבודה (כשכיר או כעצמאי) דמי ביטוח סוציאלי בארצות הברית"
+    ],
+    "exclusions_he": [
+     "הכנסות נוספות שלא שולם עליהן ביטוח סוציאלי בארצות הברית",
+     "ההכנסות הפטורות לא פטורות מדמי ביטוח בריאות"
+    ],
+    "benefit_he": "פטור מדמי ביטוח לאומי על אותן הכנסות",
+    "duration_he": "5 שנים מהיום שקיבל אשרת עולה, תעודת עולה או תעודה למקבלי סיוע ממשרד העלייה והקליטה",
+    "applicable_dates_he": "מינואר 2026",
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "הפטור ניתן באופן אוטומטי",
+   "עולים מארצות הברית: פונים לסניף הביטוח הלאומי באזור המגורים",
+   "בסיום תקופת הפטור מתחילים לשלם: לשכירים דמי הביטוח מנוכים אוטומטית מהמשכורת; עצמאים ומי שאינם עובדים מסדירים את התשלום מול הביטוח הלאומי"
+  ],
+  "authority_he": "המוסד לביטוח לאומי",
+  "apply_url": null,
+  "info_url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx",
+  "links": [
+   {
+    "label_he": "רישום לקופת חולים ותשלום דמי ביטוח – עולים חדשים",
+    "url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "פטור מדמי ביטוח לאומי לעולים מארצות הברית (כל-זכות)",
+    "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D",
+    "kind": "info"
+   },
+   {
+    "label_he": "סניפי הביטוח הלאומי",
+    "url": "https://www.btl.gov.il/snifim/Pages/default.aspx",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים)",
+  "geography": "national",
+  "source_authority": "המוסד לביטוח לאומי; משרד העלייה והקליטה; כל-זכות",
+  "source_version": "סכומים החל מ-01.01.2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "health-tax-exemption-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "פטור מדמי ביטוח בריאות ומדמי ביטוח לאומי",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולה חדש (כולל קטין חוזר או אזרח עולה) שאין לו הכנסה או שהכנסתו נמוכה מ- 688 ש\"ח (החל ב- 01.01.2026) בחודש- זכאי לפטור מתשלום דמי ביטוח לאומי לתקופה של 12 חודשים מיום עלייתו לארץ",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "description_he",
+    "quote": "מינואר 2026 עולים מארצות הברית שמשלמים על הכנסותיהם מעבודה דמי ביטוח סוציאלי בארצות הברית פטורים מתשלום דמי ביטוח לאומי על אותן הכנסות.",
+    "snapshot": "kz-ni-exemption-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "הפטור ניתן לעולים ב-5 השנים הראשונות לעלייתם לארץ.",
+    "snapshot": "kz-ni-exemption-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות לפטור מדמי ביטוח לאומי: עד 12 חודשים מהעלייה.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "עולים שעלו לארץ מארצות הברית ומשלמים על הכנסותיהם מעבודה (כשכירים או כעצמאים) דמי ביטוח סוציאלי בארצות הברית.",
+    "snapshot": "kz-ni-exemption-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "הפטור ניתן לזכאים במשך 5 שנים מהיום שקיבלו אשרת עולה, או תעודת עולה, או תעודה למקבלי סיוע ממשרד העלייה והקליטה.",
+    "snapshot": "kz-ni-exemption-olim"
+   },
+   {
+    "field": "variants[1].exclusions_he",
+    "quote": "העולים צריכים לשלם דמי ביטוח לאומי על הכנסות נוספות (שלא שילמו עליהן דמי ביטוח סוציאלי בארצות הברית)",
+    "snapshot": "kz-ni-exemption-olim"
+   },
+   {
+    "field": "variants[1].exclusions_he",
+    "quote": "הכנסות העולים שפטורות מתשלום דמי ביטוח לאומי לא פטורות מ תשלום דמי ביטוח בריאות .",
+    "snapshot": "kz-ni-exemption-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הפטור ניתן באופן אוטומטי.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות לסניף הביטוח הלאומי [https://www.btl.gov.il/snifim/Pages/default.aspx] באזור המגורים.",
+    "snapshot": "kz-ni-exemption-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שכירים – דמי הביטוח מנוכים אוטומטית ממשכורתם.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עצמאים או מי שאינם עובדים צריכים להסדיר את התשלום מול המוסד לביטוח לאומי.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רישום לקופת חולים ותשלום דמי ביטוח - עולים חדשים | ביטוח לאומי",
+    "snapshot": "btl-olim-health-registration"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ },
+ {
+  "id": "child-allowance-olim",
+  "domain": "9",
+  "name_he": "קצבת ילדים לעולים חדשים",
+  "description_he": "הורים שעלו עם ילדים זכאים לקצבת ילדים מיום העלייה, עד שהילד מגיע לגיל 18. הקצבה משולמת אוטומטית לפי מידע ממשרד הקליטה; אם לא התקבלה תוך חודשיים מהעלייה – מגישים תביעה.",
+  "variants": [
+   {
+    "group_he": "הורים שעלו לארץ עם ילדים",
+    "eligibility_he": [
+     "הורה תושב ישראל",
+     "לילד לא מלאו 18 שנה",
+     "הילד שוהה בישראל",
+     "הילד אינו נשוי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קצבה חודשית לפי מיקום הילד במשפחה (החל מ-01.01.2026): ראשון 173 ש\"ח; שני, שלישי ורביעי 219 ש\"ח כל אחד; חמישי ואילך 173 ש\"ח",
+    "duration_he": "מיום העלייה לארץ ועד שהילד מגיע לגיל 18",
+    "applicable_dates_he": null,
+    "clarify": [
+     "children",
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "משפחה שנכנסה לארץ וקיבלה מעמד עולה מאוחר יותר",
+    "eligibility_he": [
+     "הביטוח הלאומי הכיר בהם כתושבים מיום כניסתם לארץ"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קצבת ילדים מיום הכניסה לארץ – בהגשת תביעה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "ילד שעלה לארץ ללא הוריו",
+    "eligibility_he": [
+     "ילד שעלה לארץ ללא הוריו"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קצבת ילדים עבור עצמו מיום העלייה; משולמת למי שמונה לקבל את הקצבה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "הורה שמקבל קצבת קיום (הבטחת הכנסה, מזונות, אזרח ותיק או שאירים עם תוספת השלמת הכנסה)",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "תוספת של 113 ש\"ח לכל ילד עבור הילד השלישי והרביעי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [
+   "טופס תביעה לקצבת ילדים (רק כשהקצבה לא שולמה אוטומטית)",
+   "ילד שעלה ללא הורים: תביעה לקצבת ילדים – ילד עולה ללא הורים",
+   "פרטי חשבון בנק של האם או חשבון משותף לה ולבן זוגה"
+  ],
+  "procedure_he": [
+   "הקצבה משולמת אוטומטית לפי מידע שמועבר ממשרד הקליטה – אין צורך להגיש תביעה",
+   "אם לאחר חודשיים מיום העלייה הקצבה לא התקבלה: מגישים תביעה לקצבת ילדים למחלקת ילדים בסניף הקרוב למקום המגורים, או שולחים אותה דרך האתר",
+   "את התביעה מגישים בתוך 12 חודשים ממועד הזכאות (למשל יום העלייה); תביעה מאוחרת משולמת רק עבור 12 החודשים שקדמו להגשתה"
+  ],
+  "authority_he": "המוסד לביטוח לאומי",
+  "apply_url": "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx",
+  "info_url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx",
+  "links": [
+   {
+    "label_he": "ילדים – עולים חדשים (ביטוח לאומי)",
+    "url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "סכום קצבת הילדים",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "איך להגיש תביעה לקצבת ילדים",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/%d7%90%d7%95%d7%a4%d7%9f%20%d7%94%d7%92%d7%a9%d7%aa%20%d7%94%d7%aa%d7%91%d7%99%d7%a2%d7%94.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "שליחת מסמכים לביטוח הלאומי (מקוון)",
+    "url": "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים)",
+  "geography": "national",
+  "source_authority": "המוסד לביטוח לאומי",
+  "source_version": "סכומים החל מ-01.01.2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "savings-per-child",
+   "income-support-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הורים שעלו לארץ עם ילדים, זכאים ל קצבת ילדים עבור ילדיהם, מיום עלייתם לארץ.",
+    "snapshot": "btl-olim-children"
+   },
+   {
+    "field": "description_he",
+    "quote": "הקצבה משולמת באופן אוטומטי, על פי מידע שמועבר אלינו ממשרד הקליטה, ואין צורך להגיש תביעה לקצבת ילדים.",
+    "snapshot": "btl-olim-children"
+   },
+   {
+    "field": "description_he",
+    "quote": "את קצבת הילדים זכאי לקבל הורה עבור ילדיו עד הגיעם לגיל 18.",
+    "snapshot": "btl-children-eligibility"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "לילד עדיין לא מלאו 18 שנה",
+    "snapshot": "btl-children-eligibility"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הילד אינו נשוי",
+    "snapshot": "btl-children-eligibility"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הילד שוהה בישראל",
+    "snapshot": "btl-children-eligibility"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "סכום הקצבה עבור ילדים לפי מיקומם במשפחה (החל מ- 01.01.2026)",
+    "snapshot": "btl-children-amounts"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ראשון 173 ש\"ח שני 219 ש\"ח שלישי 219 ש\"ח רביעי 219 ש\"ח חמישי ואילך 173 ש\"ח",
+    "snapshot": "btl-children-amounts"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "משפחה שנכנסה לארץ וקיבלה מעמד של עולה מאוחר יותר מיום כניסתם לארץ, תהיה זכאית לקצבה עבור ילדיה מיום כניסתם לארץ, בתנאי שהם הוכרו על ידי הביטוח הלאומי כתושבים, מיום כניסתם לארץ.",
+    "snapshot": "btl-olim-children"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "ילד שעלה לארץ ללא הוריו, יהיה זכאי לקצבת ילדים מיום העלייה.",
+    "snapshot": "btl-olim-children"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "ילד שעלה לארץ ללא הוריו - הקצבה משולמת למי שמונה לקבל את קצבת הילדים",
+    "snapshot": "btl-children-claim"
+   },
+   {
+    "field": "variants[3].benefit_he",
+    "quote": "התוספת משולמת עבור הילד השלישי והרביעי במשפחה בסך 113 ש\"ח לכל ילד.",
+    "snapshot": "btl-children-amounts"
+   },
+   {
+    "field": "variants[3].group_he",
+    "quote": "תוספת לקצבת הילדים, משולמת להורה המקבל את אחת מהקצבאות הבאות: הבטחת הכנסה , מזונות , קצבת אזרח ותיק עם תוספת השלמת הכנסה או קצבת שאירים עם תוספת השלמת הכנסה .",
+    "snapshot": "btl-children-amounts"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תביעה לקצבת ילדים - ילד עולה ללא הורים",
+    "snapshot": "btl-olim-children"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש לציין בטופס התביעה את חשבון הבנק של האם או חשבון משותף לה ולבן זוגה.",
+    "snapshot": "btl-children-claim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם לאחר חודשיים מיום עלייתכם לא קיבלתם את הקצבה, עליכם להגיש תביעה לקצבת ילדים למחלקת ילדים בסניף הקרוב למקום המגורים . ניתן לשלוח את התביעה גם באמצעות האתר .",
+    "snapshot": "btl-olim-children"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לקצבת ילדים יש להגיש בתוך 12 חודשים ממועד הזכאות לקצבה (יום הלידה, יום העלייה לארץ, יום האימוץ או יום הכניסה לארץ). מי שיגיש תביעה לאחר שחלפו 12 חודשים מהמועד הזה, יוכל לקבל תשלום רק עבור 12 החודשים שקדמו למועד הגשת התביעה.",
+    "snapshot": "btl-children-claim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "ילדים - עולים חדשים | ביטוח לאומי",
+    "snapshot": "btl-olim-children"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ },
+ {
+  "id": "savings-per-child",
+  "domain": "9",
+  "name_he": "תוכנית \"חיסכון לכל ילד\"",
+  "description_he": "הביטוח הלאומי מפקיד כל חודש 58 ₪ בתוכנית חיסכון עבור כל ילד הזכאי לקצבת ילדים, עד גיל 18. ההורים יכולים להוסיף עוד 58 ₪ מתוך קצבת הילדים ולבחור היכן ינוהל החיסכון.",
+  "variants": [
+   {
+    "group_he": "ילד שזכאי לקצבת ילדים",
+    "eligibility_he": [
+     "ילד הזכאי לקצבת ילדים, עד גיל 18"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הפקדה חודשית של 58 ₪ מהביטוח הלאומי; ההורים יכולים להוסיף 58 ₪ מקצבת הילדים ולהכפיל את ההפקדה (הסכומים משתנים מעת לעת)",
+    "duration_he": "עד גיל 18",
+    "applicable_dates_he": null,
+    "clarify": [
+     "children"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "הביטוח הלאומי פותח תוכנית חיסכון אוטומטית לכל ילד",
+   "ההורים בוחרים היכן ינוהל החיסכון – בבנק או בקופת גמל – ובאיזה מסלול השקעה; בלי בחירה החיסכון מנוהל במסלול ברירת מחדל",
+   "בחירת מסלול והכפלת ההפקדה – באתר הביטוח הלאומי"
+  ],
+  "authority_he": "המוסד לביטוח לאומי",
+  "apply_url": "https://b2b.btl.gov.il/BTL.ILG.Payments/TochnitChisachonYeledListInfo.aspx",
+  "info_url": "https://www.kolzchut.org.il/he/%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%22%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F_%D7%9C%D7%9B%D7%9C_%D7%99%D7%9C%D7%93%22",
+  "links": [
+   {
+    "label_he": "תכנית חיסכון לכל ילד (שירות מקוון של הביטוח הלאומי)",
+    "url": "https://b2b.btl.gov.il/BTL.ILG.Payments/TochnitChisachonYeledListInfo.aspx",
+    "kind": "form"
+   },
+   {
+    "label_he": "ביטוח בריאות וביטוח לאומי – מדריך זכויות לעולה (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=5",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים)",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה; כל-זכות",
+  "source_version": "נשלף 2026-12-05",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "child-allowance-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "תוכנית \"חיסכון לכל ילד\"",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "description_he",
+    "quote": "הביטוח הלאומי מפקיד בכל חודש 58 ₪ בתוכנית חיסכון עבור כל ילד הזכאי לקצבת ילדים, עד הגיעו לגיל 18.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ההורים יכולים להפריש 58 ₪ מקצבת הילדים ולהכפיל את סכום ההפקדה. (הסכומים משתנים מעת לעת.)",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הביטוח הלאומי פותח אוטומטית תוכנית חיסכון עבור כל ילד. ההורים יכולים לבחור היכן ינוהל החיסכון – בבנק או בקופת גמל ובאיזה מסלול השקעה. אם ההורים לא יבחרו, ינוהל החיסכון במסלול ברירת מחדל.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בחירת מסלול חיסכון והכפלת סכום ההפקדה יש לבצע באתר הביטוח הלאומי.",
+    "snapshot": "govil-ch05"
+   },
+   {
+    "field": "authority_he",
+    "quote": "במסגרת התוכנית המוסד לביטוח לאומי מפקיד עבור הילדים מדי חודש 58 ₪.",
+    "snapshot": "kz-savings-per-child"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ },
+ {
+  "id": "special-old-age-benefit-olim",
+  "domain": "9",
+  "name_he": "גמלת אזרח ותיק מיוחדת לעולה חדש",
+  "description_he": "עולה שעלה לארץ לראשונה אחרי הגיל הקבוע בחוק ואינו מבוטח בביטוח אזרח ותיק עשוי לקבל גמלה מיוחדת על חשבון משרד האוצר, בסכום קצבת אזרח ותיק בסיסית. הגמלה מותנית במבחן הכנסות.",
+  "variants": [
+   {
+    "group_he": "עולה שעלה לארץ לראשונה אחרי הגיל הקבוע בחוק (62 לגברים או גיל הפרישה לנשים)",
+    "eligibility_he": [
+     "תושב ישראל שאינו זכאי לקצבת אזרח ותיק",
+     "הגיע לגיל הפרישה",
+     "הוא ובן/בת הזוג אינם מקבלים קצבה מהביטוח הלאומי (גבר – גם אם בת זוגו מקבלת קצבת אזרח ותיק, או שהגיעה לגיל הזכאות ומקבלת קצבת נכות מעבודה)",
+     "עמידה במבחן הכנסות – גם אחרי גיל 70",
+     "עד גיל 70: הכנסה מעבודה עד ההכנסה המותרת, לדוגמה 10,113 ש\"ח ליחיד ו-13,484 ש\"ח לזוג (החל ב-01.01.2026)",
+     "מגיל 70: הכנסה מעבודה עד פי שלושה מסכומים אלה"
+    ],
+    "exclusions_he": [
+     "אישה נשואה שנולדה לפני 01.08.1932",
+     "עולים שהם בני זוג מאותו מין (גברים)"
+    ],
+    "benefit_he": "סכום השווה לקצבת אזרח ותיק בסיסית, ללא תוספת ותק ותוספת דחיית קצבה: ליחיד 1,838 ₪ עד גיל 80 ו-1,941 ₪ מגיל 80 (נכון ל-2026); ייתכנו תוספת לבן/בת זוג וילדים ותוספת השלמת הכנסה. מהגמלה מנוכים דמי ביטוח בריאות: 237 ש\"ח ליחיד, 340 ש\"ח לזוג, 123 ש\"ח למקבלי תוספת השלמת הכנסה (החל ב-01.01.2026)",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "תושב חוזר שלא צבר את תקופת האכשרה הנדרשת",
+    "eligibility_he": [
+     "תושב חוזר שלא צבר את תקופת האכשרה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "גמלת אזרח ותיק מיוחדת (או קצבה חלקית); אם יצבור את מלוא תקופת האכשרה – קצבת אזרח ותיק במקומה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תביעה לגמלת אזרח ותיק מיוחדת",
+   "תעודת עולה",
+   "כל מסמך המאשר את הזכאות (הרשימה מופיעה בטופס התביעה)",
+   "תביעה להשלמת הכנסה – מצורפת לטופס התביעה כנספח"
+  ],
+  "procedure_he": [
+   "ממלאים תביעה לגמלת אזרח ותיק מיוחדת ומצרפים תעודת עולה ומסמכים",
+   "מגישים דרך שירות שליחת המסמכים באתר, או שולחים לסניף הקרוב בדואר, בפקס או בתיבת השירות של הסניף",
+   "הגמלה משולמת ב-28 בחודש, החל מה-1 בחודש שבו הוגשה התביעה",
+   "מי שמקבל את הגמלה ויוצא מהארץ צריך לעדכן את הביטוח הלאומי",
+   "מי שהיה מבוטח במדינת אמנה לביטוח סוציאלי יכול לבקש בחינת זכאות לפי האמנה – דרך האגף לקשרי חוץ"
+  ],
+  "authority_he": "המוסד לביטוח לאומי (על חשבון משרד האוצר)",
+  "apply_url": "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T4501.pdf",
+  "info_url": "https://www.btl.gov.il/benefits/old_age/Pages/%d7%92%d7%9e%d7%9c%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa.aspx",
+  "links": [
+   {
+    "label_he": "גמלת אזרח ותיק מיוחדת לעולה חדש ותושב חוזר (ביטוח לאומי)",
+    "url": "https://www.btl.gov.il/benefits/old_age/Pages/%d7%92%d7%9e%d7%9c%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "תביעה לגמלת אזרח ותיק מיוחדת (טופס)",
+    "url": "https://www.btl.gov.il/טפסים%20ואישורים/Documents/T4501.pdf",
+    "kind": "form"
+   },
+   {
+    "label_he": "שליחת מסמכים לביטוח הלאומי (מקוון)",
+    "url": "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx",
+    "kind": "form"
+   },
+   {
+    "label_he": "גמלת זיקנה מיוחדת לעולים (כל-זכות)",
+    "url": "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מוקד טלפוני לאזרחים ותיקים 9696*; מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים)",
+  "geography": "national",
+  "source_authority": "המוסד לביטוח לאומי; כל-זכות",
+  "source_version": "סכומים החל מ-01.01.2026 (ביטוח לאומי); סכומי הגמלה נכון ל-2026 (כל-זכות)",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "variants[0].group_he",
+    "values": [
+     "ביטוח לאומי: עלה לארץ לראשונה לאחר הגיל הקבוע בחוק – 62 לגברים",
+     "כל-זכות: גברים שעלו אחרי גיל 62-60, לפי תאריך הלידה (60 לנולדים עד יוני 1944; 62 לנולדים ממאי 1947)"
+    ],
+    "resolution_he": "אין סתירה – הגיל תלוי בתאריך הלידה: לגברים שנולדו ממאי 1947 ואילך הגיל הוא 62 (הכלל שבאתר הביטוח הלאומי); לנולדים לפני כן הגיל נמוך יותר לפי הטבלה.",
+    "resolved": true,
+    "verify_with_he": "מוקד הביטוח הלאומי לאזרחים ותיקים 9696*"
+   }
+  ],
+  "related": [
+   "income-support-olim",
+   "seniors-welfare-netanya"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "גמלת אזרח ותיק מיוחדת לעולה חדש ותושב חוזר",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "description_he",
+    "quote": "שאינו זכאי לקצבת אזרח ותיק עשוי להיות זכאי לגמלת אזרח ותיק מיוחדת, על חשבון משרד האוצר, אם הוא אחד מאלה:",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "description_he",
+    "quote": "גמלת אזרח ותיק מיוחדת מותנית במבחן הכנסות גם לאחר גיל הזכאות לקצבת אזרח ותיק.",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "תושב ישראל שעלה לארץ לראשונה לאחר הגיל הקבוע בחוק (62 לגברים או גיל הפרישה לנשים) והוא אינו מבוטח בביטוח אזרח ותיק .",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "גבר עשוי להיות זכאי אם הוא ובת זוגו אינם מקבלים קצבה מהביטוח הלאומי, או אם בת זוגו מקבלת קצבת אזרח ותיק",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הכנסות מעבודה: מי שעדיין לא הגיע לגיל 70 – עשוי להיות זכאי לקצבה אם הכנסתו מעבודה לא עולה על ההכנסה המותרת, שנקבעת לפי הרכב המשפחה – לדוגמה 10,113 ש\"ח (החל ב- 01.01.2026) ליחיד ו- 13,484 ש\"ח (החל ב- 01.01.2026) לזוג.",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מי שהגיע לגיל 70 – עשוי להיות זכאי אם הכנסתו מעבודה לא עולה על פי שלושה מסכומים אלה.",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "אישה נשואה שנולדה לפני 01.08.1932 לא זכאית לגמלה.",
+    "snapshot": "kz-oldage-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "עולים שהם בני זוג מאותו מין (גברים) לא זכאים לגמלה המיוחדת.",
+    "snapshot": "kz-oldage-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "שיעורי הגמלה המיוחדת זהים לשיעורי קצבת הזיקנה הבסיסית ליחיד (ללא תוספת ותק ותוספת דחיית קצבה): 1,838 ₪ עד גיל 80 ו- 1,941 ₪ מגיל 80 ומעלה, נכון לשנת 2026.",
+    "snapshot": "kz-oldage-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ליחיד – 237 ש\"ח (החל ב- 01.01.2026)",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לזוג – 340 ש\"ח (החל ב- 01.01.2026)",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לזכאים לתוספת השלמת הכנסה או לתוספת השלמה לנכות (ליחיד וגם לזוג) – 123 ש\"ח (החל ב- 01.01.2026)",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מי שלא צבר את מלוא תקופת האכשרה לפני שעזב את הארץ עשוי להיות זכאי לאחר חזרתו לארץ לגמלת זיקנה מיוחדת (או לקצבת זיקנה חלקית).",
+    "snapshot": "kz-oldage-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "אם יצבור את מלוא תקופת האכשרה הוא עשוי להיות זכאי לקצבת זיקנה במקום הגמלה המיוחדת.",
+    "snapshot": "kz-oldage-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש להגיש תביעה לגמלת אזרח ותיק מיוחדת ולצרף אליה תעודת עולה וכל מסמך המאשר את הזכאות לגמלה (רשימת המסמכים הנדרשים מופיעה בטופס התביעה).",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תביעה להשלמת הכנסה מצורפת לטופס התביעה כנספח.",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "את התביעה אפשר להגיש באמצעות שירות שליחת המסמכים באתר או לשלוח אותה אל הסניף הקרוב למקום המגורים בדואר, בפקס או באמצעות תיבת השירות של הסניף .",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הגמלה תשולם ב-28 בחודש, החל מה-1 בחודש שבו הוגשה התביעה.",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מי שמקבל גמלת אזרח ותיק מיוחדת ויוצא מהארץ מכל סיבה – צריך לעדכן אותנו על היציאה.",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מי שהיו מבוטחים באחת מהמדינות החתומות עם ישראל על אמנה לביטוח סוציאלי",
+    "snapshot": "kz-oldage-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לשם כך, עליהם לפנות אל האגף לקשרי חוץ",
+    "snapshot": "kz-oldage-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "גמלת אזרח ותיק מיוחדת לעולה חדש ותושב חוזר - אזרח ותיק (קצבת זקנה) | ביטוח לאומי",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד טלפוני לאזרחים ותיקים 9696*",
+    "snapshot": "btl-olim-senior"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ },
+ {
+  "id": "income-support-olim",
+  "domain": "9",
+  "name_he": "קצבת הבטחת הכנסה לעולים חדשים (ביטוח לאומי)",
+  "description_he": "מי שאין לו הכנסה או שהכנסתו נמוכה יכול להיות זכאי להבטחת הכנסה. עולה חדש שתושב פחות מ-24 חודשים יכול להיות זכאי אחרי 12 חודשי שהייה בארץ, כל עוד לא חלפו 5 שנים מהעלייה.",
+  "variants": [
+   {
+    "group_he": "עולה חדש שתושב ישראל פחות מ-24 חודשים רצופים",
+    "eligibility_he": [
+     "שוהה בארץ 12 חודשים (גם לא רצופים)",
+     "עדיין לא חלפו 5 שנים מיום העלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סכום מרבי לבני 25 עד 54 (החל מ-01.01.2026): יחיד 2,076 ש\"ח, בני זוג 2,855 ש\"ח, זוג + ילד 3,115 ש\"ח, הורה יחיד + ילד 3,478 ש\"ח; הסכום תלוי בגיל, בהכנסה ובהרכב המשפחה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "עולה שחלפו 5 שנים מעלייתו ותושב פחות מ-24 חודשים",
+    "eligibility_he": [
+     "הורה עצמאי (חד-הורי) או חי בנפרד מבן/בת הזוג, חולה, בהריון, במוסד או בתהליך גמילה מסמים או מאלכוהול"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "זכאות אפשרית רק במקרים אלה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status",
+     "health_status"
+    ]
+   },
+   {
+    "group_he": "תושב ישראל 24 חודשים רצופים לפחות",
+    "eligibility_he": [
+     "מלאו 20 שנה (18 בנסיבות מיוחדות כמו מחלה, היריון או לימודים באולפן; הורה – בכל גיל)",
+     "אין הכנסה או שההכנסה נמוכה (נבדקות גם הכנסות בן/בת הזוג)",
+     "רכב אחד ששוויו נמוך מ-46,138 ש\"ח (החל ב-01.01.2026), למעט מקרים מסוימים",
+     "רישום והתייצבות בשירות התעסוקה, אלא אם יש פטור"
+    ],
+    "exclusions_he": [
+     "תלמיד ישיבה",
+     "מי שהוא או בת זוגו משרתים בשירות סדיר בצה\"ל",
+     "חבר קיבוץ או מושב שיתופי",
+     "מי שלומד במוסד להשכלה גבוהה (למעט הכשרה מקצועית של שירות התעסוקה והורה עצמאי בתנאים)"
+    ],
+    "benefit_he": "סכום מרבי לבני 25 עד 54 (החל מ-01.01.2026): יחיד 2,076 ש\"ח, בני זוג 2,855 ש\"ח, זוג + ילד 3,115 ש\"ח, הורה יחיד + ילד 3,478 ש\"ח; הסכום תלוי בגיל, בהכנסה ובהרכב המשפחה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group",
+     "family_status",
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תביעה להבטחת הכנסה",
+   "מסמכים ואישורים לפטור מהתייצבות בשירות התעסוקה, לפי המצב"
+  ],
+  "procedure_he": [
+   "מגישים תביעה מקוונת באתר, או תביעה ידנית דרך שירות שליחת המסמכים, או בדואר, בפקס או בתיבת השירות של הסניף",
+   "הקצבה משולמת רק מחודש הגשת התביעה – אפשר להגיש קודם ולשלוח מסמכים אחר כך",
+   "נרשמים ומתייצבים בשירות התעסוקה (אלא אם יש פטור)",
+   "הקצבה משולמת ב-12 בחודש עבור החודש הקודם",
+   "מודיעים לסניף על כל שינוי (הכנסות, מצב משפחתי, כתובת) בתוך 30 יום"
+  ],
+  "authority_he": "המוסד לביטוח לאומי",
+  "apply_url": "https://govforms.gov.il/mw/forms/T5619@btl.gov.il",
+  "info_url": "https://www.btl.gov.il/benefits/Income_support/Pages/newtoshav.aspx",
+  "links": [
+   {
+    "label_he": "הבטחת הכנסה למי שתושב פחות מ-24 חודשים (ביטוח לאומי)",
+    "url": "https://www.btl.gov.il/benefits/Income_support/Pages/newtoshav.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "תנאי הזכאות להבטחת הכנסה",
+    "url": "https://www.btl.gov.il/benefits/Income_support/Pages/zacautnew.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "סכום הקצבה",
+    "url": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "הגשת תביעה מקוונת להבטחת הכנסה",
+    "url": "https://govforms.gov.il/mw/forms/T5619@btl.gov.il",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "מוקד טלפוני ארצי של הביטוח הלאומי: *6050 או 04-8812345, בימים א'-ה' 8:00-17:00, בעברית, ערבית, רוסית ואמהרית (בטלפון לא מגישים תביעות או מסמכים)",
+  "geography": "national",
+  "source_authority": "המוסד לביטוח לאומי",
+  "source_version": "סכומים החל מ-01.01.2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "supported-olim-income-guarantee",
+   "child-allowance-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "קצבת הבטחת הכנסה למי שתושב ישראל פחות מ-24 חודשים",
+    "snapshot": "btl-income-support-new-residents"
+   },
+   {
+    "field": "description_he",
+    "quote": "אתה יכול להיות זכאי לקצבה להבטחת הכנסה אם אין לך הכנסה או שהכנסתך נמוכה.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "description_he",
+    "quote": "אתה עולה חדש השוהה בארץ 12 חודשים (גם לא רצופים), ועדיין לא חלפו 5 שנים מיום עלייתך לארץ.",
+    "snapshot": "btl-income-support-new-residents"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "אם אתה/את תושב/ת ישראל פחות מ-24 חודשים רצופים, אתה יכול להיות זכאי לקצבה אם אתה עונה על אחד מהתנאים האלה:",
+    "snapshot": "btl-income-support-new-residents"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "אם חלפו 5 שנים מיום עלייתך, תוכל להיות זכאי רק במקרים האלה: אתה הורה עצמאי (חד - הורי) או חי בנפרד מבת זוגך, אתה חולה, את בהריון, אתה במוסד או בתהליך גמילה מסמים או מאלכוהול.",
+    "snapshot": "btl-income-support-new-residents"
+   },
+   {
+    "field": "variants[2].group_he",
+    "quote": "24 חודשים רצופים לפחות.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "מלאו לך 20 שנה.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "בנסיבות מיוחדות כמו מחלה, היריון, גמילה מסמים ואלכוהול, לימודים באולפן או השתתפות בתכניות שיקומיות מאושרות - תוכל להיות זכאי לקצבה, אם מלאו לך 18 שנים.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "הורה לילד או קטין ללא הורים - זכאים לקצבה בכל גיל.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "ההכנסות שלך ושל בת זוגך נלקחות בחשבון.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "אם בבעלותך או בשימושך רכב אחד (כולל אופנוע) ששוויו נמוך מ- 46,138 ש\"ח (החל ב- 01.01.2026) - אתה עשוי להיות זכאי לקצבה.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "כדי להיות זכאי לקצבה להבטחת הכנסה אתה ובת זוגך צריכים להירשם ולהתייצב בשירות התעסוקה",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].exclusions_he",
+    "quote": "אתה תלמיד ישיבה.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].exclusions_he",
+    "quote": "אתה או בת זוגך משרתים בשירות סדיר בצה\"ל.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].exclusions_he",
+    "quote": "אתה חבר קיבוץ או מושב שיתופי.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[2].exclusions_he",
+    "quote": "מי שלומד במוסד להשכלה גבוהה אינו זכאי לקצבה.",
+    "snapshot": "btl-income-support-eligibility"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "סכום הקצבה החל מ- 01.01.2026.",
+    "snapshot": "btl-income-support-amounts"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "סכום הקצבה לבני 25 עד 54",
+    "snapshot": "btl-income-support-amounts"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "יחיד 2,076 ש\"ח 3,654 ש\"ח בני זוג 2,855 ש\"ח 5,043 ש\"ח זוג + ילד 3,115 ש\"ח 5,579 ש\"ח זוג + 2 ילדים ויותר 3,478 ש\"ח 6,529 ש\"ח הורה יחיד + ילד 3,478 ש\"ח 8,914 ש\"ח",
+    "snapshot": "btl-income-support-amounts"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "סכום הקצבה להבטחת הכנסה נקבע בהתאם לגילך, הכנסתך, והרכב משפחתך",
+    "snapshot": "btl-income-support-amounts"
+   },
+   {
+    "field": "documents_he",
+    "quote": "- תביעה להבטחת הכנסה - מסמכים ואישורים כדי לקבל פטור מהתייצבות בשירות התעסוקה בהתאם למצבך",
+    "snapshot": "btl-income-support-claim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מילוי תביעה מקוונת באתר , ושליחתה בצירוף המסמכים הנוספים אונליין.",
+    "snapshot": "btl-income-support-claim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הגשת התביעה והמסמכים בדואר, בפקס או בתיבת השירות של הסניף לפי מקום המגורים .",
+    "snapshot": "btl-income-support-claim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "קצבה להבטחת הכנסה משולמת רק החל מחודש הגשת התביעה.",
+    "snapshot": "btl-income-support-claim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הקצבה משולמת ב-12 בחודש עבור החודש הקודם",
+    "snapshot": "btl-income-support-claim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אתה צריך להודיע לסניף שלך על כל שינוי שעשוי להשפיע על זכאותך לקצבה או על אופן תשלום הקצבה, בתוך 30 יום ממועד השינוי.",
+    "snapshot": "btl-income-support-claim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "קצבת הבטחת הכנסה למי שתושב ישראל פחות מ-24 חודשים - הבטחת הכנסה | ביטוח לאומי",
+    "snapshot": "btl-income-support-new-residents"
+   },
+   {
+    "field": "contact_he",
+    "quote": "הביטוח הלאומי מפעיל מוקד טלפוני ארצי - בטלפון 6050 * או 04-8812345 מכל מכשיר טלפון קווי או נייד.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "השירות ניתן בימים א' - ה' בין השעות 8:00 עד 17:00 ב-4 שפות: עברית, ערבית רוסית ואמהרית.",
+    "snapshot": "btl-call-center"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לא ניתן להגיש תביעות, מסמכים או לדווח על שינויים בפרטים אישיים באמצעות הטלפון.",
+    "snapshot": "btl-call-center"
+   }
+  ]
+ }
+]

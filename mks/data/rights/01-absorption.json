@@ -1,0 +1,508 @@
+[
+ {
+  "id": "absorption-basket",
+  "domain": "1",
+  "name_he": "סל קליטה",
+  "description_he": "סיוע כספי ממשרד העלייה והקליטה לתקופת ההתארגנות הראשונה בארץ: דמי מחיה למשך 6 חודשים, כולל סיוע בשכר דירה.",
+  "variants": [
+   {
+    "group_he": "עולה חדש (וכן אזרח עולה וקטין חוזר, לפי הגדרות משרד העלייה והקליטה)",
+    "eligibility_he": [
+     "נכנס לראשונה לישראל באשרת עולה",
+     "או: שהה בישראל לא יותר מ-24 חודשים רצופים או מצטברים ב-3 השנים שקדמו לקבלת מעמד עולה או זכאות כעולה"
+    ],
+    "exclusions_he": [
+     "בזמן שהייה בחו\"ל התשלומים מופסקים; הם מחודשים רק למי שחוזר לארץ במהלך שנת העלייה הראשונה"
+    ],
+    "benefit_he": "תשלום ראשון בנמל התעופה (או בהפקדה בנקאית למי ששינה מעמד בארץ), ויתר הסכום ב-6 תשלומים חודשיים לחשבון הבנק. הסכומים נקבעים לפי המצב האישי והמשפחתי (לוחות הסכומים באתר משרד העלייה והקליטה).",
+    "duration_he": "6 חודשים; הזכאות ניתנת בתוך שנה מיום קבלת מעמד עולה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "בימים הראשונים להגעה לארץ יש לפתוח חשבון באחד מסניפי הבנקים ולמסור את פרטי החשבון למשרד העלייה והקליטה",
+   "בני זוג פותחים חשבון בנק משותף (שניהם צריכים להגיע לבנק)",
+   "משרד העלייה והקליטה מפקיד את הסיוע אוטומטית לחשבון הבנק",
+   "במקרה של תקלה בקבלת כספי סל הקליטה יש לפנות מייד למשרד העלייה והקליטה באזור המגורים",
+   "מי שיצא לחו\"ל וחזר במהלך השנה הראשונה: להגיע למשרד העלייה והקליטה באזור המגורים עם הדרכון וחתימת תאריך הכניסה לארץ ולבקש לחדש את התשלומים (בדרך כלל המתנה של 14 ימים)"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94",
+  "links": [
+   {
+    "label_he": "לוחות סכומי הסיוע בסל קליטה (משרד העלייה והקליטה)",
+    "url": "https://www.gov.il/he/Departments/General/absorption_basket",
+    "kind": "info"
+   },
+   {
+    "label_he": "לשכות משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/departments/Bureaus?limit=10&OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3&skip=0",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה באזור המגורים",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי משרד העלייה והקליטה); מדריך זכויות לעולים החדשים, gov.il",
+  "source_version": "כל-זכות: עודכן לאחרונה 21 באוקטובר 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "absorption-first-year-income-support",
+   "rent-assistance-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "כל אדם שעולה לישראל זכאי לסל קליטה שכולל דמי מחיה למשך 6 חודשים וסיוע בשכר דירה",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "description_he",
+    "quote": "סל הקליטה הוא סיוע כספי שנועד לעזור לעולה בתקופת ההתארגנות הראשונה בארץ. הסיוע ניתן כדמי מחיה בתקופת הלימודים באולפן (6 חודשים) וכולל סיוע בשכר דירה.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "תנאים אלה רלוונטיים גם לאזרח עולה ולקטין חוזר",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הם נכנסו לראשונה לישראל באשרת עולה",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הם שהו בישראל לא יותר מ-24 חודשים רצופים או מצטברים, ב-3 השנים שקדמו לקבלת מעמד עולה, או זכאות כעולה.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "יציאה לחו\"ל מפסיקה את הסיוע בזמן ששוהים בחו\"ל. התשלום יחודש רק למי שיחזרו לארץ לפני תום השנה הראשונה לעלייתם",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "למי שמשנים בארץ את מעמדם למעמד עולה, התשלום הראשון יינתן בהפקדה בנקאית.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "התשלום הראשון מתוך סל הקליטה ניתן לעולים בנמל התעופה ויתר המענק ניתן ב-6 תשלומים חודשיים לחשבון הבנק שלהם.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "סכומי הסיוע נקבעים בהתאם למצב האישי והמשפחתי",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "משך הסיוע: 6 חודשים",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "הזכאות לסיוע של סל הקליטה ניתנת בתוך שנה מיום קבלת מעמד עולה",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בימים הראשונים להגעה לארץ, יש לפתוח חשבון באחד מסניפי הבנקים ולמסור את פרטי החשבון למשרד העלייה והקליטה.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בני זוג יפתחו חשבון בנק משותף (שניהם צריכים להגיע לבנק כדי לפתוח את החשבון).",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "משרד העלייה והקליטה מפקיד את הסיוע אוטומטית לחשבון הבנק שלכם.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "במקרה של תקלה כלשהי בקבלת כספי סל הקליטה, יש לפנות מייד למשרד העלייה והקליטה באזור המגורים.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עם הדרכון וחתימת תאריך הכניסה לארץ, ולבקש לחדש את התשלומים.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אחרי החזרה מחו\"ל תהיה בדרך כלל תקופת המתנה של 14 ימים לפני שיחודשו התשלומים.",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "authority_he",
+    "quote": "למידע רשמי ראו אתר משרד העלייה והקליטה",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "contact_he",
+    "quote": "יש לפנות מייד למשרד העלייה והקליטה באזור המגורים",
+    "snapshot": "kz-sal-klita"
+   }
+  ]
+ },
+ {
+  "id": "absorption-first-year-income-support",
+  "domain": "1",
+  "name_he": "הבטחת הכנסה / הבטחת קיום ממשרד העלייה והקליטה בשנה הראשונה",
+  "description_he": "סיוע כספי לעולים שאינם עובדים או שמרוויחים פחות מהסכום המוגדר, מתום קבלת סל הקליטה ועד תום השנה הראשונה לעלייה. אחרי שנה – ניתן להגיש בקשה להבטחת הכנסה מהביטוח הלאומי.",
+  "variants": [
+   {
+    "group_he": "עולים שאינם עובדים או שעובדים ומרוויחים פחות מהסכום המוגדר",
+    "eligibility_he": [
+     "הזכאות נקבעת לפי הכנסות שני בני הזוג",
+     "מותנית בהתייצבות במשרד"
+    ],
+    "exclusions_he": [],
+    "benefit_he": null,
+    "duration_he": "מתום קבלת סל קליטה עד תום השנה הראשונה לעלייה; מי שאינו זכאי לסל קליטה – מהעלייה עד תום השנה הראשונה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "עולים בגילי 'טרום פנסיה' (נשים בנות 55-60, גברים בני 60-65) שאינם מסוגלים להשתלב בתעסוקה",
+    "eligibility_he": [
+     "בשנת העלייה הראשונה",
+     "הם ובני זוגם לא עובדים ולא לומדים בקורס",
+     "לא קיבלו סיוע מאחת הקרנות ליזמים",
+     "אין בבעלות בני הזוג רכב, מלבד זכאות לקצבת ניידות"
+    ],
+    "exclusions_he": [
+     "מקבלי קצבת זקנה"
+    ],
+    "benefit_he": "בין 1,730 ₪ ל-4,400 ₪ לחודש (נכון לשנת 2021), לפי מספר הנפשות במשפחה",
+    "duration_he": "עד 6 חודשים (מהחודש ה-7 ועד החודש ה-12 בשנת העלייה הראשונה)",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group",
+     "employment_status",
+     "family_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת זהות",
+   "תעודת עולה",
+   "בעלי רכב הזכאים לקצבת ניידות – אישור על כך (טרום פנסיה)"
+  ],
+  "procedure_he": [
+   "יש להגיש בקשה באזור האישי באתר משרד העלייה והקליטה או אצל יועץ הקליטה",
+   "בתום שנה מהעלייה ניתן להגיש בקשה להבטחת הכנסה מהביטוח הלאומי"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=3",
+  "links": [
+   {
+    "label_he": "תשלום הבטחת קיום לעולים מתחת לגיל 65 (כל-זכות)",
+    "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65",
+    "kind": "info"
+   },
+   {
+    "label_he": "סכומי הסיוע (משרד העלייה והקליטה)",
+    "url": "https://www.gov.il/he/Departments/General/income_insurance_needy_tables",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "יועץ הקליטה האישי במרחב משרד העלייה והקליטה הקרוב למקום המגורים",
+  "geography": "national",
+  "source_authority": "מדריך זכויות לעולים החדשים, gov.il; כל-זכות",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "absorption-basket",
+   "absorption-crisis-grant"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הבטחת הכנסה",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "name_he",
+    "quote": "משרד העלייה והקליטה מעניק לזכאים סיוע כלכלי (הבטחת קיום) במחצית השנייה של שנת העלייה הראשונה, לאחר סיום קבלת סל הקליטה",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "description_he",
+    "quote": "סיוע כספי לעולים שאינם עובדים או שעובדים ומרוויחים פחות מהסכום המוגדר.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "description_he",
+    "quote": "בתום שנה מהעלייה ניתן להגיש בקשה להבטחת הכנסה מהביטוח הלאומי.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הזכאות נקבעת לפי הכנסות שני בני הזוג ומותנית בהתייצבות במשרד.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות: מתום קבלת סל קליטה עד תום השנה הראשונה לעלייה. עולים שאינם זכאים לסל קליטה – מהעלייה עד תום השנה הראשונה לעלייה.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[1].group_he",
+    "quote": "משרד העלייה והקליטה מעניק סיוע כלכלי לתקופה של עד 6 חודשים ל עולים בגילי 'טרום פנסיה' (נשים בנות 60-55 וגברים בני 65-60).",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "הם ובני זוגם (אם ישנם) לא עובדים ולא לומדים בקורס.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "הם לא קיבלו סיוע מאחת הקרנות ליזמים.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "אין בבעלות בני הזוג רכב, מלבד למקרים של זכאות ל קצבת ניידות מהמוסד לביטוח לאומי.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[1].exclusions_he",
+    "quote": "הסיוע ניתן לעולים שאינם מסוגלים להשתלב בתעסוקה או להשתכר מעבודה ואינם מקבלים קצבת זקנה",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "גובה הסיוע החודשי נע בין 1,730 ₪ ל-4,400 ₪ (נכון לשנת 2021) ונקבע לפי מספר הנפשות במשפחה",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "הסיוע ניתן לתקופה של עד 6 חודשים (מהחודש ה-7 ועד החודש ה-12 בשנת העלייה הראשונה)",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "במסגרת הגשת הבקשה, יש להציג מסמכים שונים, כגון:",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "בעלי רכב הזכאים לקצבת ניידות יציגו אישור על כך",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להגיש בקשה באזור האישי באתר משרד העלייה והקליטה או אצל יועץ הקליטה.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בתום שנה מהעלייה ניתן להגיש בקשה להבטחת הכנסה מהביטוח הלאומי.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד העלייה והקליטה מעניק לזכאים סיוע כלכלי (הבטחת קיום)",
+    "snapshot": "kz-sal-klita"
+   },
+   {
+    "field": "contact_he",
+    "quote": "יש לפנות ליועץ הקליטה האישי במרחב משרד העלייה והקליטה הקרוב למקום המגורים",
+    "snapshot": "kz-supported-under65-olim"
+   }
+  ]
+ },
+ {
+  "id": "absorption-crisis-grant",
+  "domain": "1",
+  "name_he": "מענק לעולים במצב קשה או במשבר (קרן מנהל המחוז)",
+  "description_he": "מענק כספי ממשרד העלייה והקליטה לעולים ולתושבים חוזרים שנקלעו למצב קשה או למשבר. ניתן בנוסף לסיוע אחר, גם למקבלי הבטחת הכנסה.",
+  "variants": [
+   {
+    "group_he": "עולים מאתיופיה, מתימן ובני מנשה",
+    "eligibility_he": [
+     "נקלעו למצב קשה או למשבר וזקוקים לסיוע כספי",
+     "עד 15 שנים מיום קבלת מעמד כעולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד שני מענקים, כל אחד בין 1,000 ₪ ל-2,500 ₪, לפי קבוצת האוכלוסייה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "עולים משאר המדינות",
+    "eligibility_he": [
+     "נקלעו למצב קשה או למשבר וזקוקים לסיוע כספי",
+     "עד 10 שנים מיום קבלת מעמד כעולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד שני מענקים, כל אחד בין 1,000 ₪ ל-2,500 ₪, לפי קבוצת האוכלוסייה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "תושבים חוזרים",
+    "eligibility_he": [
+     "נקלעו למצב קשה או למשבר וזקוקים לסיוע כספי",
+     "עד 24 חודשים מקביעת מעמדם כתושב חוזר"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד שני מענקים, כל אחד בין 1,000 ₪ ל-2,500 ₪, לפי קבוצת האוכלוסייה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "מכתב הצהרה שמפרט את הסיבות לבקשה (פרטים על המשבר/המצב הקשה)",
+   "תדפיס בנק של חשבון העו\"ש ב-3 חודשים"
+  ],
+  "procedure_he": [
+   "יש לפנות ללשכת משרד העלייה והקליטה הקרובה (או ליועץ הקליטה) עם המסמכים",
+   "הסיוע מותנה בקיום תקציב"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A6%D7%91%D7%99_%D7%9E%D7%A9%D7%91%D7%A8_%28%D7%A0%D7%96%D7%A7%D7%A7%D7%99%D7%9D%29",
+  "links": [
+   {
+    "label_he": "נוהל 4.063 – מענקים לעולים נזקקים (קרן מנהל המחוז)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/procedures_draft_2/he/4.063.pdf",
+    "kind": "info"
+   },
+   {
+    "label_he": "לשכות משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/departments/Bureaus?OfficeId=27db3169-ab0e-490c-af70-6d03133cb1f3",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מרכז המידע של משרד העלייה והקליטה: *2994 או 03-9733333",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי נוהל משרד העלייה והקליטה 4.063); מדריך זכויות לעולים החדשים, gov.il",
+  "source_version": "כל-זכות: עודכן לאחרונה 13 בנובמבר 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "benefit",
+    "values": [
+     "חד-פעמי (מדריך הזכויות gov.il, פרק 3; וכן עמוד כל-זכות על הבטחת קיום לעולים מתחת לגיל 65)",
+     "עד שני מענקים, 1,000-2,500 ₪ כל אחד (כל-זכות, עמוד המענק, על פי נוהל 4.063)"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מרכז המידע של משרד העלייה והקליטה *2994 או 03-9733333, או יועץ הקליטה בלשכה הקרובה"
+   }
+  ],
+  "related": [
+   "absorption-first-year-income-support"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "נוהל 4.063- מענקים לעולים נזקקים (\"קרן מנהל המחוז\")",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים ותושבים חוזרים שזקוקים לסיוע כספי בעקבות מצב קשה או משבר עשויים לקבל מענקים ממשרד העלייה והקליטה",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "המענק ניתן בנוסף לשאר סוגי הסיוע שמקבלים ממשרד העלייה והקליטה, וגם למקבלי הבטחת הכנסה מהביטוח הלאומי.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "לעולים מאתיופיה, מתימן ובני מנשה - עד 15 שנים מיום קבלת מעמד כעולה.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "לעולים משאר המדינות - עד 10 שנים מיום קבלת מעמד כעולה.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "לתושבים חוזרים - עד 24 חודשים מקביעת מעמדם כ תושב חוזר .",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ניתן לקבל עד שני מענקים. כל מענק יהיה בסכום שבין 1,000 ₪ ל- 2,500 ₪, בהתאם לאוכלוסיות שמפורטות בטבלה זו",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "סיוע זה הוא חד־פעמי.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ניתן לפנות אל יועץ הקליטה ולבקש סיוע כספי מיוחד מקרן מנהל המחוז. סיוע זה הוא חד-פעמי.",
+    "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "מכתב הצהרה שמפרט את הסיבות לבקשה (פרטים על המשבר/המצב הקשה).",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תדפיס בנק של חשבון העו\"ש ב-3 חודשים.",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות ללשכת משרד העלייה והקליטה הקרובה",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לפנות אל יועץ הקליטה במרחב או בסניף של המשרד ולבקש סיוע כספי מיוחד מקרן מנהל המחוז. סיוע זה הוא חד־פעמי. הסיוע מותנה בקיום תקציב.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "authority_he",
+    "quote": "עשויים לקבל מענקים ממשרד העלייה והקליטה",
+    "snapshot": "kz-crisis-grant-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן גם להתקשר למרכז המידע של משרד העלייה והקליטה בטלפון *2994 *2994 או 03-9733333 03-9733333 .",
+    "snapshot": "kz-crisis-grant-olim"
+   }
+  ]
+ }
+]

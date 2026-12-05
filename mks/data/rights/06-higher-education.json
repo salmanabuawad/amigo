@@ -1,0 +1,251 @@
+[
+ {
+  "id": "olim-student-tuition-scholarship",
+  "domain": "6",
+  "name_he": "מימון שכר לימוד לסטודנטים עולים (מלגת לימודים מהמינהל לסטודנטים עולים)",
+  "description_he": "משרד העלייה והקליטה מממן את שכר הלימוד לעולים שהתקבלו ללימודים במוסד המוכר על-ידי המינהל לסטודנטים עולים, בכל אחת משנות הלימוד, בתנאי ביצוע שירות חברתי קהילתי (שח״ק).",
+  "variants": [
+   {
+    "group_he": "עולים, בני/בנות עולים, אזרחים עולים וקטינים חוזרים",
+    "eligibility_he": [
+     "התקבלו ללימודים במוסד שמוכר על-ידי המינהל לסטודנטים עולים",
+     "נמצאים בישראל בכל תקופת הלימודים",
+     "מתחילים את הלימודים בתוך 36 חודשים מקבלת המעמד (לא כולל שירות צבאי עם עד שנת קבע אחת, שירות לאומי ושירות בישיבת הסדר למשך 4 שנים)",
+     "גיל בתחילת הלימודים: תואר ראשון, הנדסאים או תעודה – עד גיל 27; תואר שני או הסבה לבעלי תואר ראשון – עד גיל 30",
+     "תואר ראשון/הנדסאים/תעודה: תעודת בגרות, תעודת סיום תיכון מוכרת מחו״ל או תעודת סיום מכינה קדם אקדמית מוכרת; תואר שני: תואר ראשון מוכר",
+     "ביצוע שירות חברתי קהילתי (שח״ק)"
+    ],
+    "exclusions_he": [
+     "אין מימון לחזרה על קורסים, סמסטרים או שנת לימודים למי שנכשלו או שינו מסלול",
+     "תואר ראשון נוסף או תואר שני נוסף ממומנים רק במקרים שהמינהל קבע (למשל תואר ראשון נוסף במקצועות STEM)"
+    ],
+    "benefit_he": "מימון שכר הלימוד לפי תקן המסלול, ולא יותר מ-100% משכר הלימוד בשנה (למשל תואר ראשון בפסיכולוגיה של 3 שנים – 300%; רפואה של 6 שנים – 600%)",
+    "duration_he": "כל אחת משנות הלימוד; ניתן לעשות הפסקה של עד שנתיים אקדמיות בתקופת הזכאות",
+    "applicable_dates_he": null,
+    "clarify": ["aliyah_date", "age_group", "student_status", "military_status"]
+   },
+   {
+    "group_he": "עולי אתיופיה, תימן ובני מנשה",
+    "eligibility_he": ["התחלת הלימודים עד 15 שנים מהעלייה"],
+    "exclusions_he": [],
+    "benefit_he": "מלגת שכר לימוד בכל שנות הלימוד",
+    "duration_he": "עד 15 שנים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": ["aliyah_date"]
+   },
+   {
+    "group_he": "בוגרי נעל״ה ששינו מעמד לעולה",
+    "eligibility_he": ["מתחילים ללמוד בתוך 12 חודשים מסיום התוכנית, ובתנאי שלא חלפו יותר מ-36 חודשים משינוי המעמד או מסיום התוכנית (המאוחר מביניהם)"],
+    "exclusions_he": [],
+    "benefit_he": "מימון שכר הלימוד לפי תקן המסלול",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": ["aliyah_date"]
+   }
+  ],
+  "documents_he": [
+   "סטודנטים חדשים: מכתב קבלה ללימודים",
+   "סטודנטים חדשים: אישורי השכלה קודמים מהארץ ומחו״ל (תעודת בגרות, סיום תיכון, סיום מכינה או תואר ראשון)",
+   "סטודנטים חדשים: אישור על ביצוע שירות צבאי/לאומי, או אישור מצה״ל על דחיית שירות לצורך לימודים או פטור",
+   "סטודנטים ממשיכים: גיליון ציונים (נדרש ממוצע 60 לפחות)",
+   "סטודנטים ממשיכים: אישור מעבר משנה לשנה (אישור לימודים)",
+   "סטודנטים ממשיכים: מערכת שעות"
+  ],
+  "procedure_he": [
+   "מגישים בקשה מקוונת בכל שנת לימודים, באמצעות טופס מקוון במערכת ההזדהות הלאומית (מי שלא רשומים נרשמים פעם אחת)",
+   "מועדים: סטודנטים חדשים בסמסטר א׳ – עד 10 בנובמבר; ממשיכים בסמסטר א׳ – עד 1 באוקטובר; מתחילים בסמסטר ב׳ – עד 1 באפריל; סמסטר קיץ – עד 15 באוגוסט",
+   "ממלאים את הטופס בעברית או באנגלית ומצרפים את המסמכים סרוקים",
+   "התשובה על הזכאות נשלחת לדוא״ל שמולא בטופס; מסמכים חסרים אפשר לשלוח בהמשך באופן מקוון",
+   "מי שמפסיקים את הלימודים חייבים להודיע בכתב למינהל הסטודנטים בתוך שבועיים"
+  ],
+  "authority_he": "משרד העלייה והקליטה – המינהל לסטודנטים עולים",
+  "apply_url": "https://www.gov.il/he/service/apply-online-for-a-scholarship-from-the-student-authority",
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {"label_he": "טופס מקוון לבקשת מלגת לימודים", "url": "https://www.gov.il/he/service/apply-online-for-a-scholarship-from-the-student-authority", "kind": "form"},
+   {"label_he": "השלמת מסמכים למינהל לסטודנטים עולים", "url": "https://www.gov.il/he/service/submission_documents_the_immigrant_students_administration", "kind": "form"},
+   {"label_he": "הנחיות להגשת בקשה (PDF)", "url": "https://www.gov.il/BlobFolder/service/apply-online-for-a-scholarship-from-the-student-authority/he/Guidelines-for-submitting-a-request-he.pdf", "kind": "info"},
+   {"label_he": "שירות חברתי קהילתי (שח״ק)", "url": "https://www.gov.il/he/Departments/General/student_social_community_service", "kind": "info"},
+   {"label_he": "תנאי זכאות – משרד העלייה והקליטה", "url": "https://www.gov.il/he/Departments/faq/students-eligibility-conditions", "kind": "info"},
+   {"label_he": "יצירת קשר עם המינהל לסטודנטים עולים", "url": "https://www.gov.il/he/departments/general/students_contact_us", "kind": "contact"}
+  ],
+  "contact_he": "מוקד המינהל לסטודנטים עולים: *2994",
+  "geography": "national",
+  "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "variants[0].eligibility_he",
+    "values": [
+     "gov.il: התחלת הלימודים תוך 3 שנים מהעלייה; שירות צבאי ולאומי ושהייה בחו״ל מעל 6 חודשים בשנה קלנדרית לא נלקחים בחשבון",
+     "כל-זכות: בתוך 36 חודשים מקבלת המעמד (עולה/אזרח עולה/קטין חוזר), לא כולל שירות צבאי (עם עד שנת קבע אחת), שירות לאומי ושירות בישיבת הסדר למשך 4 שנים"
+    ],
+    "resolution_he": "אותה תקופה (3 שנים = 36 חודשים). כל-זכות מפרט יותר: נספר מקבלת המעמד, ומגביל את השירות שאינו נספר; gov.il מוסיף שהייה בחו״ל מעל 6 חודשים בשנה. שני הפרטים משלימים ואינם סותרים.",
+    "resolved": true,
+    "verify_with_he": "מוקד המינהל לסטודנטים עולים *2994"
+   }
+  ],
+  "related": ["olim-preacademic-programs", "olim-student-authority"],
+  "evidence": [
+   {"field": "name_he", "quote": "משרד העלייה והקליטה מממן לסטודנטים עולים את שכר הלימוד (מילגת לימודים) בהתאם לתנאים שיפורטו", "snapshot": "kz-olim-students-tuition"},
+   {"field": "description_he", "quote": "משרד העלייה והקליטה מממן את שכר הלימוד לעולים שהתקבלו ללימודים במוסד לימודי המוכר על-ידי המינהל לסטודנטים עולים.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "description_he", "quote": "המימון ניתן לכל אחת משנות הלימוד ומותנה בביצוע שירות חברתי קהילתי (שח\"ק)", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].eligibility_he", "quote": "עולים, בני/בנות עולים, אזרחים עולים וקטינים חוזרים (ראו הגדרות [https://www.gov.il/he/Departments/Guides/eligibility_for_assistance_definitions?chapterIndex=1]), שהתקבלו ללימודים במוסד שמוכר על-ידי המינהל לסטודנטים עולים ונמצאים בישראל בכל תקופת הלימודים.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].eligibility_he", "quote": "יש להתחיל את הלימודים בתוך 36 חודשים מקבלת המעמד (עולה/אזרח עולה/קטין חוזר) - לא כולל את תקופת השירות בצבא (עם עד שנת קבע אחת), שירות לאומי ושירות בישיבת הסדר למשך 4 שנים.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].eligibility_he", "quote": "לימודי תואר ראשון, הנדסאים או תעודה ניתן להתחיל עד גיל 27.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].eligibility_he", "quote": "לימודי תואר שני או הסבה לבעלי תואר ראשון ניתן להתחיל עד גיל 30.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].eligibility_he", "quote": "בלימודי תואר ראשון, הנדסאים או לימודי תעודה, יש להציג תעודת בגרות או תעודת סיום תיכון מוכרת מחו\"ל, או תעודת סיום מכינה קדם אקדמית מוכרת בישראל.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].eligibility_he", "quote": "בלימודי תואר שני, הסבה או לימודי תעודה לאחר תואר, יש להציג תואר ראשון מוכר או תעודת זכאות לתואר הראשון.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].exclusions_he", "quote": "סטודנטים שנכשלו או שינו מסלול לימודים לא יקבלו מימון לשכר הלימוד עבור חזרה על קורסים, סמסטרים או שנת לימודים.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].exclusions_he", "quote": "הם מעוניינים ללמוד תואר ראשון נוסף באחד ממקצועות ה-STEM", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].benefit_he", "quote": "המימון ניתן בהתאם לתקן המסלול שבו לומדים, ובכל מקרה לא יעלה על 100% משכר הלימוד בשנה.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].benefit_he", "quote": "בלימודים לתואר ראשון בפסיכולוגיה, שנמשכים 3 שנים, היקף הסיוע בשכר הלימוד יהיה 300%.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].benefit_he", "quote": "בלימודי רפואה, שנמשכים 6 שנים, היקף הסיוע בשכר הלימוד יהיה 600%.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].duration_he", "quote": "ניתן לעשות הפסקה של עד שנתיים אקדמיות בכל תקופת הזכאות.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[1].eligibility_he", "quote": "לעולי אתיופיה, תימן ובני מנשה: עד 15 שנים מהעלייה.", "snapshot": "govil-ch14"},
+   {"field": "variants[1].benefit_he", "quote": "זכאים מקבלים מלגת שכר לימוד בכל שנות הלימוד", "snapshot": "govil-ch14"},
+   {"field": "variants[2].eligibility_he", "quote": "בוגרי נעל\"ה ששינו מעמד לעולה צריכים להתחיל את הלימודים בתוך 12 חודשים מסיום התוכנית ובתנאי שלא חלפו יותר מ-36 חודשים משינוי המעמד או מסיום התוכנית (לפי המאוחר מביניהם)", "snapshot": "kz-olim-students-tuition"},
+   {"field": "documents_he", "quote": "מכתב קבלה ללימודים.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "documents_he", "quote": "אישורי השכלה קודמים מהארץ ומחו\"ל (תעודת בגרות, סיום תיכון, סיום מכינה או תואר ראשון).", "snapshot": "kz-olim-students-tuition"},
+   {"field": "documents_he", "quote": "אישור על ביצוע שירות צבאי/לאומי, או אישור מצה\"ל על דחיית שירות לצורך לימודים או פטור.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "documents_he", "quote": "גיליון ציונים (להמשך הזכאות נדרש ממוצע 60 לפחות).", "snapshot": "kz-olim-students-tuition"},
+   {"field": "documents_he", "quote": "אישור מעבר משנה לשנה (אישור לימודים).", "snapshot": "kz-olim-students-tuition"},
+   {"field": "documents_he", "quote": "מערכת שעות.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "יש להגיש בקשה מקוונת לקבלת הסיוע בכל שנת לימודים.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "סטודנטים חדשים שמתחילים ללמוד בסמסטר א' יגישו את הבקשה עד ל-10 בנובמבר.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "סטודנטים ממשיכים שמתחילים ללמוד בסמסטר א' יגישו את הבקשה עד ל-1 באוקטובר.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "סטודנטים שמתחילים ללמוד בסמסטר ב' יגישו את הבקשה עד ל-1 באפריל.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "סטודנטים שמתחילים ללמוד בסמסטר קיץ יגישו את הבקשה עד ל-15 באוגוסט.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "מגישים את הבקשה באמצעות טופס מקוון [https://www.gov.il/he/service/apply-online-for-a-scholarship-from-the-student-authority] במערכת ההזדהות הלאומית.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "יש למלא את טופס הבקשה בעברית או באנגלית ולצרף את המסמכים הרלוונטיים אחרי שסורקים אותם.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "הבקשה תועבר לטיפול והתשובה על הזכאות תישלח לכתובת הדוא\"ל שהפונים מילאו בטופס.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "procedure_he", "quote": "סטודנטים שמפסיקים את לימודיהם, או שלימודיהם הופסקו על-ידי מוסד הלימודים, חייבים להודיע על כך בכתב למינהל הסטודנטים בתוך שבועיים מהפסקת הלימודים.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "authority_he", "quote": "לקבלת סיוע בלימודי השכלה גבוהה יש לפנות למינהל לסטודנטים עולים. ניתן להגיש בקשה מקוונת לקבלת מלגת לימודים.", "snapshot": "govil-ch14"},
+   {"field": "contact_he", "quote": "אם נתקלים בבעיה בעת הרישום, ניתן לפנות למוקד המינהל לסטודנטים עולים בטלפון *2994", "snapshot": "kz-olim-students-tuition"},
+   {"field": "conflicts", "quote": "תקופת הזכאות לסיוע בהשכלה גבוהה: התחלת הלימודים תוך 3 שנים מהעלייה. תקופת שירות צבאי ולאומי וכן שהייה בחו\"ל העולה על 6 חודשים בשנה קלנדרית לא נלקחות בחשבון.", "snapshot": "govil-ch14"}
+  ]
+ },
+ {
+  "id": "olim-preacademic-programs",
+  "domain": "6",
+  "name_he": "תוכניות קדם-אקדמיות (תק״א) ותוכנית עלייה אקדמית לעולים",
+  "description_he": "משרד העלייה והקליטה מפעיל תוכניות קדם-אקדמיות לעולים צעירים הכוללות לימודי עברית ואנגלית, ייעוץ והכוון לבחירת מסלול וקורסי מבואות, וכן תוכנית עלייה אקדמית ייחודית לתואר ראשון או שני במקצועות נבחרים.",
+  "variants": [
+   {
+    "group_he": "מועמדים לתוכנית קדם-אקדמית (תק״א)",
+    "eligibility_he": [
+     "התחלת הלימודים תוך 3 שנים מהעלייה (שירות צבאי ולאומי ושהייה בחו״ל מעל 6 חודשים בשנה קלנדרית אינם נספרים)",
+     "ניתן להתחיל עד הגיל שנקבע למסלול שלומדים אחרי התוכנית",
+     "אקדמאים שאינם ממשיכים ללימודים אחרי התוכנית – עד גיל 32"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "לימודי עברית ואנגלית, ייעוץ והכוון לבחירת מסלול לימודים, קורסי מבואות קדם-אקדמיים ועוד; קיים גם אולפן קיץ ללימוד עברית",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": ["aliyah_date", "age_group", "student_status"]
+   },
+   {
+    "group_he": "תוכנית עלייה אקדמית ייחודית של מינהל הסטודנטים",
+    "eligibility_he": ["ניתן להתחיל עד גיל 35"],
+    "exclusions_he": [],
+    "benefit_he": "תואר ראשון או שני במקצועות נבחרים, עם שנת הכנה הכוללת קורסי מבוא בשפה זרה, אולפן עברית ברמה גבוהה, תמיכה אקדמית וליווי אישי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": ["age_group", "aliyah_date"]
+   },
+   {
+    "group_he": "עולי אתיופיה, תימן ובני מנשה",
+    "eligibility_he": ["עד 15 שנים מהעלייה"],
+    "exclusions_he": [],
+    "benefit_he": "סיוע בהשכלה גבוהה",
+    "duration_he": "עד 15 שנים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": ["aliyah_date"]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": ["פונים למינהל לסטודנטים עולים"],
+  "authority_he": "משרד העלייה והקליטה – המינהל לסטודנטים עולים",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=14",
+  "links": [
+   {"label_he": "תוכניות קדם-אקדמיות (תק״א) – משרד העלייה והקליטה", "url": "https://www.gov.il/he/departments/guides/preparatory_programs_students?chapterIndex=4", "kind": "info"},
+   {"label_he": "יצירת קשר עם המינהל לסטודנטים עולים", "url": "https://www.gov.il/he/departments/general/students_contact_us", "kind": "contact"}
+  ],
+  "contact_he": "מוקד המינהל לסטודנטים עולים: *2994",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il); כל-זכות",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": ["olim-student-tuition-scholarship", "olim-student-authority"],
+  "evidence": [
+   {"field": "name_he", "quote": "המשרד מפעיל תוכניות קדם־אקדמיות.", "snapshot": "govil-ch14"},
+   {"field": "description_he", "quote": "משרד העלייה והקליטה מעניק סיוע בלימודי השכלה גבוהה בישראל לעולים צעירים.", "snapshot": "govil-ch14"},
+   {"field": "description_he", "quote": "המשרד מציע תוכנית ייחודית ללימודי תואר ראשון או שני במקצועות נבחרים.", "snapshot": "govil-ch14"},
+   {"field": "variants[0].benefit_he", "quote": "התוכניות כוללות לימודי עברית ואנגלית, ייעוץ והכוון לבחירת מסלול לימודים, קורסי מבואות קדם־אקדמיים ועוד. כמו כן קיים אולפן קיץ ללימוד עברית.", "snapshot": "govil-ch14"},
+   {"field": "variants[0].eligibility_he", "quote": "תקופת הזכאות לסיוע בהשכלה גבוהה: התחלת הלימודים תוך 3 שנים מהעלייה. תקופת שירות צבאי ולאומי וכן שהייה בחו\"ל העולה על 6 חודשים בשנה קלנדרית לא נלקחות בחשבון.", "snapshot": "govil-ch14"},
+   {"field": "variants[0].eligibility_he", "quote": "ניתן להתחיל ללמוד עד הגיל שצוין בהתאם למסלול שלומדים אחרי סיום התוכנית.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[0].eligibility_he", "quote": "אקדמאים שלא מעוניינים בהמשך לימודים אחרי התוכנית יוכלו להתחיל ללמוד עד גיל 32.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[1].eligibility_he", "quote": "לימודים בתוכנית עלייה אקדמית ייחודית של מינהל הסטודנטים ניתן להתחיל עד גיל 35.", "snapshot": "kz-olim-students-tuition"},
+   {"field": "variants[1].benefit_he", "quote": "התוכנית כוללת שנת הכנה עם קורסי מבוא בשפה זרה, אולפן עברית ברמה גבוהה, תמיכה אקדמית וליווי אישי.", "snapshot": "govil-ch14"},
+   {"field": "variants[2].eligibility_he", "quote": "לעולי אתיופיה, תימן ובני מנשה: עד 15 שנים מהעלייה.", "snapshot": "govil-ch14"},
+   {"field": "procedure_he", "quote": "לקבלת סיוע בלימודי השכלה גבוהה יש לפנות למינהל לסטודנטים עולים.", "snapshot": "govil-ch14"},
+   {"field": "authority_he", "quote": "לקבלת סיוע בלימודי השכלה גבוהה יש לפנות למינהל לסטודנטים עולים.", "snapshot": "govil-ch14"},
+   {"field": "contact_he", "quote": "ניתן לפנות למוקד המינהל לסטודנטים עולים בטלפון *2994", "snapshot": "kz-olim-students-tuition"}
+  ]
+ },
+ {
+  "id": "olim-student-authority",
+  "domain": "6",
+  "name_he": "המינהל לסטודנטים עולים – סיוע כספי, אקדמי וחברתי לסטודנטים עולים",
+  "description_he": "המינהל לסטודנטים עולים הוא אגף במשרד העלייה והקליטה, בשיתוף הסוכנות היהודית, המסייע לסטודנטים עולים בהשתלבותם האקדמית; השירותים ניתנים בארבע יחידות מחוזיות לפי אזור מגורים או מוסד לימודים.",
+  "variants": [
+   {
+    "group_he": "סטודנטים עולים",
+    "eligibility_he": ["סטודנט עולה"],
+    "exclusions_he": [],
+    "benefit_he": "מימון שכר לימוד; מלגות קיום לנזקקים; הפניה לקרנות והלוואות; שיעורי עזר ותמיכה אקדמית; סיוע נפשי ושירותי רווחה; ייעוץ בבחירת מסלול לימודים; ליווי אישי וקבוצתי; הכנה לתעסוקה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": ["student_status"]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": ["פונים ליחידה המחוזית של המינהל לפי אזור המגורים או מוסד הלימודים (מחוז ירושלים, מחוז תל אביב והמרכז, מחוז חיפה והצפון, מחוז באר שבע והנגב)"],
+  "authority_he": "משרד העלייה והקליטה – המינהל לסטודנטים עולים, בשיתוף הסוכנות היהודית",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%99%D7%A0%D7%94%D7%9C_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {"label_he": "אתר המינהל לסטודנטים עולים", "url": "https://www.gov.il//he/departments/topics/student_authority", "kind": "info"},
+   {"label_he": "כתובות וטלפונים לפי אזורים", "url": "https://www.gov.il/he/departments/general/students_contact_us", "kind": "contact"},
+   {"label_he": "תחומי הפעילות והסיוע של המינהל", "url": "https://www.gov.il/he/Departments/General/students_authority_roles", "kind": "info"}
+  ],
+  "contact_he": "מוקד המינהל לסטודנטים עולים: *2994; כתובות וטלפונים לפי אזורים באתר המינהל",
+  "geography": "national",
+  "source_authority": "כל-זכות",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": ["olim-student-tuition-scholarship", "olim-preacademic-programs"],
+  "evidence": [
+   {"field": "name_he", "quote": "המינהל לסטודנטים עולים הוא אגף הפועל ב משרד לקליטת העלייה בשיתוף עם הסוכנות היהודית", "snapshot": "kz-student-authority"},
+   {"field": "description_he", "quote": "השירותים לעולים ולסטודנטים עולים, כמפורט למטה, ניתנים על ידי ארבע היחידות המחוזיות של המינהל (מחוז ירושלים, מחוז תל אביב והמרכז, מחוז חיפה והצפון ומחוז באר שבע והנגב), על פי אזור מגורים או מוסד לימודים.", "snapshot": "kz-student-authority"},
+   {"field": "variants[0].benefit_he", "quote": "מלגות קיום לנזקקים.", "snapshot": "kz-student-authority"},
+   {"field": "variants[0].benefit_he", "quote": "הפניה לקרנות והלוואות לסיוע כספי.", "snapshot": "kz-student-authority"},
+   {"field": "variants[0].benefit_he", "quote": "שיעורי עזר ותמיכה אקדמית.", "snapshot": "kz-student-authority"},
+   {"field": "variants[0].benefit_he", "quote": "סיוע נפשי לנזקקים ושירותי רווחה.", "snapshot": "kz-student-authority"},
+   {"field": "variants[0].benefit_he", "quote": "ייעוץ בבחירת מסלול לימודים.", "snapshot": "kz-student-authority"},
+   {"field": "variants[0].benefit_he", "quote": "לווי אישי וקבוצתי על ידי מדריכים ועובדים מקצועיים.", "snapshot": "kz-student-authority"},
+   {"field": "variants[0].benefit_he", "quote": "הכנה לתעסוקה.", "snapshot": "kz-student-authority"},
+   {"field": "procedure_he", "quote": "ניתנים על ידי ארבע היחידות המחוזיות של המינהל (מחוז ירושלים, מחוז תל אביב והמרכז, מחוז חיפה והצפון ומחוז באר שבע והנגב), על פי אזור מגורים או מוסד לימודים.", "snapshot": "kz-student-authority"},
+   {"field": "authority_he", "quote": "המינהל לסטודנטים עולים הוא אגף הפועל ב משרד לקליטת העלייה בשיתוף עם הסוכנות היהודית", "snapshot": "kz-student-authority"},
+   {"field": "contact_he", "quote": "ניתן לפנות למוקד המינהל לסטודנטים עולים בטלפון *2994", "snapshot": "kz-olim-students-tuition"},
+   {"field": "contact_he", "quote": "כתובת: כתובות וטלפונים על פי אזורים [https://www.gov.il/he/departments/general/students_contact_us]", "snapshot": "kz-student-authority"}
+  ]
+ }
+]

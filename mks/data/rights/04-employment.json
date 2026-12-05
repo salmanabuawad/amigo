@@ -1,0 +1,1154 @@
+[
+ {
+  "id": "emp-employment-center-olim",
+  "domain": "4",
+  "name_he": "מרכז תעסוקה לעולים ולתושבים חוזרים",
+  "description_he": "מרכזי התעסוקה של משרד העלייה והקליטה מסייעים לעולים ולתושבים חוזרים להשתלב בשוק העבודה במשרות ההולמות את כישוריהם: אבחון וייעוץ תעסוקתי, עברית תעסוקתית, סדנה לחיפוש עבודה, הכשרה מקצועית וליווי בהשמה.",
+  "variants": [
+   {
+    "group_he": "עולים",
+    "eligibility_he": [
+     "אקדמאים ובעלי מקצוע שלא עובדים במקצועם או עובדים במשרה חלקית ומעוניינים להגדיל את היקף העבודה",
+     "מי שנמצאים בתת-תעסוקה (פוטנציאל השכר לא ממוצה)"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "שירותי ייעוץ ואבחון תעסוקתי (כולל פסיכולוג תעסוקתי), עברית תעסוקתית, סדנה לחיפוש עבודה, עדכון מקצועי באמצעות הכשרה מקצועית בהשתתפות המשרד בעלויות, עדכון קורות חיים, סימולציה לראיון עבודה וליווי בתהליך ההשמה",
+    "duration_he": "עד 10 שנים מיום העלייה לארץ",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "תושבים חוזרים",
+    "eligibility_he": [
+     "אקדמאים ובעלי מקצוע שלא עובדים במקצועם או עובדים במשרה חלקית ומעוניינים להגדיל את היקף העבודה",
+     "מי שנמצאים בתת-תעסוקה (פוטנציאל השכר לא ממוצה)"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "אותם שירותי המרכז",
+    "duration_he": "עד שנתיים מיום החזרה לארץ",
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים למרכז התעסוקה הקרוב למקום המגורים (רשימת המרכזים באתר משרד העלייה והקליטה)",
+   "השירותים ניתנים לאחר אבחון של פסיכולוג תעסוקתי וסיווג למסלול (השמה ישירה, עדכון מקצועי וליווי, ועוד)"
+  ],
+  "authority_he": "משרד העלייה והקליטה – המרכזים מופעלים באמצעות גופים שנבחרו במכרז",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A8%D7%9B%D7%96_%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "רשימת מרכזי התעסוקה",
+    "url": "https://www.gov.il/he/Departments/General/list_of_employment_centers",
+    "kind": "contact"
+   },
+   {
+    "label_he": "מרכזי תעסוקה – משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/Departments/General/employment_centers",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "כל-זכות (מקור רשמי: משרד העלייה והקליטה); מדריך זכויות העולים ב-gov.il",
+  "source_version": "כל-זכות: עודכן לאחרונה 10 בדצמבר 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "emp-vocational-training-vouchers-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "מרכז תעסוקה לעולים ותושבים חוזרים",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "מרכזי התעסוקה מסייעים לעולים ותושבים חוזרים לבסס את קליטתם בארץ, באמצעות שילובם בשוק העבודה, במשרות ההולמות את כישוריהם",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "אקדמאים ובעלי מקצוע שלא עובדים במקצועם או עובדים במשרה חלקית ומעוניינים להגדיל את היקף העבודה.",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מי שנמצאים בתת-תעסוקה (פוטנציאל השכר לא ממוצה).",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "עולים - עד 10 שנים מיום העלייה לארץ.",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "תושבים חוזרים - עד שנתיים מיום החזרה לארץ.",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "- שירותי ייעוץ ואבחון תעסוקתי - עברית תעסוקתית - סדנה לחיפוש עבודה - עדכון מקצועי באמצעות הכשרה מקצועית (תוך השתתפות המשרד בעלויות ההכשרה) - ליווי בתהליך ההשמה בעבודה.",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "התייעצות עם פסיכולוג תעסוקתי. ליווי בתהליך ההשמה בעבודה. עדכון קורות חיים לפי המשרה אליה העולה מופנה סימולצייה לראיון עבודה",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות למרכז התעסוקה הקרוב למקום המגורים [https://www.gov.il/he/Departments/General/list_of_employment_centers].",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "השירותים במרכז ניתנים לאחר אבחון של פסיכולוג תעסוקתי וסיווג למסלולים הבאים:",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "מרכזי התעסוקה מופעלים באמצעות חברות/גופים שנבחרו במכרז להעניק את השירותים מטעם משרד העלייה והקליטה.",
+    "snapshot": "kz-employment-center-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-employment-center-olim"
+   }
+  ]
+ },
+ {
+  "id": "emp-vocational-training-vouchers-olim",
+  "domain": "4",
+  "name_he": "השתתפות במימון הכשרה מקצועית (ואוצ'רים) לעולים ותושבים חוזרים",
+  "description_he": "משרד העלייה והקליטה משתתף במימון קורסים להכשרה מקצועית באמצעות שוברים (ואוצ'רים): עד 7,000 ₪ ולא יותר מ-80% מעלות הקורס.",
+  "variants": [
+   {
+    "group_he": "עולים",
+    "eligibility_he": [
+     "שליטה בעברית (בוגרי אולפן א' או רמת אולפן א'); מי שקיבל אישור מגורם מוסמך על קשיי למידה – בלי דרישת עברית",
+     "אחד מאלה: לא מועסקים; מועסקים במקצוע עם דרישות נמוכות משמעותית מהשכלתם או מניסיונם; בעלי מקצוע מחו\"ל שאין לו דרישה בישראל; מופנים ממרכזי התעסוקה של משרד העלייה והקליטה; רוצים ללמוד מקצוע נדרש או קורס הכנה למבחני מיון במקום עבודה עתידי",
+     "ילדי עולים – בתנאי שקיבלו מעמד עולה בגיל 15 ומעלה",
+     "מוסד הלימודים מוכר על-ידי משרד ממשלתי, או מתחייב לדאוג להשמת הבוגרים"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מימון עד 7,000 ₪, ולא יותר מ-80% מעלות הקורס; פעם אחת בתקופת הזכאות; אפשרות להשתתפות בהוצאות נסיעה למי שלומד רחוק ממקום המגורים; בכפוף לתקציב",
+    "duration_he": "10 שנים מקבלת מעמד עולה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "עולי אתיופיה",
+    "eligibility_he": [
+     "אותם תנאים כמו לכלל העולים"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מימון עד 7,000 ₪, ולא יותר מ-80% מעלות הקורס",
+    "duration_he": "15 שנים מקבלת מעמד עולה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "תושבים חוזרים",
+    "eligibility_he": [
+     "שהו לפחות 5 שנים בחו\"ל"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מימון עד 7,000 ₪, ולא יותר מ-80% מעלות הקורס",
+    "duration_he": "שנתיים מקבלת מעמד של תושב חוזר",
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [
+   "המסמכים שברשימת המסמכים של משרד העלייה והקליטה לתוכנית השוברים (קישור ברשימת הקישורים)"
+  ],
+  "procedure_he": [
+   "פונים ליועץ הקליטה כדי לבדוק את הזכאות",
+   "אפשר גם להגיש בקשה מקוונת באזור האישי באתר משרד העלייה והקליטה",
+   "מצרפים לבקשה את המסמכים שברשימה",
+   "בנתניה: מרכז המידע באגף הקליטה של העירייה מספק ייעוץ והכוונה בנוגע לזכאות העולים להכשרות מקצועיות"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": "https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents",
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA_%28%D7%95%D7%90%D7%95%D7%A6%27%D7%A8%D7%99%D7%9D%29_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "תוכנית השוברים – משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/pages/voucher_project",
+    "kind": "info"
+   },
+   {
+    "label_he": "רשימת המסמכים לבקשה",
+    "url": "https://www.gov.il/BlobFolder/generalpage/voucher_project/he/voucher-documents-list.doc",
+    "kind": "form"
+   },
+   {
+    "label_he": "יועץ הקליטה האישי",
+    "url": "https://www.gov.il/he/pages/personal_absorption_counselor",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה: *2994; בנתניה – מרכז המידע של אגף הקליטה בעירייה",
+  "geography": "national",
+  "source_authority": "כל-זכות (מקור רשמי: משרד העלייה והקליטה); עיריית נתניה",
+  "source_version": "כל-זכות: עודכן לאחרונה 11 במרץ 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "emp-employment-center-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "השתתפות במימון הכשרה מקצועית (ואוצ'רים) לעולים ותושבים חוזרים",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "משרד העלייה והקליטה מסייע לעולים ולתושבים חוזרים במימון קורסים להכשרה מקצועית באמצעות שוברים (ואוצ'רים).",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "המימון ניתן עד סכום של 7,000 ₪, ובכל מקרה לא יעלה על 80% מעלות הקורס.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים ששולטים בשפה העברית (בוגרי אולפן א' או רמת אולפן א').",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים שקיבלו אישור מגורם מוסמך על קשיי למידה וזכאות לקבל שובר ללימודים בשפתם, יהיו זכאים לסיוע במימון הלימודים בלי שתידרש מהם שליטה בעברית.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "- הם לא מועסקים. - מועסקים במקצוע עם דרישות נמוכות משמעותית מהשכלתם או מניסיונם המקצועי. - בעלי מקצוע או עיסוק מחו\"ל שאין להם דרישה בשוק העבודה בישראל. - מופנים להכשרה מקצועית על ידי מרכזי התעסוקה של משרד העלייה והקליטה. - מעוניינים ללמוד מקצוע נדרש בארץ כדי לשדרג את מצבם התעסוקתי. - מעוניינים ללמוד בקורס הכנה למבחני מיון במקום עבודה עתידי.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "קטינים חוזרים וילדי עולים יהיו זכאים בתנאי שקיבלו מעמד עולה בגיל 15 ומעלה.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מוסד הלימודים שבוחרים ללמוד בו את הקורס צריך להיות מוכר על-ידי משרד ממשלתי. - אם מוסד הלימודים לא מוכר, עליו להתחייב שידאג להשמה בעבודה של בוגרי הקורס (ללא תוספת תשלום).",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הסיוע יינתן לזכאים פעם אחת בתקופת הזכאות. - מי שלומדים רחוק מאזור מגוריהם עשויים לקבל השתתפות בהוצאות הנסיעה. - קבלת הסיוע מותנית בקיומו של תקציב למטרה זו.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות לכלל העולים: 10 שנים מקבלת מעמד עולה.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "תקופת הזכאות ל עולי אתיופיה : 15 שנים מקבלת מעמד עולה.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "תושבים חוזרים ששהו לפחות 5 שנים בחו\"ל.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "variants[2].duration_he",
+    "quote": "תקופת הזכאות: שנתיים מקבלת מעמד של תושב חוזר .",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש לצרף לבקשה את המסמכים שמפורטים ברשימה זו [https://www.gov.il/BlobFolder/generalpage/voucher_project/he/voucher-documents-list.doc].",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות ליועץ הקליטה [https://www.gov.il/he/pages/personal_absorption_counselor] כדי לבדוק את הזכאות לקבלת הסיוע.",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אפשר גם להגיש בקשה מקוונת באזור האישי [https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents].",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מרכז המידע מספק ייעוץ והכוונה בנוגע לזכאותם של העולים החדשים להכשרות מקצועיות.",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד העלייה והקליטה משתתף במימון הכשרה מקצועית לעולים ולתושבים חוזרים",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מרכז המידע באגף הקליטה של עיריית נתניה מספק ייעוץ ראשוני לעולה החדש מול הרשויות השונות",
+    "snapshot": "netanya-klita-consultation"
+   }
+  ]
+ },
+ {
+  "id": "emp-degree-equivalence-olim",
+  "domain": "4",
+  "name_he": "שקילת תארים אקדמיים מחו\"ל",
+  "description_he": "מי שיש לו תואר אקדמי מחו\"ל יכול לקבל שקילה של התואר לתואר ישראלי; ייתכן שתידרש תעודת שקילות בקבלה לעבודה. השירות ניתן ללא עלות.",
+  "variants": [
+   {
+    "group_he": "מי שעלה ב-1.1.2025 ואילך",
+    "eligibility_he": [
+     "בעלי תואר אקדמי מחו\"ל"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "שקילת התואר לתואר ישראלי, ללא עלות; הבקשה מוגשת באופן מקוון באזור האישי באתר משרד העלייה והקליטה",
+    "duration_he": "ללא הגבלת זמן",
+    "applicable_dates_he": "מי שעלה ב-1.1.2025 ואילך",
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "מי שעלה לפני 1.1.2025",
+    "eligibility_he": [
+     "בעלי תואר אקדמי מחו\"ל"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "שקילת התואר לתואר ישראלי, ללא עלות; הבקשה מוגשת למשרד החינוך",
+    "duration_he": "ללא הגבלת זמן",
+    "applicable_dates_he": "מי שעלה לפני 1.1.2025",
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "המסמכים הנדרשים, עם חותמת \"נאמן למקור\" של עורך דין ישראלי",
+   "אם על המסמכים יש חותמת אפוסטיל – אין צורך בחותמת \"נאמן למקור\"",
+   "יועץ הקליטה יכול לחתום \"נאמן למקור\" במקום עורך דין"
+  ],
+  "procedure_he": [
+   "מגישים בקשה מקוונת בצירוף המסמכים הנדרשים באזור האישי באתר משרד העלייה והקליטה (מי שעלה לפני 1.1.2025 מגיש למשרד החינוך)",
+   "מומלץ לבצע את השקילה בהקדם"
+  ],
+  "authority_he": "משרד העלייה והקליטה (עולים מ-1.1.2025); משרד החינוך (עולים לפני 1.1.2025)",
+  "apply_url": "https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents",
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=8",
+  "links": [],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "שקילת תארים אקדמאיים ותעודות מחו\"ל",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "אם יש לכם תואר אקדמי כדאי לבצע בהקדם שקילה של התואר שלכם לתואר ישראלי. ייתכן שתידרשו להציג תעודת שקילות כשתרצו להתקבל לעבודה. השירות ניתן ללא עלות.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "שקילת תארים אם יש לכם תואר אקדמי כדאי לבצע בהקדם שקילה של התואר שלכם לתואר ישראלי. ייתכן שתידרשו להציג תעודת שקילות כשתרצו להתקבל לעבודה. השירות ניתן ללא עלות. תקופת הזכאות: ללא הגבלת זמן.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "יש להגיש בקשה מקוונת בצירוף המסמכים הנדרשים באזור האישי באתר משרד העלייה והקליטה (מי שעלה לפני 1.1.2025 מגיש למשרד החינוך).",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "documents_he",
+    "quote": "את המסמכים יש להגיש עם חותמת \"נאמן למקור\" של עורך דין ישראלי. אם על המסמכים יש חותמת אפוסטיל אין צורך בחותמת \"נאמן למקור\".",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יועץ הקליטה יכול לחתום עבורכם חותמת \"נאמן למקור\" (במקום עורך דין שיגבה תשלום).",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להגיש בקשה מקוונת בצירוף המסמכים הנדרשים באזור האישי באתר משרד העלייה והקליטה (מי שעלה לפני 1.1.2025 מגיש למשרד החינוך).",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם יש לכם תואר אקדמי כדאי לבצע בהקדם שקילה",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "authority_he",
+    "quote": "(מי שעלה לפני 1.1.2025 מגיש למשרד החינוך)",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-vouchers-olim"
+   },
+   {
+    "field": "apply_url",
+    "quote": "אפשר גם להגיש בקשה מקוונת באזור האישי [https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents].",
+    "snapshot": "kz-vouchers-olim"
+   }
+  ]
+ },
+ {
+  "id": "emp-high-school-certificate-recognition-olim",
+  "domain": "4",
+  "name_he": "שקילת תעודת בגרות / 12 שנות לימוד מחו\"ל",
+  "description_he": "מקומות עבודה ולימודים דורשים פעמים רבות תעודת בגרות או 12 שנות לימוד; אפשר לקבל אישור הכרה בתעודת הבגרות או בשנות הלימוד מחו\"ל.",
+  "variants": [
+   {
+    "group_he": "עולים עם תעודת בגרות או שנות לימוד מחו\"ל",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "אישור הכרה בתעודת הבגרות או בשנות הלימוד מחו\"ל",
+    "duration_he": "ללא הגבלת זמן",
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [
+   "המסמכים הנדרשים לפי אתר משרד החינוך"
+  ],
+  "procedure_he": [
+   "נרשמים באתר משרד החינוך: לוחצים על \"כניסה\" בראש העמוד בצד שמאל, בוחרים \"רישום ראשוני לבוגר\" ונרשמים",
+   "מגישים בקשה מקוונת באתר משרד החינוך ומצרפים את המסמכים הנדרשים"
+  ],
+  "authority_he": "משרד החינוך",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=8",
+  "links": [],
+  "contact_he": null,
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "emp-degree-equivalence-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "שקילת תעודת בגרות / 12 שנות לימוד",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "מקומות עבודה ולימודים בישראל דורשים פעמים רבות תעודת בגרות או 12 שנות לימוד. יש אפשרות לקבל אישור הכרה בתעודת הבגרות או בשנות הלימוד מחו\"ל.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "יש אפשרות לקבל אישור הכרה בתעודת הבגרות או בשנות הלימוד מחו\"ל. תקופת הזכאות: ללא הגבלת זמן.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש להגיש בקשה מקוונת באתר משרד החינוך ולצרף את המסמכים הנדרשים.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לצורך הגשת הבקשה יש להיות רשומים באתר משרד החינוך. להרשמה יש ללחוץ על כפתור \"כניסה\" בראש העמוד בצד שמאל, לבחור \"רישום ראשוני לבוגר\" ולהירשם.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "authority_he",
+    "quote": "יש להגיש בקשה מקוונת באתר משרד החינוך",
+    "snapshot": "govil-ch08"
+   }
+  ]
+ },
+ {
+  "id": "emp-professional-licensing-olim",
+  "domain": "4",
+  "name_he": "סיוע לבעלי מקצועות רישוי (המרת רישיון מקצועי)",
+  "description_he": "כדי לעסוק במקצועות מסוימים בישראל חייבים רישיון ישראלי, ולרוב התהליך כולל בחינת רישוי. משרד העלייה והקליטה נותן מידע על הליך הרישוי לכל מקצוע, קורסי הכנה לבחינות בחלק מהמקצועות, עברית מתקדמת וטרמינולוגיה מקצועית, והשתתפות בחלק מהוצאות תרגום נוטריוני.",
+  "variants": [
+   {
+    "group_he": "עולים בעלי מקצוע מוסדר (למשל רפואה, סיעוד, עריכת דין, חשמלאות, תיווך נדל\"ן, הוראה, ראיית חשבון)",
+    "eligibility_he": [
+     "המידע באתר פתוח לכל מי שמעוניין, ללא הרשמה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "דף מידע לכל מקצוע עם קישורים ליחידות הממשלתיות האחראיות על הרישוי (בעברית, אנגלית, רוסית, צרפתית וספרדית, ללא תשלום); קורסי הכנה לבחינות רישוי בחלק מהמקצועות; קורס עברית מתקדמת וטרמינולוגיה מקצועית; השתתפות בחלק מהוצאות תרגומים נוטריונים הנדרשים לרישוי; השתתפות בתשלום אגרת בחינה בבחינות רישוי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "נכנסים לאתר מקצועות הרישוי של משרד העלייה והקליטה ומאתרים את המקצוע",
+   "בשאלות על הליך הרישוי פונים ליחידה הממשלתית האחראית על הרישוי, לפי הפרטים שבאתר תחת כל מקצוע",
+   "להרשמה לקורס הכנה לבחינת רישוי פונים ליועץ הקליטה האישי במרחב משרד העלייה והקליטה במקום המגורים",
+   "להשתתפות בהוצאות תרגום נוטריוני פונים ליועצי התעסוקה במרחבים"
+  ],
+  "authority_he": "משרד העלייה והקליטה (הרישוי עצמו – היחידה הממשלתית האחראית על כל מקצוע)",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/Departments/faq/regulated_professions",
+  "links": [
+   {
+    "label_he": "מידע מקוון על הליך הרישוי – כל-זכות",
+    "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%93%D7%A2_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_%D7%A2%D7%9C_%D7%94%D7%9C%D7%99%D7%9A_%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%9C%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%A9%D7%95%D7%A0%D7%99%D7%9D_%D7%91%D7%90%D7%AA%D7%A8_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94",
+    "kind": "info"
+   },
+   {
+    "label_he": "השתתפות במימון תרגומים נוטריונים לצורך רישוי מקצועי (נוהל)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/358.pdf",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il); כל-זכות",
+  "source_version": "כל-זכות: עודכן לאחרונה 27 ביולי 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "emp-license-exam-prep-courses-olim",
+   "emp-occupational-hebrew-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "סיוע לבעלי מקצועות רישוי",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "על פי החוק בישראל, כדי לעסוק במקצועות מסוימים חייבים לקבל רישיון ישראלי. במקרים רבים תהליך הרישוי כולל בחינת רישוי.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "מקצועות לדוגמה: רפואה, סיעוד, עריכת דין, חשמלאות, תיווך נדל\"ן, הוראה, ראיית חשבון וכו'.",
+    "snapshot": "kz-licensing-info-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "השימוש באתר חופשי ולא מצריך הרשמה",
+    "snapshot": "kz-licensing-info-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "לכל מקצוע יש דף מידע מפורט וקישורים ליחידות הממשלתיות שאחראיות על תחום הרישוי המקצועי",
+    "snapshot": "kz-licensing-info-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "זמין בשפות: עברית, אנגלית, רוסית, צרפתית וספרדית עלות: ללא תשלום",
+    "snapshot": "kz-licensing-info-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בעלי מקצועות הדורשים רישוי - קורס עברית מתקדמת וטרמינולוגיה מקצועית.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "משרד העלייה והקליטה משתתף בחלק מהוצאות העולים עבור תרגומים נוטריונים הנדרשים על ידי גורמים ממשלתיים לצורך הסדרת רישוי מקצועי בישראל.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "השתתפות בתשלום אגרת בחינה בבחינות רישוי מקצועי",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "משרד העלייה והקליטה מסייע בארגון ובמימון קורסי הכנה לבחינות רישוי בחלק ממקצועות הרישוי לעולים הזכאים לסיוע מטעם המשרד.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להכנס לאתר האינטרנט [https://www.gov.il/he/Departments/faq/regulated_professions] ולאתר את המקצוע המבוקש מתוך רשימת המקצועות/התחומים.",
+    "snapshot": "kz-licensing-info-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בשאלות שקשורות לתהליך הרישוי יש לפנות ליחידה הממשלתית שאחראית על תהליך הרישוי, לפי הפרטים שמופיעים באתר, תחת כל מקצוע.",
+    "snapshot": "kz-licensing-info-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עולים המעוניינים לקבל פרטים נוספים ולהירשם לקורס הכנה לבחינת רישוי, יפנו ליועץ הקליטה האישי במרחב של משרד העלייה והקליטה שבמקום מגוריהם.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "למידע נוסף פנו ליועצי התעסוקה במרחבים.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "authority_he",
+    "quote": "ארגון מפעיל: משרד העלייה והקליטה",
+    "snapshot": "kz-licensing-info-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-vouchers-olim"
+   }
+  ]
+ },
+ {
+  "id": "emp-license-exam-prep-courses-olim",
+  "domain": "4",
+  "name_he": "קורסי הכנה לעולים לבחינות רישוי ממשלתיות",
+  "description_he": "משרד העלייה והקליטה מממן ומארגן קורסי הכנה לעולים שלמדו בחו\"ל לקראת בחינות הרישוי הממשלתיות במקצועות: רפואה כללית, ראיית חשבון, רוקחות, עריכת דין (משפטים), רפואה וטרינרית ורפואת שיניים.",
+  "variants": [
+   {
+    "group_he": "רפואה כללית",
+    "eligibility_he": [
+     "עלו לארץ ב-10 השנים האחרונות",
+     "קיבלו הודעה ממשרד הבריאות כי עליהם להיבחן בבחינת הרישוי (אחרי שהגישו את כל המסמכים הנדרשים)"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קורס הכנה ללא תשלום (ממומן על ידי אגף התעסוקה במשרד העלייה והקליטה), נמשך כ-6 חודשים ומתקיים פעמיים בשנה באחד מבתי החולים; ציון 70 ומעלה במבחן הפנימי מקנה ציון מגן של 10 נקודות; בתקופת הלימודים אפשר לקבל סיוע בדמי קיום והשתתפות בהוצאות הנסיעה לפי תנאי הזכאות",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "ראיית חשבון",
+    "eligibility_he": [
+     "עלו לארץ ב-10 השנים האחרונות",
+     "קיבלו הודעה ממועצת רואי החשבון כי עליהם להיבחן בבחינות הרישוי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קורס הכנה מסובסד, פעמיים בשנה בשעות הערב באזור תל-אביב; קורס המשנה הראשון פטור מתשלום, ומקורס המשנה השני השתתפות עצמית של 2 ₪ לכל שעת לימוד; אפשרות להשתתפות בהוצאות נסיעה לפי תנאי הזכאות",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים לרכז התעסוקה בסניף משרד העלייה והקליטה הקרוב לאזור המגורים כדי לקבל הפניה לקורס ולבדוק זכאות לסיוע בזמן הקורס",
+   "למידע על הבחינות והליך הרישוי פונים לגוף המרשה (למשל האגף לרישוי מקצועות רפואיים במשרד הבריאות, מועצת רואי החשבון)"
+  ],
+  "authority_he": "משרד העלייה והקליטה – אגף התעסוקה",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/Departments/General/employment_courses",
+  "links": [
+   {
+    "label_he": "פרטי קשר של רכזי התעסוקה בסניפי משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/Departments/General/employment_contact_details",
+    "kind": "contact"
+   },
+   {
+    "label_he": "קורס הכנה ברפואה כללית – כל-זכות",
+    "url": "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "רכז התעסוקה בסניף משרד העלייה והקליטה הקרוב; משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "כל-זכות (מקור רשמי: משרד העלייה והקליטה); מדריך זכויות העולים ב-gov.il",
+  "source_version": "כל-זכות: רפואה – עודכן 13 באוגוסט 2025; ראיית חשבון – עודכן 14 באוגוסט 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "emp-professional-licensing-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "קורסי הכנה לבחינות רישוי",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "- קורסי הכנה לעולים שלמדו בחו\"ל לקראת בחינות הרישוי הממשלתיות במקצועות: - רפואה כללית - ראיית חשבון - רוקחות - עריכת דין (משפטים) - רפואה וטרינרית - רפואת שיניים",
+    "snapshot": "kz-olim-portal"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "- הם עלו לארץ ב-10 השנים האחרונות. - הם קיבלו הודעה ממשרד הבריאות כי עליהם להיבחן בבחינת הרישוי (אחרי שהגישו את כל המסמכים הנדרשים",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הקורסים מתקיימים פעמיים בשנה, לקראת מועדי בחינות הרישוי של משרד הבריאות.",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "כל קורס מורכב מטרמינולוגיה רפואית ומלימודים מקצועיים בתחום הרפואה, ונערך באחד מבתי החולים בארץ.",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הקורס נמשך כ-6 חודשים ובסיומו המשתתפים ניגשים למבחן פנימי. על ציון 70 ומעלה מקבלים ציון מגן של 10 נקודות, שיתווספו לציון המבחן הממשלתי.",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בתקופת הלימודים העולים עשויים לקבל סיוע בדמי קיום והשתתפות בהוצאות הנסיעה, בהתאם לתנאי הזכאות.",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הקורס ממומן על ידי אגף התעסוקה במשרד העלייה והקליטה וההשתתפות בו לא כרוכה בתשלום.",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "- הם עלו לארץ ב-10 השנים האחרונות. - הם קיבלו הודעה ממועצת רואי החשבון, כי עליהם להיבחן בבחינות הרישוי",
+    "snapshot": "kz-prep-course-cpa"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "קורס ההכנה מתקיים פעמיים בשנה בשעות הערב, באזור תל-אביב.",
+    "snapshot": "kz-prep-course-cpa"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "קורס המשנה הראשון פטור מתשלום. החל מקורס המשנה השני, יש לשלם השתתפות עצמית בסך 2 ₪ (שני שקלים) לכל שעת לימוד.",
+    "snapshot": "kz-prep-course-cpa"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "בתקופת הלימודים העולים עשויים לקבל השתתפות בהוצאות הנסיעה, בהתאם לתנאי הזכאות.",
+    "snapshot": "kz-prep-course-cpa"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "אגף התעסוקה ב משרד העלייה והקליטה מסייע בארגון וסבסוד קורס ההכנה.",
+    "snapshot": "kz-prep-course-cpa"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות לרכז התעסוקה בסניף משרד העלייה והקליטה הקרוב לאיזור המגורים [https://www.gov.il/he/Departments/General/employment_contact_details] כדי לקבל הפניה לקורס ולבדוק אם זכאים לסיוע בזמן הקורס.",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "למידע על הבחינות, הליך הרישוי והתנאים לקבלת רישיון לעסוק ברפואה בישראל, יש לפנות לאגף לרישוי מקצועות רפואיים במשרד הבריאות",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "authority_he",
+    "quote": "הקורס ממומן על ידי אגף התעסוקה במשרד העלייה והקליטה",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "info_url",
+    "quote": "למידע רשמי ראו אתר משרד העלייה והקליטה [https://www.gov.il/he/Departments/General/employment_courses]",
+    "snapshot": "kz-prep-course-medicine"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-vouchers-olim"
+   }
+  ]
+ },
+ {
+  "id": "emp-occupational-hebrew-olim",
+  "domain": "4",
+  "name_he": "קורסי עברית תעסוקתית ועברית מתקדמת לבעלי מקצוע",
+  "description_he": "עולים בגיל העבודה שסיימו אולפן א' או בעלי ידע בסיסי בעברית יכולים להשתתף בקורס עברית תעסוקתית, ובעלי מקצועות רישוי – בקורס עברית מתקדמת וטרמינולוגיה מקצועית.",
+  "variants": [
+   {
+    "group_he": "כלל העולים (למעט בעלי מקצועות רישוי)",
+    "eligibility_he": [
+     "גיל העבודה (18 עד 67)",
+     "סיימו אולפן א' או בעלי ידע בסיסי בעברית"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קורס עברית תעסוקתית",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "בעלי מקצועות הדורשים רישוי",
+    "eligibility_he": [
+     "גיל העבודה (18 עד 67)",
+     "סיימו אולפן א' או בעלי ידע בסיסי בעברית"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קורס עברית מתקדמת וטרמינולוגיה מקצועית",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים ליועץ הקליטה האישי במרחב משרד העלייה והקליטה שבמקום המגורים",
+   "לפני תחילת הקורס עוברים בחינת רמת ידע של משרד החינוך לשיבוץ בכיתה המתאימה",
+   "הקורסים נפתחים ברחבי הארץ בהתאם לביקוש"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=8",
+  "links": [],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "emp-professional-licensing-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "קורסי עברית תעסוקתית ועברית מתקדמת",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים בגיל העבודה (18 עד 67) שסיימו אולפן א׳ או בעלי ידע בסיסי בעברית, יכולים להשתתף בקורס עברית תעסוקתית או בקורס עברית מתקדמת, בהתאם לזכאותם.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים בגיל העבודה (18 עד 67) שסיימו אולפן א׳ או בעלי ידע בסיסי בעברית",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "כלל העולים למעט בעלי מקצועות רישוי - קורס עברית תעסוקתית.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "בעלי מקצועות הדורשים רישוי - קורס עברית מתקדמת וטרמינולוגיה מקצועית.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "על המעוניינים לפנות ליועץ הקליטה האישי במרחב משרד העלייה והקליטה שבמקום מגוריהם. נדרש ידע בסיסי בעברית. לפני תחילת הקורס יש לעבור בחינת רמת ידע על ידי משרד החינוך לצורך שיבוץ לכיתה הנכונה. הקורסים נפתחים ברחבי הארץ בהתאם לביקוש.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד העלייה והקליטה פועל בכמה דרכים לשילוב העולים בשוק העבודה המקומי",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-vouchers-olim"
+   }
+  ]
+ },
+ {
+  "id": "emp-civil-service-preferences-olim",
+  "domain": "4",
+  "name_he": "הקלות לעולים במיון לשירות המדינה וייצוג הולם",
+  "description_he": "עולים שעלו בגיל 18 ומעלה זכאים להטבות בהגשת מועמדות למשרות בשירות המדינה, והחוק מחייב ייצוג הולם לעולים חדשים בשירות המדינה.",
+  "variants": [
+   {
+    "group_he": "עולים שעלו לישראל בגיל 18 ומעלה",
+    "eligibility_he": [
+     "עלו לישראל בגיל 18 ומעלה (בגירים)",
+     "טרם עברו 12 שנים מיום העלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "בחינה בשפה זרה (נוסף למבחן בעברית), העדפה מתקנת בקביעת ציונים קבילים, הארכת המועד להשלמת מסמכי השכלה וזכאות לבחינה חוזרת אחרי 6 חודשים (במקום שנה); עדיפות למועמד עולה בעל כישורים דומים כשהעולים אינם מיוצגים באופן הולם",
+    "duration_he": "עד 12 שנים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת עולה"
+  ],
+  "procedure_he": [
+   "מגישים מועמדות באתר נציבות שירות המדינה",
+   "בטופס \"פרטים אישיים\" מזינים את ארץ המוצא ותאריך העלייה",
+   "תחת \"גיוון תעסוקתי\" מסמנים \"עולים חדשים\" ומצרפים תעודת עולה"
+  ],
+  "authority_he": "נציבות שירות המדינה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%94%D7%95%D7%9C%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%A7%D7%A8%D7%91_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94",
+  "links": [
+   {
+    "label_he": "הליכי המיון והאבחון לתפקיד בשירות המדינה",
+    "url": "https://www.gov.il/he/Departments/Guides/classification_occupational_diagnosis",
+    "kind": "info"
+   },
+   {
+    "label_he": "הגשת מועמדות מקוונת למשרות בשירות המדינה",
+    "url": "https://www.gov.il/he/Departments/general/application_filed_online",
+    "kind": "info"
+   }
+  ],
+  "contact_he": null,
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il); כל-זכות (סעיף 15א לחוק שירות המדינה (מינויים))",
+  "source_version": "כל-זכות: עודכן לאחרונה 13 באוגוסט 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הקלות בתהליך מיון לשירות המדינה",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים שעלו לישראל בגיל 18 ומעלה זכאים להטבות בהגשת מועמדות למשרות בשירות המדינה",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "בקרב העובדים בשירות המדינה, בכלל הדרגות והמקצועות ובכל משרד ויחידה, יינתן ייצוג הולם למגזרים שונים , ובכללם לעובדים שהם עולים חדשים .",
+    "snapshot": "kz-civil-service-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולה חדש שעלה לישראל בהיותו בגיר וטרם עברו 12 שנים מיום עלייתו.",
+    "snapshot": "kz-civil-service-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בחינה בשפה זרה (נוסף למבחן בעברית), העדפה מתקנת בקביעת ציונים קבילים, הארכת המועד להשלמת מסמכי השכלה וזכאות לבחינה חוזרת אחרי 6 חודשים (במקום שנה).",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "תינתן עדיפות למועמדים שהם עולים החדשים, אם העולים אינם מיוצגים באופן הולם, שכישוריהם דומים לכישורים של מועמדים אחרים.",
+    "snapshot": "kz-civil-service-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות: עד 12 שנים מהעלייה.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "documents_he",
+    "quote": "סמנו \"עולים חדשים\" וצרפו תעודת עולה.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לקבלת ההטבה, בעת הגשת המועמדות באתר נציבות שירות המדינה, בטופס \"פרטים אישיים\", הזינו את ארץ המוצא ותאריך העלייה, ותחת \"גיוון תעסוקתי\" סמנו \"עולים חדשים\" וצרפו תעודת עולה.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "authority_he",
+    "quote": "בעת הגשת המועמדות באתר נציבות שירות המדינה",
+    "snapshot": "govil-ch08"
+   }
+  ]
+ },
+ {
+  "id": "emp-employer-wage-subsidy-olim",
+  "domain": "4",
+  "name_he": "סיוע במימון שכר העולים – קידום העסקה",
+  "description_he": "משרד העלייה והקליטה עשוי להשתתף, לתקופה מוגבלת, במימון העסקת עולה עד לסכום מסוים ממשכורתו, אם הסיוע יקדם את קליטתו בעבודה.",
+  "variants": [
+   {
+    "group_he": "עולים שהמעסיק שלהם פונה לסיוע",
+    "eligibility_he": [
+     "הסיוע ניתן ישירות למעסיק על סמך פנייתו ובהסכמת העולה",
+     "המעסיק התחייב להעסיק את העולה גם לאחר תום תקופת הסיוע"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "השתתפות במימון ההעסקה, עד לסכום מסוים מהמשכורת (הסכום לא מפורט במקור)",
+    "duration_he": "לתקופה מוגבלת",
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "המעסיק פונה למשרד העלייה והקליטה, בהסכמת העולה"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=8",
+  "links": [],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "emp-scientists-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "סיוע במימון שכר העולים - קידום העסקה",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "משרד העלייה והקליטה עשוי להשתתף, לתקופה מוגבלת, במימון העסקתו של עולה, עד לסכום מסוים ממשכורתו, אם הסיוע יקדם את קליטתו של העולה בעבודה.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הסיוע ניתן ישירות למעסיק על סמך פנייתו ובהסכמת העולה, ובתנאי שהמעסיק התחייב להעסיק את העולה גם לאחר תום תקופת הסיוע.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הסיוע ניתן ישירות למעסיק על סמך פנייתו ובהסכמת העולה",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד העלייה והקליטה עשוי להשתתף, לתקופה מוגבלת, במימון העסקתו של עולה",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-vouchers-olim"
+   }
+  ]
+ },
+ {
+  "id": "emp-scientists-olim",
+  "domain": "4",
+  "name_he": "המרכז לקליטה במדע – סיוע למדענים וחוקרים עולים",
+  "description_he": "מדענים עולים ומדענים תושבים חוזרים העונים לקריטריונים זכאים לייעוץ, הכוונה, ליווי מקצועי וסיוע תעסוקתי מהמרכז לקליטה במדע, גם לפני העלייה.",
+  "variants": [
+   {
+    "group_he": "מדענים עולים ומדענים תושבים חוזרים העונים לקריטריונים",
+    "eligibility_he": [
+     "הכרה כמדען על ידי המרכז לקליטה במדע"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "ייעוץ והכוונה בחיפוש עבודה; מלגות לתלמידי מחקר (דוקטורט) ולבתר-דוקטורט; סיוע למעסיקים במימון עלות העסקת מדענים בעבודה הכוללת מחקר ופיתוח",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "ממלאים טופס בקשה להכרה כמדען באופן מקוון, או מעבירים את המסמכים בדואר אלקטרוני"
+  ],
+  "authority_he": "משרד העלייה והקליטה – המרכז לקליטה במדע",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=9",
+  "links": [],
+  "contact_he": null,
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "emp-employer-wage-subsidy-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "יצירת קשר עם המרכז לקליטה במדע",
+    "snapshot": "govil-ch09"
+   },
+   {
+    "field": "description_he",
+    "quote": "מדענים עולים ומדענים תושבים חוזרים העונים לקריטריונים, זכאים לקבל ייעוץ, הכוונה, ליווי מקצועי וסיוע תעסוקתי מהמרכז לקליטה במדע. המרכז אף מטפל במדענים בטרם עלייתם או חזרתם לישראל",
+    "snapshot": "govil-ch09"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בקשה להכרה במעמד של מדען עולה או של מדען תושב חוזר",
+    "snapshot": "govil-ch09"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ייעוץ והכוונה בחיפוש עבודה",
+    "snapshot": "govil-ch09"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מפעיל תכנית מלגות לתלמידי מחקר (דוקטורט) ולבתר-דוקטורט",
+    "snapshot": "govil-ch09"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הסיוע יינתן כהשתתפות במימון עלות העסקתם של המדענים בעבודה הכוללת מחקר ופיתוח.",
+    "snapshot": "govil-ch09"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לצורך הרישום יש למלא את הטופס בקשה להכרה כמדען באופן מקוון או להעביר את המסמכים באמצעות הדואר האלקטרוני.",
+    "snapshot": "govil-ch09"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד העלייה והקליטה, באמצעות המרכז לקליטה במדע",
+    "snapshot": "govil-ch09"
+   }
+  ]
+ }
+]

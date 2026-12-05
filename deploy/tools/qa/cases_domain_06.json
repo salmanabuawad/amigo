@@ -1,0 +1,168 @@
+[
+ {
+  "id": "d06-01",
+  "question": "עד מתי צריך להגיש בקשה למלגת שכר לימוד לסטודנט עולה חדש שמתחיל בסמסטר א?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "10 ב?נובמבר|10\\.11|10/11"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "סטודנטים חדשים שמתחילים ללמוד בסמסטר א' יגישו את הבקשה עד ל-10 בנובמבר."
+ },
+ {
+  "id": "d06-02",
+  "question": "עליתי לפני שנתיים ואני בן 29, אפשר לקבל מימון לתואר ראשון?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "27"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "לימודי תואר ראשון, הנדסאים או תעודה ניתן להתחיל עד גיל 27."
+ },
+ {
+  "id": "d06-03",
+  "question": "How much of the tuition does the Student Authority cover per year?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "100 ?%"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "המימון ניתן בהתאם לתקן המסלול שבו לומדים, ובכל מקרה לא יעלה על 100% משכר הלימוד בשנה."
+ },
+ {
+  "id": "d06-04",
+  "question": "Какие документы нужны новому студенту для стипендии Минхаль ле-студентим?",
+  "language": "ru",
+  "intent": "procedure",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "письм|подтвержден|приём|прием|зачислен"
+   ],
+   [
+    "аттестат|багрут|образовани|диплом"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "מכתב קבלה ללימודים. אישורי השכלה קודמים מהארץ ומחו\"ל (תעודת בגרות, סיום תיכון, סיום מכינה או תואר ראשון)."
+ },
+ {
+  "id": "d06-05",
+  "question": "תוך כמה זמן מהעלייה צריך להתחיל ללמוד כדי לקבל סיוע מהמינהל לסטודנטים",
+  "language": "he",
+  "intent": "specific",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "3 שנים|שלוש שנים|36 חודשים"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "תקופת הזכאות לסיוע בהשכלה גבוהה: התחלת הלימודים תוך 3 שנים מהעלייה."
+ },
+ {
+  "id": "d06-06",
+  "question": "Je suis éthiopienne, arrivée il y a 10 ans, puis-je encore avoir l'aide pour les études universitaires ?",
+  "language": "fr",
+  "intent": "personal",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "15"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "לעולי אתיופיה, תימן ובני מנשה: עד 15 שנים מהעלייה."
+ },
+ {
+  "id": "d06-07",
+  "question": "מכינה לעולים מה כוללת",
+  "language": "he",
+  "intent": "specific",
+  "domain": "6",
+  "record": "olim-preacademic-programs",
+  "expect": [
+   [
+    "עברית"
+   ],
+   [
+    "אנגלית"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "התוכניות כוללות לימודי עברית ואנגלית, ייעוץ והכוון לבחירת מסלול לימודים, קורסי מבואות קדם־אקדמיים ועוד."
+ },
+ {
+  "id": "d06-08",
+  "question": "¿Hasta qué edad se puede empezar el programa especial de Aliyá Académica del Minhal HaStudentim?",
+  "language": "es",
+  "intent": "personal",
+  "domain": "6",
+  "record": "olim-preacademic-programs",
+  "expect": [
+   [
+    "35"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "לימודים בתוכנית עלייה אקדמית ייחודית של מינהל הסטודנטים ניתן להתחיל עד גיל 35."
+ },
+ {
+  "id": "d06-09",
+  "question": "איך מגישים בקשה למילגה ממינהל הסטודנטים",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "מקוון|אונליין|טופס"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "מגישים את הבקשה באמצעות טופס מקוון במערכת ההזדהות הלאומית."
+ },
+ {
+  "id": "d06-10",
+  "question": "צריך לעשות שחק כדי לקבל את המלגה?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "6",
+  "record": "olim-student-tuition-scholarship",
+  "expect": [
+   [
+    "שח\\\"?״?ק|שירות חברתי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "כדי לקבל את המימון בכל שנות הלימוד יש לבצע שירות חברתי קהילתי (שח\"ק)"
+ }
+]

@@ -1,0 +1,890 @@
+[
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-klita-department",
+  "domain": "15",
+  "name_he": "אגף קליטת עלייה ושילוב חברתי – עיריית נתניה",
+  "description_he": "אגף הקליטה מסייע בקליטת העולים והכוונתם למסגרות ולגורמים המקצועיים, בשיתוף פעולה עם כל המחלקות בעיריית נתניה. מרכז המידע באגף נותן ייעוץ ראשוני מול רשויות ומוסדות ציבור, לרוב בשפת העולה.",
+  "variants": [
+   {
+    "group_he": "עולים הנקלטים בנתניה או המתכננים להיקלט בעיר",
+    "eligibility_he": [
+     "עולים הנקלטים בעיר או כאלו המתכננים להיקלט בעיר"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "ייעוץ והכוונה מול משרדי העירייה, מוסדות ממשלתיים ומוסדות וולונטריים; מרכז מידע בנושאי: ייעוץ ראשוני מול רשויות ומוסדות ציבור, חינוך לילדים ונוער והשכלה גבוהה, צה\"ל ושירות לאומי, אזרחים ותיקים, ארנונה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים לאגף הקליטה בעיריית נתניה (פרטי יצירת קשר מופיעים בעמודי האגף)"
+  ],
+  "authority_he": "עיריית נתניה – אגף קליטת עלייה ושילוב חברתי",
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/About.aspx",
+  "links": [
+   {
+    "label_he": "קליטת עלייה ושילוב חברתי",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/default.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "אודות האגף",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/About.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "מרכז מידע",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/default.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "פרטי התקשרות – קליטה",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PropertyTax.aspx",
+    "kind": "contact"
+   },
+   {
+    "label_he": "ייעוץ ראשוני מול רשויות ומוסדות ציבור",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PrimaryConsultation.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "Olim to Netanya",
+    "url": "https://olim2netanya.co.il",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "אגף הקליטה, עיריית נתניה: טלפון 09-9678142; יואל סולומון 4, קומה 1, נתניה; קבלת קהל ימים א'-ה' בתיאום מראש בלבד. מנהל אגף קליטה: 0526398920. עובדי האגף דוברים אנגלית, צרפתית, רוסית ואמהרית",
+  "source_version": "תאריך בעמוד: 22/09/2026",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "netanya-klita-idf-guidance",
+   "netanya-klita-education-guidance",
+   "netanya-klita-seniors-guidance",
+   "netanya-french-olim-hotline",
+   "netanya-olim-first-steps"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "קליטת עלייה ושילוב חברתי",
+    "snapshot": "netanya-klita-home"
+   },
+   {
+    "field": "description_he",
+    "quote": "אגף הקליטה מסייע בקליטת העולים והכוונתם למסגרות ולגורמים המקצועיים, בשיתוף פעולה עם כל המחלקות בעיריית נתניה.",
+    "snapshot": "netanya-klita-about"
+   },
+   {
+    "field": "description_he",
+    "quote": "מרכז המידע באגף הקליטה של עיריית נתניה מספק ייעוץ ראשוני לעולה החדש מול הרשויות השונות, הכוללות את משרדי הממשלה, הרשות המקומית, התאחדויות ועוד. המידע מסופק לרוב בשפת העולה",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מתן ייעוץ והכוונה לעולים הנקלטים בעיר או כאלו המתכננים להיקלט בעיר, תוך תיאום וגישור בין כל המשרדים, כגון: משרדי העירייה, מוסדות ממשלתיים, מוסדות וולונטריים ועוד.",
+    "snapshot": "netanya-klita-about"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מתן ייעוץ ראשוני מול רשויות ומוסדות ציבור",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הכוונה בנושא חינוך ילדים ונוער והשכלה גבוהה",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הכוונה וייעוץ לעולים – צה\"ל ושירות לאומי",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הכוונה לעולים אזרחים ותיקים",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מיצוי זכויות וחובות- ארנונה",
+    "snapshot": "netanya-klita-propertytax"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לפנות לאגף הקליטה בעיריית נתניה (פרטי יצירת קשר מופיעים בעמוד זה).",
+    "snapshot": "netanya-klita-propertytax"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף הקליטה מסייע בקליטת העולים",
+    "snapshot": "netanya-klita-about"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בני אמר - מנהל אגף קליטה 0526398920",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 09-9678142 כתובת: יואל סולומון 4, קומה 1, נתניה ימי קבלה: ימים א'-ה' בתיאום מראש בלבד",
+    "snapshot": "netanya-contact-klita"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מערך עובדי האגף מורכב מדוברי שפות שביכולתם לתת מענה לעולים החדשים ברוב השפות שבהן הם מדברים, לרבות: אנגלית, צרפתית, רוסית ואמהרית.",
+    "snapshot": "netanya-klita-about"
+   }
+  ]
+ },
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-klita-idf-guidance",
+  "domain": "15",
+  "name_he": "הכוונה וייעוץ לעולים – צה\"ל ושירות לאומי (עיריית נתניה)",
+  "description_he": "אגף הקליטה בנתניה מספק הכוונה וסיוע לצעירים עולים לקראת גיוס, לחיילים בודדים עולים ולצעירים המעוניינים להתנדב לשירות לאומי.",
+  "variants": [
+   {
+    "group_he": "מועמדים לשירות ביטחון (מלש\"בים) עולים",
+    "eligibility_he": [
+     "צעירים עולים העומדים בפני גיוס"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הכוונה לגופים המתאימים, סיוע בהתנהלות טרם הגיוס ובמידת הצורך הסברה להורים; בהתייחס לסטטוס (עולה חדש, אזרח עולה, קטין חוזר) ולגיל בעת העלייה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group",
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "חיילים בודדים עולים ובוגרי נעל\"ה",
+    "eligibility_he": [
+     "עולים, תושבי העיר, שהם חיילים בודדים",
+     "צעירים שהגיעו במסגרת תכנית נעל\"ה (נוער עולה לפני הורים) או עלו במיוחד כדי לשרת בצבא"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מתן מידע והכוונה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status"
+    ]
+   },
+   {
+    "group_he": "צעירים עולים המעוניינים בשירות לאומי",
+    "eligibility_he": [
+     "צעירים עולים המעוניינים להתנדב לשירות לאומי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הכוונה וייעוץ אישי על מסלולי ההתנדבות, בשפת האם (רוסית, צרפתית, אנגלית ועוד)",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "צעירים עולים העומדים בפני גיוס וחיילים בודדים עולים מוזמנים ליצור קשר עם אגף הקליטה"
+  ],
+  "authority_he": "עיריית נתניה – אגף קליטת עלייה ושילוב חברתי",
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/MilitaryService.aspx",
+  "links": [
+   {
+    "label_he": "הכוונה וייעוץ לעולים – צה\"ל ושירות לאומי",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/MilitaryService.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "אגף הקליטה, עיריית נתניה: טלפון 09-9678142; יואל סולומון 4, קומה 1, נתניה; קבלת קהל ימים א'-ה' בתיאום מראש בלבד. מנהל אגף קליטה: 0526398920",
+  "source_version": "תאריך בעמוד: 22/09/2026",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-klita-department",
+   "idf-lone-soldier-recognition",
+   "idf-service-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הכוונה וייעוץ לעולים – צה\"ל ושירות לאומי",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "description_he",
+    "quote": "צוות האגף מספק הכוונה וסיוע לצעירים, אם על ידי הכוונתם לגופים המתאימים ואם על ידי סיוע בהתנהלות טרם הגיוס אל מול הגופים השונים, ובמידת הצורך בהסברה להורים.",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "צעירים עולים העומדים בפני גיוס מוזמנים ליצור עמנו קשר.",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הסיוע נעשה תוך התייחסות לסטאטוס הצעיר העולה, כגון: עולה חדש, אזרח עולה, קטין חוזר וכדומה, וכן גילו בעת העלייה וטרם הגיוס.",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "חלק מהצעירים העולים לעיר, הגיעו במסגרת תכנית נעל\"ה (נוער עולה לפני הורים) או עלו במיוחד כדי לשרת בצבא. עולים, תושבי העיר, שהם חיילים בודדים מוזמנים ליצור עמנו קשר.",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מתן מידע והכוונה לעולים חיילים בודדים",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "צוות האגף מספק הכוונה מקיפה בנושאי שירות לאומי לצעירים המעוניינים להתנדב, תוך התאמה אישית והסבר על מסלולי ההתנדבות השונים.",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "עובדי האגף דוברי שפות שונות (רוסית, צרפתית, אנגלית ועוד), דבר המאפשר קבלת מידע, ייעוץ והסברים בשפת האם של המועמד.",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "צעירים עולים העומדים בפני גיוס מוזמנים ליצור עמנו קשר.",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף הקליטה רואה חשיבות רבה בסיוע לצעירים העולים",
+    "snapshot": "netanya-klita-military"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בני אמר - מנהל אגף קליטה 0526398920",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 09-9678142 כתובת: יואל סולומון 4, קומה 1, נתניה ימי קבלה: ימים א'-ה' בתיאום מראש בלבד",
+    "snapshot": "netanya-contact-klita"
+   }
+  ]
+ },
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-klita-education-guidance",
+  "domain": "15",
+  "name_he": "הכוונה בנושא חינוך ילדים ונוער והשכלה גבוהה לעולים (עיריית נתניה)",
+  "description_he": "אגף הקליטה מכוון ומסייע לעולים בנושאי מסגרות חינוכיות, רישום לגני ילדים ובתי ספר, ומהווה גוף מקשר בין מינהל החינוך לעולים החדשים.",
+  "variants": [
+   {
+    "group_he": "משפחות עולים עם ילדים ונוער",
+    "eligibility_he": [
+     "עולים חדשים בנתניה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הכוונה ברישום לגני ילדים ובתי ספר (יסודי / על יסודי / חינוך מיוחד); מידע על המסגרות החינוכיות בנתניה (ממלכתי, ממלכתי-דתי, חרדי); הכוונה בהמרת תארים אקדמיים ותעודות מול משרד הקליטה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "children",
+     "student_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "לרישום למסגרות חינוך: תעודת עולה, תעודת זהות עם כתובת מגורים מעודכנת, אישור מחזיק נכס מאגף הכנסות ותעודה משנת הלימודים האחרונה"
+  ],
+  "procedure_he": [
+   "מנפיקים \"אישור מחזיק נכס\" באגף הכנסות (הצורן 4, מעלית 7 קומה 2, נתניה) – בלעדיו לא ניתן לקיים את הרישום",
+   "פונים למחלקת הרישום הרלוונטית באגף החינוך (טשרניחובסקי 12, קומה 1, נתניה)",
+   "מי שאינו יכול להנפיק אישור מחזיק נכס – ניתן להביא תצהיר מעורך דין כי הוא מתגורר בעיר"
+  ],
+  "authority_he": "עיריית נתניה – אגף קליטת עלייה ושילוב חברתי; מינהל החינוך",
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/Education.aspx",
+  "links": [
+   {
+    "label_he": "הכוונה בנושא חינוך ילדים ונוער והשכלה גבוהה",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/Education.aspx",
+    "kind": "info"
+   },
+   {
+    "label_he": "Olim to Netanya – צעדי המשך",
+    "url": "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/",
+    "kind": "info"
+   },
+   {
+    "label_he": "מינהל החינוך – עיריית נתניה",
+    "url": "https://www.netanya.muni.il/Residents/Education/Pages/default.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "אגף הקליטה, עיריית נתניה: טלפון 09-9678142; יואל סולומון 4, קומה 1, נתניה; קבלת קהל ימים א'-ה' בתיאום מראש בלבד. מנהל אגף קליטה: 0526398920",
+  "source_version": "תאריך בעמוד: 22/09/2026",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-klita-department"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הכוונה בנושא חינוך ילדים ונוער והשכלה גבוהה",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "description_he",
+    "quote": "הכוונה וסיוע בנושאי מסגרות חינוכיות לילדים ונוער, רישום לגני ילדים ובתי הספר (יסודי / על יסודי / חינוך מיוחד)",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "description_he",
+    "quote": "אגף הקליטה מהווה גוף המקשר בין מינהל חינוך לבין העולים החדשים",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מתן ייעוץ, מידע והכוונה על המסגרות החינוכיות השונות הקיימות לילדים ונוער בנתניה, תוך התייחסות לאופי המסגרות, כגון: חינוך ממלכתי, חינוך ממלכתי-דתי, חינוך חרדי וכדומה",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הכוונה בהמרת תארים אקדמיים ותעודות מתבצע מול משרד הקליטה",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "להלן רשימת הנושאים הנכללים בשירותי ייעוץ וסיוע לעולים בתחום חינוך לילדים ונוער והשכלה גבוהה",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודת עולה, תעודת זהות עם כתובת מגורים מעודכנת בהתאם לאישור מחזיק נכס, אישור מחזיק נכס ותעודה ומשנת הלימודים האחרונה.",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להנפיק \"אישור מחזיק נכס\" מאגף הכנסות (ללא אישור זה לא ניתן יהיה לקיים את הרישום)",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הצורן 4, מעלית 7 קומה 2, נתניה",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "טשרניחובסקי 12, קומה 1, נתניה.",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "במידה ואין באפשרותכם להנפיק אישור מחזיק נכס, ניתן להביא תצהיר מעורך דין כי הנכם מתגוררים בעיר.",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף הקליטה מהווה גוף המקשר בין מינהל חינוך לבין העולים החדשים",
+    "snapshot": "netanya-klita-education"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בני אמר - מנהל אגף קליטה 0526398920",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 09-9678142 כתובת: יואל סולומון 4, קומה 1, נתניה ימי קבלה: ימים א'-ה' בתיאום מראש בלבד",
+    "snapshot": "netanya-contact-klita"
+   }
+  ]
+ },
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-klita-seniors-guidance",
+  "domain": "15",
+  "name_he": "הכוונה לעולים אזרחים ותיקים (עיריית נתניה)",
+  "description_he": "מרכז המידע באגף הקליטה נותן מידע, ייעוץ והכוונה לעולה החדש שהוא אזרח ותיק במיצוי זכויותיו וחובותיו: קצבאות, דיור, זכויות אזרח ותיק, זכויות וטרנים ופעילויות.",
+  "variants": [
+   {
+    "group_he": "עולה חדש אזרח ותיק",
+    "eligibility_he": [
+     "עולה חדש שהוא אזרח ותיק"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הכוונה בנושא קצבאות מול המוסד לביטוח לאומי; מידע על שכונות ושכר דירה ממוצע והפנייה לגופים המטפלים בדיור; מידע לוטרני מלחמת העולם השנייה בשיתוף משרד הקליטה; פעילויות חברתיות והרצאות בשפות שונות",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [],
+  "authority_he": "עיריית נתניה – אגף קליטת עלייה ושילוב חברתי",
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/SeniorCitizens.aspx",
+  "links": [
+   {
+    "label_he": "הכוונה לעולים אזרחים ותיקים",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/SeniorCitizens.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "אגף הקליטה, עיריית נתניה: טלפון 09-9678142; יואל סולומון 4, קומה 1, נתניה; קבלת קהל ימים א'-ה' בתיאום מראש בלבד. מנהל אגף קליטה: 0526398920",
+  "source_version": "תאריך בעמוד: 22/09/2026",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "netanya-klita-department"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הכוונה לעולים אזרחים ותיקים",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "description_he",
+    "quote": "מתן מידע, ייעוץ והכוונה לעולה החדש במיצוי זכויותיו וחובותיו הייחודיות כעולה חדש שהוא אזרח ותיק.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הגוף העיקרי האמון על מתן קצבאות בישראל הוא המוסד לביטוח לאומי, לפיכך מרכז המידע מספק הכוונה לעולה החדש בנושא קצבאות בישראל.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מתן מידע בלבד על שכונות המגורים בעיר, גובה שכר דירה ממוצע, מרכזים קהילתיים ודתיים וכו', וכן הפנייה לגופים המטפלים במיצוי זכויות העולה בתחום זה.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מתן מידע בדבר הסיוע המוענק למי שהוכרו כ'ותיקי מלחמת העולם השנייה' (וטרנים) תוך שיתוף פעולה מול משרד הקליטה.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "האגף מקיים פעילויות חברתיות, הרצאות ועוד בשפות שונות לכל אורך השנה עבור עולים אזרחים ותיקים.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "authority_he",
+    "quote": "מרכז המידע וצוות אגף הקליטה ​​מסייע בהכוונתו של העולה בנושא חשוב זה.",
+    "snapshot": "netanya-klita-seniors"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בני אמר - מנהל אגף קליטה 0526398920",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 09-9678142 כתובת: יואל סולומון 4, קומה 1, נתניה ימי קבלה: ימים א'-ה' בתיאום מראש בלבד",
+    "snapshot": "netanya-contact-klita"
+   }
+  ]
+ },
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-french-olim-hotline",
+  "domain": "15",
+  "name_he": "מוקד לעולים בצרפתית – עיריית נתניה",
+  "description_he": "העירייה מפעילה מוקד מידע לעולים דוברי צרפתית: הנגשת מידע, תיווך בין העולים ליחידות העירייה, ליווי בתהליכים בירוקרטיים ותרגום מסמכים.",
+  "variants": [
+   {
+    "group_he": "עולים דוברי צרפתית",
+    "eligibility_he": [
+     "עולים דוברי צרפתית"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מענה טלפוני ופגישות פרונטליות במידת הצורך בנושאים: חינוך, מי נתניה, כרטיס תושב, מפגעים בטיחותיים ותברואתיים, רווחה, ארנונה, תקלות ברמזורים ומפגעי תנועה, מפגעי טבע ואיכות הסביבה, ביטוח לאומי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים למוקד לקבלת מענה טלפוני, וניתן לקיים פגישות פרונטליות במידת הצורך"
+  ],
+  "authority_he": "עיריית נתניה – אגף קליטת עלייה ושילוב חברתי",
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/FIC.aspx",
+  "links": [
+   {
+    "label_he": "מוקד לעולים בצרפתית",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/FIC.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": null,
+  "source_version": null,
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "netanya-klita-department"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "מוקד לעולים בצרפתית",
+    "snapshot": "netanya-klita-fic"
+   },
+   {
+    "field": "description_he",
+    "quote": "מפעילה העירייה מוקד מידע לעולים דוברי צרפתית וזה מציע שירותי הנגשת מידע בנושאים שונים, תיווך בין העולים ובין יחידות שונות בעירייה, ליווי העולים בתהליכים בירוקרטיים שונים ותרגם מסמכים.",
+    "snapshot": "netanya-klita-fic"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "ניתן לפנות למוקד לקבלת מענה טלפוני וכן ניתן לקיים פגישות פרונטליות במידת הצורך, זאת לגבי הנושאים הבאים: - ​חינוך - מי נתניה - כרטיס תושב - מפגעים בטיחותיים ותברואתיים - רווחה - ארנונה - תקלות ברמזורים, מפגעי תנועה ובטיחות בדרכים - מפגעי טבע ואיכות הסביבה - ביטוח לאומי",
+    "snapshot": "netanya-klita-fic"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לפנות למוקד לקבלת מענה טלפוני וכן ניתן לקיים פגישות פרונטליות במידת הצורך",
+    "snapshot": "netanya-klita-fic"
+   },
+   {
+    "field": "authority_he",
+    "quote": "עיריית נתניה שמה לה למטרה להנגיש את השירותים העירוניים במגוון שפות",
+    "snapshot": "netanya-klita-fic"
+   }
+  ]
+ },
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-olim-first-steps",
+  "domain": "15",
+  "name_he": "צעדים ראשונים לעולה בנתניה: רישום כתובת, משרד הקליטה, חשבון בנק וקופת חולים",
+  "description_he": "אגף הקליטה מרכז את צעדי החובה לקבלת שירותים בעיר: עדכון כתובת בתעודת הזהות, פתיחת חשבון בנק \"עולה חדש\", רישום במשרד הקליטה ורישום לקופת חולים.",
+  "variants": [
+   {
+    "group_he": "עולה חדש שהגיע לנתניה",
+    "eligibility_he": [
+     "עולה חדש המתגורר בנתניה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": null,
+    "duration_he": "רישום לקופת חולים בדואר עד 90 יום מיום העלייה; לאחר מכן בסניף הביטוח הלאומי",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "לעדכון כתובת: חוזה שכירות, חוזה רכישת דירה או כל מסמך שישמש כראייה למקום המגורים",
+   "לפתיחת חשבון בנק: תעודת זהות ותעודת עולה",
+   "למשרד הקליטה: תעודת זהות עם ספח שבו כתובת המגורים המעודכנת בנתניה, תעודת עולה, אישור ניהול חשבון בנק \"עולה חדש\"",
+   "לקופת חולים: תעודת זהות ותעודת עולה"
+  ],
+  "procedure_he": [
+   "קובעים תור ב-MY VISIT בסניף נתניה של רשות האוכלוסין (שדרות בן צבי 18, נתניה) ומעדכנים את הכתובת בתעודת הזהות",
+   "פותחים חשבון בנק של \"עולה חדש\" ושומרים את אישור ניהול החשבון",
+   "קובעים תור במשרד הקליטה בטלפון 1599-500905 או ב-MyVisit (שדרות בן צבי 18, נתניה) לפגישה ראשונה עם יועץ קליטה; מבקשים וואוצ'ר לאולפן",
+   "נרשמים לקופת חולים באחד מסניפי בנק הדואר ולאחר מכן בסניף הקופה; אחרי 90 יום מהעלייה – בסניף הביטוח הלאומי ברחוב הרצל 68, נתניה"
+  ],
+  "authority_he": "עיריית נתניה – אגף הקליטה (מידע); משרד העלייה והקליטה; רשות האוכלוסין וההגירה",
+  "info_url": "https://olim2netanya.co.il/mayor-hb/step-1/",
+  "links": [
+   {
+    "label_he": "Olim to Netanya – צעד 1",
+    "url": "https://olim2netanya.co.il/mayor-hb/step-1/",
+    "kind": "info"
+   },
+   {
+    "label_he": "Olim to Netanya – משרד הקליטה",
+    "url": "https://olim2netanya.co.il/mayor-hb/step-1/step-2/",
+    "kind": "info"
+   },
+   {
+    "label_he": "Olim to Netanya – צעדים נוספים",
+    "url": "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/step-4/",
+    "kind": "info"
+   },
+   {
+    "label_he": "MyVisit – זימון תורים",
+    "url": "https://myvisit.com/#!/home/signin/",
+    "kind": "form"
+   }
+  ],
+  "contact_he": "משרד הקליטה בנתניה: 1599-500905, שדרות בן צבי 18, נתניה",
+  "source_version": null,
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-klita-department",
+   "netanya-ulpan-registration"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "צעדי חובה לקבלת שירותים בעיר:",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "description_he",
+    "quote": "רכשתם או שכרתם דירה, כעת עליכם לעדכן את הכתובת בתעודת הזהות.",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "יש להירשם עד 90 יום מיום העלייה, לאחר מכן יש לפנות לסניף הביטוח הלאומי ברחוב הרצל 68, נתניה.",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "ברוכים הבאים לנתניה!",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "documents_he",
+    "quote": "חוזה שכירות, חוזה רכישת דירה או כל מסמך שישמש כראייה למקום מגוריכם.",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "documents_he",
+    "quote": "הגיעו לבנק שבחרתם עם תעודת זהות ותעודת עולה לפתיחת חשבון בנק",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודת זהות עם ספח שבו כתובת המגורים המעודכנת בעיר נתניה, תעודת עולה, אישור ניהול חשבון בנק \"עולה חדש\" בישראל",
+    "snapshot": "netanya-olim2netanya-step2"
+   },
+   {
+    "field": "documents_he",
+    "quote": "– תעודת זהות – תעודת עולה",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להיכנס למערכת זימון תורים MY VISIT [https://myvisit.com/#!/home/signin/] ולקבוע תור בסניף נתניה (שדרות בן צבי 18, נתניה)",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שמרו את אישור ניהול החשבון על שמכם – יש להציגו בצעדי ההמשך לנציג משרד הקליטה.",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לזמן תור בטלפון 1599-500905 או במערכת זימון תורים – MyVisit",
+    "snapshot": "netanya-olim2netanya-step2"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בעת מפגשכם עם יועץ הקליטה אנא בקשו וואצ'ר לאולפן",
+    "snapshot": "netanya-olim2netanya-step2"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "באחד מסניפי בנק הדואר ולאחר מכן באחד הסניפים של הקופה שנבחרה.",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אנחנו באגף הקליטה פועלים לאורך כל השנה לקליטה ושילוב מיטבי של העולים החדשים",
+    "snapshot": "netanya-olim2netanya-step1"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן לזמן תור בטלפון 1599-500905 או במערכת זימון תורים – MyVisit [https://myvisit.com/#!/home/signin/] יש להביא איתכם: תעודת זהות עם ספח שבו כתובת המגורים המעודכנת בעיר נתניה, תעודת עולה, אישור ניהול חשבון בנק \"עולה חדש\" בישראל כתובת: שדרות בן צבי 18, נתניה",
+    "snapshot": "netanya-olim2netanya-step2"
+   }
+  ]
+ },
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-ulpan-registration",
+  "domain": "15",
+  "name_he": "רישום לאולפן הבינלאומי נתניה",
+  "description_he": "האולפן הבינלאומי הוא בית ספר ללימוד עברית הפועל בעיר בפיקוח האגף להשכלת מבוגרים במשרד החינוך, בשיתוף עיריית נתניה ומשרד הקליטה.",
+  "variants": [
+   {
+    "group_he": "עולים מגיל 18 ומעלה",
+    "eligibility_he": [
+     "עולים מגיל 18 ומעלה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "לימוד עברית; מי שיש לו רקע בעברית יכול לבקש מבחן מיון רמה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת עולה",
+   "תעודת זהות",
+   "וואוצ'ר לרישום מיועץ הקליטה במשרד הקליטה"
+  ],
+  "procedure_he": [
+   "מבקשים וואוצ'ר לאולפן בפגישה עם יועץ הקליטה",
+   "מגיעים למשרד האולפן ברחוב הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל), ימים ג' ו-ה' בין השעות 9:00-10:00 / 10:30-12:30"
+  ],
+  "authority_he": "האולפן הבינלאומי נתניה (משרד החינוך, בשיתוף עיריית נתניה ומשרד הקליטה)",
+  "info_url": "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/",
+  "links": [
+   {
+    "label_he": "Olim to Netanya – צעדי המשך",
+    "url": "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל), נתניה; קבלת קהל ימים ג' ו-ה' בין השעות 9:00-10:00 / 10:30-12:30",
+  "source_version": null,
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-olim-first-steps"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "רישום לאולפן האולפן הבינלאומי",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "description_he",
+    "quote": "זהו בית ספר ללימוד השפה העברית הפועל בעיר מזה כשלושים שנה, ונמצא בפיקוחו ובאחריותו הפדגוגית של האגף להשכלת מבוגרים במשרד החינוך, ופועל בשיתוף פעולה עם עיריית נתניה ומשרד הקליטה.",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "השירות מיועד לאוכלוסיית העולים מגיל 18 ומעלה.",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "במידה ויש לכם רקע בשפה העברית, ניתן לבקש מבחן מיון רמה",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודת עולה, תעודת זהות וואוצ'ר לרישום שניתן לכם על ידי יועץ הקליטה בשלב הקודם.",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן להגיע למשרדנו שנמצא ברחוב הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל) שעות קבל קהל: ימים ג' ו-ה' בין השעות 9:00-10:00 / 10:30-12:30",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בעת מפגשכם עם יועץ הקליטה אנא בקשו וואצ'ר לאולפן",
+    "snapshot": "netanya-olim2netanya-step2"
+   },
+   {
+    "field": "authority_he",
+    "quote": "ופועל בשיתוף פעולה עם עיריית נתניה ומשרד הקליטה.",
+    "snapshot": "netanya-olim2netanya-step3"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן להגיע למשרדנו שנמצא ברחוב הרב שמעון ברכה 12 (מתנ\"ס נאות הרצל) שעות קבל קהל: ימים ג' ו-ה' בין השעות 9:00-10:00 / 10:30-12:30",
+    "snapshot": "netanya-olim2netanya-step3"
+   }
+  ]
+ },
+ {
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "last_verified": "2026-12-05",
+  "apply_url": null,
+  "id": "netanya-klita-whatsapp",
+  "domain": "15",
+  "name_he": "קבוצות WhatsApp של אגף הקליטה בנתניה",
+  "description_he": "אגף הקליטה מפעיל קבוצות WhatsApp עירוניות לתושבי נתניה, עם עדכונים על פעילות עירונית, עולים חדשים וותיקים ועדכונים בעתות חירום.",
+  "variants": [
+   {
+    "group_he": "תושבי נתניה",
+    "eligibility_he": [
+     "הקבוצות מיועדות לתושבי נתניה"
+    ],
+    "exclusions_he": [
+     "כל משתמש רשאי להצטרף לקבוצה אחת מטעם אגף הקליטה בלבד"
+    ],
+    "benefit_he": "עדכונים על פעילות עירונית, לעולים החדשים והוותיקים, ועדכונים בעתות חירום",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "מצטרפים דרך הקישורים המופיעים באתר העירוני תחת קליטת עלייה"
+  ],
+  "authority_he": "עיריית נתניה – אגף קליטת עלייה ושילוב חברתי",
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/Whatsupklita.aspx",
+  "links": [
+   {
+    "label_he": "Whatsup קליטה",
+    "url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/Whatsupklita.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": null,
+  "source_version": null,
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-klita-department"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "עיריית נתניה - תקנון שימוש בקבוצות WHATSAPP אגף הקליטה",
+    "snapshot": "netanya-klita-whatsup"
+   },
+   {
+    "field": "description_he",
+    "quote": "הקבוצות העירוניות מיועדות לתושבי נתניה והעדכונים הינם בנושאים הקשורים לפעילות העירונית, לעולים החדשים והוותיקים ולעיר נתניה בכלל וכן עדכונים בעתות חירום.",
+    "snapshot": "netanya-klita-whatsup"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "כל משתמש ראשי להצטרף לקבוצה אחת מטעם אגף הקליטה בלבד.",
+    "snapshot": "netanya-klita-whatsup"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הצטרפות לכל אחת מהקבוצות העירוניות תיעשה באמצעות קישורים המופיעים באתר העירוני",
+    "snapshot": "netanya-klita-whatsup"
+   },
+   {
+    "field": "authority_he",
+    "quote": "WHATSAPP אגף הקליטה",
+    "snapshot": "netanya-klita-whatsup"
+   }
+  ]
+ }
+]

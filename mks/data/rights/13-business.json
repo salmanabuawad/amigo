@@ -1,0 +1,771 @@
+[
+ {
+  "id": "biz-moia-business-info-center",
+  "domain": "13",
+  "name_he": "מוקד מידע עסקי לעולים ולתושבים חוזרים (משרד העלייה והקליטה)",
+  "description_he": "משרד העלייה והקליטה, באמצעות אגף יזמות עסקית, מפעיל מוקד מידע עסקי לעולים חדשים ולתושבים חוזרים, עם יועצים עסקיים בעברית, אנגלית, רוסית, צרפתית וספרדית.",
+  "variants": [
+   {
+    "group_he": "עולים חדשים ותושבים חוזרים",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "מידע עסקי וכלכלי; מידע בנושאי מיסוי בישראל; מידע על ייעוץ עסקי במרכזים עסקיים לעולים ותושבים חוזרים (מעלו\"ת); השתלמויות וסדנאות; מידע על מקורות מימון והלוואות בתנאים מיוחדים מהקרן הממונפת ליזמות עסקית של משרד העלייה והקליטה; הצטרפות למועדוני עסקים",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים למוקד בטלפון, מחו\"ל או בדואר אלקטרוני, או משאירים פרטים בטופס באתר"
+  ],
+  "authority_he": "משרד העלייה והקליטה – אגף יזמות עסקית",
+  "apply_url": null,
+  "info_url": "http://www.2binisrael.org.il/index.php?dir=site&page=content&cs=3021",
+  "links": [],
+  "contact_he": "מישראל: 8115* (24/7 למעט שבתות וחגים); מחו\"ל: 972-3-5117115+; דוא\"ל: infobiz@014.net.il",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "contact",
+    "values": [
+     "*8115 – דף מוקד המידע העסקי באתר 2binisrael של משרד העלייה והקליטה, וכל-זכות 'הטבות מס לעולים' (עודכן 8 במאי 2026)",
+     "2994* שלוחה 2 – מדריך זכויות העולים של משרד העלייה והקליטה ב-gov.il (פרק הטבות במיסים)"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מוקד משרד העלייה והקליטה: *2994"
+   }
+  ],
+  "related": [
+   "biz-moia-entrepreneur-support",
+   "tax-purchase-tax-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "מוקד מידע עסקי – לעולים ולתושבים חוזרים",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "description_he",
+    "quote": "המשרד לעלייה וקליטה, באמצעות אגף יזמות עסקית, מפעיל מוקד למידע עסקי עבור עולים חדשים ותושבים חוזרים.",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "description_he",
+    "quote": "מוקד המידע העסקי מספק שירותי מידע עסקיים לפונים באמצעות יועצים עסקיים בשפות הבאות: עברית, אנגלית, רוסית, צרפתית וספרדית.",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "• מידע עסקי וכלכלי נרחב. • מידע בנושאי מיסוי בישראל. • מידע על יייעוץ עסקי במסגרת מרכזים עסקיים לעולים ותושבים חוזרים (מעלו\"ת). • מידע על השתלמויות, סדנאות ופעילויות עסקיות נוספות. • מידע על מקורות מימון והלאוות בתנאים מיוחדים מהקרן הממונפת ליזמות עסקית של משרד העלייה והקליטה. • אפשרות להצטרף למועדוני עסקים ברחבי הארץ.",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "למוקד המידע ניתן לפנות באופנים הבאים:",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "השאירו פרטים בכדי ליצור קשר",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "authority_he",
+    "quote": "המשרד לעלייה וקליטה, באמצעות אגף יזמות עסקית",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בטלפון מישראל: 8115* (24/7 למעט בשבתות ובחגים)",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בטלפון מחו\"ל: 972-3-5117115 + (24/7 למעט בשבתות ובחגים)",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בדואר אלקטרוני: infobiz@014.net.il",
+    "snapshot": "moia-2binisrael-business"
+   },
+   {
+    "field": "conflicts",
+    "quote": "ניתן לקבל מידע נוסף וייעוץ במוקד למידע עסקי עבור עולים חדשים ותושבים חוזרים [http://www.2binisrael.org.il/index.php?dir=site&page=content&cs=3021] של משרד העלייה והקליטה:",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "conflicts",
+    "quote": "מומלץ להתייעץ עם מוקד המידע העסקי של משרד העלייה והקליטה: 2994* שלוחה 2",
+    "snapshot": "govil-ch10"
+   }
+  ]
+ },
+ {
+  "id": "biz-moia-entrepreneur-support",
+  "domain": "13",
+  "name_he": "סיוע ליזמים ולבעלי עסקים עולים (משרד העלייה והקליטה)",
+  "description_he": "משרד העלייה והקליטה מסייע לעולים בהקמת עסקים חדשים, בקידום וביסוס עסקים קיימים ובייעוץ עסקי, כלכלי ופיננסי, באמצעות רכזי יזמות מחוזיים.",
+  "variants": [
+   {
+    "group_he": "עולים יזמים ובעלי עסקים",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "סיוע בהקמת עסק חדש, קידום וביסוס עסק קיים, ייעוץ עסקי, כלכלי ופיננסי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים לרכזי היזמות המחוזיים של משרד העלייה והקליטה או למוקד המידע העסקי"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=8",
+  "links": [],
+  "contact_he": "משרד העלייה והקליטה: *2994",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "biz-moia-business-info-center",
+   "biz-netanya-mati-olim-counseling"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "סיוע ליזמים ולבעלי עסקים",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "description_he",
+    "quote": "משרדנו מסייע לעולים בהקמת עסקים חדשים, קידום וביסוס עסקים קיימים ומתן ייעוץ עסקי, כלכלי ופיננסי.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "משרדנו מסייע לעולים בהקמת עסקים חדשים, קידום וביסוס עסקים קיימים ומתן ייעוץ עסקי, כלכלי ופיננסי.",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "למידע נוסף: סיוע ליזמים רכזי יזמות מחוזיים",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "authority_he",
+    "quote": "סיוע ליזמים ולבעלי עסקים משרדנו מסייע לעולים",
+    "snapshot": "govil-ch08"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-vouchers-olim"
+   }
+  ]
+ },
+ {
+  "id": "biz-netanya-mati-olim-counseling",
+  "domain": "13",
+  "name_he": "הרצאות, סדנאות וייעוץ עסקי לעולים בנתניה (מט\"י ואגף הקליטה)",
+  "description_he": "משרד הקליטה, מט\"י (מרכז טיפוח יזמות) ואגף הקליטה של עיריית נתניה מנגישים לעולים החדשים, בשפתם, הרצאות, סדנאות וייעוץ עסקי על פתיחת עסק בישראל.",
+  "variants": [
+   {
+    "group_he": "עולים חדשים בנתניה",
+    "eligibility_he": [],
+    "exclusions_he": [],
+    "benefit_he": "הרצאות, סדנאות וייעוץ עסקי (מטעם מט\"י) בשפת העולה בנושא פתיחת עסק בישראל; הכוונה ראשונית במרכז המידע של אגף הקליטה, בדרך כלל בשפת העולה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "פונים למרכז המידע באגף הקליטה של עיריית נתניה לייעוץ והכוונה ראשוניים",
+   "לייעוץ העסקי פונים למט\"י נתניה"
+  ],
+  "authority_he": "עיריית נתניה – אגף הקליטה, בשיתוף משרד העלייה והקליטה ומט\"י נתניה",
+  "apply_url": null,
+  "info_url": "https://www.netanya.muni.il/Residents/AliyahandIntegration/InfoCenter/Pages/PrimaryConsultation.aspx",
+  "links": [],
+  "contact_he": "אגף הקליטה בעיריית נתניה – ראש המחלקה: טלפון 099678142; סגנית: 09-9678144. מרכז עולי חבר המדינות ומרכז העולים דוברי הצרפתית: רחוב יואל סלומון 2, קומה 1, נתניה, א'-ה' 8:00-15:30 (בתיאום מראש)",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "דף אגף הקליטה (אנגלית): 17/02/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "biz-moia-entrepreneur-support"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "משרד הקליטה, מט\"י ואגף הקליטה העירוני פועלים בשיתוף פעולה במטרה לסייע לעולים החדשים ככל הניתן, ולהנגיש להם, בשפתם, הרצאות, סדנאות וייעוץ עסקי (מטעם מט\"י) בדבר פתיחת עסק בישראל על היבטיו השונים.",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "description_he",
+    "quote": "מט\"י (מרכז טיפוח יזמות)",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "המידע מסופק לרוב בשפת העולה, דבר שמקל על התקשורת עם המוסדות השונים",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מרכז המידע באגף הקליטה של עיריית נתניה מספק ייעוץ ראשוני לעולה החדש מול הרשויות השונות",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף הקליטה, כחלק מיחידות העירייה, מספק מידע, ייעוץ והכוונה לעולה מול יחידות העירייה השונות.",
+    "snapshot": "netanya-klita-consultation"
+   },
+   {
+    "field": "source_version",
+    "quote": "תאריך 17/02/2026",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Phone: 099678142",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Phone: 09-9678144",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Absorption Department – Center for Immigrants from the Former USSR 2 Yoel Salomon St., 1st floor, Netanya Reception days: Sun–Thu 8:00–15:30 (appointment required)",
+    "snapshot": "netanya-en-absorption-dept"
+   },
+   {
+    "field": "contact_he",
+    "quote": "Absorption Department – French-speaking Immigrants Center 2 Yoel Salomon St., 1st floor, Netanya",
+    "snapshot": "netanya-en-absorption-dept"
+   }
+  ]
+ },
+ {
+  "id": "biz-sba-maof-subsidized-consulting",
+  "domain": "13",
+  "name_he": "ייעוץ עסקי מסובסד – מעוף (הסוכנות לעסקים קטנים ובינוניים)",
+  "description_he": "תכנית הייעוץ של הסוכנות לעסקים קטנים ובינוניים (סניפי מעוף) מעניקה לבעלי עסקים, עצמאים ויזמים ייעוץ עסקי מקצועי מסובסד, כולל ייעוץ להקמת עסק.",
+  "variants": [
+   {
+    "group_he": "יזמים בתחילת הדרך, עובדים עצמאיים, עסקים קטנים ועסקים בינוניים (עד 100 עובדים או מחזור של 100 מיליון)",
+    "eligibility_he": [],
+    "exclusions_he": [
+     "יזמים שאינם בעלי עסק רשום זכאים לייעוץ באופן חד-פעמי בלבד"
+    ],
+    "benefit_he": "חבילות ייעוץ מסובסדות בהיקף 15-60 שעות לפי סוג העסק וגודלו; העלות ליזם או לבעל העסק לשעת ייעוץ בחבילה הראשונה בין 80 ל-130 ₪ בתוספת מע\"מ",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "נכנסים לפורטל הלקוחות של הסוכנות לעסקים קטנים ובינוניים (מחשב בלבד)",
+   "בוחרים בקטגוריית \"העסקים שלי\"",
+   "מזדהים באמצעות מערכת ההזדהות הלאומית",
+   "מעדכנים \"תיק עסק\" (שאלון קצר)",
+   "מקבלים התאמה ליועצים, בוחרים יועץ ומתחילים בליווי"
+  ],
+  "authority_he": "הסוכנות לעסקים קטנים ובינוניים – משרד הכלכלה והתעשייה",
+  "apply_url": "https://sbacustomerportal.economy.gov.il/s/",
+  "info_url": "https://www.sba.org.il/hb/AidPrograms/Pages/pr1.aspx",
+  "links": [
+   {
+    "label_he": "שירותי מעוף לעסקים",
+    "url": "https://www.sba.org.il/hb/MaofBranches/Pages/default.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "הסוכנות לעסקים קטנים ובינוניים: 1800-800-622",
+  "geography": "national",
+  "source_authority": "הסוכנות לעסקים קטנים ובינוניים",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "biz-state-guaranteed-loan",
+   "biz-yozmim-esek-course"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "ייעוץ לעסקים קטנים ובינוניים | מעוף - הסוכנות לעסקים קטנים",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "description_he",
+    "quote": "תכנית הייעוץ של הסוכנות לעסקים קטנים ובינוניים מעניקה לבעלי עסקים, עצמאים ויזמים אפשרות לקבל ייעוץ עסקי מקצועי מסובסד, בהתאמה לצרכים האמיתיים של העסק שלכם.",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "description_he",
+    "quote": "ייעוץ להקמת עסק יש לכם רעיון לעסק?",
+    "snapshot": "sba-maof-branches"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "- עסקים בינוניים המעסיקים עד 100 עובדים או בעלי מחזור של 100 מיליון - עסקים קטנים - עובדים עצמאיים - יזמים בתחילת הדרך",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "יזמים שאינם בעלי עסק רשום זכאים לקבל שירותי ייעוץ באופן חד-פעמי בלבד.",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "התכנית מעניקה חבילות ייעוץ מסובסדות בהיקף של 15-60 שעות, בהתאם לסוג העסק וגודלו, עם סבסוד משמעותי לכל שעת ייעוץ.",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "העלות הכוללת ליזם, או בעל העסק, עבור שעת ייעוץ בחבילה הראשונה תהיה בין 130-80 ₪ בתוספת מע\"מ.",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "- נכנסים לפורטל הלקוחות של הסוכנות לעסקים קטנים ובינוניים - בוחרים בקטגוריית \"העסקים שלי\" - מזדהים באמצעות מערכת ההזדהות הלאומית",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "- מעדכנים \"תיק עסק\" (שאלון קצר) בפורטל הלקוחות להתאמת הצרכים העסקיים - מקבלים התאמה ליועצים רלוונטיים - בוחרים יועץ, או יועצת מתאימים ומתחילים בתהליך הליווי",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שימו לב: בשלב זה התהליך זמין לביצוע דרך מחשב בלבד.",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "authority_he",
+    "quote": "הסוכנות לעסקים קטנים ובינוניים ב משרד הכלכלה והתעשייה",
+    "snapshot": "kz-sba-maof"
+   },
+   {
+    "field": "apply_url",
+    "quote": "לפתיחת תיק לייעוץ בפורטל הלקוחות [https://sbacustomerportal.economy.gov.il/s/]",
+    "snapshot": "sba-subsidized-consulting"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 1800-800-622",
+    "snapshot": "kz-sba-maof"
+   }
+  ]
+ },
+ {
+  "id": "biz-state-guaranteed-loan",
+  "domain": "13",
+  "name_he": "הלוואה בערבות מדינה לעסקים קטנים ובינוניים ולעסקים בהקמה",
+  "description_he": "אגף החשב הכללי במשרד האוצר, בשיתוף הסוכנות לעסקים קטנים ובינוניים, מפעיל קרנות להלוואה בערבות מדינה ליזמים ולעסקים, כולל מסלול לעסקים בהקמה.",
+  "variants": [
+   {
+    "group_he": "עסקים בהקמה (יזמים)",
+    "eligibility_he": [
+     "יזמים ועסקים בעלי מחזור הכנסות עד 100 מיליון ₪"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הלוואה להקמת העסק או להרחבתו בשלביו הראשונים: עד 500,000 ₪ או עד 8% ממחזור המכירות (ללא מע\"מ) – הגבוה מביניהם",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "עסקים קטנים ובינוניים – מסלול כללי",
+    "eligibility_he": [
+     "יזמים ועסקים בעלי מחזור הכנסות עד 100 מיליון ₪"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "עד 500,000 ₪ או 8% ממחזור המכירות, לפי הגבוה; בטחונות לא יעלו על 15%; ריבית שוק נוחה; פריסת תשלומים ל-5 שנים; אפשרות לדחיית תשלום ראשון בחצי שנה",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "מגישים את הבקשה באתר הקרן להלוואות בערבות מדינה – באופן עצמאי או בליווי שירותי מעוף",
+   "הגוף המתאם של הקרן בודק את המסמכים ואת יכולת ההחזר וממליץ",
+   "ההלוואה מועמדת דרך בנק או נותן אשראי; אחרי תשובה אפשר לבקש הצעה נוספת מנותן אשראי אחר"
+  ],
+  "authority_he": "אגף החשב הכללי במשרד האוצר בשיתוף הסוכנות לעסקים קטנים ובינוניים",
+  "apply_url": "https://govextra.gov.il/mof-gloans",
+  "info_url": "https://www.sba.org.il/hb/AidPrograms/Pages/pr10.aspx",
+  "links": [],
+  "contact_he": "הסוכנות לעסקים קטנים ובינוניים: 1800-800-622",
+  "geography": "national",
+  "source_authority": "הסוכנות לעסקים קטנים ובינוניים",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "biz-sba-maof-subsidized-consulting"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הלוואה בערבות מדינה",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "description_he",
+    "quote": "אגף החשב הכללי במשרד האוצר בשיתוף עם הסוכנות לעסקים קטנים ובינוניים מפעיל קרנות להלוואה בערבות מדינה לעסקים קטנים ובינוניים",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "יזמים, עסקים בעלי מחזור הכנסות עד 100 מיליון ₪",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "עסקים בהקמה - מסלול הלוואה לבעלי ובעלות עסקים בהקמה שזקוקים למימון כדי להקים את העסק או להרחיב אותו בשלביו הראשונים. סכום ההלוואה המרבי: 500,000 ש\"ח או עד 8% ממחזור המכירות לא כולל מע\"מ - לפי הגבוה בין השניים.",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "מסלול כללי - לעסקים קטנים ובינוניים, 500,000 ₪ או 8% ממחזור המכירות, לפי הגבוה מבניהם, בטחונות לא יעלו על 15%",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "- פריסת תשלומים ל-5 שנים - אפשרות לדחיית תשלום ראשון בחצי שנה",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "שוק נוחה",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן להגיש בקשה באופן עצמאי או לקבל ליווי במסגרת שירותי מעוף",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מוודא את תקינות המסמכים ועמידה בתנאי הסף, ומבצע את בדיקת יכולת ההחזר של העסק וממליץ על מתן הלוואה או שלילת הבקשה",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לאחר קבלת תשובה, בין אם חיובית או שלילית, עומדת לרשותך הזכות לקבל הצעה נוספת על ידי הפניית הבקשה לדיון אצל נותן אשראי נוסף",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף החשב הכללי במשרד האוצר בשיתוף עם הסוכנות לעסקים קטנים ובינוניים",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "apply_url",
+    "quote": "https://govextra.gov.il/mof-gloans [https://govextra.gov.il/mof-gloans] לאתר הקרן להלוואות בערבות מדינה",
+    "snapshot": "sba-state-guaranteed-loan"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 1800-800-622",
+    "snapshot": "kz-sba-maof"
+   }
+  ]
+ },
+ {
+  "id": "biz-yozmim-esek-course",
+  "domain": "13",
+  "name_he": "קורס \"יוזמים עסק\" – הסוכנות לעסקים קטנים ובינוניים",
+  "description_he": "קורס דיגיטלי ליזמים בתחילת דרכם ולכל מי שיש לו רעיון לפתיחת עסק: מה נדרש להקמת עסק, אילו כלים ומיומנויות לפתח וכיצד בוחנים את פוטנציאל ההצלחה והרווחיות.",
+  "variants": [
+   {
+    "group_he": "כל מי שמעוניין לפתוח עסק",
+    "eligibility_he": [
+     "אין דרישות קדם מיוחדות"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "קורס במתכונת דיגיטלית, ללמידה מכל מקום ובכל זמן",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   },
+   {
+    "group_he": "יוצאי אתיופיה (תוכנית משרד הכלכלה)",
+    "eligibility_he": [
+     "יליד הארץ שלפחות אחד מהוריו עלה מאתיופיה, או מי שעלה מאתיופיה לפני למעלה מ-15 שנה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "השתלבות בקורסי היזמות של הסוכנות: ליווי בעיבוד רעיון לעסק חדש, בניית תוכנית עסקית, אסטרטגיה עסקית וגיוס משאבים",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "נרשמים בעמוד הקורס במערכת הלמידה המקוונת של הסוכנות",
+   "יוצאי אתיופיה יכולים לפנות גם לסניפי מעוף או בטופס פנייה מקוון"
+  ],
+  "authority_he": "הסוכנות לעסקים קטנים ובינוניים",
+  "apply_url": "https://lms.sba.org.il/enrol/index.php?id=38",
+  "info_url": "https://www.sba.org.il/hb/AidPrograms/Pages/pr4.aspx",
+  "links": [
+   {
+    "label_he": "יוזמים עסק ליוצאי אתיופיה – כל-זכות",
+    "url": "https://www.kolzchut.org.il/he/%D7%99%D7%95%D7%96%D7%9E%D7%99%D7%9D_%D7%A2%D7%A1%D7%A7_-_%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA_%D7%99%D7%96%D7%9E%D7%95%D7%AA_%D7%A2%D7%A1%D7%A7%D7%99%D7%AA_%D7%9C%D7%99%D7%95%D7%A6%D7%90%D7%99_%D7%90%D7%AA%D7%99%D7%95%D7%A4%D7%99%D7%94",
+    "kind": "info"
+   },
+   {
+    "label_he": "סניפי מעוף",
+    "url": "https://www.sba.org.il/hb/MaofBranches/Pages/default.aspx",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "הסוכנות לעסקים קטנים ובינוניים: 1800-800-622",
+  "geography": "national",
+  "source_authority": "הסוכנות לעסקים קטנים ובינוניים; כל-זכות",
+  "source_version": "כל-זכות: עודכן לאחרונה 27 בנובמבר 2023",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "eligibility",
+    "values": [
+     "כל-זכות (עודכן 27 בנובמבר 2023): תוכנית \"יוזמים עסק\" ליוצאי אתיופיה בלבד",
+     "הסוכנות לעסקים קטנים ובינוניים (המפעילה): \"אין דרישות קדם מיוחדות, והקורס מתאים לכל מי שמעוניין לעשות את הצעד הראשון\""
+    ],
+    "resolution_he": "קובע דף המפעילה (הסוכנות לעסקים קטנים ובינוניים): הקורס פתוח לכל מי שרוצה לפתוח עסק, כולל עולים. דף כל-זכות מתאר תוכנית של משרד הכלכלה ליוצאי אתיופיה \"המאפשרת השתלבות בקורסי היזמות של הסוכנות\" – מסגרת נוספת לקבוצה זו, לא הגבלה של הקורס. דף כל-זכות עודכן לאחרונה ב-2023.",
+    "resolved": true,
+    "verify_with_he": "הסוכנות לעסקים קטנים ובינוניים: 1800-800-622"
+   }
+  ],
+  "related": [
+   "biz-sba-maof-subsidized-consulting"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "קורס יוזמים עסק",
+    "snapshot": "sba-yozmim-esek"
+   },
+   {
+    "field": "description_he",
+    "quote": "הקורס מיועד ליזמים הנמצאים בתחילת דרכם ולכל מי שיש לו חלום או רעיון לפתיחת עסק. במהלך הקורס תיחשפו לשאלות המרכזיות שכל יזם פוגש בתחילת הדרך - מה נדרש כדי להקים עסק, אילו כלים ומיומנויות חשוב לפתח וכיצד בוחנים את פוטנציאל ההצלחה והרווחיות של העסק.",
+    "snapshot": "sba-yozmim-esek"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "אין דרישות קדם מיוחדות, והקורס מתאים לכל מי שמעוניין לעשות את הצעד הראשון בעולם היזמות והעסקים.",
+    "snapshot": "sba-yozmim-esek"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הקורס מתקיים במתכונת דיגיטלית, כך שניתן ללמוד מכל מקום ובכל זמן, בקצב שנוח לכם.",
+    "snapshot": "sba-yozmim-esek"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "- יליד הארץ שלפחות אחד מהוריו עלה מאתיופיה. - מי שעלה מאתיופיה לפני למעלה מ-15 שנה.",
+    "snapshot": "kz-yozmim-esek-ethiopia"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "- ליווי בעיבוד רעיון להקמת עסק חדש. - בניית תוכנית עסקית. - הכנת אסטרטגיה עסקית. - גיוס משאבים.",
+    "snapshot": "kz-yozmim-esek-ethiopia"
+   },
+   {
+    "field": "variants[1].group_he",
+    "quote": "משרד הכלכלה מפעיל תוכניות ליוצאי אתיופיה במטרה לסייע להם להשתלב בשוק העבודה.",
+    "snapshot": "kz-yozmim-esek-ethiopia"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "https://lms.sba.org.il/enrol/index.php?id=38 [https://lms.sba.org.il/enrol/index.php?id=38] לעמוד הקורס והרשמה",
+    "snapshot": "sba-yozmim-esek"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות אל סניפי המעוף [https://www.sba.org.il/hb/MaofBranches/Pages/default.aspx] של הסוכנות לעסקים קטנים ובינוניים ברחבי הארץ. - ניתן גם לפנות באמצעות טופס פנייה מקוון",
+    "snapshot": "kz-yozmim-esek-ethiopia"
+   },
+   {
+    "field": "authority_he",
+    "quote": "ארגון מפעיל: הסוכנות לעסקים קטנים ובינוניים",
+    "snapshot": "kz-yozmim-esek-ethiopia"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 1800-800-622",
+    "snapshot": "kz-sba-maof"
+   },
+   {
+    "field": "conflicts",
+    "quote": "במסגרת הסיוע, פועלת תוכנית \"יוזמים עסק\" המאפשרת השתלבות בקורסי היזמות של הסוכנות לעסקים קטנים ובינוניים .",
+    "snapshot": "kz-yozmim-esek-ethiopia"
+   }
+  ]
+ },
+ {
+  "id": "biz-netanya-business-license",
+  "domain": "13",
+  "name_he": "רישיון עסק בנתניה – תהליך הרישוי",
+  "description_he": "הקמת עסק חדש בנתניה (וגם חידוש, החלפת בעלות, שינוי מהות ועוד) מחייבת בקשה לרישיון עסק באגף לרישוי עסקים, מכרזים ושילוט בעיריית נתניה; מומלץ לקבל מידע מקדמי לפני פתיחת העסק.",
+  "variants": [
+   {
+    "group_he": "מי שפותח עסק בנתניה (כולל עולים)",
+    "eligibility_he": [
+     "עסק טעון רישוי לפי פריט חוק מתאים"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מידע מקדמי: האם העסק טעון רישוי ואיזה פריט חוק מתאים, הדרכה וייעוץ ראשוני ועזרה בתכנון העסק",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [
+   "טופס בקשה חתום על ידי המבקש (בחברה – על ידי מיופה כוח ובחותמת החברה)",
+   "תכנית עסק שהכין הנדסאי, אדריכל או מהנדס מוסמך: שתי תוכניות הנדסיות (גרמושקות) חתומות, והעתק כקובץ",
+   "הצהרה חתומה של בעל המקצוע שהתכנית תואמת את המציאות",
+   "מספר גוש וחלקה, כתובת העסק, פרטי מנהל העסק וסוג העסק",
+   "תרשים סביבה, מפה מצבית ותמונת חזית",
+   "צילום חוזה שכירות או חוזה קנייה או מסמך טאבו או תצהיר עורך דין בנושא הנכס",
+   "בחברה או שותפות: צילום תעודה מרשם החברות או השותפויות, ומסמך מעורך דין או רואה חשבון עם פרטי המנהלים או השותפים",
+   "תעודת זהות וצילום תעודת זהות"
+  ],
+  "procedure_he": [
+   "מבררים מידע מקדמי: האם העסק טעון רישוי ומה הדרישות",
+   "מגישים בקשה לרישיון עסק – באופן מקוון או במשרדי האגף לרישוי עסקים, מכרזים ושילוט בעיריית נתניה (בעצמכם או באמצעות מיופה כוח)",
+   "משלמים אגרת רישוי עסקים במעמד הגשת הבקשה, בשיק או בכרטיס אשראי בלבד",
+   "לאחר הגשת הבקשה ניתן אישור בכתב על הגשתה"
+  ],
+  "authority_he": "עיריית נתניה – האגף לרישוי עסקים, מכרזים ושילוט",
+  "apply_url": null,
+  "info_url": "https://www.netanya.muni.il/Business/BLTS/licensingProcess/Pages/default.aspx",
+  "links": [],
+  "contact_he": null,
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "13/10/2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "תהליך הרישוי | עיריית נתניה",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "description_he",
+    "quote": "בקשה לרישיון עסק יש להגיש במקרים הבאים: הקמת עסק חדש, חידוש רישיון, החלפת בעלות",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "description_he",
+    "quote": "חשוב וכדאי לברר מידע מקדים עבור היתכנות להקמת עסק.",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "לברר האם העסק טעון רישוי, איזה פריט חוק מתאים לעיסוק המדובר ומה הדרישות הנלוות לכך",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "- לקבל הדרכה וייעוץ ראשוני בטרם פתיחת העסק וחיבור לגורמים שקשורים בהקמת העסק - לקבל עזרה בתכנון נכון של העסק והכנת העסק לשלב הבא",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "documents_he",
+    "quote": "טופס הבקשה חייב להיות חתום על ידי מבקש הבקשה. במידה ומבקשת הרישיון היא חברה, על הטופס להיחתם על ידי מיופה כוח החברה ובחותמת החברה.",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "documents_he",
+    "quote": "לשם הגשת בקשה לרישיון עסק יש לשכור שירות בעלי מקצוע הנדסאי\\ אדריכל\\ מהנדס מוסמך, לשם הכנת תכנית עסק.",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "documents_he",
+    "quote": "ועל ידי המבקש - יש לשלוח העתק שלהן בצורת קובץ.",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "documents_he",
+    "quote": "- הצהרה חתומה על ידי בעל המקצוע שהכין את התכנית, כי התכנית תואמת את המציאות ומתקיימים דיני תכנון והבנייה - מידע בנוגע לפרטים הבאים: מספר גוש וחלקה, כתובת העסק, פרטי מנהל העסק וסוג העסק - תרשים סביבה - מפה מצבית - תמונת חזית - צילום חוזה שכירות או חוזה קניה או מסמך טאבו או תצהיר מעורך דין בנושא הנכס, על שם החברה או השותפות - צילום תעודה מרשם החברות או השותפות - במקרה של חברה ו/או שותפות - מסמך מעורך דין או רואה חשבון שבו ירשמו מנהלי החברה או השותפים בפירוט שם ותעודת זהות - במקרה של חברה ו/או שותפות - תעודת זהות + צילום תעודת זהות",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הגשת בקשה לרישיון עסק ומילוי טופס הבקשה, נעשים במשרדי האגף לרישוי עסקים, מכרזים ושילוט בעיריית נתניה.",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן להגיש את הבקשה על ידי מבקש הבקשה עצמו או על ידי מיופה כוח",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "תשלום האגרה יבוצע במעמד הגשת הבקשה, בשיק או בכרטיס אשראי בלבד",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לאחר הגשת הבקשה לרישיון העסק יינתן אישור על הגשת הבקשה בכתב",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מקוונת לרישיון עסק הקליקו",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "authority_he",
+    "quote": "האגף לרישוי עסקים, מכרזים ושילוט בעיריית נתניה",
+    "snapshot": "netanya-business-licensing"
+   },
+   {
+    "field": "source_version",
+    "quote": "תאריך 13/10/2026",
+    "snapshot": "netanya-business-licensing"
+   }
+  ]
+ }
+]

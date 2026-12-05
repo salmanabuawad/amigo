@@ -1,0 +1,207 @@
+[
+ {
+  "id": "d03-01",
+  "question": "כמה הנחה בארנונה מקבל עולה חדש בנתניה?",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "81"
+   ],
+   [
+    "100"
+   ]
+  ],
+  "forbid": [
+   "(?<![\\d.,])90\\s?%"
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"זכאי להנחה בשיעור של 81% לדירה, עד גודל 100 מ''ר\""
+ },
+ {
+  "id": "d03-02",
+  "question": "What documents do I need for the new immigrant arnona discount in Netanya?",
+  "language": "en",
+  "intent": "procedure",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "(?i)\\bID\\b",
+    "(?i)identity",
+    "(?i)teudat zehut"
+   ],
+   [
+    "(?i)oleh",
+    "(?i)immigrant certificate",
+    "(?i)teudat ol"
+   ],
+   [
+    "(?i)absorption cent",
+    "(?i)previous",
+    "(?i)other (city|municipalit|local)",
+    "(?i)where you lived"
+   ]
+  ],
+  "forbid": [
+   "(?i)(?<![\\d.,])90\\s?%"
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"אישורים נדרשים: תעודת זהות+תעודת עולה וכן אישור מגורים במרכז קליטה ו/או אישור הרשות המקומית שבתחומה התגורר עד כה על כי לא קיבל בה הנחת עולה חדש\""
+ },
+ {
+  "id": "d03-03",
+  "question": "Сколько длится скидка на арнону для новых репатриантов в Нетании?",
+  "language": "ru",
+  "intent": "municipal",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "(?i)год",
+    "(?i)12 месяц"
+   ],
+   [
+    "(?i)24"
+   ]
+  ],
+  "forbid": [
+   "(?i)(?<![\\d.,])90\\s?%"
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"עולה חדש, למשך שנה אחת מתוך 24 חודשים המתחילים ביום שנרשם במרשם האוכלוסין כעולה\""
+ },
+ {
+  "id": "d03-04",
+  "question": "הנחה בארנונה לעולים חדשיםם בנתניה איך מגישים",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "טופס",
+    "מקוון",
+    "אונליין",
+    "באתר"
+   ],
+   [
+    "תעודת עולה"
+   ]
+  ],
+  "forbid": [
+   "(?<![\\d.,])90\\s?%"
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"רצ\\\"ב קישור לטופס הנחת עולה חדש\"; \"אישורים נדרשים: תעודת זהות+תעודת עולה\""
+ },
+ {
+  "id": "d03-05",
+  "question": "J'habite un appartement de 120 m² à Netanya, je suis olé depuis 6 mois. La réduction d'arnona couvre tout l'appartement ?",
+  "language": "fr",
+  "intent": "personal",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "(?i)100"
+   ],
+   [
+    "(?i)81"
+   ]
+  ],
+  "forbid": [
+   "(?i)(?<![\\d.,])90\\s?%"
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"81% לדירה, עד גודל 100 מ''ר ... (על כל מטר מעל 100 מ\\\"ר תשולם ארנונה מלאה)\""
+ },
+ {
+  "id": "d03-06",
+  "question": "¿Cuál es el teléfono del departamento de descuentos de arnona de la municipalidad de Netanya?",
+  "language": "es",
+  "intent": "municipal",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "(?i)076-?5300943"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-contact-arnona-discounts: \"שם המחלקה: מחלקת הנחות ותשלומי ארנונה\"; \"טלפון: 076-5300943\""
+ },
+ {
+  "id": "d03-07",
+  "question": "אני עולה עם הכנסה נמוכה בנתניה, נגמרה לי ההנחה של עולה חדש. יש הנחה אחרת בארנונה?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "3",
+  "record": "arnona-income-test-netanya",
+  "expect": [
+   [
+    "מבחן הכנסה",
+    "מבחן הכנסות",
+    "מטעמי הכנסה",
+    "לפי הכנסה",
+    "הכנסה נמוכה"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "netanya-arnona-olim: \"מומלץ לבדוק זכאות להנחה גבוהה יותר מטעמי הכנסה\"; netanya-arnona-byincome: \"הנחה על תשלום ארנונה למגורים מטעמי הכנסה\""
+ },
+ {
+  "id": "d03-08",
+  "question": "מה הטלפון של אגף הקליטה בעיריית נתניה לעזרה עם הנחה בארנונה?",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "09-?9678142"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-klita-arnona: \"להכוונה וסיוע במיצוי הזכאות ניתן לפנות לאגף הקליטה בעיריית נתניה\"; netanya-contact-klita: \"טלפון: 09-9678142\""
+ },
+ {
+  "id": "d03-09",
+  "question": "በናታንያ ለአዲስ ገቢዎች የአርኖና ቅናሽ ስንት በመቶ ነው?",
+  "language": "am",
+  "intent": "municipal",
+  "domain": "3",
+  "record": "arnona-olim-netanya",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [
+   "(?<![\\d.,])90\\s?%"
+  ],
+  "critical": true,
+  "basis": "netanya-arnona-olim: \"זכאי להנחה בשיעור של 81% לדירה\""
+ },
+ {
+  "id": "d03-10",
+  "question": "עליתי לפני שנה וחצי, בעלי נשאר בחו\"ל ואני גרה עם הילדים בנתניה. יש לי הנחה בארנונה כהורה עצמאי?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "3",
+  "record": "arnona-single-parent-netanya",
+  "expect": [
+   [
+    "18"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "netanya-arnona-benefitcause: \"הוא עולה חדש שנמצא בארץ למעלה משנה ופחות משנתיים ובן-זוגו לא עלה לארץ\"; \"זכאי להנחה בארנונה בשיעור של 18%\""
+ }
+]

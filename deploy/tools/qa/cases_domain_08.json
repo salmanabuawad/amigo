@@ -1,0 +1,221 @@
+[
+ {
+  "id": "d08-01",
+  "question": "כמה זמן עולה חדש פטור מדמי ביטוח בריאות?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "8",
+  "record": "health-tax-exemption-olim",
+  "expect": [
+   [
+    "\\b6\\b",
+    "שישה",
+    "ששה",
+    "שש "
+   ],
+   [
+    "חודש"
+   ]
+  ],
+  "forbid": [
+   "24 חודש"
+  ],
+  "critical": true,
+  "basis": "btl-olim-health-registration: \"ולפטור מתשלום דמי ביטוח בריאות לתקופה של 6 חודשים מיום עלייתו לארץ\"; govil-ch05: \"תקופת הזכאות לפטור מדמי ביטוח בריאות: עד 6 חודשים מהעלייה\""
+ },
+ {
+  "id": "d08-02",
+  "question": "איך נרשמים לקופת חולים אם לא נרשמתי בנתבג?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "8",
+  "record": "health-fund-registration-olim",
+  "expect": [
+   [
+    "דואר"
+   ],
+   [
+    "ביטוח לאומי",
+    "ביטוח הלאומי"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch05: \"מי שלא נרשם לקופת חולים בנתב\"ג עליו להירשם בהקדם באחד מסניפי הדואר... לאחר 3 שבועות מהעלייה לישראל ניתן להירשם באתר הביטוח הלאומי\""
+ },
+ {
+  "id": "d08-03",
+  "question": "עליתי לפני 4 חודשים ועוד לא נרשמתי לקופ\"ח. מה עושים עכשיו?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "8",
+  "record": "health-fund-registration-olim",
+  "expect": [
+   [
+    "\\b90\\b",
+    "תשעים",
+    "שלושה חודשים"
+   ],
+   [
+    "סניף"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-olim-health-registration: \"אם העולה לא יבצע את הרישום בתוך 90 יום מיום העלייה, הרישום יעשה אך ורק בסניף הביטוח הלאומי הקרוב למקום מגוריו\""
+ },
+ {
+  "id": "d08-04",
+  "question": "יש לעולים הנחה בתקרת ההשתתפות העצמית בקופת חולים?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "8",
+  "record": "health-copay-ceiling-olim",
+  "expect": [
+   [
+    "50%",
+    "50 אחוז",
+    "חמישים",
+    "מחצית",
+    "חצי"
+   ],
+   [
+    "רבעונ",
+    "רבעון"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-health-ceiling-olim: \"משפחה של עולה חדש בשנתו הראשונה בישראל זכאית להפחתת תקרת התשלום הרבעונית בשיעור של 50%\""
+ },
+ {
+  "id": "d08-05",
+  "question": "אני תושבת חוזרת אחרי 3 שנים בחול, יש לי תקופת המתנה לקופת חולים?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "8",
+  "record": "health-waiting-period-returning-residents",
+  "expect": [
+   [
+    "המתנה"
+   ],
+   [
+    "חודש"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-returning-resident-health: \"עבור כל שנה של היעדרות מהארץ, תחושב תקופת המתנה של חודש אחד, כאשר תקופת ההמתנה המירבית היא 6 חודשים\""
+ },
+ {
+  "id": "d08-06",
+  "question": "Do new olim have a waiting period before they get health services, like returning residents?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "8",
+  "record": "health-waiting-period-returning-residents",
+  "expect": [
+   [
+    "exempt",
+    "no waiting",
+    "not subject",
+    "don't have",
+    "do not have",
+    "doesn't apply",
+    "does not apply",
+    "not apply"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-returning-resident-health: \"האוכלוסיות הבאות פטורות מתקופת ההמתנה: ... עולים לפי חוק השבות\""
+ },
+ {
+  "id": "d08-07",
+  "question": "Сколько месяцев репатриант без дохода не платит взносы на медицинское страхование?",
+  "language": "ru",
+  "intent": "specific",
+  "domain": "8",
+  "record": "health-tax-exemption-olim",
+  "expect": [
+   [
+    "\\b6\\b",
+    "шест"
+   ]
+  ],
+  "forbid": [
+   "[؀-ۿ]"
+  ],
+  "critical": true,
+  "basis": "btl-health-tax-who-pays: \"זכאי לפטור מתשלום דמי ביטוח בריאות לתקופה של 6 חודשים מיום עלייתו לארץ\""
+ },
+ {
+  "id": "d08-08",
+  "question": "Comment changer de koupat holim ?",
+  "language": "fr",
+  "intent": "procedure",
+  "domain": "8",
+  "record": "health-fund-registration-olim",
+  "expect": [
+   [
+    "Bitouah",
+    "Bituah",
+    "Bitua'h",
+    "Assurance nationale",
+    "Institut national",
+    "Sécurité sociale"
+   ],
+   [
+    "poste",
+    "postal"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch05: \"במקרה הצורך ניתן לעבור לקופת חולים אחרת בקלות דרך אתר הביטוח הלאומי או באחד מסניפי הדואר\""
+ },
+ {
+  "id": "d08-09",
+  "question": "soy ole nuevo y no tengo ingresos, tengo q pagar el seguro de salud??",
+  "language": "es",
+  "intent": "personal",
+  "domain": "8",
+  "record": "health-tax-exemption-olim",
+  "expect": [
+   [
+    "\\b6\\b",
+    "seis"
+   ],
+   [
+    "exent",
+    "exención",
+    "no paga",
+    "no tiene que pagar",
+    "no tienes que pagar",
+    "no debe pagar"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-olim-health-registration: \"עולה חדש... שאין לו הכנסה או שהכנסתו נמוכה מ- 688 ש\"ח... ולפטור מתשלום דמי ביטוח בריאות לתקופה של 6 חודשים מיום עלייתו לארץ\""
+ },
+ {
+  "id": "d08-10",
+  "question": "አዲስ ኦሌ ነኝ። በኤርፖርት ካልተመዘገብኩ ኩፓት ሆሊም የት መመዝገብ እችላለሁ?",
+  "language": "am",
+  "intent": "procedure",
+  "domain": "8",
+  "record": "health-fund-registration-olim",
+  "expect": [
+   [
+    "ፖስታ",
+    "ፖስት"
+   ]
+  ],
+  "forbid": [
+   "[؀-ۿ]"
+  ],
+  "critical": true,
+  "basis": "btl-olim-health-registration: \"אם העולה לא ביצע רישום במשרד הקליטה, הוא יוכל להירשם לקופת חולים באמצעות כל סניף של רשות הדואר\""
+ }
+]

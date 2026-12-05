@@ -1,0 +1,849 @@
+[
+ {
+  "id": "idf-service-olim",
+  "domain": "14",
+  "name_he": "שירות צבאי (צה\"ל) לעולים חדשים",
+  "description_he": "בישראל יש חובת שירות צבאי, והיא חלה גם על עולים שעלו לארץ עד גיל מסוים. לעולים אורך השירות נקבע עפ\"י גיל ההגעה.",
+  "variants": [
+   {
+    "group_he": "עולה המחויב בגיוס",
+    "eligibility_he": [
+     "עולה שעלה לארץ עד גיל מסוים (פרטים באתר \"מתגייסים\")"
+    ],
+    "exclusions_he": [],
+    "benefit_he": null,
+    "duration_he": "אורך השירות לעולים נקבע עפ\"י גיל ההגעה; על גבי צו הגיוס יופיעו מספר החודשים שבהם מחויבים לשרת",
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group",
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "מי ששירת בצבא זר",
+    "eligibility_he": [
+     "שירות חובה בצבא זר (שירות התנדבותי בצבא זר לא יוכר)"
+    ],
+    "exclusions_he": [
+     "שירות התנדבותי בצבא זר לא יוכר על ידי צה\"ל"
+    ],
+    "benefit_he": "משך השירות נקבע בקיזוז משך השירות בצבא הזר; חובת השירות המינימלית היא 6 חודשים",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status"
+    ]
+   },
+   {
+    "group_he": "מי שקיבל פטור משירות צבאי",
+    "eligibility_he": [
+     "פטור משירות צבאי מסיבות רפואיות, דתיות או אחרות"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "יכול לשרת בשירות לאומי־אזרחי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status"
+    ]
+   },
+   {
+    "group_he": "בן מהגרים",
+    "eligibility_he": [
+     "מי שעזב את הארץ עם הוריו מתחת לגיל 16 למטרת הגירה ומתגורר עדיין בחו\"ל עם הוריו"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "דחיית גיוס כל עוד מתגורר בחו\"ל; ביקור של עד 120 יום מדי שנה בישראל; שנת ביקור אחת באופן חד פעמי בישראל; לימודים תיכוניים י'-יב' בתנאי שהוריו חיים בחו\"ל",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [
+   "לצו הראשון: תעודת זהות ישראלית, או דרכון ישראלי, רישיון ישראלי, תעודת עולה ותעודת שוחר – בתוקף",
+   "מי ששירת בצבא זר: מסמכים רשמיים המעידים על השירות, מתורגמים לעברית וחתומים על ידי נוטריון, עם ציון משך השירות"
+  ],
+  "procedure_he": [
+   "מסמכים ובקשות מעבירים דרך אתר מתגייסים",
+   "מי ששירת בצבא זר שולח את המסמכים דרך אתר מתגייסים, בקשתו נבחנת והוא מזומן לראיון",
+   "לבקשה לדחות/להקדים גיוס – פונים למרכז השירות במספר 1111 שלוחה 1, ומעבירים מסמכים תומכים ובקשה אישית מנומקת דרך אתר מתגייסים"
+  ],
+  "authority_he": "צה\"ל – יחידת מיטב (לשכות הגיוס)",
+  "apply_url": null,
+  "info_url": "https://www.mitgaisim.idf.il/faq/",
+  "links": [
+   {
+    "label_he": "מתגייסים – שאלות ותשובות",
+    "url": "https://www.mitgaisim.idf.il/faq/",
+    "kind": "info"
+   },
+   {
+    "label_he": "מדריך הזכויות לעולים – חיילים ומשרתי שירות לאומי",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=13",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מרכז השירות של מיטב: 1111 שלוחה 1",
+  "geography": "national",
+  "source_authority": "צה\"ל – אתר מתגייסים; משרד העלייה והקליטה (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "idf-lone-soldier-recognition",
+   "idf-atudat-olim",
+   "netanya-klita-idf-guidance"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "חיילים ומשרתי שירות לאומי",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "description_he",
+    "quote": "בישראל יש חובת שירות צבאי. חובת השירות חלה גם על עולים שעלו לארץ עד גיל מסוים (פרטים באתר \"מתגייסים\").",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "לעולים אורך השירות נקבע עפ\"י גיל ההגעה",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "על גבי צו הגיוס יופיעו מספר החודשים בהם אתם מחוייבים לשרת.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "שירות בצבא זר שיוכר על ידי צה\"ל הינו שירות חובה בלבד. שירות התנדבותי בצבא זר לא יוכר על ידי צה\"ל.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "ייקבע משך שירותך בקיזוז משך שירותך בצבא הזר. יש לציין כי חובת השירות המינימלית הינה 6 חודשים.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "מי שקיבל פטור משירות צבאי מסיבות רפואיות, דתיות או אחרות, יכול לשרת בשירות לאומי־אזרחי.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "variants[3].eligibility_he",
+    "quote": "מי שעזב את הארץ עם הוריו מתחת לגיל 16 למטרת הגירה ומתגורר עדיין בחו\"ל עם הוריו.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "variants[3].benefit_he",
+    "quote": "- בן מהגרים זכאי לדחיית גיוס כל עוד מתגורר בחו\"ל.\n\n- ביקור של עד 120 יום מדי שנה בישראל.\n\n- שנת ביקור אחת באופן חד פעמי בישראל.\n\n- לימודים תיכוניים י'- יב' בתנאי שהוריו חיים בחו\"ל.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "documents_he",
+    "quote": "ניתן להגיע עם דרכון ישראלי, רישיון ישראלי, תעודת עולה ותעודת שוחר. שימו לב! על כל המסמכים להיות בתוקף.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "documents_he",
+    "quote": "עליך לשלוח מסמכים רשמיים מתורגמים המעידים ששירתת בצבא זר דרך אתר מתגייסים,  מתורגמים לעברית וחתומים על ידי נוטריון. חשוב שבמסמך יהיה מצוין משך שירותך הצבאי.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לאחר שתשלח את המסמך בקשתך תיבחן ותזומן לראיון.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "באפשרותך לבקש לדחות/להקדים גיוס על ידי יצירת קשר עם מרכז השירות במספר 1111 שלוחה 1. במידה וישנם מסמכים אשר תומכים בבקשתך, עליך להעבירם בצירוף בקשה אישית מנומקת דרך אתר מתגייסים",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "authority_he",
+    "quote": "יש לפנות למרכז השירות של יחידת מיטב",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "contact_he",
+    "quote": "יש לפנות למרכז השירות של יחידת מיטב במספר 1111 שלוחה 1",
+    "snapshot": "idf-mitgaisim-faq"
+   }
+  ]
+ },
+ {
+  "id": "idf-lone-soldier-recognition",
+  "domain": "14",
+  "name_he": "הכרה כחייל בודד",
+  "description_he": "חייל בודד הוא חייל בשירות חובה שאין לו בארץ תמיכה הורית במהלך שירותו הצבאי. כדי לקבל הכרה כחייל בודד מגישים בקשה ללשכת הגיוס או ליחידה שבה משרתים.",
+  "variants": [
+   {
+    "group_he": "חייל בודד מובהק",
+    "eligibility_he": [
+     "חייל שהוריו מתגוררים באופן קבוע בחו\"ל והוא עלה לארץ בגפו",
+     "חייל שהוריו היגרו לחו\"ל",
+     "חייל שהוריו יצאו לשליחות בחו\"ל לתקופה של חצי שנה ומעלה"
+    ],
+    "exclusions_he": [
+     "חייל בשירות קבע או חייל בשירות חובה בתנאי קבע לא ייחשב לחייל בודד"
+    ],
+    "benefit_he": "הטבות בתחומים שונים למי שהוכר כחייל בודד (פירוט בתעודת \"חייל בודד\")",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "חייל חסר עורף משפחתי",
+    "eligibility_he": [
+     "חייל שאין לו כל קשר עם הוריו",
+     "חייל הנמצא בקשר עם הוריו, אך אין לו כל אפשרות להתגורר עמם"
+    ],
+    "exclusions_he": [
+     "חייל בשירות קבע או חייל בשירות חובה בתנאי קבע לא ייחשב לחייל בודד"
+    ],
+    "benefit_he": null,
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "חייל בודד יתום",
+    "eligibility_he": [
+     "חייל שהתייתם משני הוריו"
+    ],
+    "exclusions_he": [],
+    "benefit_he": null,
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "family_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "מי שהוריו בשליחות בחו\"ל: אישור מהמוסד השולח עם תאריכי השליחות",
+   "מי שנותק הקשר עם הוריו: דוח עובדת סוציאלית או יועצת ביה\"ס, אישורים כלכליים ואישורים נוספים על פי הנחיית רכזת ת\"ש",
+   "אין צורך באישורים: מי שהוריו ירדו מהארץ או שעלה לארץ לבדו, ומי שהוריו נפטרו"
+  ],
+  "procedure_he": [
+   "מי שטרם התגייס (מלש\"ב): מציג את היותו \"בודד\" בראיון הראשוני בלשכת הגיוס, ולאחר מכן ממלא טופס 7304",
+   "מי שכבר התגייס: ממלא \"שאלון הכרה לחייל בודד\" (טופס 62) ב-2 העתקים בפני קצין או רכזת ת\"ש ביחידתו",
+   "ניתן לפתוח בקשת ת\"ש באופן מקוון; בפעם הראשונה פונים למש\"קית ת\"ש, והבקשה מופיעה באזור האישי עם פירוט האישורים הנדרשים",
+   "בעת הגיוס מקבלים תעודת \"חייל בודד\" שבה רשומים תוקף ההכרה וההטבות",
+   "אפשר לערער על החלטה שלא להכיר בחייל בודד דרך רכזת הת\"ש ביחידה"
+  ],
+  "authority_he": "צה\"ל – לשכות הגיוס ורכזות ת\"ש",
+  "apply_url": "https://www.prat.idf.il/",
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%94%D7%9B%D7%A8%D7%94_%D7%9B%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93",
+  "links": [
+   {
+    "label_he": "כל-זכות: הגשת בקשה להכרה כחייל בודד",
+    "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%94%D7%9B%D7%A8%D7%94_%D7%9B%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93",
+    "kind": "info"
+   },
+   {
+    "label_he": "כל-זכות: חייל בודד (מושג)",
+    "url": "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93",
+    "kind": "info"
+   },
+   {
+    "label_he": "האזור האישי באתר צה\"ל",
+    "url": "https://www.prat.idf.il/",
+    "kind": "form"
+   },
+   {
+    "label_he": "לשכות הגיוס האזוריות",
+    "url": "https://www.aka.idf.il/Main/giyus/general.aspx?catId=58339&docId=64966",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מוקד שירות לחיילים בודדים 03-7375200, פועל 24 שעות ביממה בכל ימות השנה; מוקד השירות של צה\"ל 1111",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי צה\"ל)",
+  "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025 / 26 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "idf-lone-soldier-monthly-grant",
+   "moia-lone-soldier-grant",
+   "netanya-klita-idf-guidance"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הגשת בקשה להכרה כחייל בודד",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "description_he",
+    "quote": "חייל בודד הוא חייל בשירות חובה שאין לו בארץ תמיכה הורית במהלך שירותו הצבאי",
+    "snapshot": "kz-lone-soldier-definition"
+   },
+   {
+    "field": "description_he",
+    "quote": "כדי לקבל הכרה כ חייל בודד יש להגיש בקשה ללשכת הגיוס או ליחידה שבה משרתים",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "- חייל שהוריו מתגוררים באופן קבוע בחו\"ל והוא עלה לארץ בגפו.\n\n- חייל שהוריו היגרו לחו\"ל.\n\n- חייל שהוריו יצאו לשליחות בחו\"ל לתקופה של חצי שנה ומעלה.",
+    "snapshot": "kz-lone-soldier-definition"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "חייל בשירות קבע או חייל בשירות חובה בתנאי קבע לא ייחשב לחייל בודד.",
+    "snapshot": "kz-lone-soldier-definition"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "מי שהוכר כחייל בודד לאחר שהגיש בקשה להכרה יהיה זכאי ל הטבות בתחומים שונים",
+    "snapshot": "kz-lone-soldier-definition"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "- חייל שאין לו כל קשר עם הוריו.\n\n- חייל הנמצא בקשר עם הוריו, אך אין לו כל אפשרות להתגורר עמם",
+    "snapshot": "kz-lone-soldier-definition"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "חייל בודד יתום: חייל שהתייתם משני הוריו.",
+    "snapshot": "kz-lone-soldier-definition"
+   },
+   {
+    "field": "documents_he",
+    "quote": "מי שהוריו נמצאים בשליחות בחו\"ל יציג אישור מהמוסד השולח עם תאריכי השליחות",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "documents_he",
+    "quote": "מי שנותק הקשר עם הוריו יציג דוח עובדת סוציאלית או יועצת ביה\"ס, אישורים כלכליים ואישורים נוספים על פי הנחיית רכזת ת\"ש.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "documents_he",
+    "quote": "- מי שהוריו ירדו מהארץ או שעלה לארץ לבדו.\n\n- מי שהוריו נפטרו.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "על המועמד לשירות ביטחון (מלש\"ב) להציג את מצב היותו \"בודד\" בראיון הראשוני בלשכת הגיוס. לאחר מכן, וביוזמת רכזת הת\"ש, עליו למלא טופס 7304.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ימלא \"שאלון הכרה לחייל בודד\" (טופס 62) ב-2 העתקים, בפני קצין או רכזת ת\"ש ביחידתו.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בפעם הראשונה שמגישים בקשה במערכת הדיגיטלית, יש לפנות למש\"קית ת\"ש.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בעת גיוסו, יקבל החייל תעודת \"חייל בודד\" שבה יהיו רשומים תאריך גיוסו, תוקף ההכרה בו כ\"חייל בודד\", וההטבות שהוא זכאי להן.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "כדי לערער על ההחלטה, על החייל לפנות לרכזת הת\"ש ביחידתו.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "apply_url",
+    "quote": "לאחר פתיחת הבקשה, היא תופיע באזור האישי [https://www.prat.idf.il/] של הפונה, עם פירוט האישורים הנדרשים.",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "authority_he",
+    "quote": "מי שטרם התגייס, יגיש את הבקשה אל לשכות הגיוס האזוריות",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד שירות לחיילים בודדים 03-7375200 03-7375200 פועל 24 שעות ביממה בכל ימות השנה",
+    "snapshot": "kz-lone-soldier-recognition"
+   },
+   {
+    "field": "contact_he",
+    "quote": "דוא\"ל 1111 1111",
+    "snapshot": "kz-lone-soldier-recognition"
+   }
+  ]
+ },
+ {
+  "id": "idf-lone-soldier-monthly-grant",
+  "domain": "14",
+  "name_he": "מענק חודשי לחיילים בודדים (צה\"ל)",
+  "description_he": "בנוסף לשכרם החודשי, חיילים בודדים זכאים למענק חודשי קבוע, ששיעורו 100% משכר היסוד של טוראי בשירות חובה.",
+  "variants": [
+   {
+    "group_he": "חייל בודד",
+    "eligibility_he": [
+     "מי שהוכר כחייל בודד"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "100% משכר היסוד של טוראי בשירות חובה, כתוספת לשכר החודשי",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "הזכאות ניתנת אוטומטית למי שהוכר על-ידי צה\"ל כחייל בודד",
+   "המענק משולם יחד עם תשלום שכר החובה"
+  ],
+  "authority_he": "צה\"ל",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%97%D7%95%D7%93%D7%A9%D7%99_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "כל-זכות: מענק חודשי לחיילים בודדים",
+    "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%97%D7%95%D7%93%D7%A9%D7%99_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מוקד השירות של צה\"ל 1111",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי צה\"ל)",
+  "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "idf-lone-soldier-recognition",
+   "moia-lone-soldier-grant"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "מענק חודשי לחיילים בודדים",
+    "snapshot": "kz-lone-soldier-monthly-grant"
+   },
+   {
+    "field": "description_he",
+    "quote": "בנוסף לשכרם החודשי, חיילים בודדים זכאים למענק חודשי קבוע, ששיעורו 100% משכר היסוד של טוראי בשירות חובה.",
+    "snapshot": "kz-lone-soldier-monthly-grant"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מי שהוכר כ חייל בודד .",
+    "snapshot": "kz-lone-soldier-monthly-grant"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הזכאות למענק חודשי ניתנת אוטומטית למי שהוכר על-ידי צה\"ל כחייל בודד.",
+    "snapshot": "kz-lone-soldier-monthly-grant"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "המענק החודשי ישולם יחד עם תשלום שכר החובה.",
+    "snapshot": "kz-lone-soldier-monthly-grant"
+   },
+   {
+    "field": "authority_he",
+    "quote": "גורמי ממשל\n\n- צה\"ל",
+    "snapshot": "kz-lone-soldier-monthly-grant"
+   },
+   {
+    "field": "contact_he",
+    "quote": "דוא\"ל 1111 1111",
+    "snapshot": "kz-lone-soldier-monthly-grant"
+   }
+  ]
+ },
+ {
+  "id": "moia-lone-soldier-grant",
+  "domain": "14",
+  "name_he": "מענק משרד העלייה והקליטה לחייל עולה / חייל בודד או מתנדב בודד בשירות לאומי-אזרחי",
+  "description_he": "חייל בודד או מתנדב שירות לאומי-אזרחי בודד אשר עלה לארץ בחמש השנים שקדמו לשירותו זכאי למענק סיוע ממשרד העלייה והקליטה, בנוסף למענק החודשי מצה\"ל.",
+  "variants": [
+   {
+    "group_he": "חייל בודד / מתנדב בודד עולה",
+    "eligibility_he": [
+     "ביום הגיוס או ההתנדבות לא חלפו 5 שנים מהעלייה",
+     "בעל תעודת עולה עצמאית שהוריו אינם בארץ, המשרת בשירות חובה בצה\"ל או בשירות לאומי-אזרחי; או עולה, קטין חוזר, אזרח עולה ותושב חוזר שהוכר על-ידי צה\"ל כחייל בודד"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "100% משכר היסוד של טוראי בשירות חובה",
+    "duration_he": "כל תקופת שירות החובה; יש לחדש את הזכאות מדי שנה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "military_status"
+    ]
+   },
+   {
+    "group_he": "יוצאי אתיופיה",
+    "eligibility_he": [
+     "עלו לארץ בעשר השנים שקדמו לשירות (כל-זכות); עד 15 שנים מהעלייה לעולי אתיופיה, תימן ובני מנשה (מדריך הזכויות, gov.il)"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "150% משכר היסוד של טוראי בשירות חובה",
+    "duration_he": "כל תקופת שירות החובה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת עולה",
+   "אישור חשבון בנק",
+   "לחיילים: אישור חייל בודד ואישור על שירות צבאי סדיר בציון תאריך שחרור משוער (בכל חצי שנה יש להציג אישור עדכני)",
+   "למתנדבי שירות לאומי-אזרחי: אישור שירות לאומי-אזרחי והצהרה שהוריו לא בארץ",
+   "תעודה מזהה ופרטי חשבון בנק (אישור של הבנק, שיק או כרטיס אשראי)"
+  ],
+  "procedure_he": [
+   "מגיעים מייד בתחילת השירות לאחד מסניפי משרד העלייה והקליטה ומגישים בקשה לסיוע; אין צורך לקבוע תור",
+   "מומלץ לברר מראש את תנאי הזכאות במוקד משרד העלייה והקליטה 03-9733333",
+   "למתנדבי שירות לאומי-אזרחי רשימת המתנדבים מועברת אוטומטית למשרד והתשלום מועבר ישירות",
+   "יש לחדש את הזכאות מדי שנה במשרד העלייה והקליטה",
+   "במקרה חריג או אם התקופה המזכה חלפה – ניתן לפנות לוועדת ערעורים במשרד"
+  ],
+  "authority_he": "משרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93_%D7%90%D7%95_%D7%9E%D7%AA%D7%A0%D7%93%D7%91_%D7%91%D7%95%D7%93%D7%93_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99",
+  "links": [
+   {
+    "label_he": "כל-זכות: מענק משרד העלייה והקליטה לחייל בודד",
+    "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93_%D7%90%D7%95_%D7%9E%D7%AA%D7%A0%D7%93%D7%91_%D7%91%D7%95%D7%93%D7%93_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99",
+    "kind": "info"
+   },
+   {
+    "label_he": "משרד העלייה והקליטה – חיילים בודדים",
+    "url": "https://www.gov.il/he/Departments/General/olim_soldiers_lonely_soldiers",
+    "kind": "info"
+   },
+   {
+    "label_he": "מדריך הזכויות לעולים – חיילים",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=13",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מוקד משרד העלייה והקליטה 03-9733333; *2994; מוקד סיוע לבני העדה האתיופית בצה\"ל באמהרית 03-5690822",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי משרד העלייה והקליטה); משרד העלייה והקליטה (gov.il)",
+  "source_version": "כל-זכות: עודכן לאחרונה 26 באוקטובר 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "eligibility",
+    "values": [
+     "יוצאי אתיופיה: עלו בעשר השנים שקדמו לשירות (כל-זכות)",
+     "עולי אתיופיה, תימן ובני מנשה: עד 15 שנים מהעלייה (מדריך הזכויות לעולים, gov.il)"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מוקד משרד העלייה והקליטה 03-9733333 או *2994"
+   },
+   {
+    "field": "eligibility",
+    "values": [
+     "הסיוע מיועד לחייל בודד/מתנדב בודד (כל-זכות)",
+     "\"תקופת הזכאות לסיוע לחיילים: גיוס בתוך 5 שנים מהעלייה\" ללא ציון בודד (מדריך הזכויות לעולים, gov.il)"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "מוקד משרד העלייה והקליטה 03-9733333 או *2994"
+   }
+  ],
+  "related": [
+   "idf-lone-soldier-recognition",
+   "idf-lone-soldier-monthly-grant"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "מענק מטעם משרד העלייה והקליטה לחייל בודד או מתנדב בודד בשירות לאומי-אזרחי",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "description_he",
+    "quote": "חייל בודד או מתנדב שירות לאומי-אזרחי בודד אשר עלה לארץ בחמש השנים שקדמו לשירותו, זכאי למענק סיוע ממשרד העלייה והקליטה",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "אדם אשר ביום גיוסו לצה\"ל או התנדבותו לשירות לאומי-אזרחי לא חלפו 5 שנים מעלייתו",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הוא בעל תעודת עולה עצמאית אשר הוריו אינם בארץ, והוא משרת בשירות חובה בצה\"ל, או ב שירות לאומי-אזרחי .",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הוא עולה, קטין חוזר, אזרח עולה ותושב חוזר, שהוכר על-ידי צה\"ל כ חייל בודד",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "גובה המענק הוא בשיעור 100% משכר היסוד של טוראי בשירות חובה",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "משך הסיוע: כל תקופת שירות החובה.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "יש לחדש את הזכאות מדי שנה ב משרד העלייה והקליטה , והיא תקפה עד תום השירות הצבאי או השירות הלאומי-אזרחי.",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "לצעירים בודדים יוצאי אתיופיה , אשר עלו לארץ בעשר השנים שקדמו לשירות יינתן מענק גבוה יותר, בשיעור 150% משכר היסוד של טוראי בשירות חובה",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "עולי אתיופיה תימן ובני מנשה – עד 15 שנים מהעלייה.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "documents_he",
+    "quote": "- תעודת עולה.\n\n- אישור חשבון בנק.\n\n- לחיילים: אישור חייל בודד ואישור על שירות צבאי סדיר בציון תאריך שחרור משוער (בכל חצי שנה יש להציג אישור עדכני).\n\n- למתנדבי שירות לאומי-אזרחי : אישור שירות לאומי-אזרחי והצהרה של מתנדב שירות לאומי-אזרחי שהוריו לא בארץ.",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש להביא תעודה מזהה ופרטי חשבון בנק (אישור של הבנק, שיק או כרטיס אשראי).",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לקבלת הסיוע יש להגיע מייד בתחילת השירות לאחד מסניפי המשרד ולהגיש בקשה לסיוע. אין צורך לקבוע תור.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מומלץ לפנות מראש טלפונית למוקד משרד העלייה והקליטה במספר הטלפון: 03-9733333",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מועברת באופן אוטומטי רשימת המתנדבים למשרד העלייה והקליטה, וזה בודק את זכאות המתנדבים לסיוע ומעביר להם ישירות את התשלום.",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן לפנות למשרד הקליטה לוועדת ערעורים בבקשה לקבלת סיוע כחריג.",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "authority_he",
+    "quote": "זכאי למענק סיוע ממשרד העלייה והקליטה",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "contact_he",
+    "quote": "חיילים יוצאי אתיופיה, יוכלו לפנות גם למוקד סיוע לבני העדה בצה\"ל בשפה האמהרית במספר: 03-5690822",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "contact_he",
+    "quote": "במספר הטלפון: 03-9733333",
+    "snapshot": "kz-lone-soldier-aliyah-grant"
+   },
+   {
+    "field": "conflicts",
+    "quote": "תקופת הזכאות לסיוע לחיילים: גיוס בתוך 5 שנים מהעלייה.",
+    "snapshot": "govil-ch13"
+   }
+  ]
+ },
+ {
+  "id": "idf-atudat-olim",
+  "domain": "14",
+  "name_he": "עתודת עולים",
+  "description_he": "עתודת עולים היא מסלול צבאי לעולים חדשים שסיימו את לימודיהם התיכוניים בחו\"ל ומעוניינים לרכוש מקצוע אקדמי או טכנולוגי לפני שירותם הצבאי.",
+  "variants": [
+   {
+    "group_he": "עולה המחויב בגיוס",
+    "eligibility_he": [
+     "עולים בעלי אזרחות ישראלית המחויבים בגיוס לצה\"ל",
+     "טרם עברה שנה וחצי ממועד ההגעה לארץ",
+     "המוסד האחרון שבו למדו נמצא בחו\"ל",
+     "הזכאות על פי קריטריונים של צה\"ל"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "לימודים אקדמיים או טכנולוגיים לפני השירות בצה\"ל; תנאי השירות בעתודה שווים לנשים ולגברים",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "student_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "אישור קבלה מהמוסד שאליו נרשמו, בציון המסגרת והמגמה",
+   "טפסי עתודת עולים מאתר מתגייסים"
+  ],
+  "procedure_he": [
+   "מסיימים את ההליכים בלשכת הגיוס",
+   "שולחים למרכז השירות אישור קבלה מהמוסד וטפסי עתודת עולים",
+   "מעלים את כלל המסמכים דרך אתר מתגייסים"
+  ],
+  "authority_he": "צה\"ל",
+  "apply_url": null,
+  "info_url": "https://www.mitgaisim.idf.il/faq/",
+  "links": [
+   {
+    "label_he": "מתגייסים – שאלות ותשובות",
+    "url": "https://www.mitgaisim.idf.il/faq/",
+    "kind": "info"
+   },
+   {
+    "label_he": "מדריך הזכויות לעולים – חיילים",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=13",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מרכז השירות של מיטב: 1111 שלוחה 1",
+  "geography": "national",
+  "source_authority": "צה\"ל – אתר מתגייסים; משרד העלייה והקליטה (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "idf-service-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "עתודת עולים היא מסלול צבאי המיועד לעולים חדשים",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "description_he",
+    "quote": "עתודת עולים היא מסלול צבאי המיועד לעולים חדשים אשר סיימו את לימודיהם התיכוניים בחו״ל ומעוניינים לרכוש מקצוע אקדמי או טכנולוגי לפני שירותם הצבאי.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עליכם להיות עולים בעלי אזרחות ישראלית המחויבים בגיוס לצה\"ל. ניתן להירשם למסלול זה רק בתנאי שטרם עברה שנה וחצי ממועד הגעתכם לארץ. בנוסף, על המוסד האחרון בו למדתם להיות בחו\"ל.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "תנאי השירות בעתודה שווים לנשים ולגברים. הזכאות לעתודה היא על פי קריטריונים של צה״ל.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "documents_he",
+    "quote": "לאחר סיום ההליכים בלשכת הגיוס עליך לשלוח למרכז השירות אישור קבלה מהמוסד אליו נרשמת, בציון המסגרת והמגמה. בנוסף עליך להוריד טפסים של עתודת עולים מהאתר ולשלוח גם אותם. את כלל המסמכים יש להעלות דרך אתר מתגייסים.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "את כלל המסמכים יש להעלות דרך אתר מתגייסים.",
+    "snapshot": "idf-mitgaisim-faq"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אתר צה\"ל - עתודת עולים",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "contact_he",
+    "quote": "יש לפנות למרכז השירות של יחידת מיטב במספר 1111 שלוחה 1",
+    "snapshot": "idf-mitgaisim-faq"
+   }
+  ]
+ },
+ {
+  "id": "garin-tzabar",
+  "domain": "14",
+  "name_he": "תוכנית צופים גרעין צבר לחיילים בודדים",
+  "description_he": "התוכנית נועדה להוות מעטפת חברתית תומכת לחיילים בודדים באמצעות הבניית גרעין ומתן ליווי צמוד, ומיועדת למי שאינו מחויב בגיוס על פי חוק שירות ביטחון.",
+  "variants": [
+   {
+    "group_he": "חייל בודד מתנדב",
+    "eligibility_he": [
+     "מי שאינו מחויב בגיוס על פי חוק שירות ביטחון"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "ליווי מהמדינה המוצא, קליטה על ידי תנועת הצופים ומגורים ביישוב מאמץ, וליווי ותמיכה כקבוצה במהלך השירות",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "military_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [],
+  "authority_he": "תנועת הצופים",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=13",
+  "links": [
+   {
+    "label_he": "מדריך הזכויות לעולים – חיילים",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=13",
+    "kind": "info"
+   }
+  ],
+  "contact_he": null,
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "idf-lone-soldier-recognition"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "תוכנית צופים גרעין צבר",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "description_he",
+    "quote": "התוכנית נועדה להוות מעטפת חברתית תומכת לחיילים בודדים באמצעות הבניית גרעין ומתן ליווי צמוד.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "תוכנית ״גרעין צבר״ מיועדת למי שאינו מחויב בגיוס על פי חוק שירות ביטחון.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הליווי מתחיל כבר במדינות המוצא; שם עוברים הצעירים תהליך הכנה נפשי ומנטלי. בהגיעם ארצה הם נקלטים על ידי תנועת הצופים ועוברים להתגורר ביישוב מאמץ המהווה בית חם ותומך.",
+    "snapshot": "govil-ch13"
+   },
+   {
+    "field": "authority_he",
+    "quote": "הם נקלטים על ידי תנועת הצופים",
+    "snapshot": "govil-ch13"
+   }
+  ]
+ }
+]

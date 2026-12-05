@@ -1,0 +1,466 @@
+[
+ {
+  "id": "customs-olim-household-goods",
+  "domain": "11",
+  "name_he": "פטור ממיסי ייבוא (מכס) לעולים חדשים על חפצים ומשלוחים",
+  "description_he": "עולים זכאים לפטור ממיסי ייבוא על 3 משלוחים של חפציהם, ולעולים המגיעים עם אשרת עלייה ניתן פטור גם על המטען הנלווה בעת ההגעה לארץ.",
+  "variants": [
+   {
+    "group_he": "עולה חדש",
+    "eligibility_he": [
+     "עולה חדש",
+     "עד 3 שנים מהעלייה"
+    ],
+    "exclusions_he": [
+     "מי שעולה בשנית לארץ נחשב לעניין המכס כתושב חוזר (ראו פטור לתושב חוזר)"
+    ],
+    "benefit_he": "פטור ממיסי ייבוא על 3 משלוחים של חפציהם (לחפצים מסוימים יש מכסה מוגבלת); פטור על המטען הנלווה בעת ההגעה לעולים המגיעים עם אשרת עלייה; פטור על משלוח הלבשה והנעלה בדואר",
+    "duration_he": "עד 3 שנים מהעלייה. תקופת שירות צבאי או לאומי ושהייה בחו\"ל 6 חודשים רצופים ומעלה לא נלקחות בחשבון. משלוח הלבשה והנעלה בדואר: מ-30 יום לפני העלייה ועד 3 חודשים אחריה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "military_status"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "ההטבה ניתנת אוטומטית",
+   "במקרה של תקלה פנו לפקידי המכס או שלחו הודעה בדואר אלקטרוני: mmh@taxes.gov.il"
+  ],
+  "authority_he": "רשות המסים בישראל – אגף המכס",
+  "apply_url": null,
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=10",
+  "links": [
+   {
+    "label_he": "מדריך זכויות לעולים – הטבות במיסים (gov.il)",
+    "url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=10",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "פקידי המכס או דואר אלקטרוני: mmh@taxes.gov.il",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך הזכויות לעולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "eligibility",
+    "values": [
+     "עולה חדש: פטור על 3 משלוחים עד 3 שנים מהעלייה (מדריך הזכויות לעולים, gov.il)",
+     "מי שעולה בשנית לארץ מוגדר על ידי אגף המכס כתושב חוזר: 2 משלוחים בתוך 9 חודשים מהחזרה (כל-זכות, מצטט את אגף המכס)"
+    ],
+    "resolution_he": "לפי קבוצה: עולה חדש (עלייה ראשונה) – 3 שנים ו-3 משלוחים; מי שעולה בשנית נחשב לעניין המכס כתושב חוזר וחלים עליו כללי התושב החוזר.",
+    "resolved": true,
+    "verify_with_he": "פקידי המכס או mmh@taxes.gov.il"
+   }
+  ],
+  "related": [
+   "customs-returning-resident-household-goods",
+   "customs-personal-car-import"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הטבות במיסי ייבוא (מכס)",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים זכאים לפטור ממיסי ייבוא על 3 משלוחים של חפציהם (לחפצים מסוימים יש מכסה מוגבלת). על ייבוא רכב ניתן פטור חלקי. לעולים המגיעים עם אשרת עלייה ניתן פטור גם על המטען הנלווה בעת ההגעה לארץ.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות: עד 3 שנים מהעלייה. תקופת שירות צבאי או לאומי ושהייה בחו\"ל 6 חודשים רצופים ומעלה לא נלקחות בחשבון.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "כמו כן יש פטור על משלוח הלבשה והנעלה בדואר, שיגיע מ-30 יום לפני העלייה ועד 3 חודשים אחריה.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "עולה בשנית לארץ, כהגדרתו בתקנות משרד הפנים",
+    "snapshot": "kz-returning-resident-definition-customs"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההטבה ניתנת אוטומטית.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "contact_he",
+    "quote": "במקרה של תקלה פנו לפקידי המכס או שלחו הודעה בדואר אלקטרוני: mmh@taxes.gov.il.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "authority_he",
+    "quote": "למידע נוסף: רשות המסים בישראל: מדריך מיסי ייבוא לעולים חדשים",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "conflicts",
+    "quote": "יבוא חפצי הבית נעשה בשני משלוחים בלבד.",
+    "snapshot": "kz-returning-resident-household-goods"
+   }
+  ]
+ },
+ {
+  "id": "customs-returning-resident-household-goods",
+  "domain": "11",
+  "name_he": "פטור ממס קניה, מע\"מ ותשלומי מכס לתושב חוזר ולסטודנט חוזר בייבוא חפצי בית",
+  "description_he": "תושבים חוזרים וסטודנטים חוזרים זכאים לפטור ממסי מכס, מס קניה ומע\"מ בהבאת חפצי בית מחו\"ל עם חזרתם ארצה, בעד 2 משלוחים שיגיעו בתוך 9 חודשים.",
+  "variants": [
+   {
+    "group_he": "תושב חוזר",
+    "eligibility_he": [
+     "תושב ישראל ששהה בחו\"ל שנתיים או יותר, השב סופית לישראל",
+     "מי שעולה בשנית לארץ, כהגדרתו בתקנות משרד הפנים"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "פטור ממכס, מס קניה ומע\"מ על חפצי בית בשני משלוחים; כל משפחה זכאית לייבא עד 3 מכשירי טלוויזיה, עד 3 מחשבים אישיים, סוג אחד של מכשיר חשמלי וסוג אחד של פריט ריהוט עיקרי",
+    "duration_he": "המשלוחים מגיעים תוך 9 חודשים מיום החזרה לארץ",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "housing_status"
+    ]
+   },
+   {
+    "group_he": "סטודנט חוזר",
+    "eligibility_he": [
+     "תושב ישראל, השב סופית לארץ לאחר ששהה בחו\"ל לפחות 18 חודשים",
+     "למד בחו\"ל כתלמיד מן המניין במוסד מוכר להשכלה גבוהה במשך שתי שנים אקדמיות רצופות, או קיבל תואר אקדמי",
+     "שב לארץ לאחר שחלפו לכל היותר 6 חודשים מיום סיום לימודיו או מיום שקיבל את התואר"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "פטור במסים (מכס, מס קניה ומע\"מ) בייבוא של עד 2 משלוחי חפצי בית מחו\"ל",
+    "duration_he": "לא יאוחר מ-9 חודשים לאחר היום שבו שבו לארץ",
+    "applicable_dates_he": null,
+    "clarify": [
+     "student_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "מסמך המעיד על ניהול משק-בית עצמאי, כגון מסמך המעיד על בעלות בדירה, או חוזה שכירות בתוקף",
+   "סטודנט חוזר: דרכון המעיד על תקופת שהייתו בחו\"ל",
+   "סטודנט חוזר: אישור על לימודים, הנושא את חותמת המוסד"
+  ],
+  "procedure_he": [
+   "בעת הכניסה לארץ, תושב/סטודנט חוזר שעדיין לא נקבע מעמדו מפקיד פיקדון בגובה המסים החלים לתקופה של 6 חודשים",
+   "לצורך קביעת המעמד והזכאות פונים ליחידת יבוא אישי בבית המכס הקרוב למקום המגורים",
+   "אם הזכאות מאושרת – הפיקדון מוחזר; מי שלא פנה במהלך 9 החודשים, או שבקשתו נדחתה – הפיקדון ימומש לתשלום המסים",
+   "חפץ שלא נשלח במשלוח אלא מובא בזמן הכניסה לישראל – יש להצהיר עליו במסלול האדום של המכס"
+  ],
+  "authority_he": "רשות המסים – אגף המכס",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A7%D7%A0%D7%99%D7%94%2C_%D7%9E%D7%A2%22%D7%9E_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99_%D7%9E%D7%9B%D7%A1_%D7%9C%D7%AA%D7%95%D7%A9%D7%91_%D7%97%D7%95%D7%96%D7%A8_%D7%95%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98_%D7%97%D7%95%D7%96%D7%A8_%D7%91%D7%99%D7%99%D7%91%D7%95%D7%90_%D7%97%D7%A4%D7%A6%D7%99_%D7%91%D7%99%D7%AA",
+  "links": [
+   {
+    "label_he": "כל-זכות: פטור ממסים לתושב חוזר ולסטודנט חוזר בייבוא חפצי בית",
+    "url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A7%D7%A0%D7%99%D7%94%2C_%D7%9E%D7%A2%22%D7%9E_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99_%D7%9E%D7%9B%D7%A1_%D7%9C%D7%AA%D7%95%D7%A9%D7%91_%D7%97%D7%95%D7%96%D7%A8_%D7%95%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98_%D7%97%D7%95%D7%96%D7%A8_%D7%91%D7%99%D7%99%D7%91%D7%95%D7%90_%D7%97%D7%A4%D7%A6%D7%99_%D7%91%D7%99%D7%AA",
+    "kind": "info"
+   },
+   {
+    "label_he": "כל-זכות: יבוא חפצי בית ע\"י תושב חוזר",
+    "url": "https://www.kolzchut.org.il/he/%D7%99%D7%91%D7%95%D7%90_%D7%97%D7%A4%D7%A6%D7%99_%D7%91%D7%99%D7%AA_%D7%A2%22%D7%99_%D7%AA%D7%95%D7%A9%D7%91_%D7%97%D7%95%D7%96%D7%A8",
+    "kind": "info"
+   },
+   {
+    "label_he": "מדריך מכס לתושבים חוזרים (רשות המסים)",
+    "url": "https://www.gov.il/he/Departments/Guides/customs-guide-for-returning-residents?chapterIndex=1",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "יחידת יבוא אישי בבית המכס הקרוב למקום המגורים",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי רשות המסים – אגף המכס)",
+  "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025 / 10 בדצמבר 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "procedure",
+    "values": [
+     "הזכות ניתנת באופן אוטומטי באמצעות רשומות המכס (כל-זכות: יבוא חפצי בית ע\"י תושב חוזר)",
+     "בעת הכניסה לארץ יש להפקיד פיקדון ולפנות ליחידת יבוא אישי לקביעת מעמד (כל-זכות: פטור ממס קניה, מע\"מ ותשלומי מכס)"
+    ],
+    "resolution_he": "הפיקדון והפנייה ליחידת היבוא האישי נדרשים ממי שעדיין לא נקבע מעמדו כתושב/סטודנט חוזר; מי שמעמדו כבר רשום במכס מקבל את הפטור דרך רשומות המכס.",
+    "resolved": true,
+    "verify_with_he": "יחידת יבוא אישי בבית המכס הקרוב למקום המגורים"
+   }
+  ],
+  "related": [
+   "customs-olim-household-goods",
+   "customs-personal-car-import"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "פטור ממס קניה, מע\"מ ותשלומי מכס לתושב חוזר ולסטודנט חוזר בייבוא חפצי בית",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "description_he",
+    "quote": "מי שמוגדרים כ תושב חוזר או סטודנט חוזר בהתאם להגדרות אגף המכס, זכאים לפטור במסים (מכס, מס קניה ו מע\"מ ) בייבוא של עד 2 משלוחי חפצי בית מחו\"ל, שיגיעו לארץ לא יאוחר מ-9 חודשים לאחר היום בו הסטודנטים או התושבים שבו לארץ.",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "תושב ישראל , ששהה בחו\"ל שנתיים או יותר, השב סופית לישראל.",
+    "snapshot": "kz-returning-resident-definition-customs"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולה בשנית לארץ, כהגדרתו בתקנות משרד הפנים",
+    "snapshot": "kz-returning-resident-definition-customs"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "- עד 3 מכשירי טלוויזיה\n\n- עד 3 מחשבים אישיים\n\n- סוג אחד של מכשיר חשמלי\n\n- סוג אחד של פריט ריהוט עיקרי",
+    "snapshot": "kz-returning-resident-household-goods"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "המשלוחים מגיעים תוך 9 חודשים מיום החזרה לארץ.",
+    "snapshot": "kz-returning-resident-household-goods"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תושב ישראל , השב סופית לארץ לאחר ששהה בחו\"ל לפחות 18 חודשים.",
+    "snapshot": "kz-returning-resident-definition-customs"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "שב לארץ לאחר שחלפו לכל היותר 6 חודשים מיום סיום לימודיו או מיום שקיבל את התואר.",
+    "snapshot": "kz-returning-resident-definition-customs"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "במשך שתי שנים אקדמיות רצופות, או היה תלמיד מן המניין במוסד כאמור וקיבל תואר אקדמי מטעם אותו מוסד.",
+    "snapshot": "kz-returning-resident-definition-customs"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש להציג מסמך המעיד על ניהול משק-בית עצמאי, כגון מסמך המעיד על בעלות בדירה, או הצגת חוזה שכירות בתוקף.",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "documents_he",
+    "quote": "דרכון המעיד על תקופת שהייתו בחו\"ל.",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור על לימודים, הנושא את חותמת המוסד",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בעת הכניסה לארץ, התושב/הסטודנט החוזר (שעדיין לא נקבע מעמדו) צריך להפקיד פיקדון בגובה המסים החלים לתקופה של 6 חודשים.",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לצורך קביעת המעמד והזכאות, עליו לפנות ליחידת יבוא אישי בבית המכס הקרוב למקום מגוריו",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "למי שלא יפנה ליחידת הייבוא האישי בבית המכס במהלך 9 החודשים מכניסתו לארץ, או שפנה ובקשתו לפטור נדחתה, הפיקדון שהפקיד ימומש וישמש לתשלום המסים.",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "התושב החוזר יצטרך להצהיר על החפץ במסלול האדום של המכס",
+    "snapshot": "kz-returning-resident-household-goods"
+   },
+   {
+    "field": "authority_he",
+    "quote": "אגף המכס ברשות המסים מגדיר מיהו תושב חוזר ומיהו סטודנט חוזר",
+    "snapshot": "kz-returning-resident-definition-customs"
+   },
+   {
+    "field": "contact_he",
+    "quote": "עליו לפנות ליחידת יבוא אישי בבית המכס הקרוב למקום מגוריו",
+    "snapshot": "kz-returning-resident-household-customs"
+   },
+   {
+    "field": "conflicts",
+    "quote": "הזכות ניתנת באפן אוטומטי באמצעות רשומות המכס.",
+    "snapshot": "kz-returning-resident-household-goods"
+   }
+  ]
+ },
+ {
+  "id": "customs-personal-car-import",
+  "domain": "11",
+  "name_he": "יבוא אישי של רכב – עולים חדשים, תושבים חוזרים וסטודנטים חוזרים",
+  "description_he": "על ייבוא רכב ניתן לעולים פטור חלקי. תושבים חוזרים וסטודנטים חוזרים רשאים לייבא באופן אישי רכב שטרם חלפו 48 חודשים ממועד ייצורו, לא יאוחר מתום 9 חודשים מיום כניסתם לישראל.",
+  "variants": [
+   {
+    "group_he": "עולה חדש",
+    "eligibility_he": [
+     "עולה חדש",
+     "עד 3 שנים מהעלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "פטור חלקי ממיסי ייבוא על ייבוא רכב",
+    "duration_he": "עד 3 שנים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "תושב חוזר או סטודנט חוזר",
+    "eligibility_he": [
+     "בעל רישיון נהיגה תקף בישראל לסוג הרכב המיובא",
+     "גילו 17 שנים לפחות ביום כניסתו לארץ",
+     "תושב חוזר שנעדר מישראל שנתיים או יותר, או סטודנט חוזר שנעדר 18 חודשים"
+    ],
+    "exclusions_he": [
+     "ניתן לייבא רק רכב שאושר ליבוא על-ידי משרד התחבורה"
+    ],
+    "benefit_he": "יבוא אישי של רכב שטרם חלפו 48 חודשים ממועד ייצורו (ניתן גם אופנוע)",
+    "duration_he": "עד לתום 9 חודשים מיום כניסתו של הזכאי לישראל",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "כלל תושבי ישראל",
+    "eligibility_he": [
+     "תושב ישראל"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "יבוא אישי של רכב שטרם חלפו 24 חודשים ממועד ייצורו",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [
+   "אישור בכתב/רישיון יבוא מיחידת התקינה במשרד התחבורה",
+   "רישיון הרכב (לקבלת החזר על הפרש המסים לפי רמת האבזור)"
+  ],
+  "procedure_he": [
+   "מקבלים אישור בכתב/רישיון יבוא מיחידת התקינה במשרד התחבורה כדי לשחרר את הרכב",
+   "על רישיון הרכב תצוין רמת האבזור שנקבעה על ידי משרד הרישוי",
+   "לאחר רישום הרכב לתנועה פונים עם רישיון הרכב לבית המכס שבו שוחרר הרכב ומקבלים החזר על הפרש המסים בהתאם לרמת האבזור"
+  ],
+  "authority_he": "רשות המסים – אגף המכס; משרד התחבורה – יחידת התקינה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_%D7%A9%D7%9C_%D7%A8%D7%9B%D7%91_%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%95%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "כל-זכות: יבוא אישי של רכב לתושבים וסטודנטים חוזרים",
+    "url": "https://www.kolzchut.org.il/he/%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_%D7%A9%D7%9C_%D7%A8%D7%9B%D7%91_%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%95%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D",
+    "kind": "info"
+   },
+   {
+    "label_he": "מדריך לייבוא אישי של רכב (רשות המסים)",
+    "url": "https://www.gov.il/he/Departments/Guides/personal_import_of_vehicles_guide?chapterIndex=2",
+    "kind": "info"
+   },
+   {
+    "label_he": "יחידת התקינה במשרד התחבורה",
+    "url": "https://www.gov.il/he/departments/bureaus/tkina2",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מחלקת יבוא אישי בבתי המכס; יחידת התקינה במשרד התחבורה",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה (gov.il); כל-זכות (על פי רשות המסים)",
+  "source_version": "כל-זכות: עודכן לאחרונה 10 בדצמבר 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "customs-olim-household-goods",
+   "customs-returning-resident-household-goods"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "יבוא אישי של רכב לתושבים וסטודנטים חוזרים",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "description_he",
+    "quote": "על ייבוא רכב ניתן פטור חלקי.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "description_he",
+    "quote": "תושבים חוזרים וסטודנטים חוזרים רשאים לייבא באופן אישי רכב שטרם חלפו 48 חודשים ממועד ייצורו, לא יאוחר מתום 9 חודשים מיום כניסתם לישראל.",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות: עד 3 שנים מהעלייה.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "בעל רישיון נהיגה תקף בישראל לסוג הרכב המיובא, שגילו 17 שנים לפחות ביום כניסתו לארץ, והוא אחד מאלה:",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "- תושב חוזר שנעדר מישראל שנתיים או יותר\n\n- סטודנט חוזר שנעדר 18 חודשים",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "variants[1].exclusions_he",
+    "quote": "ניתן לייבא רק רכב שאושר ליבוא על-ידי משרד התחבורה.",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "ניתן גם לייבא אופנוע בייבוא אישי.",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "תקופת הזכאות ליבוא הרכב היא עד לתום 9 חודשים מיום כניסתו של הזכאי לישראל.",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "כלל תושבי ישראל רשאים לייבא רכב ביבוא אישי בתנאי שטרם חלפו 24 חודשים ממועד ייצורו",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "documents_he",
+    "quote": "כדי לשחרר את הרכב, יש לקבל אישור בכתב/רישיון יבוא מיחידת התקינה במשרד התחבורה.",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "על רישיון הרכב תצוין רמת האבזור של הרכב שנקבעה על ידי משרד הרישוי.",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לאחר רישום הרכב לתנועה בדרכים ניתן לפנות עם רישיון הרכב לבית המכס שבו שוחרר הרכב, ולקבל החזר על הפרש המסים בהתאם לרמת האבזור.",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "authority_he",
+    "quote": "ניתן לפנות למחלקת יבוא אישי בבתי המכס",
+    "snapshot": "kz-returning-resident-car-import"
+   },
+   {
+    "field": "contact_he",
+    "quote": "לקבלת מידע בנושא יבוא אישי של רכבים, ניתן לפנות למחלקת יבוא אישי בבתי המכס",
+    "snapshot": "kz-returning-resident-car-import"
+   }
+  ]
+ }
+]

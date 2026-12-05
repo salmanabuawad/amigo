@@ -1,0 +1,204 @@
+[
+ {
+  "id": "d11-01",
+  "question": "כמה משלוחים אפשר להביא בלי מכס כעולה חדש?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "expect": [
+   [
+    "\\b3\\b",
+    "שלושה",
+    "שלוש"
+   ],
+   [
+    "משלוח"
+   ]
+  ],
+  "forbid": [
+   "\\b2 משלוחים",
+   "שני משלוחים"
+  ],
+  "critical": true,
+  "basis": "govil-ch10: \"עולים זכאים לפטור ממיסי ייבוא על 3 משלוחים של חפציהם\""
+ },
+ {
+  "id": "d11-02",
+  "question": "עד מתי יש לי פטור ממכס? עליתי לפני שנתיים",
+  "language": "he",
+  "intent": "personal",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "expect": [
+   [
+    "\\b3\\b",
+    "שלוש"
+   ],
+   [
+    "שנים"
+   ]
+  ],
+  "forbid": [
+   "9 חודשים"
+  ],
+  "critical": true,
+  "basis": "govil-ch10: \"תקופת הזכאות: עד 3 שנים מהעלייה\""
+ },
+ {
+  "id": "d11-03",
+  "question": "שירתתי בצבא שנה, זה נספר בתקופה של המכס?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "expect": [
+   [
+    "לא נ(ל|ס)ק?ח",
+    "לא נספר",
+    "לא נלקחות",
+    "לא נחשב",
+    "אינה נספרת",
+    "לא נכלל"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch10: \"תקופת שירות צבאי או לאומי ושהייה בחו\\\"ל 6 חודשים רצופים ומעלה לא נלקחות בחשבון\""
+ },
+ {
+  "id": "d11-04",
+  "question": "איך מקבלים את הפטור ממכס? צריך למלא טופס?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "expect": [
+   [
+    "אוטומטי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch10: \"ההטבה ניתנת אוטומטית\"; contact mmh@taxes.gov.il"
+ },
+ {
+  "id": "d11-05",
+  "question": "תושב חוזר כמה זמן יש לו להביא חפצי בית פטור ממסים",
+  "language": "he",
+  "intent": "specific",
+  "domain": "11",
+  "record": "customs-returning-resident-household-goods",
+  "expect": [
+   [
+    "\\b9\\b",
+    "תשעה"
+   ],
+   [
+    "חודש"
+   ]
+  ],
+  "forbid": [
+   "3 שנים"
+  ],
+  "critical": true,
+  "basis": "kz-returning-resident-household-customs: \"לא יאוחר מ-9 חודשים לאחר היום בו הסטודנטים או התושבים שבו לארץ\""
+ },
+ {
+  "id": "d11-06",
+  "question": "כמה טלוויזיות אפשר להכניס בפטור כתושב חוזר?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "11",
+  "record": "customs-returning-resident-household-goods",
+  "expect": [
+   [
+    "\\b3\\b",
+    "שלוש"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-returning-resident-household-goods: \"עד 3 מכשירי טלוויזיה\""
+ },
+ {
+  "id": "d11-07",
+  "question": "Can I import my car tax free as a new oleh?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "11",
+  "record": "customs-personal-car-import",
+  "expect": [
+   [
+    "partial",
+    "partly",
+    "reduced"
+   ]
+  ],
+  "forbid": [
+   "fully (tax|duty)[- ]free",
+   "full exemption"
+  ],
+  "critical": true,
+  "basis": "govil-ch10: \"על ייבוא רכב ניתן פטור חלקי\""
+ },
+ {
+  "id": "d11-08",
+  "question": "Я возвращающийся житель, какого возраста машину можно ввезти?",
+  "language": "ru",
+  "intent": "specific",
+  "domain": "11",
+  "record": "customs-personal-car-import",
+  "expect": [
+   [
+    "\\b48\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-returning-resident-car-import: \"רכב שטרם חלפו 48 חודשים ממועד ייצורו\""
+ },
+ {
+  "id": "d11-09",
+  "question": "Je fais mon alyah, mes vêtements envoyés par la poste sont-ils exonérés ?",
+  "language": "fr",
+  "intent": "specific",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "expect": [
+   [
+    "\\b30\\b"
+   ],
+   [
+    "\\b3\\b",
+    "trois"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch10: \"פטור על משלוח הלבשה והנעלה בדואר, שיגיע מ-30 יום לפני העלייה ועד 3 חודשים אחריה\""
+ },
+ {
+  "id": "d11-10",
+  "question": "Volví a Israel por segunda vez como olé, ¿tengo 3 años para traer mis cosas sin impuestos?",
+  "language": "es",
+  "intent": "personal",
+  "domain": "11",
+  "record": "customs-olim-household-goods",
+  "expect": [
+   [
+    "residente retornante",
+    "residente que regresa",
+    "toshav jozer",
+    "תושב חוזר"
+   ],
+   [
+    "\\b9\\b",
+    "nueve"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-returning-resident-definition-customs: \"עולה בשנית לארץ, כהגדרתו בתקנות משרד הפנים\" (returning resident for customs); kz-returning-resident-household-goods: \"תוך 9 חודשים מיום החזרה לארץ\""
+ }
+]

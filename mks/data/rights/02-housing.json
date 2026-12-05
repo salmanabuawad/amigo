@@ -1,0 +1,689 @@
+[
+ {
+  "id": "rent-assistance-olim",
+  "domain": "2",
+  "name_he": "סיוע בשכר דירה לעולים",
+  "description_he": "עולים חסרי דירה מקבלים סיוע בשכר דירה במסגרת סל הקליטה בחודשים הראשונים, ולאחר מכן קצבת שכר דירה אוטומטית ממשרד הבינוי והשיכון. תקופת הסיוע תלויה בתאריך העלייה.",
+  "variants": [
+   {
+    "group_he": "עולים שעלו החל מ-1.3.2024",
+    "eligibility_he": [
+     "בעלי תעודת עולה בתוקף שמוגדרים חסרי דירה ושוכרים דירה ביישוב שניתן לקבל בו סיוע בשכר דירה",
+     "אין בבעלותם דירה בארץ ואינם מתגוררים בדיור ציבורי"
+    ],
+    "exclusions_he": [
+     "מקבלי סיוע בשכר דירה ממשרד הביטחון",
+     "עולים בשנת הקליטה הישירה שמקבלים סל קליטה",
+     "מתגוררים בשכירות מסובסדת בדיור הציבורי"
+    ],
+    "benefit_he": "קצבת שכר דירה אוטומטית; הסכום משתנה לפי הנתונים האישיים, לא יעלה על 95% ממחיר השכירות, ופוחת עם הוותק בארץ",
+    "duration_he": "מהחודש השביעי לעלייה ועד החודש ה-30 לעלייה",
+    "applicable_dates_he": "למי שעלו החל מ-1.3.2024",
+    "clarify": [
+     "aliyah_date",
+     "housing_status"
+    ]
+   },
+   {
+    "group_he": "עולים שעלו עד 29.2.2024",
+    "eligibility_he": [
+     "בעלי תעודת עולה בתוקף שמוגדרים חסרי דירה ושוכרים דירה ביישוב שניתן לקבל בו סיוע בשכר דירה"
+    ],
+    "exclusions_he": [
+     "מקבלי סיוע בשכר דירה ממשרד הביטחון",
+     "מתגוררים בשכירות מסובסדת בדיור הציבורי"
+    ],
+    "benefit_he": "קצבת שכר דירה אוטומטית; הסכום משתנה לפי הנתונים האישיים, לא יעלה על 95% ממחיר השכירות, ופוחת עם הוותק בארץ",
+    "duration_he": "מהחודש השמיני לעלייה; ברוב המקרים עד סוף השנה החמישית בארץ (הורים עצמאיים – עד סוף השנה השישית; חסרי דירה המתקיימים מקצבאות ביטוח לאומי – ללא הגבלת זמן)",
+    "applicable_dates_he": "למי שעלו עד 29.2.2024",
+    "clarify": [
+     "aliyah_date",
+     "housing_status",
+     "family_status"
+    ]
+   },
+   {
+    "group_he": "עולים שעלו החל מ-1.3.2024 והתגייסו לצבא או לשירות לאומי תוך 30 חודשים",
+    "eligibility_he": [
+     "התגייסו לצבא או לשירות לאומי תוך 30 חודשים מתאריך קבלת מעמד עולה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סיוע בתקופת השירות ועד 36 חודשים, בין אם הוכרו כחיילים בודדים ובין אם לא",
+    "duration_he": "עד 36 חודשים",
+    "applicable_dates_he": "למי שעלו החל מ-1.3.2024",
+    "clarify": [
+     "aliyah_date",
+     "military_status"
+    ]
+   },
+   {
+    "group_he": "מקבלי קצבאות קיום ובעלי הכנסה נמוכה",
+    "eligibility_he": [
+     "הכנסה נמוכה ועמידה בתנאי הזכאות"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סיוע גבוה יותר במקום הסיוע האוטומטי",
+    "duration_he": "מתום סל קליטה, כל עוד עונים על תנאי הזכאות",
+    "applicable_dates_he": null,
+    "clarify": [
+     "employment_status",
+     "housing_status"
+    ]
+   },
+   {
+    "group_he": "עולים שהגיעו לגיל פרישה",
+    "eligibility_he": [
+     "עלו אחרי שהגיעו לגיל פרישה ומתקיימים מקצבת זיקנה עם השלמת הכנסה, או נפגעי הנאצים עם עד 49% נכות"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "סיוע לפי המצב המשפחתי; תוספת למי שגר לבד ושוכר בשוק הפרטי. הסיוע לא יינתן אוטומטית",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group",
+     "housing_status",
+     "family_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "עולים שהתגוררו במרכז קליטה: \"אישור עזיבת מרכז קליטה\""
+  ],
+  "procedure_he": [
+   "ברוב המקרים הקצבה משולמת אוטומטית לחשבון הבנק של הזכאים",
+   "עולים שהגיעו לגיל פרישה – הסיוע לא יינתן אוטומטית",
+   "מקבלי קצבאות קיום ובעלי הכנסה נמוכה שמבקשים סיוע גבוה יותר פונים לאחת מחברות ההרשמה לסיוע בדיור (מילגם, מעוף, אלונים-MGROUP)",
+   "עולים שהתגוררו במרכז קליטה ממלאים ושולחים \"אישור עזיבת מרכז קליטה\"",
+   "בשאלות – מוקד סיוע בשכר דירה לעולים *2310"
+  ],
+  "authority_he": "משרד הבינוי והשיכון (לאחר תקופת סל הקליטה של משרד העלייה והקליטה)",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "סכומי הסיוע למי שעלו החל מ-1.3.2024 (משרד הבינוי והשיכון)",
+    "url": "https://www.gov.il/he/pages/rental-assistance-for-olim",
+    "kind": "info"
+   },
+   {
+    "label_he": "סכומי הסיוע למי שעלו עד 29.2.2024 (משרד הבינוי והשיכון)",
+    "url": "https://www.gov.il/he/Departments/General/rental_assistance_to_olim",
+    "kind": "info"
+   },
+   {
+    "label_he": "חברות ההרשמה לסיוע בדיור",
+    "url": "https://www.gov.il/he/departments/Bureaus?OfficeId=c515b1b2-3163-499e-bdbd-8849147c5ada&categories=d2f90bb2-7c51-4ed1-9b13-315ebdc7d0d7",
+    "kind": "contact"
+   },
+   {
+    "label_he": "מוקד סיוע בשכר דירה לעולים",
+    "url": "https://www.gov.il/he/departments/general/contact_rent_companies_immigrants",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מוקד סיוע בשכר דירה לעולים (משרד הבינוי והשיכון): *2310; א'-ה' 8:00-16:00, ו' 8:00-12:00; פקס 077-6036792. מדריך gov.il מציין גם: *8583 שלוחה 4.",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי משרד הבינוי והשיכון); מדריך זכויות לעולים החדשים, gov.il",
+  "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "conflict",
+  "conflicts": [
+   {
+    "field": "duration",
+    "values": [
+     "מהחודש ה-7 ועד החודש ה-30 לעלייה (מדריך הזכויות gov.il, פרק 3)",
+     "מהחודש ה-8 ועד סוף השנה החמישית בארץ (כל-זכות, למי שעלו עד 29.2.2024)"
+    ],
+    "resolution_he": "אין סתירה: הכללים תלויים בתאריך העלייה. לפי כל-זכות: \"מי שעלו עד תאריך ה-29.2.2024 זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון החל מהחודש השמיני לעלייתם\" ו\"ברוב המקרים הסיוע ניתן עד לסוף השנה החמישית בארץ\"; ואילו \"מי שעלו החל מתאריך ה-1.3.2024 זכאים אוטומטית ... החל מהחודש השביעי לעלייתם\" ו\"הסיוע ניתן עד לחודש ה-30 לעלייתם לארץ\". מדריך gov.il (פרק 3) מתאר את הכלל הנוכחי, החל על מי שעלו מ-1.3.2024. יש לשאול את התושב מתי עלה.",
+    "resolved": true,
+    "verify_with_he": "מוקד סיוע בשכר דירה לעולים של משרד הבינוי והשיכון *2310"
+   },
+   {
+    "field": "contact",
+    "values": [
+     "*2310 (כל-זכות: מוקד סיוע בשכר דירה לעולים של משרד הבינוי והשיכון)",
+     "*8583 שלוחה 4 (מדריך gov.il פרק 7: מוקד לשאלות בנושא קצבאות שכר דירה)"
+    ],
+    "resolution_he": null,
+    "resolved": false,
+    "verify_with_he": "משרד העלייה והקליטה *2994"
+   }
+  ],
+  "related": [
+   "absorption-basket",
+   "public-housing-olim",
+   "mortgage-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "סיוע בשכר דירה לעולים (זכות)",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "בחודשים הראשונים לעלייתם ארצה ניתן לעולים חסרי דירה סיוע בשכר דירה במסגרת סל הקליטה",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "לאחר מכן העולים זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "מי שעלו החל מתאריך ה-1.3.2024 זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון החל מהחודש השביעי לעלייתם.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "הסיוע ניתן עד לחודש ה-30 לעלייתם לארץ.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "משך הסיוע: מהחודש ה-7 לעלייה ועד החודש ה-30 לעלייה.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בעלי תעודת עולה בתוקף שמוגדרים חסרי דירה ושוכרים דירה ב יישוב שניתן לקבל בו סיוע בשכר דירה .",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בתנאי שאין בבעלותכם דירה בארץ ואינכם מתגוררים בדיור ציבורי.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "מי שמקבלים סיוע בשכר דירה ממשרד הביטחון.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "עולים הנמצאים בשנת הקליטה הישירה ומקבלים סל קליטה .",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "מי שמתגוררים בשכירות מסובסדת ב דיור הציבורי .",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "גובה הסיוע משתנה בהתאם לנתונים האישיים, ולא יעלה על 95% ממחיר השכירות.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "סכומי הסיוע הולכים ופוחתים בהתאם לוותק של העולה בארץ.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[1].applicable_dates_he",
+    "quote": "מי שעלו עד תאריך ה-29.2.2024 זכאים אוטומטית לקצבת שכר דירה מטעם משרד הבינוי והשיכון החל מהחודש השמיני לעלייתם.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "ברוב המקרים הסיוע ניתן עד לסוף השנה החמישית בארץ.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "הורים עצמאיים (הורים יחידים) זכאים לסיוע עד לסוף השנה השישית בארץ.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "עולים חסרי דירה שמתקיימים מקצבאות ביטוח לאומי ימשיכו לקבל סיוע בשכר דירה ללא הגבלת זמן.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[2].eligibility_he",
+    "quote": "יחידים שהתגייסו לצבא או לשירות לאומי תוך 30 חודשים מתאריך קבלת מעמד עולה זכאים לסיוע בתקופת השירות ועד 36 חודשים, בין אם הם הוכרו כ חיילים בודדים ובין אם לא.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[3].benefit_he",
+    "quote": "מי שהכנסתו נמוכה ועונה על תנאי הזכאות יכול להגיש בקשה לסיוע גבוה יותר במקום הסיוע האוטומטי",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[3].duration_he",
+    "quote": "תקופת הסיוע: מתום סל קליטה.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[3].duration_he",
+    "quote": "משך הסיוע: כל עוד עונים על תנאי הזכאות.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "variants[4].eligibility_he",
+    "quote": "מי שעלו לארץ אחרי שהגיעו ל גיל פרישה יהיו זכאים לסיוע אם הם מתקיימים מ קצבת זיקנה (קצבת אזרח ותיק) עם השלמת הכנסה , או אם הם נפגעי הנאצים עם עד 49% נכות.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[4].benefit_he",
+    "quote": "מי שהגיעו לגיל פרישה ושוכרים דירה בשוק הפרטי ולא מקרוב משפחה מקרבה ראשונה זכאים לתוספת סיוע על המגורים לבד.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "variants[4].benefit_he",
+    "quote": "הסיוע לא יינתן אוטומטית לעולים שהגיעו ל גיל פרישה אחרי עלייתם.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "עולים שהתגוררו במרכז קליטה צריכים למלא ולשלוח \"אישור עזיבת מרכז קליטה\".",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "במרבית המקרים קצבת שכר הדירה משולמת באופן אוטומטי ישירות לחשבון הבנק של הזכאים.",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מקבלי קצבאות קיום ובעלי הכנסה נמוכה שמבקשים לקבל סיוע גבוה יותר יפנו לאחת מחברות ההרשמה לסיוע בדיור",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להגיש בקשה לאחת מחברות ההרשמה לסיוע בדיור (מילגם, מעוף, אלונים-MGROUP).",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בשאלות ובירורים ניתן להתקשר ל מוקד סיוע בשכר דירה לעולים בטלפון *2310",
+    "snapshot": "kz-rent-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "משרד הבינוי והשיכון מפקיד את הסיוע אוטומטית לחשבון הבנק שלכם.",
+    "snapshot": "govil-ch03"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן להתקשר למוקד בטלפון *2310",
+    "snapshot": "kz-rent-hotline-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימים א'-ה' בשעות 8:00 - 16:00",
+    "snapshot": "kz-rent-hotline-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימי ו' בשעות 8:00 - 12:00",
+    "snapshot": "kz-rent-hotline-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בפקס 077-6036792",
+    "snapshot": "kz-rent-hotline-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 8583 * - למידע עבור עולים - שלוחה 4",
+    "snapshot": "govil-ch07"
+   },
+   {
+    "field": "contact_he",
+    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994",
+    "snapshot": "kz-rent-olim"
+   }
+  ]
+ },
+ {
+  "id": "public-housing-olim",
+  "domain": "2",
+  "name_he": "דיור ציבורי לעולים",
+  "description_he": "עולים חסרי דירה עשויים להיות זכאים לדיור ציבורי מטעם משרד העלייה והקליטה למשך 15 שנה מיום עלייתם; בזמן ההמתנה לדירה ניתן לקבל סיוע מוגדל בשכר דירה.",
+  "variants": [
+   {
+    "group_he": "עולים בעלי תעודת זכאות לסיוע בדיור בתוקף",
+    "eligibility_he": [
+     "בעלי תעודת זכאות לסיוע בדיור בתוקף",
+     "בהתאם לאמות מידה הקבועות בנוהל המשרד"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "דירה בדיור הציבורי בשכר דירה מסובסד; בזמן ההמתנה – סיוע מוגדל בשכר דירה, בכפוף להצגת חוזה שכירות",
+    "duration_he": "15 שנה מיום העלייה; לאחר מכן מי שעונה על ההגדרה מועבר לטיפול משרד הבינוי והשיכון",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "housing_status"
+    ]
+   },
+   {
+    "group_he": "אזרחים ותיקים (\"עולים קשישים\") שעלו החל מ-01.09.1989",
+    "eligibility_he": [
+     "גברים מעל גיל 67 ונשים מעל גיל 64 ביום הפנייה",
+     "מתקיימים מקצבת זיקנה בתוספת השלמת הכנסה או מקצבת נכות"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "תקופת זכאות בלתי מוגבלת לסיוע בדיור ציבורי, באחריות משרד הקליטה",
+    "duration_he": "בלתי מוגבלת",
+    "applicable_dates_he": "למי שעלו החל מ-01.09.1989",
+    "clarify": [
+     "aliyah_date",
+     "age_group"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "לבדיקת הזכאות יש לפנות ליועץ תחום דיור במשרד העלייה והקליטה באזור המגורים",
+   "הוצאת תעודת זכאות לדיור ציבורי",
+   "מי שלא עונה על תנאי הזכאות – פנייה לוועדת חריגים",
+   "המתנה לדירה; בזמן ההמתנה ניתן לקבל סיוע מוגדל בשכר דירה (בכפוף להצגת חוזה שכירות)",
+   "קבלת דירה בדיור הציבורי"
+  ],
+  "authority_he": "משרד העלייה והקליטה (ומשרד הבינוי והשיכון)",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%A8_%D7%A6%D7%99%D7%91%D7%95%D7%A8%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "זכאות לדיור ציבורי – משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/Departments/General/olim_public_housing_eligibility",
+    "kind": "info"
+   },
+   {
+    "label_he": "מיקום בתור לקבלת דירה",
+    "url": "https://www.gov.il/he/Departments/publications/reports/public_housing_reports_2018",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "יועץ תחום דיור במשרד העלייה והקליטה באזור המגורים; תוספת שכר דירה לממתינים לדיור ציבורי – מוקד משרד הבינוי והשיכון *2310",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי משרד העלייה והקליטה); מדריך זכויות לעולים החדשים, gov.il",
+  "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "partial",
+  "conflicts": [],
+  "related": [
+   "rent-assistance-olim",
+   "mortgage-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "דיור ציבורי לעולים (זכות)",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים חסרי דירה עשויים להיות זכאים לדיור ציבורי מטעם משרד העלייה והקליטה למשך 15 שנה מיום עלייתם לארץ.",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "ניתן לקבל סיוע מוגדל בשכר דירה לדירה ששוכרים בזמן ההמתנה",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים בעלי תעודת זכאות לסיוע בדיור בתוקף.",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "קבוצות עולים מסוימות עשויות להיות זכאיות לגור בדירה בדיור הציבורי, בהתאם לאמות מידה הקבועות בנוהל המשרד.",
+    "snapshot": "govil-ch07"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "דיור ציבורי הוא מאגר דירות בבעלות המדינה המוצעות לזכאים בשכר דירה מסובסד.",
+    "snapshot": "govil-ch07"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הממתינים עשויים להיות זכאים לקבל סיוע מוגדל בשכר דירה, בכפוף להצגת חוזה שכירות.",
+    "snapshot": "govil-ch07"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות לעולים היא 15 שנה מיום עלייתם.",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "לאחר 15 שנים, מי שעונים על הגדרת הזכאות של משרד העלייה והקליטה יועברו לטיפולו של משרד הבינוי והשיכון",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "אזרחים ותיקים (\"עולים קשישים\") שעלו לארץ החל מ-01.09.1989 אם ביום פנייתם ענו על התנאים - גברים מעל גיל 67 ונשים מעל גיל 64 שמתקיימים מ קצבת זיקנה (קצבת אזרח ותיק) בתוספת השלמת הכנסה או מ קצבת נכות .",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "אוכלוסיות העולים הבאות נהנות מתקופת זכאות בלתי מוגבלת לסיוע בדיור ציבורי, והטיפול בעניינן ממשיך להיות תחת אחריות משרד הקליטה",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש לפנות ליועץ תחום דיור במשרד העלייה והקליטה באזור המגורים.",
+    "snapshot": "govil-ch07"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הוצאת תעודת זכאות לדיור ציבורי",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "פנייה לוועדת חריגים למי שלא עונים על תנאי הזכאות",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "המתנה לדירה בדיור הציבורי",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "קבלת דירה בדיור הציבורי",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "דיור ציבורי מטעם משרד העלייה והקליטה",
+    "snapshot": "kz-public-housing-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "יש לפנות ליועץ תחום דיור במשרד העלייה והקליטה באזור המגורים.",
+    "snapshot": "govil-ch07"
+   },
+   {
+    "field": "contact_he",
+    "quote": "תוספת שכר דירה לעולים חדשים הממתינים לדיור ציבורי של משרד הקליטה",
+    "snapshot": "kz-rent-hotline-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ניתן להתקשר למוקד בטלפון *2310",
+    "snapshot": "kz-rent-hotline-olim"
+   }
+  ]
+ },
+ {
+  "id": "mortgage-olim",
+  "domain": "2",
+  "name_he": "סיוע ברכישת דירה (משכנתא) לעולים",
+  "description_he": "עולים בעלי תעודת עולה בתוקף שמוגדרים \"חסרי דירה\" עשויים לקבל משכנתא בתנאים משופרים לרכישת דירה או בניית בית, בתוך 15 שנים מעלייתם.",
+  "variants": [
+   {
+    "group_he": "משפחות עולים",
+    "eligibility_he": [
+     "בעלי תעודת עולה בתוקף שמוגדרים חסרי דירה",
+     "בתוך 15 שנה מיום העלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "ניקוד אוטומטי: בשנה הראשונה לעלייה לפחות 1,700 נקודות; מעל שנה בארץ לפחות 1,800 נקודות; ייתכנו תוספות לפי המצב",
+    "duration_he": "15 שנה מיום העלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "family_status",
+     "housing_status"
+    ]
+   },
+   {
+    "group_he": "עולים יחידים מגיל 21",
+    "eligibility_he": [
+     "בעלי תעודת עולה בתוקף שמוגדרים חסרי דירה",
+     "בתוך 15 שנה מיום העלייה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הלוואה מובטחת לפי 600 נקודות ותוספת לפי המצב; מעל גיל 45 – תוספת 400 נקודות; סך הניקוד ליחיד לא יעלה על 1,690 נקודות",
+    "duration_he": "15 שנה מיום העלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date",
+     "age_group",
+     "family_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת עולה",
+   "תעודות זהות",
+   "אישור שירות בצה\"ל",
+   "תעודת נישואין (לזוגות נשואים)"
+  ],
+  "procedure_he": [
+   "לקבלת סיוע נדרשת תעודת זכאות בתוקף מטעם משרד הבינוי והשיכון ומשרד העלייה והקליטה",
+   "לשם הנפקת תעודת הזכאות יש לפנות לאחד מהבנקים למשכנתאות ולהציג את המסמכים",
+   "תעודת הזכאות מונפקת לזמן קצוב, לרוב לשנה אחת בלבד",
+   "גובה המשכנתא תלוי בביטחונות שהבנק דורש ובהון עצמי של לפחות 25% מסכום רכישת הדירה"
+  ],
+  "authority_he": "משרד הבינוי והשיכון ומשרד העלייה והקליטה",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A8%D7%9B%D7%99%D7%A9%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%28%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90%29_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "סיוע במשכנתא לעולים – משרד הבינוי והשיכון",
+    "url": "https://www.gov.il/he/Departments/Topics/mortgage_assistance_new_immigrant",
+    "kind": "info"
+   },
+   {
+    "label_he": "יצירת קשר בנושא משכנתאות",
+    "url": "https://www.gov.il/he/Departments/General/mortgage_contact",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "מוקד המידע של משרד העלייה והקליטה *2994",
+  "geography": "national",
+  "source_authority": "כל-זכות (על פי משרד הבינוי והשיכון ומשרד העלייה והקליטה); מדריך זכויות לעולים החדשים, gov.il",
+  "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "public-housing-olim",
+   "rent-assistance-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "סיוע ברכישת דירה (משכנתא) לעולים (זכות)",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "בעלי תעודת עולה בתוקף שמוגדרים \"חסרי דירה\" עשויים לקבל לסיוע ברכישת דירה או בניית בית בתקופה של 15 שנים מעלייתם לארץ",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים המוגדרים \"חסרי דירה\" עשויים לקבל משכנתא ממשלתית בתנאים משופרים בעת רכישת דירה",
+    "snapshot": "govil-ch07"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "משפחות, משפחות שבראשן הורה עצמאי (משפחות חד הוריות) ויחידים, בעלי תעודת עולה בתוקף שמוגדרים כ חסרי דירה .",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות נמשכת 15 שנה מיום העלייה לארץ.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "משפחות בשנה הראשונה לעלייתן יקבלו סיוע (לפי ניקוד אוטומטי) בשיעור 1,700 נקודות לפחות.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "משפחות הנמצאות בארץ מעל שנה יקבלו סיוע (לפי ניקוד אוטומטי) בשיעור 1,800 נקודות לפחות.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בהתאם למצבן, המשפחות עשויות להיות זכאיות לתוספת לסיוע שנקבע לפי הניקוד האוטומטי.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "עולים יחידים מגיל 21 ומעלה זכאים להלוואה מובטחת (לפי ניקוד אוטומטי) בשיעור 600 נקודות ולתוספת ניקוד בהתאם למצבם.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "עולים יחידים מעל גיל 45 יקבלו תוספת ניקוד של 400 נקודות.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "בכל מקרה, סך הניקוד ליחיד לא יעלה על 1,690 נקודות.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "לשם הנפקת תעודת הזכאות, יש לפנות לאחד מהבנקים למשכנתאות ולהציג את המסמכים הבאים:",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור שירות בצה\"ל",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודת נישואין (לזוגות נשואים)",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לקבלת סיוע בדיור נדרשת תעודת זכאות בתוקף מטעם משרד הבינוי והשיכון ומשרד העלייה והקליטה.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "תעודת הזכאות מונפקת לזמן קצוב, לרוב ל שנה אחת בלבד, ובכפוף לתקופת הזכאות כעולה.",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בנק ישראל בנושא הון עצמי בגובה של לפחות 25% מסכום רכישת הדירה",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "תעודת זכאות בתוקף מטעם משרד הבינוי והשיכון ומשרד העלייה והקליטה",
+    "snapshot": "kz-mortgage-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד המידע של משרד העלייה והקליטה 2994*",
+    "snapshot": "kz-mortgage-olim"
+   }
+  ]
+ }
+]

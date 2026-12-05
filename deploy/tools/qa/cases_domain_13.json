@@ -1,0 +1,200 @@
+[
+ {
+  "id": "d13-01",
+  "question": "מה הטלפון של המוקד העסקי לעולים?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "13",
+  "record": "biz-moia-business-info-center",
+  "expect": [
+   [
+    "8115",
+    "2994"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "moia-2binisrael-business: \"בטלפון מישראל: 8115* (24/7 למעט בשבתות ובחגים)\"; govil-ch10: \"מוקד המידע העסקי של משרד העלייה והקליטה: 2994* שלוחה 2\""
+ },
+ {
+  "id": "d13-02",
+  "question": "איך מבקשים ייעוץ עסקי מסובסד ממעוף?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "13",
+  "record": "biz-sba-maof-subsidized-consulting",
+  "expect": [
+   [
+    "פורטל",
+    "sbacustomerportal"
+   ],
+   [
+    "הזדהות"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "sba-subsidized-consulting: \"נכנסים לפורטל הלקוחות של הסוכנות לעסקים קטנים ובינוניים - בוחרים בקטגוריית \\\"העסקים שלי\\\" - מזדהים באמצעות מערכת ההזדהות הלאומית\""
+ },
+ {
+  "id": "d13-03",
+  "question": "כמה עולה שעת יעוץ במעוף",
+  "language": "he",
+  "intent": "specific",
+  "domain": "13",
+  "record": "biz-sba-maof-subsidized-consulting",
+  "expect": [
+   [
+    "(?<!\\d)80(?!\\d)"
+   ],
+   [
+    "(?<!\\d)130(?!\\d)"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "sba-subsidized-consulting: \"העלות הכוללת ליזם, או בעל העסק, עבור שעת ייעוץ בחבילה הראשונה תהיה בין 130-80 ₪ בתוספת מע\\\"מ.\""
+ },
+ {
+  "id": "d13-04",
+  "question": "אני עולה חדש בנתניה ורוצה לפתוח עסק, מי יכול לעזור לי?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "13",
+  "record": "biz-netanya-mati-olim-counseling",
+  "expect": [
+   [
+    "מט\"?י",
+    "מרכז טיפוח יזמות"
+   ],
+   [
+    "אגף הקליטה",
+    "קליטה"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "netanya-klita-consultation: \"משרד הקליטה, מט\\\"י ואגף הקליטה העירוני פועלים בשיתוף פעולה ... הרצאות, סדנאות וייעוץ עסקי (מטעם מט\\\"י) בדבר פתיחת עסק בישראל\""
+ },
+ {
+  "id": "d13-05",
+  "question": "כמה אפשר לקבל בהלוואה בערבות מדינה לעסק בהקמה?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "13",
+  "record": "biz-state-guaranteed-loan",
+  "expect": [
+   [
+    "500[\\s,.  ]?000"
+   ],
+   [
+    "8\\s?%"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "sba-state-guaranteed-loan: \"עסקים בהקמה ... סכום ההלוואה המרבי: 500,000 ש\\\"ח או עד 8% ממחזור המכירות לא כולל מע\\\"מ\""
+ },
+ {
+  "id": "d13-06",
+  "question": "אילו מסמכים צריך בשביל רישיון עסק בנתניה?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "13",
+  "record": "biz-netanya-business-license",
+  "expect": [
+   [
+    "תכנית עסק",
+    "תוכנית עסק",
+    "גרמושק"
+   ],
+   [
+    "תעודת זהות"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "netanya-business-licensing: \"לטופס הבקשה יש לצרף תכנית עסק.\"; \"תעודת זהות + צילום תעודת זהות\""
+ },
+ {
+  "id": "d13-07",
+  "question": "Is there a free online course for people who want to start a business?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "13",
+  "record": "biz-yozmim-esek-course",
+  "expect": [
+   [
+    "(?i)yozmim",
+    "יוזמים",
+    "(?i)\\bSBA\\b",
+    "(?i)small and medium",
+    "(?i)ma'?of"
+   ],
+   [
+    "(?i)online",
+    "(?i)digital"
+   ]
+  ],
+  "forbid": [
+   "(?i)only (for )?(people of )?ethiopian"
+  ],
+  "critical": false,
+  "basis": "sba-yozmim-esek: \"הקורס מתקיים במתכונת דיגיטלית ... אין דרישות קדם מיוחדות, והקורס מתאים לכל מי שמעוניין\""
+ },
+ {
+  "id": "d13-08",
+  "question": "Я репатриант, помогает ли министерство алии предпринимателям открыть бизнес?",
+  "language": "ru",
+  "intent": "specific",
+  "domain": "13",
+  "record": "biz-moia-entrepreneur-support",
+  "expect": [
+   [
+    "(?i)консульт"
+   ],
+   [
+    "(?i)бизнес",
+    "(?i)предпри"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch08: \"משרדנו מסייע לעולים בהקמת עסקים חדשים, קידום וביסוס עסקים קיימים ומתן ייעוץ עסקי, כלכלי ופיננסי.\""
+ },
+ {
+  "id": "d13-09",
+  "question": "Soy olé y quiero abrir un negocio, ¿cuántas horas de asesoría subsidiada puedo recibir?",
+  "language": "es",
+  "intent": "personal",
+  "domain": "13",
+  "record": "biz-sba-maof-subsidized-consulting",
+  "expect": [
+   [
+    "(?<!\\d)15(?!\\d)"
+   ],
+   [
+    "(?<!\\d)60(?!\\d)"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "sba-subsidized-consulting: \"התכנית מעניקה חבילות ייעוץ מסובסדות בהיקף של 15-60 שעות\""
+ },
+ {
+  "id": "d13-10",
+  "question": "ንግድ ለመጀመር በመንግስት ዋስትና ብድር ስንት ማግኘት እችላለሁ?",
+  "language": "am",
+  "intent": "specific",
+  "domain": "13",
+  "record": "biz-state-guaranteed-loan",
+  "expect": [
+   [
+    "500[\\s,.  ]?000"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "sba-state-guaranteed-loan: \"סכום ההלוואה המרבי: 500,000 ש\\\"ח או עד 8% ממחזור המכירות\""
+ }
+]

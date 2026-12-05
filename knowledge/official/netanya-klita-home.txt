@@ -1,0 +1,46 @@
+קליטת עלייה ושילוב חברתי | עיריית נתניה
+https://www.netanya.muni.il/Residents/AliyahandIntegration/Pages/default.aspx
+fetched: 2026-12-05T08:13Z
+
+קליטת עלייה ושילוב חברתי | עיריית נתניה class="breadcrumbs">PlaceHolderMain">
+
+-
+
+פניה למוקד 106
+
+-
+
+שירותים ותשלומים
+
+-
+
+בינה-תניה צאט
+
+מיקום דף זה הוא:
+
+- האתר הרשמי של עיריית נתניה [https://www.netanya.muni.il/]
+- תושבים [https://www.netanya.muni.il/Residents]
+- קליטת עלייה ושילוב חברתי [https://www.netanya.muni.il/Residents/AliyahandIntegration]
+- דפים [https://www.netanya.muni.il/Residents/AliyahandIntegration/_layouts/15/listform.aspx?ListId=%7BBDC20F1C%2DA1CE%2D49FF%2DA2FA%2DBE6BBE2689A5%7D&PageType=0]
+- default
+
+-->
+
+קליטת עלייה ושילוב חברתי
+
+0">
+
+-
+4" href="{{flash.linq}}">
+
+{{ShortDate(flash.StartValidityDateTime)}}
+{{flash.Title}} {{flash.Description}}
+
+{{ShortDate(flash.StartValidityDateTime)}}
+{{flash.Title}} {{flash.Description}}
+
+קישור לכל הדיווחים [https://www.netanya.muni.il/news/Pages/Allreports.aspx]
+
+-->
+
+לא

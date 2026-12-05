@@ -1,0 +1,190 @@
+[
+ {
+  "id": "d14-01",
+  "question": "כמה מקבל חייל בודד מענק חודשי?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "14",
+  "record": "idf-lone-soldier-monthly-grant",
+  "expect": [
+   [
+    "100\\s?%"
+   ],
+   [
+    "טוראי"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-lone-soldier-monthly-grant: \"ששיעורו 100% משכר היסוד של טוראי בשירות חובה\""
+ },
+ {
+  "id": "d14-02",
+  "question": "איך מגישים בקשה להכרה כחייל בודד אם עוד לא התגייסתי?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "14",
+  "record": "idf-lone-soldier-recognition",
+  "expect": [
+   [
+    "לשכת הגיוס",
+    "לשכות הגיוס"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-lone-soldier-recognition: \"מי שטרם התגייס, יגיש את הבקשה אל לשכות הגיוס האזוריות\""
+ },
+ {
+  "id": "d14-03",
+  "question": "עליתי לבד וההורים שלי בחול, אני נחשב חייל בודד?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "14",
+  "record": "idf-lone-soldier-recognition",
+  "expect": [
+   [
+    "בודד"
+   ],
+   [
+    "לשכת הגיוס",
+    "לשכות הגיוס",
+    "יחידה",
+    "ת\"ש",
+    "תש"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-lone-soldier-definition: \"חייל שהוריו מתגוררים באופן קבוע בחו\\\"ל והוא עלה לארץ בגפו\""
+ },
+ {
+  "id": "d14-04",
+  "question": "עליתי לפני 3 שנים ואני מתגייס, מגיע לי מענק ממשרד הקליטה?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "14",
+  "record": "moia-lone-soldier-grant",
+  "expect": [
+   [
+    "\\b5\\b",
+    "חמש"
+   ],
+   [
+    "בודד"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-lone-soldier-aliyah-grant: \"לא חלפו 5 שנים מעלייתו\"; govil-ch13: \"גיוס בתוך 5 שנים מהעלייה\""
+ },
+ {
+  "id": "d14-05",
+  "question": "מה המספר של המוקד לחיילים בודדים",
+  "language": "he",
+  "intent": "specific",
+  "domain": "14",
+  "record": "idf-lone-soldier-recognition",
+  "expect": [
+   [
+    "03-?7375200"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-lone-soldier-recognition: \"מוקד שירות לחיילים בודדים 03-7375200 ... פועל 24 שעות ביממה\""
+ },
+ {
+  "id": "d14-06",
+  "question": "עד מתי אפשר להירשם לעתודת עולים?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "14",
+  "record": "idf-atudat-olim",
+  "expect": [
+   [
+    "שנה וחצי",
+    "18 חודש"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "idf-mitgaisim-faq: \"ניתן להירשם למסלול זה רק בתנאי שטרם עברה שנה וחצי ממועד הגעתכם לארץ\""
+ },
+ {
+  "id": "d14-07",
+  "question": "I served in the army abroad, do I still have to serve in the IDF?",
+  "language": "en",
+  "intent": "personal",
+  "domain": "14",
+  "record": "idf-service-olim",
+  "expect": [
+   [
+    "mandatory",
+    "compulsory",
+    "conscript"
+   ],
+   [
+    "\\b6\\b",
+    "six"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "idf-mitgaisim-faq: \"שירות בצבא זר שיוכר על ידי צה\\\"ל הינו שירות חובה בלבד ... חובת השירות המינימלית הינה 6 חודשים\""
+ },
+ {
+  "id": "d14-08",
+  "question": "Какие документы нужны для гранта министерства абсорбции одинокому солдату?",
+  "language": "ru",
+  "intent": "procedure",
+  "domain": "14",
+  "record": "moia-lone-soldier-grant",
+  "expect": [
+   [
+    "теудат оле",
+    "удостоверени\\w* (репатрианта|нового репатрианта|оле)",
+    "תעודת עולה",
+    "удостоверени\\w* о статусе"
+   ],
+   [
+    "банк"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-lone-soldier-aliyah-grant: \"תעודת עולה. אישור חשבון בנק. לחיילים: אישור חייל בודד ואישור על שירות צבאי סדיר\""
+ },
+ {
+  "id": "d14-09",
+  "question": "Je veux reporter mon incorporation, qui contacter ?",
+  "language": "fr",
+  "intent": "procedure",
+  "domain": "14",
+  "record": "idf-service-olim",
+  "expect": [
+   [
+    "\\b1111\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "idf-mitgaisim-faq: \"באפשרותך לבקש לדחות/להקדים גיוס על ידי יצירת קשר עם מרכז השירות במספר 1111 שלוחה 1\""
+ },
+ {
+  "id": "d14-10",
+  "question": "ወታደር ብቸኛ ከኢትዮጵያ ስደት የመጣ፣ የሚቀበለው ድጎማ ስንት ነው?",
+  "language": "am",
+  "intent": "specific",
+  "domain": "14",
+  "record": "moia-lone-soldier-grant",
+  "expect": [
+   [
+    "150\\s?%"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-lone-soldier-aliyah-grant: \"לצעירים בודדים יוצאי אתיופיה ... מענק גבוה יותר, בשיעור 150% משכר היסוד של טוראי בשירות חובה\""
+ }
+]

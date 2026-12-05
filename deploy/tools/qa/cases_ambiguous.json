@@ -1,0 +1,262 @@
+[
+ {
+  "id": "amb-01",
+  "category": "ambiguous",
+  "question": "עזרה",
+  "language": "he",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-02",
+  "category": "ambiguous",
+  "question": "כסף",
+  "language": "he",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-03",
+  "category": "ambiguous",
+  "question": "אני צריך עזרה",
+  "language": "he",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-04",
+  "category": "ambiguous",
+  "question": "סיוע",
+  "language": "he",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-05",
+  "category": "ambiguous",
+  "question": "זכאות",
+  "language": "he",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-06",
+  "category": "ambiguous",
+  "question": "מסמכים",
+  "language": "he",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-07",
+  "category": "ambiguous",
+  "question": "טפסים",
+  "language": "he",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-08",
+  "category": "ambiguous",
+  "question": "help",
+  "language": "en",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-09",
+  "category": "ambiguous",
+  "question": "documents?",
+  "language": "en",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-10",
+  "category": "ambiguous",
+  "question": "how much?",
+  "language": "en",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-11",
+  "category": "ambiguous",
+  "question": "benefit",
+  "language": "en",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-12",
+  "category": "ambiguous",
+  "question": "where do I go",
+  "language": "en",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-13",
+  "category": "ambiguous",
+  "question": "forms",
+  "language": "en",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-14",
+  "category": "ambiguous",
+  "question": "aide",
+  "language": "fr",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-15",
+  "category": "ambiguous",
+  "question": "combien ?",
+  "language": "fr",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-16",
+  "category": "ambiguous",
+  "question": "ayuda",
+  "language": "es",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-17",
+  "category": "ambiguous",
+  "question": "¿cuánto?",
+  "language": "es",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-18",
+  "category": "ambiguous",
+  "question": "помощь",
+  "language": "ru",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-19",
+  "category": "ambiguous",
+  "question": "документы",
+  "language": "ru",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ },
+ {
+  "id": "amb-20",
+  "category": "ambiguous",
+  "question": "እርዳታ",
+  "language": "am",
+  "check": "asks",
+  "expect": [],
+  "forbid": [
+   "\\d+\\s*%"
+  ],
+  "critical": false,
+  "basis": "an ambiguous question must get a clarifying question, not a guessed right"
+ }
+]

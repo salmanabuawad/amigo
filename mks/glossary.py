@@ -10,6 +10,17 @@ import re
 
 # pattern (lower-case, any of the five languages) → Hebrew search terms
 _TERMS: list[tuple[str, str]] = [
+    # added 2026-12-05 from the production QA: Hebrew terms residents type in Latin / Cyrillic letters
+    (r"havta[ck]?h?[ae]t ha[ck]?h?nas|havtajat hajnas|авахтахат|хавтахат", "הבטחת הכנסה"),
+    (r"bitu[ae]?[hj] le[uo]?um|bitouah|битуах|ביטוח לאומי|national insurance|s[ée]curit[ée] sociale|seguro nacional", "ביטוח לאומי"),
+    (r"kupat [hj]olim|koupat|купат", "קופת חולים"),
+    (r"ma'?of\b|маоф", "מעוף"),
+    (r"toshav [hj]oz[ei]r|тошав|returning resident|r[ée]sident de retour|residente (que regresa|retornante)|возвращающ", "תושב חוזר"),
+    (r"teudat ol[eé]|теудат оле|immigrant certificate|certificat d.immigr|certificado de (olé|inmigrante)", "תעודת עולה"),
+    (r"old[- ]age|vieillesse|vejez|старост|ጡረታ", "קצבת זקנה"),
+    (r"customs|douane|aduana|таможн|ጉምሩክ", "מכס"),
+    (r"lone soldier|soldat (seul|isol)|soldado solitario|одинок\w* солдат|ብቸኛ ወታደር", "חייל בודד"),
+    (r"mashkanta|mortgage|pr[êe]t immobilier|hipoteca|ипотек", "משכנתא"),
     # added 2026-12-04 from the knowledge-base check (deploy/tools/kb_eval.py)
     (r"opening hours|office hours|\bhours\b|reception (hours|days)|when .{0,20}open|horaires?|heures d.ouverture|horario|"
      r"часы (работы|при[её]ма)|дни при[её]ма|когда принимает|принимает|የሥራ ሰዓት|ክፍት", "קבלת קהל שעות פתיחה ימים"),

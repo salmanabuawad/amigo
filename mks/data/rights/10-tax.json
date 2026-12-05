@@ -1,0 +1,941 @@
+[
+ {
+  "id": "tax-credit-points-olim",
+  "domain": "10",
+  "name_he": "נקודות זיכוי ממס הכנסה לעולה חדש",
+  "description_he": "עולים חדשים זכאים לנקודות זיכוי שמקטינות את מס ההכנסה בשנותיהם הראשונות בארץ, בנוסף ל-2.25 נקודות הזיכוי לתושב ישראל. משך הזכאות 42 או 54 חודשים לפי מועד העלייה; נכון לשנת 2026 ערכה השנתי של נקודת זיכוי 2,904 ₪ וערכה החודשי 242 ₪.",
+  "variants": [
+   {
+    "group_he": "עלו לארץ לפני 2022 (לפני 1.1.2022)",
+    "eligibility_he": [
+     "עולים חדשים שיש להם הכנסות שמנוכה מהן מס",
+     "תושבי ישראל"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "1/4 נקודת זיכוי לכל אחד מ-18 החודשים הראשונים (בממוצע 726 ₪ לחודש); 1/6 נקודה לכל אחד מ-12 החודשים הבאים (484 ₪); 1/12 נקודה לכל אחד מ-12 החודשים הנותרים (242 ₪)",
+    "duration_he": "42 החודשים הראשונים ממועד העלייה (3.5 שנים); שירות סדיר בצה\"ל ולימודים במוסד על-תיכוני לא נספרים",
+    "applicable_dates_he": "מי שעלה לפני 1.1.2022",
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "עלו לארץ בשנת 2022 או אחריה",
+    "eligibility_he": [
+     "עולים חדשים שיש להם הכנסות שמנוכה מהן מס",
+     "תושבי ישראל"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "1/12 נקודת זיכוי לכל אחד מ-12 החודשים הראשונים (242 ₪ לחודש); 1/4 נקודה לכל אחד מ-18 החודשים הבאים (726 ₪); 1/6 נקודה לכל אחד מ-12 החודשים הבאים (484 ₪); 1/12 נקודה לכל אחד מ-12 החודשים הנותרים (242 ₪)",
+    "duration_he": "54 החודשים הראשונים ממועד העלייה (4.5 שנים); שירות סדיר בצה\"ל ולימודים במוסד על-תיכוני לא נספרים",
+    "applicable_dates_he": "מי שעלה בשנת 2022 או מאוחר יותר",
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "תעודת עולה"
+  ],
+  "procedure_he": [
+   "שכירים: ממלאים טופס 101 ומוסרים אותו למעסיק עם תחילת העבודה ובתחילת כל שנת מס, ומצרפים תעודת עולה",
+   "עצמאים: מצרפים תעודת עולה בעת הגשת הדוח השנתי למס הכנסה (טופס 1301)",
+   "מי שלא מימש את ההטבה: מגישים בקשה להחזר מס, באופן מקוון או בלשכת פקיד השומה – עד 6 שנים אחורה",
+   "מי שיצא מישראל ל-6 חודשים עד 3 שנים יכול לבקש שתקופת ההיעדרות לא תיספר"
+  ],
+  "authority_he": "רשות המסים",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%97%D7%93%D7%A9",
+  "links": [
+   {
+    "label_he": "לשכות פקיד השומה – קבלת קהל",
+    "url": "https://www.gov.il/apps/taxes/taxes/#/kabalat-kahal/he",
+    "kind": "contact"
+   },
+   {
+    "label_he": "פנייה מקוונת לרשות המסים",
+    "url": "https://secapp.taxes.gov.il/srpniyotcrm/#/newPniya",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "רשות המסים: *4954",
+  "geography": "national",
+  "source_authority": "כל-זכות (מקור רשמי: סעיף 35 לפקודת מס הכנסה); משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": "כל-זכות: עודכן לאחרונה 8 במאי 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "duration",
+    "values": [
+     "כל-זכות: \"54 החודשים מתחילים עם קבלת תעודת עולה ונמשכים ברציפות גם כאשר לעולה אין הכנסה\"",
+     "מדריך זכויות העולים (gov.il): \"מי שנכנס לישראל כעולה ויצא מישראל ל-6 חודשים עד 3 שנים, יוכל לבקש שתקופת ההיעדרות לא תיספר\""
+    ],
+    "resolution_he": "אין סתירה מהותית: התקופה רצה ברציפות גם בחודשים ללא הכנסה (כל-זכות), אך מדריך משרד העלייה והקליטה מוסיף חריג – היעדרות מישראל של 6 חודשים עד 3 שנים לא תיספר לבקשת העולה. לוח הזמנים עצמו זהה בשני המקורות: 4.5 שנים (54 חודשים), ולמי שעלה לפני 1.1.2022 – 3.5 שנים (42 חודשים).",
+    "resolved": true,
+    "verify_with_he": "רשות המסים: *4954"
+   }
+  ],
+  "related": [
+   "tax-income-exemption-2026-2030-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "נקודות זיכוי ממס הכנסה לעולה חדש",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים חדשים ועולות חדשות זכאים לנקודות זיכוי ממס הכנסה בשנותיהם הראשונות בארץ.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "נקודות הזיכוי ניתנות לעולים בנוסף ל- 2.25 נקודות הזיכוי שניתנות להם על היותם תושבי ישראל.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "משך הזכאות הוא 42 או 54 חודשים - בהתאם למועד העלייה לארץ",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "נכון לשנת 2026 ערכה השנתי של נקודת זיכוי הוא 2,904 ₪ וערכה החודשי הוא 242 ₪.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים חדשים שיש להם הכנסות שמנוכה מהן מס.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "נקודות זיכוי ניתנות לעובדים שהם תושבי ישראל בלבד.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "במשך כל אחד מ-18 החודשים הראשונים מאז עלייתם זכאים העולים ל-1/4 נקודת זיכוי שנתית (כלומר בממוצע 726 ₪ לכל חודש).",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "במשך כל אחד מ-12 החודשים הבאים זכאים העולים ל-1/6 נקודת זיכוי שנתית (כלומר בממוצע 484 ₪ לכל חודש).",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "במשך כל אחד מ-12 החודשים הנותרים זכאים העולים ל-1/12 נקודת זיכוי שנתית (כלומר בממוצע 242 ₪ לכל חודש).",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "מי שעלו לארץ לפני 2022 זכאים להטבה במשך 42 החודשים הראשונים ממועד עלייתם.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "מי שעלה לפני 1.1.2022 זכאי לנקודות זיכוי למשך 3.5 שנים מהעלייה. תקופת שירות סדיר ותקופת לימודים במוסד על־תיכוני לא נלקחות בחשבון.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופה של שירות סדיר בצה\"ל או תקופת לימודים במוסד על-תיכוני לא תיספר בתוך 42 החודשים",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "במשך כל אחד מ-12 החודשים הראשונים מאז עלייתם זכאים העולים ל-1/12 נקודת זיכוי שנתית (כלומר בממוצע 242 ₪ לכל חודש).",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "במשך כל אחד מ-18 החודשים הבאים זכאים העולים ל-1/4 נקודת זיכוי שנתית (כלומר בממוצע 726 ₪ לכל חודש).",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "מי שעלו לארץ בשנת 2022 או מאוחר יותר זכאים להטבה במשך 54 החודשים הראשונים ממועד עלייתם.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "משך הסיוע: 4.5 שנים מהעלייה.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "תקופה של שירות סדיר בצה\"ל או תקופת לימודים במוסד על-תיכוני לא תיספר בתוך 54 החודשים",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "documents_he",
+    "quote": "יש לצרף תעודת עולה.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שכירים צריכים למלא טופס 101 ולמסור אותו למעסיק עם תחילת עבודתם ובתחילתה של כל שנת מס.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עצמאים – בטופס 1301",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עצמאים יצרפו תעודת עולה בעת הגשת הדוח השנתי למס הכנסה .",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם חלפה שנת המס, העובדים יכולים להגיש בקשה להחזר מס באופן מקוון או בלשכת פקיד השומה שהם משתייכים אליה [https://www.gov.il/apps/taxes/taxes/#/kabalat-kahal/he]. ניתן לקבל החזרים עד 6 שנים אחורה.",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מי שנכנס לישראל כעולה ויצא מישראל ל-6 חודשים עד 3 שנים, יוכל לבקש שתקופת ההיעדרות לא תיספר.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רשות המסים",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "רשות המיסים אתר [https://www.gov.il/he/departments/israel_tax_authority] פניה מקוונת [https://secapp.taxes.gov.il/srpniyotcrm/#/newPniya] *4954 *4954",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "conflicts",
+    "quote": "54 החודשים מתחילים עם קבלת תעודת עולה ונמשכים ברציפות גם כאשר לעולה אין הכנסה",
+    "snapshot": "kz-credit-points-olim"
+   }
+  ]
+ },
+ {
+  "id": "tax-income-exemption-2026-2030-olim",
+  "domain": "10",
+  "name_he": "פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים (2026 עד 2030)",
+  "description_he": "עולים חדשים ותושבים חוזרים ותיקים שהפכו לתושבי ישראל בין 05.11.2025 ל-10.02.2027 עשויים לקבל פטור ממס הכנסה על הכנסות מיגיעה אישית שהפיקו בישראל בשנים 2026 עד 2030, עד תקרה שמשתנה לפי השנה.",
+  "variants": [
+   {
+    "group_he": "עולים חדשים",
+    "eligibility_he": [
+     "הפכו להיות תושבי ישראל בפעם הראשונה בין 05.11.2025 ל-10.02.2027"
+    ],
+    "exclusions_he": [
+     "מי שיפסיק להיות תושב ישראל במהלך אחת משנות המס 2028 או 2029 וישהה בישראל פחות מ-75 ימים באחת מהשנים האלו – לא יהיה זכאי לפטור כלל, גם עבור 2026 ו-2027"
+    ],
+    "benefit_he": "פטור ממס הכנסה על הכנסות מיגיעה אישית (עבודה או קצבאות) שהופקו בישראל, עד תקרה שנתית. למי שאין לו הכנסה מקרוב: 2026 – 600,000 ₪; 2027 – 1,000,000 ₪; 2028 – 1,000,000 ₪; 2029 – 350,000 ₪; 2030 – 150,000 ₪. על הכנסה מקרוב (בן משפחה או חברה שבה לזכאי או לקרובו 25% לפחות): 140,000 ₪ בשנים 2026 עד 2029 ו-150,000 ₪ ב-2030. למי שיש גם הכנסה מקרוב וגם שלא מקרוב – הפטור הכולל לא יעבור: 2026 – 600,000 ₪; 2027 – 600,000 ₪; 2028 – 1,000,000 ₪; 2029 – 350,000 ₪; 2030 – 150,000 ₪. בשנת 2026 הפטור יחסי למועד שבו הפכו לתושבי ישראל (למשל מי שהגיע ב-01.07.2026 – 50%, כלומר עד 300,000 ₪)",
+    "duration_he": "שנות המס 2026 עד 2030",
+    "applicable_dates_he": "מי שהפכו לתושבי ישראל בין 05.11.2025 ל-10.02.2027; מי שעולים בין 01.01.2027 ל-10.02.2027 – לפי התקרות לשנות המס 2027 עד 2030",
+    "clarify": [
+     "aliyah_date",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "תושבים חוזרים ותיקים",
+    "eligibility_he": [
+     "חזרו להיות תושבי ישראל בין 05.11.2025 ל-10.02.2027 לאחר שהיו תושבי חוץ במשך 10 שנים רצופות לפחות"
+    ],
+    "exclusions_he": [
+     "מי שיפסיק להיות תושב ישראל במהלך אחת משנות המס 2028 או 2029 וישהה בישראל פחות מ-75 ימים באחת מהשנים האלו – לא יהיה זכאי לפטור כלל, גם עבור 2026 ו-2027"
+    ],
+    "benefit_he": "פטור ממס הכנסה על הכנסות מיגיעה אישית (עבודה או קצבאות) שהופקו בישראל, עד תקרה שנתית. למי שאין לו הכנסה מקרוב: 2026 – 600,000 ₪; 2027 – 1,000,000 ₪; 2028 – 1,000,000 ₪; 2029 – 350,000 ₪; 2030 – 150,000 ₪. על הכנסה מקרוב (בן משפחה או חברה שבה לזכאי או לקרובו 25% לפחות): 140,000 ₪ בשנים 2026 עד 2029 ו-150,000 ₪ ב-2030. למי שיש גם הכנסה מקרוב וגם שלא מקרוב – הפטור הכולל לא יעבור: 2026 – 600,000 ₪; 2027 – 600,000 ₪; 2028 – 1,000,000 ₪; 2029 – 350,000 ₪; 2030 – 150,000 ₪. בשנת 2026 הפטור יחסי למועד שבו הפכו לתושבי ישראל (למשל מי שהגיע ב-01.07.2026 – 50%, כלומר עד 300,000 ₪)",
+    "duration_he": "שנות המס 2026 עד 2030",
+    "applicable_dates_he": "מי שחזרו בין 05.11.2025 ל-10.02.2027",
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "עדיין לא ניתן לקבל את הפטור מראש; מגישים בקשה להחזר מס הכנסה לאחר סיום שנת המס",
+   "שכירים: מגישים בקשה להחזר מס הכנסה לאחר סיום שנת המס 2026",
+   "עצמאים: מבקשים את החזר המס לאחר הגשת הדוח השנתי למס הכנסה עבור שנת המס 2026",
+   "חברות ותאגידים בבעלות עולים עשויים גם הם לקבל פטור – מומלץ להתייעץ עם אנשי מקצוע"
+  ],
+  "authority_he": "רשות המסים (חוק עידוד עלייה לישראל וחזרה אליה (הוראת שעה), התשפ\"ו-2026)",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "מדריך הטבות מס לעולים חדשים – רשות המסים",
+    "url": "https://www.gov.il/he/pages/immigrant-guide-1?chapterIndex=4",
+    "kind": "info"
+   },
+   {
+    "label_he": "הרפורמה במיסוי לעולים חדשים – משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/pages/tax-reform-for-new-olim",
+    "kind": "info"
+   },
+   {
+    "label_he": "הודעת רשות המסים מיום 28.10.2026",
+    "url": "https://www.gov.il/he/pages/pa281026-1",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "רשות המסים: *4954",
+  "geography": "national",
+  "source_authority": "כל-זכות (מקורות רשמיים: רשות המסים, משרד העלייה והקליטה)",
+  "source_version": "כל-זכות: עודכן לאחרונה 9 בנובמבר 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "applicable_dates",
+    "values": [
+     "עד 31.12.2026 – כל-זכות 'הטבות מס לעולים' ו'נקודות זיכוי לעולה חדש' (עודכנו 8 במאי 2026)",
+     "עד 10.02.2027 – כל-זכות 'פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים' (עודכן 9 בנובמבר 2026)"
+    ],
+    "resolution_he": "קובע המועד 05.11.2025 עד 10.02.2027: הדף הייעודי עודכן ב-9 בנובמבר 2026 ומפנה ל\"הודעת רשות המסים מיום 28.10.2026 – הארכת תוקפם של חיקוקים בתחום המס\", ומפרט במפורש ש\"למי שעולים או חוזרים לישראל בתקופה שבין 01.01.2027 ל-10.02.2027 ההטבות יינתנו בהתאם לתקרות ההכנסה לשנות המס 2027 עד 2030\". שני הדפים האחרים עודכנו ב-8 במאי 2026, לפני ההארכה.",
+    "resolved": true,
+    "verify_with_he": "רשות המסים: *4954"
+   }
+  ],
+  "related": [
+   "tax-credit-points-olim",
+   "tax-foreign-income-exemption-olim"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים חדשים ותושבים חוזרים ותיקים שחזרו לישראל בתקופה שבין 05.11.2025 ל-10.02.2027, עשויים לקבל פטור ממס הכנסה על הכנסות מיגיעה אישית שהפיקו בישראל בין השנים 2026 ועד 2030",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "עולים חדשים שהפכו להיות תושבי ישראל בפעם הראשונה בין 05.11.2025 ל-10.02.2027.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "תושבים חוזרים ותיקים שחזרו להיות תושבי ישראל בין 05.11.2025 ל-10.02.2027 לאחר שהיו תושבי חוץ במשך 10 שנים רצופות לפחות.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "מי שיפסיק להיות תושב ישראל במהלך אחת משנות המס 2028 או 2029 וישהה בישראל פחות מ־75 ימים באחת מהשנים האלו, לא יהיה זכאי לפטור ממס הכנסה כלל, גם עבור השנים 2026 ו-2027.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הפטור ניתן עד ל תקרות שנקבעו בכל שנת מס בין השנים 2026 ו-2030 על הכנסות מיגיעה אישית (כתוצאה מעבודה או קצבאות).",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "חברה שמחזיק האדם הזכאי או קרוב משפחתו ב25% לפחות בבעלות שלה.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "2026 600,000 ₪ 140,000 ₪ 600,000 ₪",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "2027 1,000,000 ₪ 140,000 ₪ 600,000 ₪",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "2028 1,000,000 ₪ 140,000 ₪ 1,000,000 ₪",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "2029 350,000 ₪ 140,000 ₪ 350,000 ₪",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "2030 150,000 ₪ 150,000 ₪ 150,000 ₪",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "עולה שהגיע לישראל ב-01.07.2026, יקבל פטור על חצי שנה, 50%, כלומר עד תקרה של 300,000 ₪ לשנה.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "בשנת 2026, העולה והתושב החוזר הוותיק יקבלו את הפטור באופן יחסי למועד שבו הפכו להיות תושבי ישראל.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "על הכנסות מיגיעה אישית שהפיקו בישראל בין השנים 2026 ועד 2030",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "למי שעולים או חוזרים לישראל בתקופה שבין 01.01.2027 ל-10.02.2027 ההטבות יינתנו בהתאם לתקרות ההכנסה לשנות המס 2027 עד 2030.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "כיוון שההטבה מתחילה עבור ההכנסות בשנת 2026, עדיין לא ניתן לקבל את הפטור מראש, וכדי לקבל את הפטור יש להגיש בקשה להחזר מס הכנסה לאחר סיום שנת המס:",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "שכירים יכולים להגיש בקשה להחזר מס הכנסה לאחר סיום שנת המס 2026.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עצמאים, יכולים לבקש את החזר המס לאחר הגשת הדו\"ח השנתי למס הכנסה עבור שנת המס 2026.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "חברות, שותפויות ותאגידים שנמצאים בבעלות עולים חדשים או תושבים חוזרים ותיקים עשויים גם לקבל פטור ממס. מומלץ להתייעץ עם אנשי מקצוע בנושא.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "חוק עידוד עלייה לישראל וחזרה אליה (הוראת שעה), התשפ״ו–2026",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "רשות המיסים אתר [https://www.gov.il/he/departments/israel_tax_authority] פניה מקוונת [https://secapp.taxes.gov.il/srpniyotcrm/#/newPniya] *4954 *4954",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "conflicts",
+    "quote": "עולים חדשים ותושבים חוזרים ותיקים שחזרו לישראל בין 05.11.2025 ועד 31.12.2026, עשויים לקבל פטור ממס הכנסה על הכנסות מיגיעה אישית שהפיקו בישראל בין השנים 2026 ועד 2030.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "conflicts",
+    "quote": "הודעת רשות המסים מיום 28.10.2026 [https://www.gov.il/he/pages/pa281026-1] - הארכת תוקפם של חיקוקים בתחום המס",
+    "snapshot": "kz-income-tax-exemption-olim"
+   },
+   {
+    "field": "source_version",
+    "quote": "עודכן לאחרונה ב־20:53, 9 בנובמבר 2026.",
+    "snapshot": "kz-income-tax-exemption-olim"
+   }
+  ]
+ },
+ {
+  "id": "tax-foreign-income-exemption-olim",
+  "domain": "10",
+  "name_he": "פטור ממס על הכנסות מחו\"ל לעולים (10 שנים)",
+  "description_he": "עולים פטורים ממס על כלל הכנסותיהם שמקורן מחוץ לישראל, כולל פנסיה מחו\"ל ורווחי הון, במשך 10 שנים מהעלייה – אך לא על הכנסה מחו\"ל עבור עבודה שמתבצעת בישראל.",
+  "variants": [
+   {
+    "group_he": "עלו עד סוף 2025",
+    "eligibility_he": [
+     "כל מי שעלו לישראל"
+    ],
+    "exclusions_he": [
+     "הכנסה מחו\"ל עבור עבודה שמתבצעת בישראל"
+    ],
+    "benefit_he": "פטור ממס על כל הכנסה שמקורה מחוץ לישראל (אקטיבית ופסיבית, כולל פנסיה ורווחי הון, גם על נכסים שנרכשו אחרי העלייה), וגם פטור מדיווח על הכנסות אלו",
+    "duration_he": "10 שנים מהעלייה (שנת הסתגלות, אם התבקשה, נמנית בתוכן)",
+    "applicable_dates_he": "עולים שעלו עד סוף 2025",
+    "clarify": [
+     "aliyah_date"
+    ]
+   },
+   {
+    "group_he": "עלו מ-1 בינואר 2026 והלאה",
+    "eligibility_he": [
+     "כל מי שעלו לישראל"
+    ],
+    "exclusions_he": [
+     "הכנסה מחו\"ל עבור עבודה שמתבצעת בישראל"
+    ],
+    "benefit_he": "פטור ממס על כל הכנסה שמקורה מחוץ לישראל, אך חלה חובת דיווח",
+    "duration_he": "10 שנים מהעלייה (שנת הסתגלות, אם התבקשה, נמנית בתוכן)",
+    "applicable_dates_he": "עולים שעלו מ-1 בינואר 2026 והלאה",
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "ההטבה ניתנת באופן אוטומטי; במקרה הצורך פונים לרשות המיסים",
+   "מי שחייב בדיווח – הפטור יינתן במסגרת מילוי דוחות מס שנתיים; רצוי להתייעץ עם רואה חשבון או יועץ מס",
+   "אפשר להגיש בקשה לשנת הסתגלות, שרק בסופה מקבלים מעמד של תושב ישראל לעניין פקודת מס הכנסה"
+  ],
+  "authority_he": "רשות המסים",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [
+   {
+    "label_he": "בקשה לשנת הסתגלות – משרד העלייה והקליטה",
+    "url": "https://www.gov.il/he/service/application_for_year_of_acclimatization",
+    "kind": "form"
+   },
+   {
+    "label_he": "רפורמת המס לעולים ולתושבים חוזרים",
+    "url": "https://www.gov.il/he/departments/general/introducing_innovative_reforms",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "רשות המסים: *4954; מוקד המידע העסקי לעולים של משרד העלייה והקליטה: *8115",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il); כל-זכות",
+  "source_version": "כל-זכות: עודכן לאחרונה 8 במאי 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "procedure",
+    "values": [
+     "מדריך זכויות העולים (gov.il): \"ההטבה ניתנת באופן אוטומטי\"",
+     "כל-זכות: \"הפטור יינתן במסגרת תהליך מילוי דוחות מס שנתיים\""
+    ],
+    "resolution_he": "לפי מועד העלייה: מדריך משרד העלייה והקליטה קובע ש\"עולים שעלו עד סוף 2025 פטורים גם מדיווח על הכנסות אלו. עולים שעלו מ-1 בינואר 2026 והלאה פטורים ממס, אך חלה עליהם חובת דיווח\" – כלומר מי שעלה עד סוף 2025 מקבל את הפטור אוטומטית ללא דיווח, ומי שעלה מ-2026 מדווח ומקבל את הפטור בדוח השנתי. דף כל-זכות (עודכן 8 במאי 2026) לא מבחין בין הקבוצות.",
+    "resolved": true,
+    "verify_with_he": "רשות המסים: *4954"
+   }
+  ],
+  "related": [
+   "tax-income-exemption-2026-2030-olim",
+   "biz-moia-business-info-center"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "פטור ממס על הכנסות מחו\"ל",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים פטורים ממס על כלל הכנסותיהם המופקות מחוץ לישראל (אך לא על הכנסה מחו\"ל עבור עבודה שמתבצעת בישראל).",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "description_he",
+    "quote": "במשך 10 שנים מעלייתם לארץ העולים זכאים לפטור ממס על כל הכנסה שמקורה מחוץ לישראל (כולל פנסיה מחו\"ל).",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "כל מי שעלו לישראל.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הפטור מקיף את מכלול ההכנסות, האקטיביות והפסיביות, בין אם מקורן מרווחי הון ממימוש נכסים והשקעות מחוץ לישראל, ובין מהכנסות שוטפות שהופקו מחוץ לישראל.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "הפטור יינתן גם אם העולים רכשו אותם אחרי שעלו לארץ ובמהלך 10 שנות הפטור.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "עולים שעלו עד סוף 2025 פטורים גם מדיווח על הכנסות אלו. עולים שעלו מ-1 בינואר 2026 והלאה פטורים ממס, אך חלה עליהם חובת דיווח.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "משך הסיוע: 10 שנים מהעלייה.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "שנת ההסתגלות תימנה בין 10 השנים שבהן העולים זכאים לפטור ממס על הכנסות שמקורן בחו\"ל.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההטבה ניתנת באופן אוטומטי. במקרה הצורך פנו לרשות המיסים.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "הפטור יינתן במסגרת תהליך מילוי דוחות מס שנתיים. - רצוי להתייעץ עם רואה חשבון או יועץ מס.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ניתן להגיש בקשה לשנת הסתגלות [https://www.gov.il/he/service/application_for_year_of_acclimatization], שרק בסופה מקבלים מעמד של תושב ישראל בנושאים שקשורים לפקודת מס הכנסה.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רשות המסים בישראל",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "רשות המיסים אתר [https://www.gov.il/he/departments/israel_tax_authority] פניה מקוונת [https://secapp.taxes.gov.il/srpniyotcrm/#/newPniya] *4954 *4954",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "בטלפון מישראל *8115 *8115",
+    "snapshot": "kz-tax-benefits-olim"
+   }
+  ]
+ },
+ {
+  "id": "tax-foreign-currency-deposit-interest-olim",
+  "domain": "10",
+  "name_he": "פטור ממס על ריבית בפיקדון מט\"ח לעולים (20 שנים)",
+  "description_he": "עולים פטורים ממס על ריבית מפיקדון מט\"ח בישראל, אם הכסף היה ברשותם בחו\"ל לפני העלייה והופקד בתוך 90 יום מהעברתו לישראל.",
+  "variants": [
+   {
+    "group_he": "עולים",
+    "eligibility_he": [
+     "הפיקדון הופקד לתקופה של 3 חודשים לפחות",
+     "בפיקדון הופקדו רק כספים שהיו לעולה בחו\"ל לפני העלייה",
+     "הסכומים הופקדו בתוך 90 ימים מהיום שהכסף הועבר לישראל",
+     "בתוך 14 ימים מהפתיחה הראשונה של הפיקדון נמסרה לבנק הצהרה (טופס 2402)"
+    ],
+    "exclusions_he": [
+     "הכנסה מריבית שהיא הכנסה מעסק או ממשלח יד של העולה",
+     "פיקדון ששימש להלוואה או כבטוחה להלוואה שהבנק נתן לקרובי העולה או לחבר בני אדם שהעולה בעל שליטה בו"
+    ],
+    "benefit_he": "פטור ממס על הכנסות מריבית שהניב פיקדון מט\"ח בישראל",
+    "duration_he": "20 שנים מהעלייה",
+    "applicable_dates_he": null,
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [
+   "הצהרה לבנק (טופס 2402) על היות המפקיד יחיד שעלה לארץ"
+  ],
+  "procedure_he": [
+   "פונים לבנק ומבקשים את ההטבה",
+   "מוסרים לבנק את ההצהרה (טופס 2402) בתוך 14 ימים מהפתיחה הראשונה של הפיקדון"
+  ],
+  "authority_he": "רשות המסים (ההטבה מבוקשת בבנק)",
+  "apply_url": null,
+  "info_url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+  "links": [],
+  "contact_he": "רשות המסים: *4954",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il); כל-זכות",
+  "source_version": "כל-זכות: עודכן לאחרונה 8 במאי 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "פטור ממס על ריבית בפיקדון מט\"ח (במשך 20 שנים)",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים פטורים ממס על ריבית מפיקדון מט\"ח בישראל, בתנאי שהכסף היה ברשות העולה בחו\"ל לפני העלייה והוא הופקד בחיסכון בתוך 90 יום מהעברתו לישראל.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "פיקדון המט\"ח הופקד לתקופה של 3 חודשים לפחות.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בפיקדון הופקדו רק כספים שהיו לעולה בחו\"ל, לפני העלייה לישראל.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "הסכומים הופקדו בפיקדון בתוך 90 ימים מהיום שהכסף הועבר לישראל.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "בתוך 14 ימים מהפתיחה הראשונה של הפיקדון, המפקידים מסרו לבנק הצהרה (טופס 2402) על כך שהם יחיד שעלה לארץ.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "ההכנסה מהריבית אינה הכנסה מעסק או ממשלח יד של העולים",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].exclusions_he",
+    "quote": "הפיקדון לא שימש להלוואה או כבטוחה להלוואה שהבנק נתן לתושבי ישראל שהם קרובי העולה או חבר בני אדם שהעולה בעל שליטה בו.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "העולים זכאים לפטור ממס על הכנסות מריבית שהניב פיקדון מט\"ח בישראל",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "משך הסיוע: 20 שנים מהעלייה.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "documents_he",
+    "quote": "המפקידים מסרו לבנק הצהרה (טופס 2402) על כך שהם יחיד שעלה לארץ.",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לקבלת ההטבה יש לגשת לבנק ולבקש את ההטבה.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "בתוך 14 ימים מהפתיחה הראשונה של הפיקדון, המפקידים מסרו לבנק הצהרה (טופס 2402)",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "authority_he",
+    "quote": "רשות המסים בישראל",
+    "snapshot": "kz-tax-benefits-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "רשות המיסים אתר [https://www.gov.il/he/departments/israel_tax_authority] פניה מקוונת [https://secapp.taxes.gov.il/srpniyotcrm/#/newPniya] *4954 *4954",
+    "snapshot": "kz-credit-points-olim"
+   }
+  ]
+ },
+ {
+  "id": "tax-purchase-tax-olim",
+  "domain": "10",
+  "name_he": "הנחה במס רכישה לעולים (דירת מגורים ומבנה לעסק)",
+  "description_he": "עולים שרוכשים דירת מגורים או מבנה לעסק בתקופה שמשנה לפני העלייה ועד 7 שנים אחריה עשויים לשלם מס רכישה מופחת; פעם אחת לדירה ופעם אחת לעסק. התנאים שונו ב-15.8.2024.",
+  "variants": [
+   {
+    "group_he": "עלו לפני 15.08.2024",
+    "eligibility_he": [
+     "רכישת דירת מגורים שהעולה יגור בה – גם אם אינה דירתו היחידה; או מבנה לעסק (כולל משק חקלאי) שהעולה או קרובו יעבוד בו; או דירה למגורים ולעסק; או קרקע לבנייה כאמור"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "מבנה לעסק (ולמי שעלה לפני 15.08.2024 – גם דירה, כולל דירה לא יחידה וללא הגבלת מחיר), ברכישה מ-16.01.2024 עד 15.01.2028: 0.5% עד 1,988,090 ₪ ו-5% מעל 1,988,090 ₪. אפשר לבחור בין התנאים הישנים לחדשים",
+    "duration_he": "משנה לפני העלייה ועד 7 שנים אחריה (שירות חובה בצה\"ל או שירות לאומי-אזרחי לא נספרים); פעם אחת לדירה ופעם אחת לעסק",
+    "applicable_dates_he": "מי שעלה לפני 15.8.2024",
+    "clarify": [
+     "aliyah_date",
+     "housing_status"
+    ]
+   },
+   {
+    "group_he": "עלו ב-15.08.2024 ואילך",
+    "eligibility_he": [
+     "דירת מגורים שהעולה יגור בה, בתנאי שהיא דירתו היחידה ומחירה לא עולה על 20,183,565 ₪; או מבנה לעסק (כולל משק חקלאי) שהעולה או קרובו יעבוד בו"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "דירה יחידה (מ-15.08.2024 עד 15.01.2028): 0 עד 1,978,745 ₪; 0.5% מ-1,978,745 ₪ עד 6,055,070 ₪; 8% מ-6,055,070 ₪ עד 20,183,565 ₪. מבנה לעסק: 0.5% עד 1,988,090 ₪ ו-5% מעל",
+    "duration_he": "משנה לפני העלייה ועד 7 שנים אחריה (שירות חובה בצה\"ל או שירות לאומי-אזרחי לא נספרים); פעם אחת לדירה ופעם אחת לעסק",
+    "applicable_dates_he": "מי שעלה מ-15.8.2024 והלאה – כפוף לתנאים החדשים",
+    "clarify": [
+     "aliyah_date",
+     "housing_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "טופס בקשה לפטור חלקי ממס רכישה לעולה (טופס 2973)",
+   "תמצית רישום ממרשם האוכלוסין עם פרטי הכניסה לארץ",
+   "תעודת נישואין – אם הנכס נרכש במשותף על-ידי בני זוג שאחד מהם זכאי להטבה"
+  ],
+  "procedure_he": [
+   "לפני המימוש מומלץ להתייעץ עם מוקד המידע העסקי של משרד העלייה והקליטה",
+   "מגישים את הבקשה למשרדי מיסוי המקרקעין באזור שבו נמצא הנכס, יחד עם ההצהרה על רכישת הנכס"
+  ],
+  "authority_he": "רשות המסים – מיסוי מקרקעין",
+  "apply_url": "https://www.gov.il/BlobFolder/service/real-estate-2973b/he/Service_Pages_Real_Estate_Taxation_misui2973.pdf",
+  "info_url": "https://www.gov.il/he/service/real-estate-2973b",
+  "links": [
+   {
+    "label_he": "הנחה במס רכישה לעולים – כל-זכות",
+    "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+    "kind": "info"
+   },
+   {
+    "label_he": "סימולטור לחישוב מס רכישה",
+    "url": "https://www.misim.gov.il/svsimurechisha/FrmFirstPage.aspx#nbb",
+    "kind": "info"
+   },
+   {
+    "label_he": "משרדי מיסוי המקרקעין – קבלת קהל",
+    "url": "https://www.gov.il/apps/taxes/taxes/#/kabalat-kahal/he",
+    "kind": "contact"
+   }
+  ],
+  "contact_he": "רשות המסים: *4954; מוקד המידע העסקי של משרד העלייה והקליטה: 2994* שלוחה 2",
+  "geography": "national",
+  "source_authority": "כל-זכות (מקור רשמי: רשות המסים); משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": "כל-זכות: עודכן לאחרונה 31 במרץ 2026",
+  "last_verified": "2026-12-05",
+  "verification_status": "verified",
+  "conflicts": [
+   {
+    "field": "applicable_dates",
+    "values": [
+     "כל-זכות: \"מי שעלו או יעלו לארץ אחרי 15.08.2024\" (עלייה בתאריך עצמו לא מוגדרת במפורש)",
+     "מדריך זכויות העולים (gov.il): \"מי שעלה מתאריך זה והלאה כפוף לתנאים החדשים\""
+    ],
+    "resolution_he": "מי שעלה ב-15.8.2024 עצמו כפוף לתנאים החדשים: מדריך משרד העלייה והקליטה קובע \"תנאי ההטבה השתנו ב-15.8.2024 ... מי שעלה מתאריך זה והלאה כפוף לתנאים החדשים\", וטבלת השיעורים בכל-זכות לדירה יחידה חלה \"מ-15.08.2024\". מי שעלה לפני כן יכול לבחור בין התנאים הישנים לחדשים.",
+    "resolved": true,
+    "verify_with_he": "רשות המסים – מיסוי מקרקעין: *4954"
+   }
+  ],
+  "related": [
+   "biz-moia-business-info-center"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "הנחה במס רכישה לעולים",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "עולים זכאים להטבה במס רכישה על רכישת דירת מגורים אחת וגם על רכישת מבנה לעסק אחד.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "description_he",
+    "quote": "תקופת הזכאות: משנה לפני העלייה ועד 7 שנים אחרי העלייה.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "description_he",
+    "quote": "ניתן לקבל את ההנחה פעם אחת בלבד על רכישת דירה ופעם אחת על רכישת מבנה לעסק",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "description_he",
+    "quote": "תנאי ההטבה השתנו ב-15.8.2024. מי שעלה לפני תאריך זה יכול לבחור לקבל את ההטבה לפי התנאים הישנים או לפי התנאים החדשים. מי שעלה מתאריך זה והלאה כפוף לתנאים החדשים.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[0].group_he",
+    "quote": "מי שעלו לארץ לפני 15.08.2024 זכאים להנחה במס על רכישת כל אחד מאלה:",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "דירת מגורים (או בית) שהעולים יתגוררו בה - גם אם לא מדובר בדירתם היחידה",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "מבנה לעסק, כולל משק חקלאי, שהעולה או קרוב משפחתו יעבוד בו",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "דירה (או בית) שמתאימה למגורים ולעסק שהעולה מתגורר ועובד בה.",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "קרקע שתשמש לבניית בית למגורים/עסק כפי שצוינו",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "שיעורי המס על רכישת מבנה לעסק (*) מ-16.01.2024 עד 15.01.2028 חלק השווי של הנכס שיעור המס עד 1,988,090 ₪ 0.5% מעל 1,988,090 ₪ 5%",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "(*) מי שעלו לארץ לפני 15.08.2024 יכולים לבחור במסלול זה גם לרכישת דירה (כולל דירה שאינה דירתם היחידה וללא הגבלה במחיר)",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופות של שירות חובה בצה\"ל או שירות לאומי-אזרחי לא יילקחו בחשבון בספירת 7 השנים.",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "ניתן לקבל את ההנחה פעם אחת בלבד על דירת מגורים (או בית מגורים) ופעם אחת על עסק.",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[0].applicable_dates_he",
+    "quote": "מי שעלה לפני תאריך זה יכול לבחור לקבל את ההטבה לפי התנאים הישנים או לפי התנאים החדשים.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "variants[1].eligibility_he",
+    "quote": "דירת מגורים (או בית) שהעולה יתגורר בה, בתנאי שהיא דירתם היחידה (ראו הגדרה בהמשך ) ומחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028).",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "שיעורי המס על רכישת דירה יחידה במחיר של עד 20,183,565 ₪ מ-15.08.2024 עד 15.01.2028 חלק השווי של הנכס שיעור המס עד 1,978,745 ₪ 0 מ-1,978,745 ₪ עד 6,055,070 ₪ 0.5% מ-6,055,070 ₪ עד 20,183,565 ₪ 8%",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "variants[1].applicable_dates_he",
+    "quote": "מי שעלה מתאריך זה והלאה כפוף לתנאים החדשים.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "documents_he",
+    "quote": "בקשה לפטור חלקי ממס רכישה לעולה (טופס 2973)",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "documents_he",
+    "quote": "- תמצית רישום ממרשם האוכלוסין עם פרטי הכניסה לארץ - תעודת נישואין - אם הנכס נרכש במשותף על-ידי בני זוג שאחד מהם זכאי להטבה",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "מגישים את הבקשה להנחה למשרדי מיסוי המקרקעין [https://www.gov.il/apps/taxes/taxes/#/kabalat-kahal/he] באזור שבו נמצא הנכס.",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להגיש את הבקשה לרשות המיסים יחד עם ההצהרה על רכישת הנכס.",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לפני שאתם מממשים את ההטבה מומלץ להתייעץ עם מוקד המידע העסקי של משרד העלייה והקליטה: 2994* שלוחה 2",
+    "snapshot": "govil-ch10"
+   },
+   {
+    "field": "authority_he",
+    "quote": "למידע רשמי ראו אתר רשות המסים [https://www.gov.il/he/service/real-estate-2973b]",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "apply_url",
+    "quote": "בקשה לפטור חלקי ממס רכישה [https://www.gov.il/BlobFolder/service/real-estate-2973b/he/Service_Pages_Real_Estate_Taxation_misui2973.pdf]",
+    "snapshot": "kz-purchase-tax-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "רשות המיסים אתר [https://www.gov.il/he/departments/israel_tax_authority] פניה מקוונת [https://secapp.taxes.gov.il/srpniyotcrm/#/newPniya] *4954 *4954",
+    "snapshot": "kz-credit-points-olim"
+   },
+   {
+    "field": "contact_he",
+    "quote": "מוקד המידע העסקי של משרד העלייה והקליטה: 2994* שלוחה 2",
+    "snapshot": "govil-ch10"
+   }
+  ]
+ }
+]

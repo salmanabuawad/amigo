@@ -1,0 +1,499 @@
+"""Amigo's structured rights records (mks/data/rights/*.json): the verified facts of each right — who, what, how much,
+for how long, documents, how and where to apply, official links — each proven by a quote from an official page
+(deploy/tools/verify_records.py). The answer pipeline uses them for known rights and deterministic facts; the
+retrieved passages add explanation and context.
+
+Also: the 15-domain overview (from the rights-domain registry, not from a similarity search), the clarification
+questions asked before an eligibility answer, and the knowledge version that keys the answer cache.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import threading
+from pathlib import Path
+
+DIR = Path(__file__).resolve().parent / "data" / "rights"
+VERIFICATION = DIR / "_verification.json"      # written by deploy/tools/verify_records.py, shipped with the records
+_lock = threading.Lock()
+_state: dict = {"stamp": None, "records": [], "version": "", "idf": {}}
+
+
+# ------------------------------------------------------------------------------------------------ loading
+def _stamp() -> tuple:
+    return tuple(sorted((f.name, f.stat().st_mtime_ns) for f in DIR.glob("*.json")))      # incl. the verification
+
+
+def he_norm(text: str) -> str:
+    """Hebrew spelling variants written alike: abbreviation marks dropped (יע"ל → יעל, צה"ל → צהל) and the full
+    spelling's doubled letters single (ייעוץ → יעוץ, קוורה → קורה)."""
+    t = re.sub(r"(?<=[\u05d0-\u05ea])[\"'\u05f3\u05f4׳״](?=[\u05d0-\u05ea])", "", text or "")
+    return re.sub(r"([יו])\1", r"\1", t)
+
+
+def _words(text: str) -> list[str]:
+    """Search terms: content words, with their light Hebrew stems (הנחה/הנחת/הנחות → הנח; לעולים → עול)."""
+    from .retrieval import _HE_STOP, _STOP, he_roots
+    out = []
+    for w in re.findall(r"\w+", he_norm(text).lower()):
+        if len(w) > 1 and w not in _STOP and w not in _HE_STOP and not w.isdigit():
+            out += [x for x in he_roots(w) if len(x) > 1]
+    return out
+
+
+# field weights: the right's name says what it is; its description and conditions next; procedure details last
+_FIELDS = (("name_he", 3.0), ("description_he", 1.5), ("authority_he", 0.8), ("documents_he", 0.6),
+           ("procedure_he", 0.6), ("contact_he", 0.5))
+_VARIANT_FIELDS = (("group_he", 1.2), ("eligibility_he", 1.0), ("benefit_he", 1.0), ("duration_he", 0.8))
+
+
+def _weighted_terms(r: dict) -> dict[str, float]:
+    terms: dict[str, float] = {}
+
+    def add(text, w):
+        for t in _words(" ".join(text) if isinstance(text, list) else str(text or "")):
+            terms[t] = max(terms.get(t, 0.0), w)
+    for k, w in _FIELDS:
+        add(r.get(k), w)
+    for v in r.get("variants") or []:
+        for k, w in _VARIANT_FIELDS:
+            add(v.get(k), w)
+    for ln in r.get("links") or []:
+        add(ln.get("label_he"), 0.5)
+    return terms
+
+
+def records() -> list[dict]:
+    """The records (reloaded when a file changes). Records the verifier rejected are left out."""
+    stamp = _stamp()
+    if _state["stamp"] == stamp:
+        return _state["records"]
+    with _lock:
+        if _state["stamp"] == stamp:
+            return _state["records"]
+        recs, raw = [], b""
+        rejected: set[str] = set()
+        try:
+            rep = json.loads(VERIFICATION.read_text(encoding="utf-8"))
+            rejected = {k for k, v in rep.items() if not v.get("ok")}
+        except Exception:  # noqa: BLE001 - no report yet: the files are trusted as shipped (verified in CI/QA)
+            pass
+        for f in sorted(DIR.glob("[0-9]*.json")):
+            b = f.read_bytes()
+            raw += b
+            for r in json.loads(b.decode("utf-8")):
+                if r.get("id") not in rejected:
+                    r["_terms"] = _weighted_terms(r)
+                    recs.append(r)
+        n = max(1, len(recs))
+        df: dict[str, int] = {}
+        for r in recs:
+            for w in r["_terms"]:
+                df[w] = df.get(w, 0) + 1
+        _state.update(stamp=stamp, records=recs, version=hashlib.sha256(raw).hexdigest()[:12],
+                      idf={w: math.log(1 + n / c) for w, c in df.items()})
+        return recs
+
+
+def version() -> str:
+    records()
+    return _state["version"]
+
+
+def by_id(rid: str) -> dict | None:
+    return next((r for r in records() if r.get("id") == rid), None)
+
+
+MIN_COVER = 0.3        # the record must contain this share of the question's (rarity-weighted) words
+MIN_SCORE = 8.0        # and match strongly enough (measured 2026-12-05: every right record ≥ 8.5; "capital of France" 1.4)
+DOMAIN_BOOST = 1.35    # the registry's keywords named the record's domain
+CITY_BOOST = 1.2       # the question names Netanya and the record is the city's own
+
+
+def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -> list[dict]:
+    """The records a question is about, searched over every record (name, description, conditions, benefit,
+    documents…), each word weighted by how rare it is among the records. The rights domains the registry's
+    keywords found are a boost, not a filter; a record must cover a fair share of the question's words, so a
+    question about something else gets none."""
+    recs = records()
+    idf = _state["idf"]
+    qw = set(_words(query))
+    known = [w for w in qw if w in idf]
+    top_idf = max(idf.values()) if idf else 1.0
+    # a Hebrew word no record has ("מזג", "אוויר") is part of the question too: it counts against the coverage
+    # (other scripts do not: the question's Hebrew translation stands for them)
+    unknown_he = [w for w in qw if w not in idf and re.match(r"[\u0590-\u05FF]", w) and len(w) > 2]
+    total = sum(idf[w] for w in known) + top_idf * len(unknown_he) / 2
+    if not total:
+        return []
+    distinctive = math.log(1 + len(recs) / max(1, 0.2 * len(recs)))   # a word in at most a fifth of the records
+    scored = []
+    for r in recs:
+        terms = r["_terms"]
+        hit = [w for w in known if w in terms]
+        if not any(idf[w] >= distinctive for w in hit):      # "נתניה", "עולים" alone say nothing about the right
+            continue
+        cover = sum(idf[w] for w in hit) / total
+        score = sum(idf[w] * terms[w] for w in hit)
+        if str(r.get("domain")) in domains:
+            score *= DOMAIN_BOOST
+            cover *= DOMAIN_BOOST
+        if city_named and str(r.get("geography", "")).endswith("netanya"):
+            score *= CITY_BOOST
+        if cover >= MIN_COVER and score >= MIN_SCORE:
+            scored.append((score, r))
+    scored.sort(key=lambda x: -x[0])
+    if not scored:
+        return []
+    top = scored[0][0]
+    return [r for sc, r in scored if sc >= 0.6 * top][:k]
+
+
+# ------------------------------------------------------------------------------------------------ for the model
+def context(recs: list[dict], start: int = 1) -> str:
+    """The records as numbered reference data for the model (Hebrew, as verified). The first record — the right
+    asked about — in full; the others in brief (name, description, benefit), to fit the model's context."""
+    out = []
+    for i, r in enumerate(recs, start):
+        if i > start:
+            brief = [f"<<<[{i}] {r.get('name_he')} ({r.get('source_authority') or ''})", r.get("description_he") or ""]
+            for v in (r.get("variants") or [])[:2]:
+                if v.get("benefit_he"):
+                    brief.append(f"{v.get('group_he') or ''}: {v['benefit_he']}")
+            if r.get("contact_he"):
+                brief.append(f"contact: {r['contact_he']}")
+            out.append(_days("\n".join(x for x in brief if x)) + "\n>>>")
+            continue
+        lines = [f"<<<[{i}] {r.get('name_he')} ({r.get('source_authority') or r.get('authority_he') or ''}; "
+                 f"{'Netanya' if str(r.get('geography', '')).endswith('netanya') else 'national'})"]
+        if r.get("description_he"):
+            lines.append(r["description_he"])
+        for v in r.get("variants") or []:
+            seg = [f"group: {v.get('group_he')}" if v.get("group_he") else ""]
+            if v.get("eligibility_he"):
+                seg.append("eligible if: " + "; ".join(v["eligibility_he"]))
+            if v.get("exclusions_he"):
+                seg.append("not eligible: " + "; ".join(v["exclusions_he"]))
+            if v.get("benefit_he"):
+                seg.append(f"benefit: {v['benefit_he']}")
+            if v.get("duration_he"):
+                seg.append(f"duration: {v['duration_he']}")
+            if v.get("applicable_dates_he"):
+                seg.append(f"applies: {v['applicable_dates_he']}")
+            lines.append(" | ".join(s for s in seg if s))
+        if r.get("documents_he"):
+            lines.append("REQUIRED DOCUMENTS: " + "; ".join(r["documents_he"]))
+        if r.get("procedure_he"):
+            lines.append("how to apply: " + " → ".join(r["procedure_he"]))
+        if r.get("authority_he"):
+            lines.append(f"responsible: {r['authority_he']}")
+        if r.get("contact_he"):
+            lines.append(f"contact: {r['contact_he']}")
+        if r.get("apply_url"):
+            lines.append("an online application form exists (its link is shown with the sources)")
+        for c in r.get("conflicts") or []:
+            if c.get("resolved"):
+                lines.append(f"note (sources differ, resolved): {c.get('resolution_he')}")
+            else:
+                lines.append(f"UNRESOLVED: official sources differ ({'; '.join(c.get('values') or [])}); "
+                             f"say so and tell the resident to verify with: {c.get('verify_with_he') or 'the responsible office'}")
+        out.append(_days("\n".join(lines)) + "\n>>>")
+    return "\n\n".join(out)
+
+
+def _days(text: str) -> str:
+    from .llm import _days as days
+    return days(text)
+
+
+def fallback_text(recs: list[dict]) -> str:
+    """Without the model: the right's verified record itself (Hebrew), plainly."""
+    return context(recs[:1]).replace("<<<", "").replace(">>>", "").strip()
+
+
+def text_for_grounding(recs: list[dict]) -> str:
+    """Every fact of the records (the answer's numbers are checked against it)."""
+    return "\n".join(json.dumps({k: v for k, v in r.items() if not k.startswith("_") and k != "evidence"},
+                                ensure_ascii=False) for r in recs)
+
+
+_links: dict = {"stamp": None, "ok": {}}
+
+
+def link_ok(url: str | None) -> bool:
+    """Only an address the link check confirmed works (deploy/tools/validate_links.py → _links.json) is cited."""
+    if not url:
+        return False
+    f = DIR / "_links.json"
+    try:
+        stamp = f.stat().st_mtime_ns
+        if _links["stamp"] != stamp:
+            _links.update(stamp=stamp, ok=json.loads(f.read_text(encoding="utf-8")))
+    except Exception:  # noqa: BLE001 - no link check shipped: cite nothing rather than an unchecked address
+        return False
+    return bool(_links["ok"].get(url))
+
+
+def sources(recs: list[dict], start: int = 1) -> list[dict]:
+    """Source entries for the answer: the official information page, and the application form when there is one —
+    only addresses that are on an official page and that the link check confirmed."""
+    out = []
+    for i, r in enumerate(recs, start):
+        info = r.get("info_url") if link_ok(r.get("info_url")) else None
+        out.append({"n": i, "title": r.get("name_he"), "url": info, "kind": "info",
+                    "authority": r.get("source_authority") or r.get("authority_he"), "authority_level": None,
+                    "effective_date": r.get("last_verified"), "excerpt": r.get("description_he") or "",
+                    "under_review": any(not c.get("resolved") for c in r.get("conflicts") or []),
+                    "source_id": None, "document_id": None, "category": f"domain:{r.get('domain')}",
+                    "record_id": r.get("id"), "apply_url": r.get("apply_url") if link_ok(r.get("apply_url")) else None})
+    return out
+
+
+def unresolved(recs: list[dict]) -> bool:
+    return any(not c.get("resolved") for r in recs for c in r.get("conflicts") or [])
+
+
+# ------------------------------------------------------------------------------------------------ resident texts
+OVERVIEW_INTRO = {
+    "he": "כעולים חדשים יש לכם זכויות ב-15 תחומים:",
+    "en": "As new immigrants you have rights in 15 areas:",
+    "fr": "En tant que nouveaux immigrants, vous avez des droits dans 15 domaines :",
+    "es": "Como nuevos inmigrantes, tienen derechos en 15 áreas:",
+    "ru": "У новых репатриантов есть права в 15 областях:",
+    "am": "እንደ አዲስ ስደተኞች በ15 ዘርፎች መብቶች አሉዎት፦",
+}
+OVERVIEW_OUTRO = {
+    "he": "על איזה תחום תרצו לשמוע? אפשר לומר את המספר או את שם התחום.",
+    "en": "Which area would you like to hear about? You can say its number or its name.",
+    "fr": "Quel domaine vous intéresse ? Vous pouvez dire son numéro ou son nom.",
+    "es": "¿Sobre qué área quiere saber más? Puede decir su número o su nombre.",
+    "ru": "О какой области рассказать подробнее? Можно назвать её номер или название.",
+    "am": "ስለ የትኛው ዘርፍ መስማት ይፈልጋሉ? ቁጥሩን ወይም ስሙን መናገር ይችላሉ።",
+}
+OVERVIEW_TITLE = {"he": "תחומי הזכויות של עולים חדשים", "en": "Rights areas for new immigrants",
+                  "fr": "Domaines de droits des nouveaux immigrants", "es": "Áreas de derechos de los nuevos inmigrantes",
+                  "ru": "Области прав новых репатриантов", "am": "የአዲስ ስደተኞች የመብት ዘርፎች"}
+
+
+def domain_labels(db, lang: str) -> list[tuple[str, str]]:
+    """[(domain id, its name in the language)] in the registry's order — staff-approved translations, English when a
+    language has none yet, Hebrew last."""
+    from sqlalchemy import select
+
+    from . import rights as R
+    tr = R._tr_map(db, lang) if lang != "he" else {}
+    tr_en = R._tr_map(db, "en") if lang not in ("he", "en") else {}
+    out = []
+    for d in db.scalars(select(R.RightsDomain).where(R.RightsDomain.enabled.is_(True)).order_by(R.RightsDomain.position)):
+        h = R.src_hash(d.name_he)
+        t = tr.get(h)
+        if t is None or t.status != "approved":
+            t = tr_en.get(h)
+        out.append((d.id, t.text if t is not None and t.status == "approved" else d.name_he))
+    return out
+
+
+AMBIGUOUS_INTRO = {
+    "he": "אשמח לעזור. כדי לתת תשובה מדויקת, על איזה תחום מדובר?",
+    "en": "I'd be glad to help. To give you an accurate answer, which area is it about?",
+    "fr": "Avec plaisir. Pour vous répondre précisément, de quel domaine s'agit-il ?",
+    "es": "Con gusto le ayudo. Para darle una respuesta precisa, ¿de qué área se trata?",
+    "ru": "С удовольствием помогу. Чтобы ответить точно, о какой области идёт речь?",
+    "am": "ለመርዳት ደስተኛ ነኝ። ትክክለኛ መልስ ለመስጠት፣ ስለ የትኛው ዘርፍ ነው?",
+}
+
+
+def overview(db, lang: str, ambiguous: bool = False) -> str:
+    labels = domain_labels(db, lang)
+    items = "\n".join(f"{i}. {name}" for i, (_, name) in enumerate(labels, 1))
+    if ambiguous:
+        return f"{AMBIGUOUS_INTRO.get(lang, AMBIGUOUS_INTRO['en'])}\n{items}"
+    intro = OVERVIEW_INTRO.get(lang, OVERVIEW_INTRO["en"]).replace("15", str(len(labels)))
+    return f"{intro}\n{items}\n{OVERVIEW_OUTRO.get(lang, OVERVIEW_OUTRO['en'])}"
+
+
+CLARIFY = {
+    "aliyah_date": {"he": "מתי עליתם לישראל (חודש ושנה)?", "en": "When did you immigrate to Israel (month and year)?",
+                    "fr": "Quand avez-vous fait votre alyah (mois et année) ?", "es": "¿Cuándo inmigró a Israel (mes y año)?",
+                    "ru": "Когда вы репатриировались (месяц и год)?", "am": "ወደ እስራኤል መቼ ተሰደዱ (ወርና ዓመት)?"},
+    "age_group": {"he": "באיזו קבוצת גיל אתם (למשל מתחת ל-18, 18–67, מעל גיל הפרישה)?",
+                  "en": "What is your age group (for example under 18, 18–67, or above retirement age)?",
+                  "fr": "Quelle est votre tranche d'âge (par exemple moins de 18 ans, 18–67 ans, au-delà de l'âge de la retraite) ?",
+                  "es": "¿En qué grupo de edad está (por ejemplo, menor de 18, 18–67, o mayor de la edad de jubilación)?",
+                  "ru": "К какой возрастной группе вы относитесь (например, до 18, 18–67, старше пенсионного возраста)?",
+                  "am": "የዕድሜ ክልልዎ የትኛው ነው (ለምሳሌ ከ18 በታች፣ 18–67፣ ከጡረታ ዕድሜ በላይ)?"},
+    "housing_status": {"he": "אתם שוכרים דירה או גרים בדירה בבעלותכם?", "en": "Are you renting, or do you own your home?",
+                       "fr": "Êtes-vous locataire ou propriétaire de votre logement ?", "es": "¿Alquila o es propietario de su vivienda?",
+                       "ru": "Вы снимаете жильё или живёте в собственной квартире?", "am": "ቤት ተከራይተዋል ወይስ የራስዎ ቤት ነው?"},
+    "children": {"he": "יש לכם ילדים? אם כן, בני כמה?", "en": "Do you have children? If so, how old are they?",
+                 "fr": "Avez-vous des enfants ? Si oui, quel âge ont-ils ?", "es": "¿Tiene hijos? Si es así, ¿qué edad tienen?",
+                 "ru": "Есть ли у вас дети? Если да, сколько им лет?", "am": "ልጆች አሉዎት? ካሉ ዕድሜያቸው ስንት ነው?"},
+    "employment_status": {"he": "אתם עובדים כרגע, מחפשים עבודה, או עצמאים?", "en": "Are you currently employed, looking for work, or self-employed?",
+                          "fr": "Travaillez-vous actuellement, cherchez-vous un emploi, ou êtes-vous indépendant ?",
+                          "es": "¿Trabaja actualmente, busca empleo o es autónomo?",
+                          "ru": "Вы сейчас работаете, ищете работу или работаете как самозанятый?",
+                          "am": "አሁን ተቀጥረው ይሰራሉ፣ ሥራ እየፈለጉ ነው ወይስ የራስዎ ሥራ አለዎት?"},
+    "family_status": {"he": "מה המצב המשפחתי שלכם (יחיד/ה, זוג, הורה יחיד)?", "en": "What is your family situation (single, couple, single parent)?",
+                      "fr": "Quelle est votre situation familiale (seul, en couple, parent isolé) ?",
+                      "es": "¿Cuál es su situación familiar (soltero, en pareja, padre o madre solo)?",
+                      "ru": "Какое у вас семейное положение (один/одна, пара, родитель-одиночка)?",
+                      "am": "የቤተሰብ ሁኔታዎ ምንድን ነው (ብቻዎን፣ ባለትዳር፣ ብቸኛ ወላጅ)?"},
+    "apartment_size": {"he": "מה שטח הדירה במטרים רבועים?", "en": "What is the size of your apartment in square meters?",
+                       "fr": "Quelle est la surface de votre logement en mètres carrés ?", "es": "¿Cuántos metros cuadrados tiene su vivienda?",
+                       "ru": "Какова площадь вашей квартиры в квадратных метрах?", "am": "የቤትዎ ስፋት ስንት ካሬ ሜትር ነው?"},
+    "military_status": {"he": "אתם לפני גיוס, בשירות, או אחרי השירות?", "en": "Are you before enlistment, serving now, or after your service?",
+                        "fr": "Êtes-vous avant l'incorporation, en service, ou après votre service ?",
+                        "es": "¿Está antes del alistamiento, sirviendo ahora o después del servicio?",
+                        "ru": "Вы до призыва, сейчас служите или уже после службы?", "am": "ከምልመላ በፊት፣ በአገልግሎት ላይ፣ ወይስ ከአገልግሎት በኋላ ነዎት?"},
+    "student_status": {"he": "אתם לומדים או מתכננים ללמוד במוסד להשכלה גבוהה?", "en": "Are you studying, or planning to study, at a higher-education institution?",
+                       "fr": "Étudiez-vous, ou prévoyez-vous d'étudier, dans un établissement d'enseignement supérieur ?",
+                       "es": "¿Estudia o piensa estudiar en una institución de educación superior?",
+                       "ru": "Вы учитесь или планируете учиться в высшем учебном заведении?", "am": "በከፍተኛ ትምህርት ተቋም እየተማሩ ነው ወይስ ለመማር አቅደዋል?"},
+    "health_status": {"he": "האם יש מצב רפואי או נכות שרלוונטיים לשאלה?", "en": "Is there a medical condition or disability relevant to your question?",
+                      "fr": "Y a-t-il un problème de santé ou un handicap lié à votre question ?",
+                      "es": "¿Hay alguna condición médica o discapacidad relevante para su pregunta?",
+                      "ru": "Есть ли заболевание или инвалидность, важные для вашего вопроса?", "am": "ለጥያቄዎ የሚመለከት የጤና ሁኔታ ወይም አካል ጉዳት አለ?"},
+}
+
+# what the resident already told (in the question or earlier in the conversation): no need to ask again
+_KNOWN = {
+    "aliyah_date": r"(19|20)\d\d|עלי(תי|נו)|עליתי|immigrat|arriv|made aliyah|olé|alyah|llegu|inmigr|репатриир|приехал|ተሰደድ|መጣሁ|\b\d+\s*(months?|חודשים|mois|meses|месяц)",
+    "age_group": r"\b(בן|בת|aged?|âgée?|tengo)\s*\d+|\b\d+\s*(years? old|ans|años|лет|שנים)|פנסיונ|pension|retrait|jubil|пенси|ጡረ",
+    "housing_status": r"שוכר|שכירות|שכר דירה|בבעלות|rent|loyer|alquiler|аренд|съём|съем|own (a|my)|locataire|propriétaire|alquil|propietari|снима|аренд|собствен|ተከራ",
+    "children": r"ילד|children|kids?|enfants?|hijos?|дет|ребён|ልጅ",
+    "employment_status": r"עובד|מובטל|עצמאי|employ|work|job|travail|emploi|trabaj|empleo|работ|ሥራ|ስራ",
+    "family_status": r"נשוי|רווק|גרוש|הורה יחיד|married|single|divorc|marié|célibataire|casad|solter|женат|замуж|одинок|ያገባ",
+    "apartment_size": r"\d+\s*(מ\"?ר|מטר|m2|m²|sqm|square|mètres|metros|кв|ካሬ)",
+    "military_status": r"חייל|גיוס|שירות|soldier|army|idf|armée|soldado|ejército|солдат|арми|ወታደ",
+    "student_status": r"סטודנט|לומד|student|étudiant|estudiant|студент|ተማሪ",
+    "health_status": r"נכות|חול|disab|sick|handicap|malad|discapacid|enferm|инвалид|болез|አካል ጉዳ",
+}
+
+
+def known_facts(texts: list[str]) -> set[str]:
+    joined = " ".join(texts)
+    return {k for k, pat in _KNOWN.items() if re.search(pat, joined, re.I)}
+
+
+def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
+    """The one question that tells which of a right's eligibility variants applies to the resident, when they have
+    not said it yet (only for the right asked about; never an identifying detail)."""
+    have = known_facts(told)
+    for r in recs[:1]:
+        for v in r.get("variants") or []:
+            for key in v.get("clarify") or []:
+                if key in CLARIFY and key not in have:
+                    return CLARIFY[key].get(lang, CLARIFY[key]["en"])
+    return None
+
+
+MORE = {
+    "documents": {"he": "המסמכים הנדרשים", "en": "the documents you need", "fr": "les documents nécessaires",
+                  "es": "los documentos necesarios", "ru": "нужные документы", "am": "የሚያስፈልጉ ሰነዶች"},
+    "procedure": {"he": "איך מגישים בקשה", "en": "how to apply", "fr": "comment faire la demande",
+                  "es": "cómo solicitarlo", "ru": "как подать заявление", "am": "እንዴት እንደሚያመለክቱ"},
+    "contact": {"he": "למי פונים", "en": "whom to contact", "fr": "qui contacter", "es": "a quién contactar",
+                "ru": "куда обращаться", "am": "ማንን እንደሚያነጋግሩ"},
+}
+MORE_LEAD = {"he": "אפשר לשאול אותי גם על {x}.", "en": "You can also ask me about {x}.",
+             "fr": "Vous pouvez aussi me demander {x}.", "es": "También puede preguntarme {x}.",
+             "ru": "Можете также спросить меня: {x}.", "am": "ስለ {x} ደግሞ ሊጠይቁኝ ይችላሉ።"}
+_AND = {"he": " ו", "en": " and ", "fr": " et ", "es": " y ", "ru": " и ", "am": " እና "}
+
+
+def more_offer(recs: list[dict], intent: str, lang: str) -> str | None:
+    """Progressive disclosure: the details the record has that this answer did not cover, offered in one sentence."""
+    if not recs:
+        return None
+    r = recs[0]
+    kinds = []
+    if r.get("documents_he") and intent != "procedure":
+        kinds.append("documents")
+    if r.get("procedure_he") and intent != "procedure":
+        kinds.append("procedure")
+    if r.get("contact_he") and intent not in ("procedure", "municipal"):
+        kinds.append("contact")
+    if not kinds:
+        return None
+    names = [MORE[k].get(lang, MORE[k]["en"]) for k in kinds]
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + _AND.get(lang, " and ") + names[-1]
+    if lang == "he" and len(names) > 1:
+        joined = ", ".join(names[:-1]) + " ו" + names[-1]
+    return MORE_LEAD.get(lang, MORE_LEAD["en"]).format(x=joined)
+
+
+# ------------------------------------------------------------------------------------------------ aliyah date
+_MONTHS = {
+    1: r"ינואר|january|jan\b|janvier|enero|январ|ጥር", 2: r"פברואר|february|feb\b|février|fevrier|febrero|феврал|የካቲት",
+    3: r"מרץ|מרס|march|mars|marzo|март|መጋቢት", 4: r"אפריל|april|avril|abril|апрел|ሚያዝያ",
+    5: r"מאי|\bmay\b|\bmai\b|mayo|ма[йя]|ግንቦት", 6: r"יוני|june|juin|junio|июн|ሰኔ",
+    7: r"יולי|july|juillet|julio|июл|ሐምሌ", 8: r"אוגוסט|august|août|aout|agosto|август|ነሐሴ",
+    9: r"ספטמבר|september|septembre|septiembre|сентябр|መስከረም", 10: r"אוקטובר|october|octobre|octubre|октябр|ጥቅምት",
+    11: r"נובמבר|november|novembre|noviembre|ноябр|ኅዳር|ህዳር", 12: r"דצמבר|december|décembre|decembre|diciembre|декабр|ታኅሣሥ|ታህሳስ",
+}
+_AGO = re.compile(r"(?:לפני|before|ago|il y a|hace|назад|በፊት)\D{0,12}?(\d{1,2})\s*(חודש|months?|mois|mes|месяц|ወር|שנ|years?|ans?|año|год|лет|ዓመት)|"
+                  r"(\d{1,2})\s*(חודש|months?|mois|mes|месяц|ወር|שנ|years?|ans?|año|год|лет|ዓመት)\w*\s*(ago|назад|በፊት)", re.I)
+_ARRIVAL = re.compile(r"עלי(תי|נו|ת)|עלה|עלתה|immigrat|arriv|made aliyah|moved to israel|came to israel|aliyah in|"
+                      r"alyah|arriv[ée]|llegu|lleg[óo]|inmigr|aliá|репатриир|приехал|переехал|ተሰደድ|መጣሁ|መጣን", re.I)
+
+
+def aliyah_date(texts: list[str]):
+    """When the resident immigrated, as they said it (a date range: a month, or a whole year), or None. Only from a
+    sentence about arriving / immigrating."""
+    from datetime import date, timedelta
+    today = date.today()
+    for t in reversed(texts):
+        if not _ARRIVAL.search(t):
+            continue
+        m = _AGO.search(t)
+        if m:
+            n = int(m.group(1) or m.group(3))
+            unit = (m.group(2) or m.group(4) or "").lower()
+            days = n * 30 if re.match(r"חודש|month|mois|mes|месяц|ወር", unit) else n * 365
+            d = today - timedelta(days=days)
+            return (d - timedelta(days=31), d + timedelta(days=31))
+        y = re.search(r"(19[89]\d|20[0-3]\d)", t)
+        if not y:
+            continue
+        year = int(y.group(1))
+        for mon, pat in _MONTHS.items():
+            if re.search(pat, t, re.I):
+                start = date(year, mon, 1)
+                end = (date(year + (mon == 12), mon % 12 + 1, 1) - timedelta(days=1))
+                return (start, end)
+        return (date(year, 1, 1), date(year, 12, 31))
+    return None
+
+
+_D = r"(\d{1,2})[./](\d{1,2})[./](\d{4})"
+
+
+def _bounds(v: dict):
+    """A variant's aliyah-date window from its own words ("עלו עד 29.2.2024", "עלו החל מ-1.3.2024")."""
+    from datetime import date
+    text = " ".join(str(x) for x in [v.get("applicable_dates_he"), v.get("group_he"), *(v.get("eligibility_he") or [])] if x)
+    lo = hi = None
+    m = re.search(r"(?:עד|until|up to)\s*(?:תאריך\s*)?(?:ה-?)?" + _D, text)
+    if m:
+        hi = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    m = re.search(r"(?:החל\s*מ-?|מ-|מתאריך|from)\s*(?:ה-?)?" + _D, text)
+    if m:
+        lo = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    return lo, hi
+
+
+def for_aliyah_date(r: dict, when) -> dict:
+    """The record with only the variants whose aliyah-date window the resident's date can fall in (a variant without
+    a date window always stays; when the date fits several, all of them stay)."""
+    a_lo, a_hi = when
+    keep = []
+    for v in r.get("variants") or []:
+        lo, hi = _bounds(v)
+        if (lo and a_hi < lo) or (hi and a_lo > hi):
+            continue
+        keep.append(v)
+    if not keep or len(keep) == len(r.get("variants") or []):
+        return r
+    return {**r, "variants": keep}

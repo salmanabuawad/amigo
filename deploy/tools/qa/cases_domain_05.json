@@ -1,0 +1,178 @@
+[
+ {
+  "id": "d05-01",
+  "question": "מתי ההרשמה לגני ילדים בנתניה לשנה הבאה?",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "5",
+  "record": "netanya-kindergarten-registration",
+  "expect": [
+   [
+    "10\\.0?1\\.(20)?27|10/0?1|10 ב?ינואר"
+   ],
+   [
+    "30\\.0?1\\.(20)?27|30/0?1|30 ב?ינואר"
+   ]
+  ],
+  "forbid": [
+   "19\\.02\\.2025"
+  ],
+  "critical": true,
+  "basis": "הרישום לגני הילדים יתקיים בין התאריכים: ב' בשבט 10.01.2027 יום ראשון – כ\"ב בשבט 30.01.2027 יום שבת, באמצעות האתר העירוני בלבד."
+ },
+ {
+  "id": "d05-02",
+  "question": "עלינו עכשיו עם ילד בן 4, איך רושמים אותו לגן בנתניה?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "5",
+  "record": "netanya-kindergarten-registration",
+  "expect": [
+   [
+    "דרכון|תעודות? זהות"
+   ],
+   [
+    "אגף ההכנסות|ארנונה|כתובת"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "עולים חדשים – צילום דרכון / תעודות זהות של שני ההורים בהם רשום בנכם/בתכם; אישור מאגף ההכנסות על כתובת המגורים"
+ },
+ {
+  "id": "d05-03",
+  "question": "we just made aliyah to netanya, how do i register my 9 year old for school?",
+  "language": "en",
+  "intent": "procedure",
+  "domain": "5",
+  "record": "netanya-school-registration-olim",
+  "expect": [
+   [
+    "online|form|טופס"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "עולים חדשים או תושבים חוזרים המגיעים מחו\"ל , יגישו את המסמכים הדרושים באופן מקוון"
+ },
+ {
+  "id": "d05-04",
+  "question": "Мы новые репатрианты, оба учим иврит в ульпане. Положена ли нам скидка на ясли (маон)?",
+  "language": "ru",
+  "intent": "personal",
+  "domain": "5",
+  "record": "daycare-subsidy-olim",
+  "expect": [
+   [
+    "\\b3\\b"
+   ],
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "שניהם לומדים באולפן בהיקף של לפחות 24 שעות שבועיות. ... השתתפות בדרגה 3 בטבלת שכר הלימוד"
+ },
+ {
+  "id": "d05-05",
+  "question": "הבן שלי עלה לפני 8 שנים והוא בכיתה יא, מגיעות לו הקלות בבגרות?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "5",
+  "record": "bagrut-adjustments-olim",
+  "expect": [
+   [
+    "10 שנים|עשר שנים"
+   ],
+   [
+    "23"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "תלמידים שעלו משאר המדינות יהיו זכאים להקלות למשך 10 שנים, או עד גיל 23 (לפי המאוחר מביניהם)."
+ },
+ {
+  "id": "d05-06",
+  "question": "Combien de temps supplémentaire au bac (bagrout) pour un élève nouvel immigrant ?",
+  "language": "fr",
+  "intent": "specific",
+  "domain": "5",
+  "record": "bagrut-adjustments-olim",
+  "expect": [
+   [
+    "25 ?%"
+   ]
+  ],
+  "forbid": [
+   "50 ?%"
+  ],
+  "critical": true,
+  "basis": "תוספת זמן של 25% לכל הבחינות בכתב."
+ },
+ {
+  "id": "d05-07",
+  "question": "כמה שעות עיברית בשבוע מקבל תלמיד עולה בבית ספר",
+  "language": "he",
+  "intent": "specific",
+  "domain": "5",
+  "record": "hebrew-support-olim-pupils",
+  "expect": [
+   [
+    "\\b6\\b|שש"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "כל תלמיד עולה בבית הספר ילמד עברית כשפה שנייה במשך 6 שעות שבועיות לכל הפחות."
+ },
+ {
+  "id": "d05-08",
+  "question": "Mi hijo llegó en octubre de 2023 y está en primaria, ¿cuánto recibe de agrat jinuj (sal klitá)?",
+  "language": "es",
+  "intent": "personal",
+  "domain": "5",
+  "record": "education-fee-olim-pupils",
+  "expect": [
+   [
+    "626"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "01.09.2023 - 31.08.2024 626 ₪ 907 ₪ 1125 ₪"
+ },
+ {
+  "id": "d05-09",
+  "question": "יעל ופלא מה זה",
+  "language": "he",
+  "intent": "specific",
+  "domain": "5",
+  "record": "olim-pupils-yael-pele",
+  "expect": [
+   [
+    "(אחרי|לאחר) שעות הלימודים|ארוחה|עברית"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "התוכניות פועלות בבתי הספר או במרכזים קהילתיים לאחר שעות הלימודים ובמסגרתן מקבלים הילדים גם ארוחה."
+ },
+ {
+  "id": "d05-10",
+  "question": "በናታንያ ልጄን ለአንደኛ ክፍል መመዝገብ እንዴት ነው?",
+  "language": "am",
+  "intent": "procedure",
+  "domain": "5",
+  "record": "netanya-grade1-registration",
+  "expect": [
+   [
+    "onecity|ኢንተርኔት|ድረ ?ገጽ|online|ኦንላይን"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "הרישום ייערך באמצעות אתר האינטרנט העירוני בלבד!"
+ }
+]

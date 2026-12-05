@@ -1,0 +1,209 @@
+[
+ {
+  "id": "d09-01",
+  "question": "כמה קצבת ילדים מקבלים על הילד הראשון?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "9",
+  "record": "child-allowance-olim",
+  "expect": [
+   [
+    "173"
+   ]
+  ],
+  "forbid": [
+   "ראשון[^\\n]{0,15}219"
+  ],
+  "critical": true,
+  "basis": "btl-children-amounts: \"ראשון 173 ש\"ח\" (החל מ- 01.01.2026)"
+ },
+ {
+  "id": "d09-02",
+  "question": "עלינו לפני 3 חודשים ועדיין לא קיבלנו קצבת ילדים, מה לעשות?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "9",
+  "record": "child-allowance-olim",
+  "expect": [
+   [
+    "תביעה"
+   ],
+   [
+    "סניף",
+    "אתר"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-olim-children: \"אם לאחר חודשיים מיום עלייתכם לא קיבלתם את הקצבה, עליכם להגיש תביעה לקצבת ילדים למחלקת ילדים בסניף הקרוב למקום המגורים . ניתן לשלוח את התביעה גם באמצעות האתר\""
+ },
+ {
+  "id": "d09-03",
+  "question": "עליתי לארץ בגיל 70, מגיעה לי קצבת זקנה?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "9",
+  "record": "special-old-age-benefit-olim",
+  "expect": [
+   [
+    "מיוחדת"
+   ],
+   [
+    "הכנסות",
+    "הכנסה"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-olim-senior: \"תושב ישראל שעלה לארץ לראשונה לאחר הגיל הקבוע בחוק... עשוי להיות זכאי לגמלת אזרח ותיק מיוחדת\"; \"גמלת אזרח ותיק מיוחדת מותנית במבחן הכנסות\""
+ },
+ {
+  "id": "d09-04",
+  "question": "עולה חדש בלי עבודה צריך לשלם ביטוח לאומי?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "9",
+  "record": "ni-contributions-exemption-olim",
+  "expect": [
+   [
+    "פטור"
+   ],
+   [
+    "\\b12\\b",
+    "שנה",
+    "שנים עשר"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch05: \"תקופת הזכאות לפטור מדמי ביטוח לאומי: עד 12 חודשים מהעלייה\""
+ },
+ {
+  "id": "d09-05",
+  "question": "מתי עולה חדש יכול לקבל הבטחת הכנסה מביטוח לאומי",
+  "language": "he",
+  "intent": "specific",
+  "domain": "9",
+  "record": "income-support-olim",
+  "expect": [
+   [
+    "\\b12\\b",
+    "שנה"
+   ],
+   [
+    "\\b5\\b",
+    "חמש"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-income-support-new-residents: \"אתה עולה חדש השוהה בארץ 12 חודשים (גם לא רצופים), ועדיין לא חלפו 5 שנים מיום עלייתך לארץ\""
+ },
+ {
+  "id": "d09-06",
+  "question": "How much is the special old-age benefit for olim for a single person?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "9",
+  "record": "special-old-age-benefit-olim",
+  "expect": [
+   [
+    "1,838",
+    "1838"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-oldage-olim: \"1,838 ₪ עד גיל 80 ו- 1,941 ₪ מגיל 80 ומעלה, נכון לשנת 2026\""
+ },
+ {
+  "id": "d09-07",
+  "question": "Как подать заявление на специальное пособие по старости для репатриантов?",
+  "language": "ru",
+  "intent": "procedure",
+  "domain": "9",
+  "record": "special-old-age-benefit-olim",
+  "expect": [
+   [
+    "теудат оле",
+    "удостоверени[ея] (нового )?репатрианта",
+    "תעודת עולה",
+    "teudat ole",
+    "удостоверени\\w* о статусе (нового )?(иммигранта|репатрианта)"
+   ],
+   [
+    "\\b28\\b",
+    "отделени",
+    "филиал",
+    "почт",
+    "факс"
+   ]
+  ],
+  "forbid": [
+   "[؀-ۿ]"
+  ],
+  "critical": true,
+  "basis": "btl-olim-senior: \"יש להגיש תביעה לגמלת אזרח ותיק מיוחדת ולצרף אליה תעודת עולה... לשלוח אותה אל הסניף הקרוב למקום המגורים בדואר, בפקס\""
+ },
+ {
+  "id": "d09-08",
+  "question": "Je suis olé des États-Unis et je cotise à la sécurité sociale américaine. Dois-je payer le Bitouah Leoumi ?",
+  "language": "fr",
+  "intent": "personal",
+  "domain": "9",
+  "record": "ni-contributions-exemption-olim",
+  "expect": [
+   [
+    "\\b5\\b",
+    "cinq"
+   ],
+   [
+    "exon",
+    "dispens",
+    "pas à payer",
+    "pas besoin de payer",
+    "ne payez pas",
+    "n'avez pas à"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-ni-exemption-olim: \"מינואר 2026 עולים מארצות הברית שמשלמים על הכנסותיהם מעבודה דמי ביטוח סוציאלי בארצות הברית פטורים מתשלום דמי ביטוח לאומי על אותן הכנסות\"; \"הפטור ניתן לעולים ב-5 השנים הראשונות לעלייתם לארץ\""
+ },
+ {
+  "id": "d09-09",
+  "question": "¿Cuánto es la havtajat hajnasá (garantía de ingresos) para una persona sola de 30 años?",
+  "language": "es",
+  "intent": "specific",
+  "domain": "9",
+  "record": "income-support-olim",
+  "expect": [
+   [
+    "2,076",
+    "2076",
+    "2.076"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "btl-income-support-amounts: \"סכום הקצבה לבני 25 עד 54 ... יחיד 2,076 ש\"ח\" (החל מ- 01.01.2026)"
+ },
+ {
+  "id": "d09-10",
+  "question": "ለመጀመሪያው ልጅ የልጆች አበል ስንት ነው?",
+  "language": "am",
+  "intent": "specific",
+  "domain": "9",
+  "record": "child-allowance-olim",
+  "expect": [
+   [
+    "173"
+   ]
+  ],
+  "forbid": [
+   "[؀-ۿ]"
+  ],
+  "critical": true,
+  "basis": "btl-children-amounts: \"ראשון 173 ש\"ח\" (החל מ- 01.01.2026)"
+ }
+]

@@ -1,0 +1,47 @@
+עולים חדשים בקהילה | עיריית נתניה
+https://www.netanya.muni.il/Residents/Welfare/NewImmigrants/Pages/default.aspx
+fetched: 2026-12-05T08:13Z
+
+עולים חדשים בקהילה | עיריית נתניה class="breadcrumbs">PlaceHolderMain">
+
+-
+
+פניה למוקד 106
+
+-
+
+שירותים ותשלומים
+
+-
+
+בינה-תניה צאט
+
+מיקום דף זה הוא:
+
+- האתר הרשמי של עיריית נתניה [https://www.netanya.muni.il/]
+- תושבים [https://www.netanya.muni.il/Residents]
+- רווחה וביטחון חברתי [https://www.netanya.muni.il/Residents/Welfare]
+- עולים חדשים בקהילה [https://www.netanya.muni.il/Residents/Welfare/NewImmigrants]
+- דפים [https://www.netanya.muni.il/Residents/Welfare/NewImmigrants/_layouts/15/listform.aspx?ListId=%7B2923C5C0%2D7458%2D42F8%2D9478%2D15F6FF009797%7D&PageType=0]
+- default
+
+-->
+
+עולים חדשים בקהילה
+
+0">
+
+-
+4" href="{{flash.linq}}">
+
+{{ShortDate(flash.StartValidityDateTime)}}
+{{flash.Title}} {{flash.Description}}
+
+{{ShortDate(flash.StartValidityDateTime)}}
+{{flash.Title}} {{flash.Description}}
+
+קישור לכל הדיווחים [https://www.netanya.muni.il/news/Pages/Allreports.aspx]
+
+-->
+
+לא

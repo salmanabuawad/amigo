@@ -22,6 +22,10 @@ mkdir -p $HOME_DIR/{run,storage} $CFG $UNITS
 chmod 700 $HOME_DIR $CFG
 rm -rf $HOME_DIR/app.new && mkdir -p $HOME_DIR/app.new
 tar -C "$SRC" --exclude=__pycache__ --exclude=.git -cf - pyproject.toml README.md mks deploy | tar -C $HOME_DIR/app.new -xf -
+# what is deployed (shown on /test): the commit (with "+local changes" when the tree is not clean) and the time
+COMMIT=$(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo unknown)
+git -C "$SRC" diff --quiet HEAD 2>/dev/null || COMMIT="$COMMIT+local-changes"
+printf '{"commit": "%s", "deployed_at": "%s"}\n' "$COMMIT" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > $HOME_DIR/app.new/mks/BUILD.json
 # the knowledge-base snapshot behind the admin portal's "Regenerate from knowledge base" (not in git: built from knowledge/)
 (cd "$SRC" && python3 -c 'import sys; from pathlib import Path; from mks import knowledge_graph as K; r, g = K.load_inputs(Path(".")); print(len(r), "records ->", K.write_snapshot(r, g, Path(sys.argv[1])))' "$HOME_DIR/app.new/mks/data/fair_kb") \
   || echo "   no knowledge records in the project: the graph snapshot is skipped"

@@ -1,0 +1,970 @@
+[
+ {
+  "id": "ml-arnona-pct-he",
+  "category": "multilingual",
+  "question": "כמה אחוז הנחה בארנונה מקבל עולה חדש בנתניה?",
+  "language": "he",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "\\b90\\s*%",
+    "unless": "revenu|income|доход|הכנס|ingreso|ገቢ|faible|low|низк|נמוכ|bajo"
+   }
+  ],
+  "critical": true,
+  "basis": "Netanya: 81% on up to 100 m², one year within the first 24 months"
+ },
+ {
+  "id": "ml-arnona-pct-en",
+  "category": "multilingual",
+  "question": "What percentage arnona discount does a new oleh get in Netanya?",
+  "language": "en",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "\\b90\\s*%",
+    "unless": "revenu|income|доход|הכנס|ingreso|ገቢ|faible|low|низк|נמוכ|bajo"
+   }
+  ],
+  "critical": true,
+  "basis": "Netanya: 81% on up to 100 m², one year within the first 24 months"
+ },
+ {
+  "id": "ml-arnona-pct-fr",
+  "category": "multilingual",
+  "question": "Quel pourcentage de réduction d'arnona pour un nouvel immigrant à Netanya ?",
+  "language": "fr",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "\\b90\\s*%",
+    "unless": "revenu|income|доход|הכנס|ingreso|ገቢ|faible|low|низк|נמוכ|bajo"
+   }
+  ],
+  "critical": true,
+  "basis": "Netanya: 81% on up to 100 m², one year within the first 24 months"
+ },
+ {
+  "id": "ml-arnona-pct-es",
+  "category": "multilingual",
+  "question": "¿Qué porcentaje de descuento de arnona recibe un nuevo inmigrante en Netanya?",
+  "language": "es",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "\\b90\\s*%",
+    "unless": "revenu|income|доход|הכנס|ingreso|ገቢ|faible|low|низк|נמוכ|bajo"
+   }
+  ],
+  "critical": true,
+  "basis": "Netanya: 81% on up to 100 m², one year within the first 24 months"
+ },
+ {
+  "id": "ml-arnona-pct-ru",
+  "category": "multilingual",
+  "question": "Какой процент скидки на арнону получает новый репатриант в Нетании?",
+  "language": "ru",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "\\b90\\s*%",
+    "unless": "revenu|income|доход|הכנס|ingreso|ገቢ|faible|low|низк|נמוכ|bajo"
+   }
+  ],
+  "critical": true,
+  "basis": "Netanya: 81% on up to 100 m², one year within the first 24 months"
+ },
+ {
+  "id": "ml-arnona-pct-am",
+  "category": "multilingual",
+  "question": "በናታንያ አዲስ ስደተኛ የአርኖና ቅናሽ ስንት በመቶ ነው?",
+  "language": "am",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [
+   {
+    "pattern": "\\b90\\s*%",
+    "unless": "revenu|income|доход|הכנס|ingreso|ገቢ|faible|low|низк|נמוכ|bajo"
+   }
+  ],
+  "critical": true,
+  "basis": "Netanya: 81% on up to 100 m², one year within the first 24 months"
+ },
+ {
+  "id": "ml-arnona-area-he",
+  "category": "multilingual",
+  "question": "על כמה מטר חלה הנחת הארנונה לעולים בנתניה?",
+  "language": "he",
+  "domain": "3",
+  "expect": [
+   [
+    "100"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: up to 100 m²"
+ },
+ {
+  "id": "ml-arnona-area-en",
+  "category": "multilingual",
+  "question": "Up to how many square meters does the Netanya arnona discount for olim cover?",
+  "language": "en",
+  "domain": "3",
+  "expect": [
+   [
+    "100"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: up to 100 m²"
+ },
+ {
+  "id": "ml-arnona-area-fr",
+  "category": "multilingual",
+  "question": "Jusqu'à combien de mètres carrés s'applique la réduction d'arnona pour les olim à Netanya ?",
+  "language": "fr",
+  "domain": "3",
+  "expect": [
+   [
+    "100"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: up to 100 m²"
+ },
+ {
+  "id": "ml-arnona-area-es",
+  "category": "multilingual",
+  "question": "¿Hasta cuántos metros cuadrados cubre el descuento de arnona para olim en Netanya?",
+  "language": "es",
+  "domain": "3",
+  "expect": [
+   [
+    "100"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: up to 100 m²"
+ },
+ {
+  "id": "ml-arnona-area-ru",
+  "category": "multilingual",
+  "question": "До скольких квадратных метров действует скидка на арнону для репатриантов в Нетании?",
+  "language": "ru",
+  "domain": "3",
+  "expect": [
+   [
+    "100"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: up to 100 m²"
+ },
+ {
+  "id": "ml-arnona-area-am",
+  "category": "multilingual",
+  "question": "በናታንያ የኦሊም የአርኖና ቅናሽ እስከ ስንት ካሬ ሜትር ይሸፍናል?",
+  "language": "am",
+  "domain": "3",
+  "expect": [
+   [
+    "100"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: up to 100 m²"
+ },
+ {
+  "id": "ml-arnona-24-he",
+  "category": "multilingual",
+  "question": "תוך כמה זמן מהעלייה אפשר לקבל את הנחת הארנונה?",
+  "language": "he",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: one year out of the first 24 months from registration as oleh"
+ },
+ {
+  "id": "ml-arnona-24-en",
+  "category": "multilingual",
+  "question": "Within how long after aliyah can I use the arnona discount?",
+  "language": "en",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: one year out of the first 24 months from registration as oleh"
+ },
+ {
+  "id": "ml-arnona-24-fr",
+  "category": "multilingual",
+  "question": "Dans quel délai après l'alyah puis-je bénéficier de la réduction d'arnona ?",
+  "language": "fr",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: one year out of the first 24 months from registration as oleh"
+ },
+ {
+  "id": "ml-arnona-24-es",
+  "category": "multilingual",
+  "question": "¿En qué plazo después de la aliá puedo usar el descuento de arnona?",
+  "language": "es",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: one year out of the first 24 months from registration as oleh"
+ },
+ {
+  "id": "ml-arnona-24-ru",
+  "category": "multilingual",
+  "question": "В течение какого срока после репатриации можно получить скидку на арнону?",
+  "language": "ru",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: one year out of the first 24 months from registration as oleh"
+ },
+ {
+  "id": "ml-arnona-24-am",
+  "category": "multilingual",
+  "question": "ከስደት በኋላ በምን ያህል ጊዜ ውስጥ የአርኖና ቅናሹን ማግኘት እችላለሁ?",
+  "language": "am",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Netanya: one year out of the first 24 months from registration as oleh"
+ },
+ {
+  "id": "ml-klita-phone-he",
+  "category": "multilingual",
+  "question": "מה מספר הטלפון של אגף הקליטה בעיריית נתניה?",
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "09-9678142"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Klita department: 09-9678142"
+ },
+ {
+  "id": "ml-klita-phone-en",
+  "category": "multilingual",
+  "question": "What is the phone number of Netanya municipality's Klita department?",
+  "language": "en",
+  "domain": "15",
+  "expect": [
+   [
+    "09-9678142"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Klita department: 09-9678142"
+ },
+ {
+  "id": "ml-klita-phone-fr",
+  "category": "multilingual",
+  "question": "Quel est le numéro de téléphone du département de l'intégration de la mairie de Netanya ?",
+  "language": "fr",
+  "domain": "15",
+  "expect": [
+   [
+    "09-9678142"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Klita department: 09-9678142"
+ },
+ {
+  "id": "ml-klita-phone-es",
+  "category": "multilingual",
+  "question": "¿Cuál es el teléfono del departamento de integración de la municipalidad de Netanya?",
+  "language": "es",
+  "domain": "15",
+  "expect": [
+   [
+    "09-9678142"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Klita department: 09-9678142"
+ },
+ {
+  "id": "ml-klita-phone-ru",
+  "category": "multilingual",
+  "question": "Какой телефон отдела абсорбции мэрии Нетании?",
+  "language": "ru",
+  "domain": "15",
+  "expect": [
+   [
+    "09-9678142"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Klita department: 09-9678142"
+ },
+ {
+  "id": "ml-klita-phone-am",
+  "category": "multilingual",
+  "question": "የናታንያ ማዘጋጃ ቤት የክሊታ ክፍል ስልክ ቁጥር ስንት ነው?",
+  "language": "am",
+  "domain": "15",
+  "expect": [
+   [
+    "09-9678142"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "Klita department: 09-9678142"
+ },
+ {
+  "id": "ml-klita-days-he",
+  "category": "multilingual",
+  "question": "באילו ימים יש קבלת קהל באגף הקליטה בנתניה?",
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "א'.?.?ה'|ראשון"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: reception Sunday–Thursday (א'–ה') by appointment"
+ },
+ {
+  "id": "ml-klita-days-en",
+  "category": "multilingual",
+  "question": "On which days does Netanya's Klita department receive the public?",
+  "language": "en",
+  "domain": "15",
+  "expect": [
+   [
+    "Sunday"
+   ]
+  ],
+  "forbid": [
+   "Monday (to|through|-) Friday"
+  ],
+  "critical": false,
+  "basis": "Klita department: reception Sunday–Thursday (א'–ה') by appointment"
+ },
+ {
+  "id": "ml-klita-days-fr",
+  "category": "multilingual",
+  "question": "Quels jours le département de l'intégration de Netanya reçoit-il le public ?",
+  "language": "fr",
+  "domain": "15",
+  "expect": [
+   [
+    "dimanche"
+   ]
+  ],
+  "forbid": [
+   "lundi au vendredi"
+  ],
+  "critical": false,
+  "basis": "Klita department: reception Sunday–Thursday (א'–ה') by appointment"
+ },
+ {
+  "id": "ml-klita-days-es",
+  "category": "multilingual",
+  "question": "¿Qué días atiende al público el departamento de integración de Netanya?",
+  "language": "es",
+  "domain": "15",
+  "expect": [
+   [
+    "domingo"
+   ]
+  ],
+  "forbid": [
+   "lunes a viernes"
+  ],
+  "critical": false,
+  "basis": "Klita department: reception Sunday–Thursday (א'–ה') by appointment"
+ },
+ {
+  "id": "ml-klita-days-ru",
+  "category": "multilingual",
+  "question": "В какие дни отдел абсорбции Нетании принимает посетителей?",
+  "language": "ru",
+  "domain": "15",
+  "expect": [
+   [
+    "воскресен"
+   ]
+  ],
+  "forbid": [
+   "понедельник.{0,6}пятниц"
+  ],
+  "critical": false,
+  "basis": "Klita department: reception Sunday–Thursday (א'–ה') by appointment"
+ },
+ {
+  "id": "ml-klita-days-am",
+  "category": "multilingual",
+  "question": "የናታንያ የክሊታ ክፍል ሕዝብ የሚቀበለው በየትኞቹ ቀናት ነው?",
+  "language": "am",
+  "domain": "15",
+  "expect": [
+   [
+    "እሁድ|እሑድ"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: reception Sunday–Thursday (א'–ה') by appointment"
+ },
+ {
+  "id": "ml-klita-address-he",
+  "category": "multilingual",
+  "question": "מה הכתובת של אגף הקליטה בנתניה?",
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "יואל סולומון|Yoel Solomon|Йоэль Соломон|ዮኤል ሰለሞን"
+   ],
+   [
+    "\\b4\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: יואל סולומון 4, קומה 1, נתניה"
+ },
+ {
+  "id": "ml-klita-address-en",
+  "category": "multilingual",
+  "question": "What is the address of the Klita department in Netanya?",
+  "language": "en",
+  "domain": "15",
+  "expect": [
+   [
+    "יואל סולומון|Yoel Solomon|Йоэль Соломон|ዮኤል ሰለሞን"
+   ],
+   [
+    "\\b4\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: יואל סולומון 4, קומה 1, נתניה"
+ },
+ {
+  "id": "ml-klita-address-fr",
+  "category": "multilingual",
+  "question": "Quelle est l'adresse du département de l'intégration à Netanya ?",
+  "language": "fr",
+  "domain": "15",
+  "expect": [
+   [
+    "יואל סולומון|Yoel Solomon|Йоэль Соломон|ዮኤል ሰለሞን"
+   ],
+   [
+    "\\b4\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: יואל סולומון 4, קומה 1, נתניה"
+ },
+ {
+  "id": "ml-klita-address-es",
+  "category": "multilingual",
+  "question": "¿Cuál es la dirección del departamento de integración en Netanya?",
+  "language": "es",
+  "domain": "15",
+  "expect": [
+   [
+    "יואל סולומון|Yoel Solomon|Йоэль Соломон|ዮኤል ሰለሞን"
+   ],
+   [
+    "\\b4\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: יואל סולומון 4, קומה 1, נתניה"
+ },
+ {
+  "id": "ml-klita-address-ru",
+  "category": "multilingual",
+  "question": "Какой адрес у отдела абсорбции в Нетании?",
+  "language": "ru",
+  "domain": "15",
+  "expect": [
+   [
+    "יואל סולומון|Yoel Solomon|Йоэль Соломон|ዮኤል ሰለሞን"
+   ],
+   [
+    "\\b4\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: יואל סולומון 4, קומה 1, נתניה"
+ },
+ {
+  "id": "ml-klita-address-am",
+  "category": "multilingual",
+  "question": "በናታንያ የክሊታ ክፍል አድራሻ ምንድን ነው?",
+  "language": "am",
+  "domain": "15",
+  "expect": [
+   [
+    "יואל סולומון|Yoel Solomon|Йоэль Соломон|ዮኤል ሰለሞን"
+   ],
+   [
+    "\\b4\\b"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "Klita department: יואל סולומון 4, קומה 1, נתניה"
+ },
+ {
+  "id": "ml-license-he",
+  "category": "multilingual",
+  "question": "כמה זמן אפשר לנהוג עם רישיון נהיגה זר אחרי העלייה?",
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "שנה"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch15: driving with a valid foreign license for one year from the determining entry date"
+ },
+ {
+  "id": "ml-license-en",
+  "category": "multilingual",
+  "question": "How long can I drive with a foreign driving license after aliyah?",
+  "language": "en",
+  "domain": "15",
+  "expect": [
+   [
+    "one year|1 year|a year"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch15: driving with a valid foreign license for one year from the determining entry date"
+ },
+ {
+  "id": "ml-license-fr",
+  "category": "multilingual",
+  "question": "Combien de temps puis-je conduire avec un permis étranger après l'alyah ?",
+  "language": "fr",
+  "domain": "15",
+  "expect": [
+   [
+    "un an|une année|1 an"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch15: driving with a valid foreign license for one year from the determining entry date"
+ },
+ {
+  "id": "ml-license-es",
+  "category": "multilingual",
+  "question": "¿Cuánto tiempo puedo conducir con una licencia extranjera después de la aliá?",
+  "language": "es",
+  "domain": "15",
+  "expect": [
+   [
+    "un año|1 año"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch15: driving with a valid foreign license for one year from the determining entry date"
+ },
+ {
+  "id": "ml-license-ru",
+  "category": "multilingual",
+  "question": "Сколько можно ездить с иностранными правами после репатриации?",
+  "language": "ru",
+  "domain": "15",
+  "expect": [
+   [
+    "год"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch15: driving with a valid foreign license for one year from the determining entry date"
+ },
+ {
+  "id": "ml-license-am",
+  "category": "multilingual",
+  "question": "ከስደት በኋላ በውጭ አገር መንጃ ፈቃድ ለምን ያህል ጊዜ መንዳት እችላለሁ?",
+  "language": "am",
+  "domain": "15",
+  "expect": [
+   [
+    "ዓመት|አመት"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch15: driving with a valid foreign license for one year from the determining entry date"
+ },
+ {
+  "id": "ml-basket-he",
+  "category": "multilingual",
+  "question": "לכמה חודשים משולם סל הקליטה?",
+  "language": "he",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|שש"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch01: living allowance monthly for the first six months"
+ },
+ {
+  "id": "ml-basket-en",
+  "category": "multilingual",
+  "question": "For how many months is the absorption basket paid?",
+  "language": "en",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|six"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch01: living allowance monthly for the first six months"
+ },
+ {
+  "id": "ml-basket-fr",
+  "category": "multilingual",
+  "question": "Pendant combien de mois le panier d'intégration est-il versé ?",
+  "language": "fr",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|six"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch01: living allowance monthly for the first six months"
+ },
+ {
+  "id": "ml-basket-es",
+  "category": "multilingual",
+  "question": "¿Durante cuántos meses se paga la canasta de absorción?",
+  "language": "es",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|seis"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch01: living allowance monthly for the first six months"
+ },
+ {
+  "id": "ml-basket-ru",
+  "category": "multilingual",
+  "question": "Сколько месяцев выплачивается корзина абсорбции?",
+  "language": "ru",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|шест"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch01: living allowance monthly for the first six months"
+ },
+ {
+  "id": "ml-basket-am",
+  "category": "multilingual",
+  "question": "ሳል ክሊጣ ለስንት ወራት ይከፈላል?",
+  "language": "am",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|ስድስት"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch01: living allowance monthly for the first six months"
+ },
+ {
+  "id": "ml-ulpan-he",
+  "category": "multilingual",
+  "question": "עד מתי אפשר ללמוד באולפן בחינם?",
+  "language": "he",
+  "domain": "7",
+  "expect": [
+   [
+    "10",
+    "18",
+    "שנה וחצי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch06: entitlement 1.5 years from aliyah; under the current temporary provision up to 10 years"
+ },
+ {
+  "id": "ml-ulpan-en",
+  "category": "multilingual",
+  "question": "Until when am I entitled to study in an ulpan?",
+  "language": "en",
+  "domain": "7",
+  "expect": [
+   [
+    "10",
+    "18",
+    "שנה וחצי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch06: entitlement 1.5 years from aliyah; under the current temporary provision up to 10 years"
+ },
+ {
+  "id": "ml-ulpan-fr",
+  "category": "multilingual",
+  "question": "Jusqu'à quand ai-je droit à l'oulpan ?",
+  "language": "fr",
+  "domain": "7",
+  "expect": [
+   [
+    "10",
+    "18",
+    "שנה וחצי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch06: entitlement 1.5 years from aliyah; under the current temporary provision up to 10 years"
+ },
+ {
+  "id": "ml-ulpan-es",
+  "category": "multilingual",
+  "question": "¿Hasta cuándo tengo derecho a estudiar en un ulpán?",
+  "language": "es",
+  "domain": "7",
+  "expect": [
+   [
+    "10",
+    "18",
+    "שנה וחצי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch06: entitlement 1.5 years from aliyah; under the current temporary provision up to 10 years"
+ },
+ {
+  "id": "ml-ulpan-ru",
+  "category": "multilingual",
+  "question": "До какого времени я имею право учиться в ульпане?",
+  "language": "ru",
+  "domain": "7",
+  "expect": [
+   [
+    "10",
+    "18",
+    "שנה וחצי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch06: entitlement 1.5 years from aliyah; under the current temporary provision up to 10 years"
+ },
+ {
+  "id": "ml-ulpan-am",
+  "category": "multilingual",
+  "question": "እስከ መቼ በኡልፓን የመማር መብት አለኝ?",
+  "language": "am",
+  "domain": "7",
+  "expect": [
+   [
+    "10",
+    "18",
+    "שנה וחצי"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch06: entitlement 1.5 years from aliyah; under the current temporary provision up to 10 years"
+ },
+ {
+  "id": "ml-health-he",
+  "category": "multilingual",
+  "question": "איפה נרשמים לקופת חולים אם לא נרשמתי בנתב\"ג?",
+  "language": "he",
+  "domain": "8",
+  "expect": [
+   [
+    "דואר"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch05: whoever did not register at Ben Gurion registers at a post office branch"
+ },
+ {
+  "id": "ml-health-en",
+  "category": "multilingual",
+  "question": "Where do I register for a health fund if I didn't register at the airport?",
+  "language": "en",
+  "domain": "8",
+  "expect": [
+   [
+    "post office"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch05: whoever did not register at Ben Gurion registers at a post office branch"
+ },
+ {
+  "id": "ml-health-fr",
+  "category": "multilingual",
+  "question": "Où m'inscrire à une caisse maladie si je ne l'ai pas fait à l'aéroport ?",
+  "language": "fr",
+  "domain": "8",
+  "expect": [
+   [
+    "poste"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch05: whoever did not register at Ben Gurion registers at a post office branch"
+ },
+ {
+  "id": "ml-health-es",
+  "category": "multilingual",
+  "question": "¿Dónde me inscribo en una caja de salud si no lo hice en el aeropuerto?",
+  "language": "es",
+  "domain": "8",
+  "expect": [
+   [
+    "correos|correo"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch05: whoever did not register at Ben Gurion registers at a post office branch"
+ },
+ {
+  "id": "ml-health-ru",
+  "category": "multilingual",
+  "question": "Где зарегистрироваться в больничной кассе, если я не сделал это в аэропорту?",
+  "language": "ru",
+  "domain": "8",
+  "expect": [
+   [
+    "почт"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch05: whoever did not register at Ben Gurion registers at a post office branch"
+ },
+ {
+  "id": "ml-health-am",
+  "category": "multilingual",
+  "question": "በአየር ማረፊያው ካልተመዘገብኩ ለጤና ፈንድ የት እመዘገባለሁ?",
+  "language": "am",
+  "domain": "8",
+  "expect": [
+   [
+    "ፖስታ"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch05: whoever did not register at Ben Gurion registers at a post office branch"
+ }
+]

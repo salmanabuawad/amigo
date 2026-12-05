@@ -1,0 +1,154 @@
+עיריית נתניה - האתר הרשמי | עיריית נתניה
+https://www.netanya.muni.il/
+fetched: 2026-12-05T08:08Z
+
+" + value.date + "
+" + value.title + "
+" + value.summary + "
+
+Pour toute information complémentaire
+
+");
+});
+$(".articles_3inline_container").after(" Pour tous les articles
+");
+}
+},
+error: function (data, error) {
+console.log(error);
+}
+});
+}
+else {
+$.ajax({
+url: "/_layouts/15/NetanyaMuni/ClientSideTags.ashx?method=homepageNews&site=" + getSiteUrl()+"&num="+12,
+dataFilter: function (data) { return data; },
+dataType: "json",
+success: function (data) {
+if (data != '' && data != null) {
+$.each(data, function (index, value) {
+var imgPath = $(value.imgUrl).attr('src');
+imgPath += "?RenditionID=7";
+$(".articles_3inline_container").append(" " + value.date + "
+" + value.title + "
+" + value.summary + "
+
+למידע נוסף
+
+");
+});
+$(".articles_3inline_container").after(" לכל החדשות בעיר
+");
+}
+},
+error: function (data, error) {
+console.log(error);
+}
+});
+}
+setTimeout(()=>{
+if (($('.articles_3inline_container .article_item').length > 1) && ($(window).width() > 480) ){
+console. log($(window).width());
+$('.articles_3inline_container').flickity({
+// options
+rightToLeft: true,
+cellAlign: 'center',
+pageDots: false,
+prevNextButtons: true,
+wrapAround: true,
+autoPlay: 5000,
+accessibility: true,
+});
+var play = "";
+var pause = "";
+var pathArray = window.location.pathname.split('/');
+
+switch (pathArray[1]) {
+case "en":
+play = "Play"; pause = "Pause";
+break;
+case "ar":
+case "fr":
+play = "Joue"; pause = "Pause";
+break;
+case "ru":
+play = "Воспроизвести"; pause = "Пауза";
+break;
+default: play = "הפעלה"; pause = "השהייה";
+break;
+}
+$('.articles_3inline_container').prepend(" " + pause + " slider ");
+$('.articles_3inline_container .flickity-viewport').removeAttr("role");
+$('.articles_3inline_container .flickity-slider').attr("role","list");
+$('.articles_3inline_container .article_item').attr("role","listitem");
+$('.articles_3inline_container .pause').on("click", function (e) {
+
+if ($(this).hasClass("play")) {
+$(this).removeClass("play");
+$('.articles_3inline_container').flickity('playPlayer');
+$(this).find("span").text(pause);
+}
+else {
+$(this).addClass("play");
+$('.articles_3inline_container').flickity('stopPlayer');
+$(this).find("span").text(play);
+}
+
+});
+} },3000);
+});
+
+function getSiteUrl() {
+var pathArray = window.location.pathname.split('/');
+
+var newPath = "";
+switch (pathArray[1].toLowerCase().toLowerCase()) {
+case "sites":
+newPath = "/" + pathArray[1] + "/" + pathArray[2]; break;
+break;
+case "he": case "en": case "ar": case "fr": case "ru":
+newPath = "/" + pathArray[1]; break;
+break;
+default: newPath = ""; break;
+}
+
+var newUrl = window.location.protocol + "//" + window.location.host + newPath;
+return newUrl;
+}
+
+-
+FACEBOOK [https://www.facebook.com/sharer.php?u=https://www.netanya.muni.il/_layouts/15/SolBox/Rail/pages/AnchorO.aspx?Page=/Pages/homepage1.aspx%26Anchor=5]
+
+-
+TWEET [https://twitter.com/share?url=https://www.netanya.muni.il/_layouts/15/SolBox/Rail/pages/AnchorO.aspx?Page=/Pages/homepage1.aspx%26Anchor=5]
+
+-
+LINKEDIN [http://www.linkedin.com/shareArticle?mini=true&url=https://www.netanya.muni.il/_layouts/15/SolBox/Rail/pages/AnchorO.aspx?Page=/Pages/homepage1.aspx%26Anchor=5]
+
+כן
+
+חדשות
+
+פניה למוקד 106
+
+באפשרותך לפנות למוקד ב - 5 אפשרויות שונות
+
+-
+
+ווטסאפ
+
+-
+
+חיוג 106
+
+-
+
+פניה למוקד
+
+-
+
+איתור פניה
+
+-
+
+פניות הציבור

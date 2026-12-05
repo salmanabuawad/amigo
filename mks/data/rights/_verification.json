@@ -1,0 +1,407 @@
+{
+ "absorption-basket": {
+  "file": "01-absorption.json",
+  "ok": true,
+  "problems": []
+ },
+ "absorption-first-year-income-support": {
+  "file": "01-absorption.json",
+  "ok": true,
+  "problems": []
+ },
+ "absorption-crisis-grant": {
+  "file": "01-absorption.json",
+  "ok": true,
+  "problems": []
+ },
+ "rent-assistance-olim": {
+  "file": "02-housing.json",
+  "ok": true,
+  "problems": []
+ },
+ "public-housing-olim": {
+  "file": "02-housing.json",
+  "ok": true,
+  "problems": []
+ },
+ "mortgage-olim": {
+  "file": "02-housing.json",
+  "ok": true,
+  "problems": []
+ },
+ "arnona-olim-netanya": {
+  "file": "03-arnona.json",
+  "ok": true,
+  "problems": []
+ },
+ "arnona-olim-national": {
+  "file": "03-arnona.json",
+  "ok": true,
+  "problems": []
+ },
+ "arnona-income-test-netanya": {
+  "file": "03-arnona.json",
+  "ok": true,
+  "problems": []
+ },
+ "arnona-disability-nursing-netanya": {
+  "file": "03-arnona.json",
+  "ok": true,
+  "problems": []
+ },
+ "arnona-single-parent-netanya": {
+  "file": "03-arnona.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-employment-center-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-vocational-training-vouchers-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-degree-equivalence-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-high-school-certificate-recognition-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-professional-licensing-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-license-exam-prep-courses-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-occupational-hebrew-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-civil-service-preferences-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-employer-wage-subsidy-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "emp-scientists-olim": {
+  "file": "04-employment.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-kindergarten-registration": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-school-registration-olim": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-grade1-registration": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "daycare-subsidy-olim": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "hebrew-support-olim-pupils": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "olim-pupils-yael-pele": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "bagrut-adjustments-olim": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "education-fee-olim-pupils": {
+  "file": "05-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "olim-student-tuition-scholarship": {
+  "file": "06-higher-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "olim-preacademic-programs": {
+  "file": "06-higher-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "olim-student-authority": {
+  "file": "06-higher-education.json",
+  "ok": true,
+  "problems": []
+ },
+ "ulpan-government-olim": {
+  "file": "07-hebrew.json",
+  "ok": true,
+  "problems": []
+ },
+ "ulpan-private-voucher": {
+  "file": "07-hebrew.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-international-ulpan": {
+  "file": "07-hebrew.json",
+  "ok": true,
+  "problems": []
+ },
+ "health-fund-registration-olim": {
+  "file": "08-health.json",
+  "ok": true,
+  "problems": []
+ },
+ "health-tax-exemption-olim": {
+  "file": "08-health.json",
+  "ok": true,
+  "problems": []
+ },
+ "health-copay-ceiling-olim": {
+  "file": "08-health.json",
+  "ok": true,
+  "problems": []
+ },
+ "health-waiting-period-returning-residents": {
+  "file": "08-health.json",
+  "ok": true,
+  "problems": []
+ },
+ "ni-contributions-exemption-olim": {
+  "file": "09-national-insurance.json",
+  "ok": true,
+  "problems": []
+ },
+ "child-allowance-olim": {
+  "file": "09-national-insurance.json",
+  "ok": true,
+  "problems": []
+ },
+ "savings-per-child": {
+  "file": "09-national-insurance.json",
+  "ok": true,
+  "problems": []
+ },
+ "special-old-age-benefit-olim": {
+  "file": "09-national-insurance.json",
+  "ok": true,
+  "problems": []
+ },
+ "income-support-olim": {
+  "file": "09-national-insurance.json",
+  "ok": true,
+  "problems": []
+ },
+ "tax-credit-points-olim": {
+  "file": "10-tax.json",
+  "ok": true,
+  "problems": []
+ },
+ "tax-income-exemption-2026-2030-olim": {
+  "file": "10-tax.json",
+  "ok": true,
+  "problems": []
+ },
+ "tax-foreign-income-exemption-olim": {
+  "file": "10-tax.json",
+  "ok": true,
+  "problems": []
+ },
+ "tax-foreign-currency-deposit-interest-olim": {
+  "file": "10-tax.json",
+  "ok": true,
+  "problems": []
+ },
+ "tax-purchase-tax-olim": {
+  "file": "10-tax.json",
+  "ok": true,
+  "problems": []
+ },
+ "customs-olim-household-goods": {
+  "file": "11-customs.json",
+  "ok": true,
+  "problems": []
+ },
+ "customs-returning-resident-household-goods": {
+  "file": "11-customs.json",
+  "ok": true,
+  "problems": []
+ },
+ "customs-personal-car-import": {
+  "file": "11-customs.json",
+  "ok": true,
+  "problems": []
+ },
+ "social-services-dept-netanya": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "moia-welfare-unit-olim": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "crisis-grant-olim": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "supported-olim-income-guarantee": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "moia-mental-support-hotline": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "welfare-hotline-118": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "seniors-welfare-netanya": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "family-care-center-netanya": {
+  "file": "12-welfare.json",
+  "ok": true,
+  "problems": []
+ },
+ "biz-moia-business-info-center": {
+  "file": "13-business.json",
+  "ok": true,
+  "problems": []
+ },
+ "biz-moia-entrepreneur-support": {
+  "file": "13-business.json",
+  "ok": true,
+  "problems": []
+ },
+ "biz-netanya-mati-olim-counseling": {
+  "file": "13-business.json",
+  "ok": true,
+  "problems": []
+ },
+ "biz-sba-maof-subsidized-consulting": {
+  "file": "13-business.json",
+  "ok": true,
+  "problems": []
+ },
+ "biz-state-guaranteed-loan": {
+  "file": "13-business.json",
+  "ok": true,
+  "problems": []
+ },
+ "biz-yozmim-esek-course": {
+  "file": "13-business.json",
+  "ok": true,
+  "problems": []
+ },
+ "biz-netanya-business-license": {
+  "file": "13-business.json",
+  "ok": true,
+  "problems": []
+ },
+ "idf-service-olim": {
+  "file": "14-military.json",
+  "ok": true,
+  "problems": []
+ },
+ "idf-lone-soldier-recognition": {
+  "file": "14-military.json",
+  "ok": true,
+  "problems": []
+ },
+ "idf-lone-soldier-monthly-grant": {
+  "file": "14-military.json",
+  "ok": true,
+  "problems": []
+ },
+ "moia-lone-soldier-grant": {
+  "file": "14-military.json",
+  "ok": true,
+  "problems": []
+ },
+ "idf-atudat-olim": {
+  "file": "14-military.json",
+  "ok": true,
+  "problems": []
+ },
+ "garin-tzabar": {
+  "file": "14-military.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-klita-department": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-klita-idf-guidance": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-klita-education-guidance": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-klita-seniors-guidance": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-french-olim-hotline": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-olim-first-steps": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-ulpan-registration": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ },
+ "netanya-klita-whatsapp": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
+ }
+}

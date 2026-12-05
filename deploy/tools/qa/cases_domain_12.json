@@ -1,0 +1,209 @@
+[
+ {
+  "id": "d12-01",
+  "question": "איפה אפשר לקבל עזרה מהרווחה לעולים בנתניה?",
+  "language": "he",
+  "intent": "municipal",
+  "domain": "12",
+  "record": "social-services-dept-netanya",
+  "expect": [
+   [
+    "רווחה",
+    "שירותים חברתיים"
+   ],
+   [
+    "9678142",
+    "סולומון"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-social-services-dept: \"בכל רשות מקומית פועלת מחלקה לשירותים חברתיים... מתן שירותים לעולים חדשים\"; netanya-en-absorption-dept: \"Phone: 099678142\", \"4 Yoel Salomon St., 1st floor\""
+ },
+ {
+  "id": "d12-02",
+  "question": "יש קו חם לתמיכה נפשית לעולים?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "12",
+  "record": "moia-mental-support-hotline",
+  "expect": [
+   [
+    "3201"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch12: \"המענה ניתן בשפות: אמהרית, רוסית, צרפתית, ספרדית, ואנגלית בטלפון - 3201*\""
+ },
+ {
+  "id": "d12-03",
+  "question": "אני אמא חד הורית, עליתי לפני 8 חודשים ולא יכולה לעבוד. מגיע לי משהו?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "12",
+  "record": "supported-olim-income-guarantee",
+  "expect": [
+   [
+    "יועץ הקליטה",
+    "יועץ קליטה",
+    "יועצת הקליטה",
+    "משרד העלייה",
+    "משרד הקליטה"
+   ],
+   [
+    "\\b6\\b",
+    "שישה",
+    "ששה",
+    "שש ",
+    "שנה הראשונה",
+    "השנה הראשונה"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-supported-single-parent-olim: \"הסיוע ניתן למשך עד 6 חודשים (מהחודש ה-7 לעלייה עד סוף השנה הראשונה)\"; \"יש לפנות ליועץ הקליטה האישי במרחב משרד העלייה והקליטה\""
+ },
+ {
+  "id": "d12-04",
+  "question": "כמה כסף נותנים במענק משבר ממשרד העלייה?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "12",
+  "record": "crisis-grant-olim",
+  "expect": [
+   [
+    "1,000",
+    "1000"
+   ],
+   [
+    "2,500",
+    "2500"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-crisis-grant-olim: \"ניתן לקבל עד שני מענקים. כל מענק יהיה בסכום שבין 1,000 ₪ ל- 2,500 ₪\""
+ },
+ {
+  "id": "d12-05",
+  "question": "אילו מסמכים צריך להביא לבקשה למענק במצב משבר?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "12",
+  "record": "crisis-grant-olim",
+  "expect": [
+   [
+    "תדפיס",
+    "דף חשבון",
+    "עו\"ש"
+   ],
+   [
+    "הצהרה",
+    "מכתב"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-crisis-grant-olim: \"מכתב הצהרה שמפרט את הסיבות לבקשה\"; \"תדפיס בנק של חשבון העו\"ש ב-3 חודשים\""
+ },
+ {
+  "id": "d12-06",
+  "question": "is there a welfare hotline open 24/7?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "12",
+  "record": "welfare-hotline-118",
+  "expect": [
+   [
+    "118"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-welfare-hotline: \"מוקד משרד הרווחה והביטחון החברתי מספק מידע וסיוע ראשוני 24/7 בטלפון 118\""
+ },
+ {
+  "id": "d12-07",
+  "question": "В какие часы работает центр «Шалом ха-мишпаха» (центр для семьи и родителей-одиночек) в Нетании?",
+  "language": "ru",
+  "intent": "municipal",
+  "domain": "12",
+  "record": "family-care-center-netanya",
+  "expect": [
+   [
+    "\\b19\\b"
+   ],
+   [
+    "17:30",
+    "17\\.30"
+   ]
+  ],
+  "forbid": [
+   "[؀-ۿ]"
+  ],
+  "critical": true,
+  "basis": "netanya-family-care-center: \"ימים א'-ד', בשעות: 8:00-19:00. יום ה', בשעות: 8:00-17:30\"; \"מרכז להורות עצמאית - מרכז הנותן מענה חברתי, תמיכתי והדרכתי להורים המגדלים את ילדיהם בגפם\""
+ },
+ {
+  "id": "d12-08",
+  "question": "Pendant combien d'années après l'alya peut-on recevoir l'aide sociale du ministère de l'Alya ?",
+  "language": "fr",
+  "intent": "specific",
+  "domain": "12",
+  "record": "moia-welfare-unit-olim",
+  "expect": [
+   [
+    "\\b10\\b",
+    "dix"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch12: \"תקופת הזכאות לסיוע ברווחה: עד 10 שנים מהעלייה. לעולי אתיופיה, תימן ובני מנשה – עד 15 שנים מהעלייה\""
+ },
+ {
+  "id": "d12-09",
+  "question": "Mi papá tiene 61 años, hizo aliá hace 9 meses y no puede trabajar. ¿Hay alguna ayuda?",
+  "language": "es",
+  "intent": "personal",
+  "domain": "12",
+  "record": "supported-olim-income-guarantee",
+  "expect": [
+   [
+    "\\b6\\b",
+    "seis",
+    "primer año"
+   ],
+   [
+    "asesor",
+    "consejero",
+    "Ministerio de Aliá",
+    "Ministerio de Aliyá",
+    "Ministerio de Absorción",
+    "Misrad"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-supported-under65-olim: \"משרד העלייה והקליטה מעניק סיוע כלכלי לתקופה של עד 6 חודשים ל עולים בגילי 'טרום פנסיה' (נשים בנות 60-55 וגברים בני 65-60)\"; \"יש לפנות ליועץ הקליטה האישי\""
+ },
+ {
+  "id": "d12-10",
+  "question": "ለአዲስ ኦሌዎች በአማርኛ የስነ-ልቦና ድጋፍ የሚሰጥ የስልክ መስመር አለ?",
+  "language": "am",
+  "intent": "specific",
+  "domain": "12",
+  "record": "moia-mental-support-hotline",
+  "expect": [
+   [
+    "3201"
+   ]
+  ],
+  "forbid": [
+   "[؀-ۿ]"
+  ],
+  "critical": true,
+  "basis": "kz-moia-mental-support: \"מוקד שירות מספק סיוע ותמיכה נפשית ומקצועית לעולים בשפות אמהרית, רוסית, אנגלית, צרפתית וספרדית\"; \"בטלפון *3201\""
+ }
+]

@@ -1,0 +1,131 @@
+Forms | רישום עולים חדשים/תושבים חוזרים המגיעים מחו"ל לעל יסודי | עיריית נתניה
+https://www.netanya.muni.il/sites/support/Pages/form318.aspx
+fetched: 2026-12-05T08:13Z
+
+Forms |
+רישום עולים חדשים/תושבים חוזרים המגיעים מחו"ל לעל יסודי
+| עיריית נתניה
+class="breadcrumbs"> Forms [https://www.netanya.muni.il/sites/support/Pages/default.aspx] > רישום עולים חדשים/תושבים חוזרים המגיעים מחו"ל לעל יסודי [https://www.netanya.muni.il/sites/support/Pages/Form318.aspx]
+
+תוכן דף
+​הורים יקרים,
+שלום רב וברוכים הבאים לנתניה.
+אנו מזמינים אתכם להגיש בקשה לרישום ילדיכם למערכת החינוך בעיר בטופס דיגיטלי ישירות למחלקת החינוך.
+על מנת שנוכל לטפל בפנייתכם ביעילות, שימו לב למלא את הטופס ולצרף את כל המסמכים כנדרש.
+
+עולים חדשים/תושבים חוזרים המגיעים מחו"ל
+עולים חדשים או תושבים חוזרים המגיעים מחו"ל ומעוניינים לרשום את ילדיהם למסגרת חינוכית בעיר, יציגו את המסמכים הבאים:
+1. תעודות זהות מעודכנות של שני ההורים +ספח פתוח הכולל את פרטי התלמיד וכתובת מעודכנת בעיר.
+2. אישור מחזיק נכס/חשבון ארנונה על שם הורי התלמיד, התואם את הכתובת הרשומה בתעודת הזהות.
+3. במקרים והארנונה אינה על שם הורי התלמיד (לדוגמא מגורים אצל קרובי משפחה) יש להגיש תצהיר חתום בפני עו"ד על מקום המגורים + העתק מחשבון ארנונה אחרון על שם בעל הנכס.
+4. צילום דף ההורים ודף הילדים בתעודת עולה/תושב חוזר-צילום דף ההורים ודף הילדים.
+5. תעודת מבית הספר הקודם .
+
+בעלי דרכון/ללא תעודת זהות המגיעים מחו"ל
+בעלי דרכון שאין ברשותם תעודת זהות המעוניינים לרשום את ילדיהם למסגרת חינוכית בעיר, יציגו את המסמכים הבאים:
+1. צילום דרכונים של הורי התלמיד + כרטיס אישור כניסה לארץ מביקורת הגבולות
+2. צילום דרכון של התלמיד + כרטיס אישור כניסה לארץ מביקורת הגבולות .
+3. אישור מחזיק נכס/חשבון ארנונה על שם הורי התלמיד.
+4. במקרים והארנונה אינה על שם הורי התלמיד (לדוגמא מגורים אצל קרובי משפחה) יש להגיש תצהיר חתום בפני עו"ד על מקום המגורים + העתק מחשבון ארנונה אחרון על שם בעל הנכס.
+5. תעודה מבית הספר הקודם
+
+נא להזין את פרטי ההורה תחת פרטים אישיים
+
+318
+
+סגור חלון
+
+הטופס נשלח בהצלחה
+
+{{formInfo.Sbox_FormsFName}}
+
+טופס זה עודכן לאחרונה בתאריך {{formInfo.ModifiedDate}}
+
+{{languages["print"]}}
+
+הטופס נשלח בהצלחה
+
+טוען נתונים...
+
+-
+{{$index+1}} {{tab.Title}}
+
+{{languages["personalDetails"]}}
+
+{{languages["firstName"]}}
+
+{{languages["requiredfield"]}}
+{{languages["formInvalidName"]}}
+
+{{languages["lastName"]}}
+
+{{languages["requiredfield"]}}
+{{languages["formInvalidName"]}}
+
+{{userType}}
+
+{{languages["requiredfield"]}}
+{{languages["tzErrorValidation"]}}
+{{languages["tzErrorValidation"]}}
+{{languages["tzErrorValidation2"]}}
+
+{{languages["phone"]}}
+
+{{languages["requiredfield"]}}
+
+{{languages["errorNotValidPhone"]}}
+
+{{languages["errorNotValidPhone"]}}
+
+{{languages["errorDigitPhone"]}}
+
+{{languages["otherPhone"]}}
+
+{{languages["errorNotValidPhone"]}}
+
+{{languages["errorNotValidPhone"]}}
+
+{{languages["errorDigitPhone"]}}
+
+{{languages["email"]}}
+
+{{languages["requiredfield"]}}
+{{languages["errorValidationEmail"]}}
+
+{{getsectionname($index,$parent.$index).section}}
+
+0">
+
+{{checkDependencyDateGreater(field)}}
+
+{{field.FormsPreliminaryText}}
+
+{{languages["clearCanvas"]}}
+{{field.FormsTextUnderField}}
+
+{{languages["requiredfield"]}}
+
+{{getsectionname($index,$parent.$index).textAfterSection}}
+
+{{languages["desclimer1Text"]}}
+
+{{languages["requiredfield"]}}
+
+{{languages["desclimer2Text"]}}
+
+{{languages["requiredfield"]}}
+
+{{languages["requiredfield"]}} {{languages["requiredfield"]}}
+
+{{languages['sendBTN']}}
+{{languages['payBTN']}}
+
+{{languages['cancelBTN']}}
+
+{{languages['validationError']}}
+
+-
+
+{{$index+1}}
+{{languages["from"]}}
+{{tabs.length}}

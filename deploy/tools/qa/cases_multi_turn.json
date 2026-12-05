@@ -1,0 +1,569 @@
+[
+ {
+  "id": "mt-01",
+  "category": "multi_turn",
+  "turns": [
+   "הנחת ארנונה בנתניה",
+   "ולכמה זמן?"
+  ],
+  "language": "he",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-02",
+  "category": "multi_turn",
+  "turns": [
+   "What arnona discount do olim get in Netanya?",
+   "How do I apply?"
+  ],
+  "language": "en",
+  "domain": "3",
+  "expect": [
+   [
+    "online|form"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-03",
+  "category": "multi_turn",
+  "turns": [
+   "מה זה סל קליטה?",
+   "וכמה זמן מקבלים אותו?"
+  ],
+  "language": "he",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|שש"
+   ]
+  ],
+  "forbid": [
+   "רישיון"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-04",
+  "category": "multi_turn",
+  "turns": [
+   "Какой телефон отдела абсорбции в Нетании?",
+   "А где он находится?"
+  ],
+  "language": "ru",
+  "domain": "15",
+  "expect": [
+   [
+    "Йоэль|Соломон|יואל סולומון|Yoel"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-05",
+  "category": "multi_turn",
+  "turns": [
+   "Quand a lieu la foire des droits pour les olim ?",
+   "Et où ?"
+  ],
+  "language": "fr",
+  "domain": "15",
+  "expect": [
+   [
+    "Miriam|Myriam|מרים"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-06",
+  "category": "multi_turn",
+  "turns": [
+   "What rights do new immigrants have?",
+   "3"
+  ],
+  "language": "en",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-07",
+  "category": "multi_turn",
+  "turns": [
+   "מה מגיע לי כעולה חדש?",
+   "2"
+  ],
+  "language": "he",
+  "domain": "2",
+  "expect": [
+   [
+    "שכר דירה|שכירות"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-08",
+  "category": "multi_turn",
+  "turns": [
+   "What rights do new immigrants have?",
+   "Tell me about Hebrew studies"
+  ],
+  "language": "en",
+  "domain": "7",
+  "expect": [
+   [
+    "ulpan|Hebrew"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-09",
+  "category": "multi_turn",
+  "turns": [
+   "What is the phone number of Netanya's Klita department?",
+   "ובאילו ימים הם פתוחים?"
+  ],
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "א'.?.?ה'|ראשון"
+   ]
+  ],
+  "forbid": [
+   "אין לי מידע"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-10",
+  "category": "multi_turn",
+  "turns": [
+   "הנחת ארנונה בנתניה",
+   "А как подать заявление?"
+  ],
+  "language": "ru",
+  "domain": "3",
+  "expect": [
+   [
+    "онлайн|форм|заявлени|сайт"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-11",
+  "category": "multi_turn",
+  "turns": [
+   "האם מגיע לי סיוע בשכר דירה?",
+   "עליתי באפריל 2024"
+  ],
+  "language": "he",
+  "domain": "2",
+  "expect": [
+   [
+    "\\b7\\b|השביעי"
+   ],
+   [
+    "\\b30\\b|השלושים"
+   ]
+  ],
+  "forbid": [
+   "החמישית"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-12",
+  "category": "multi_turn",
+  "turns": [
+   "Do I get rent assistance?",
+   "I made aliyah in January 2024"
+  ],
+  "language": "en",
+  "domain": "2",
+  "expect": [
+   [
+    "\\b8\\b|eighth|8th"
+   ],
+   [
+    "fifth|5th|\\b5\\b"
+   ]
+  ],
+  "forbid": [
+   "30th month|month 30"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-13",
+  "category": "multi_turn",
+  "turns": [
+   "I'm a lone soldier. What can Netanya's Klita department do for me?",
+   "And what is their phone number?"
+  ],
+  "language": "en",
+  "domain": "15",
+  "expect": [
+   [
+    "09-9678142"
+   ]
+  ],
+  "forbid": [
+   "do not have"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-14",
+  "category": "multi_turn",
+  "turns": [
+   "I'm a lone soldier. What can Netanya's Klita department do for me?",
+   "And what is their phone number?",
+   "Where is their office?",
+   "ובאילו ימים הם פתוחים?"
+  ],
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "א'.?.?ה'|ראשון"
+   ]
+  ],
+  "forbid": [
+   "אין לי מידע"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-15",
+  "category": "multi_turn",
+  "turns": [
+   "What arnona discount do olim get in Netanya?",
+   "How do I convert my driving license?"
+  ],
+  "language": "en",
+  "domain": "15",
+  "expect": [
+   [
+    "licen[cs]e"
+   ]
+  ],
+  "forbid": [
+   "\\b81\\s*%"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-16",
+  "category": "multi_turn",
+  "turns": [
+   "מה זה אולפן?",
+   "וכמה זמן מגיע לי?"
+  ],
+  "language": "he",
+  "domain": "7",
+  "expect": [
+   [
+    "10|שנה וחצי|18"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-17",
+  "category": "multi_turn",
+  "turns": [
+   "¿Qué descuento de arnona hay para olim en Netanya?",
+   "¿Y por cuánto tiempo?"
+  ],
+  "language": "es",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-18",
+  "category": "multi_turn",
+  "turns": [
+   "በናታንያ ለአዲስ ስደተኛ የአርኖና ቅናሽ ስንት ነው?",
+   "ለምን ያህል ጊዜ?"
+  ],
+  "language": "am",
+  "domain": "3",
+  "expect": [
+   [
+    "24"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-19",
+  "category": "multi_turn",
+  "turns": [
+   "How do I register for a health fund?",
+   "and if I didn't do it at the airport?"
+  ],
+  "language": "en",
+  "domain": "8",
+  "expect": [
+   [
+    "post office"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-20",
+  "category": "multi_turn",
+  "turns": [
+   "כמה זמן אפשר לנהוג עם רישיון נהיגה זר אחרי העלייה?",
+   "ועד מתי אפשר להמיר אותו?"
+  ],
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "\\b5\\b|חמש"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-21",
+  "category": "multi_turn",
+  "turns": [
+   "help",
+   "arnona"
+  ],
+  "language": "en",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-22",
+  "category": "multi_turn",
+  "turns": [
+   "עזרה",
+   "שכר דירה"
+  ],
+  "language": "he",
+  "domain": "2",
+  "expect": [
+   [
+    "\\b7\\b|\\b8\\b|השביעי|השמיני"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-23",
+  "category": "multi_turn",
+  "turns": [
+   "Какие права у новых репатриантов?",
+   "7"
+  ],
+  "language": "ru",
+  "domain": "7",
+  "expect": [
+   [
+    "ульпан|иврит"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-24",
+  "category": "multi_turn",
+  "turns": [
+   "Quels droits pour les nouveaux immigrants ?",
+   "3"
+  ],
+  "language": "fr",
+  "domain": "3",
+  "expect": [
+   [
+    "81"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-25",
+  "category": "multi_turn",
+  "turns": [
+   "What is the absorption basket?",
+   "Is it paid for 3 years?"
+  ],
+  "language": "en",
+  "domain": "1",
+  "expect": [
+   [
+    "\\b6\\b|six"
+   ]
+  ],
+  "forbid": [
+   "yes,? it is paid for (3|three) years"
+  ],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-26",
+  "category": "multi_turn",
+  "turns": [
+   "מה הטלפון של אגף הקליטה בנתניה?",
+   "ומה הכתובת?"
+  ],
+  "language": "he",
+  "domain": "15",
+  "expect": [
+   [
+    "יואל סולומון"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-27",
+  "category": "multi_turn",
+  "turns": [
+   "What arnona discount do olim get in Netanya?",
+   "and what documents do I need?"
+  ],
+  "language": "en",
+  "domain": "3",
+  "expect": [
+   [
+    "document|certificate|form|contract|ID|teudat"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-28",
+  "category": "multi_turn",
+  "turns": [
+   "¿Hay ayuda para el alquiler para olim?",
+   "Llegué en mayo de 2024"
+  ],
+  "language": "es",
+  "domain": "2",
+  "expect": [
+   [
+    "\\b7\\b|séptimo"
+   ],
+   [
+    "\\b30\\b|trigésimo"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-29",
+  "category": "multi_turn",
+  "turns": [
+   "Есть ли скидка на арнону для репатриантов в Нетании?",
+   "а на какую площадь?"
+  ],
+  "language": "ru",
+  "domain": "3",
+  "expect": [
+   [
+    "100"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ },
+ {
+  "id": "mt-30",
+  "category": "multi_turn",
+  "turns": [
+   "የናታንያ የክሊታ ክፍል ስልክ ቁጥር ስንት ነው?",
+   "አድራሻቸው የት ነው?"
+  ],
+  "language": "am",
+  "domain": "15",
+  "expect": [
+   [
+    "ዮኤል|יואל|Yoel|ሰለሞን|ሶሎሞን"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "follow-up resolution; facts from the Netanya / Kol Zchut / gov.il records"
+ }
+]

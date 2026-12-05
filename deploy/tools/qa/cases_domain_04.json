@@ -1,0 +1,196 @@
+[
+ {
+  "id": "d04-01",
+  "question": "כמה משרד הקליטה משתתף בקורס הכשרה מקצועית?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "4",
+  "record": "emp-vocational-training-vouchers-olim",
+  "expect": [
+   [
+    "7[\\s,.  ]?000"
+   ],
+   [
+    "80\\s?%",
+    "80 אחוז"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-vouchers-olim: \"המימון ניתן עד סכום של 7,000 ₪, ובכל מקרה לא יעלה על 80% מעלות הקורס.\""
+ },
+ {
+  "id": "d04-02",
+  "question": "עליתי לפני 12 שנה, מגיע לי עדיין שובר להכשרה מקצועית?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "4",
+  "record": "emp-vocational-training-vouchers-olim",
+  "expect": [
+   [
+    "(?<!\\d)10(?!\\d)"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-vouchers-olim: \"תקופת הזכאות לכלל העולים: 10 שנים מקבלת מעמד עולה.\""
+ },
+ {
+  "id": "d04-03",
+  "question": "איך עושים שקילת תואר מחול?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "4",
+  "record": "emp-degree-equivalence-olim",
+  "expect": [
+   [
+    "אזור האישי",
+    "משרד החינוך",
+    "בקשה מקוונת"
+   ],
+   [
+    "נאמן למקור",
+    "אפוסטיל"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch08: \"יש להגיש בקשה מקוונת בצירוף המסמכים הנדרשים באזור האישי באתר משרד העלייה והקליטה (מי שעלה לפני 1.1.2025 מגיש למשרד החינוך). את המסמכים יש להגיש עם חותמת \\\"נאמן למקור\\\"...\""
+ },
+ {
+  "id": "d04-04",
+  "question": "עליתי ב2023, לאן אני מגיש בקשה לשקילת התואר שלי?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "4",
+  "record": "emp-degree-equivalence-olim",
+  "expect": [
+   [
+    "משרד החינוך"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch08: \"(מי שעלה לפני 1.1.2025 מגיש למשרד החינוך)\""
+ },
+ {
+  "id": "d04-05",
+  "question": "קורס הכנה לבחינת רישוי ברפואה – כמה זמן הוא ועולה כסף?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "4",
+  "record": "emp-license-exam-prep-courses-olim",
+  "expect": [
+   [
+    "(?<!\\d)6(?!\\d)",
+    "שישה"
+   ],
+   [
+    "ללא תשלום",
+    "לא כרוכה בתשלום",
+    "חינם",
+    "ממומן",
+    "בלי תשלום"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "kz-prep-course-medicine: \"הקורס נמשך כ-6 חודשים\"; \"הקורס ממומן על ידי אגף התעסוקה במשרד העלייה והקליטה וההשתתפות בו לא כרוכה בתשלום.\""
+ },
+ {
+  "id": "d04-06",
+  "question": "עד כמה שנים אחרי העלייה יש הקלות במיון לשירות המדינה",
+  "language": "he",
+  "intent": "specific",
+  "domain": "4",
+  "record": "emp-civil-service-preferences-olim",
+  "expect": [
+   [
+    "(?<!\\d)12(?!\\d)"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch08: \"תקופת הזכאות: עד 12 שנים מהעלייה.\""
+ },
+ {
+  "id": "d04-07",
+  "question": "I studied accounting abroad. How much does the prep course for the CPA exams cost?",
+  "language": "en",
+  "intent": "specific",
+  "domain": "4",
+  "record": "emp-license-exam-prep-courses-olim",
+  "expect": [
+   [
+    "(?i)first",
+    "(?i)free",
+    "(?i)no (charge|cost|fee)",
+    "(?i)exempt"
+   ],
+   [
+    "(?:₪|NIS|ILS|shekel)\\s?2\\b|\\b2\\s?(?:₪|NIS|ILS|shekel)"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "kz-prep-course-cpa: \"קורס המשנה הראשון פטור מתשלום. החל מקורס המשנה השני, יש לשלם השתתפות עצמית בסך 2 ₪ (שני שקלים) לכל שעת לימוד.\""
+ },
+ {
+  "id": "d04-08",
+  "question": "Сколько лет после репатриации можно пользоваться центром трудоустройства для репатриантов?",
+  "language": "ru",
+  "intent": "specific",
+  "domain": "4",
+  "record": "emp-employment-center-olim",
+  "expect": [
+   [
+    "(?<!\\d)10(?!\\d)",
+    "десят"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-employment-center-olim: \"עולים - עד 10 שנים מיום העלייה לארץ.\""
+ },
+ {
+  "id": "d04-09",
+  "question": "Je suis médecin, comment faire reconnaître ma licence en Israël ?",
+  "language": "fr",
+  "intent": "procedure",
+  "domain": "4",
+  "record": "emp-professional-licensing-olim",
+  "expect": [
+   [
+    "(?i)licen",
+    "(?i)examen",
+    "(?i)rishou"
+   ],
+   [
+    "(?i)alya",
+    "(?i)aliyah",
+    "(?i)int[ée]gration",
+    "(?i)sant[ée]",
+    "2994"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "govil-ch08: \"על פי החוק בישראל, כדי לעסוק במקצועות מסוימים חייבים לקבל רישיון ישראלי. במקרים רבים תהליך הרישוי כולל בחינת רישוי.\""
+ },
+ {
+  "id": "d04-10",
+  "question": "ከኢትዮጵያ ነው የመጣሁት። ለሙያ ስልጠና ድጋፍ (ቫውቸር) ስንት ዓመት መብት አለኝ?",
+  "language": "am",
+  "intent": "personal",
+  "domain": "4",
+  "record": "emp-vocational-training-vouchers-olim",
+  "expect": [
+   [
+    "(?<!\\d)15(?!\\d)"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-vouchers-olim: \"תקופת הזכאות ל עולי אתיופיה : 15 שנים מקבלת מעמד עולה.\""
+ }
+]

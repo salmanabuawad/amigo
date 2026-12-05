@@ -26,3 +26,5 @@ web/resident/node_modules/
 knowledge/fair-2026-complete/sources/docs/
 knowledge/fair-2026-complete/out/multilingual/
 .voice-samples/
+reports/
+AMIGO_PRODUCTION_QA_REPORT*.zip

@@ -1,0 +1,203 @@
+[
+ {
+  "id": "d10-01",
+  "question": "כמה נקודות זיכוי מקבל עולה חדש?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "expect": [
+   [
+    "1/4",
+    "רבע"
+   ],
+   [
+    "54",
+    "42",
+    "4\\.5",
+    "3\\.5"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-credit-points-olim: \"במשך כל אחד מ-18 החודשים הבאים זכאים העולים ל-1/4 נקודת זיכוי שנתית\"; \"משך הזכאות הוא 42 או 54 חודשים\""
+ },
+ {
+  "id": "d10-02",
+  "question": "עליתי בספטמבר 2022, לכמה זמן מגיעות לי נקודות זיכוי?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "expect": [
+   [
+    "54",
+    "4\\.5",
+    "ארבע וחצי"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-credit-points-olim: \"מי שעלו לארץ בשנת 2022 או מאוחר יותר זכאים להטבה במשך 54 החודשים הראשונים ממועד עלייתם.\""
+ },
+ {
+  "id": "d10-03",
+  "question": "אני שכיר, מה עושים כדי לקבל את נקודות הזיכוי של עולה?",
+  "language": "he",
+  "intent": "procedure",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "expect": [
+   [
+    "101"
+   ],
+   [
+    "תעודת עולה"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-credit-points-olim: \"שכירים צריכים למלא טופס 101 ולמסור אותו למעסיק\"; \"יש לצרף תעודת עולה.\""
+ },
+ {
+  "id": "d10-04",
+  "question": "כמה שנים פטור ממס על הכנסות מחול?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "10",
+  "record": "tax-foreign-income-exemption-olim",
+  "expect": [
+   [
+    "(?<!\\d)10(?!\\d)",
+    "עשר"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "govil-ch10: \"משך הסיוע: 10 שנים מהעלייה.\""
+ },
+ {
+  "id": "d10-05",
+  "question": "עליתי בדצמבר 2025, מגיע לי פטור ממס הכנסה על המשכורת בישראל?",
+  "language": "he",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-income-exemption-2026-2030-olim",
+  "expect": [
+   [
+    "2030"
+   ],
+   [
+    "600[\\s,.  ]?000",
+    "תקרה",
+    "תקרת"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-income-tax-exemption-olim: \"עולים חדשים שהפכו להיות תושבי ישראל בפעם הראשונה בין 05.11.2025 ל-10.02.2027\"; \"2026 600,000 ₪\""
+ },
+ {
+  "id": "d10-06",
+  "question": "עד מתי צריך לעלות כדי לקבל את הפטור ממס הכנסה של 2026-2030?",
+  "language": "he",
+  "intent": "specific",
+  "domain": "10",
+  "record": "tax-income-exemption-2026-2030-olim",
+  "expect": [
+   [
+    "10\\.0?2\\.2027",
+    "10 בפברואר 2027"
+   ]
+  ],
+  "forbid": [
+   "31\\.12\\.2026"
+  ],
+  "critical": true,
+  "basis": "kz-income-tax-exemption-olim: \"שחזרו לישראל בתקופה שבין 05.11.2025 ל-10.02.2027\"; \"הודעת רשות המסים מיום 28.10.2026 - הארכת תוקפם של חיקוקים בתחום המס\""
+ },
+ {
+  "id": "d10-07",
+  "question": "is the interest on my foreign currency deposit tax free as a new oleh? for how long",
+  "language": "en",
+  "intent": "specific",
+  "domain": "10",
+  "record": "tax-foreign-currency-deposit-interest-olim",
+  "expect": [
+   [
+    "(?<!\\d)20(?!\\d)",
+    "(?i)twenty"
+   ],
+   [
+    "(?<!\\d)90(?!\\d)",
+    "(?i)ninety",
+    "(?<!\\d)2402(?!\\d)"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-tax-benefits-olim: \"במשך 20 שנים מעלייתם לארץ העולים זכאים לפטור ממס על הכנסות מריבית שהניב פיקדון מט\\\"ח\"; \"הסכומים הופקדו בפיקדון בתוך 90 ימים\""
+ },
+ {
+  "id": "d10-08",
+  "question": "Мы репатриировались в 2025 году и покупаем единственную квартиру. Какой налог на покупку?",
+  "language": "ru",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "expect": [
+   [
+    "1[\\s,.  ]?978[\\s,.  ]?745"
+   ],
+   [
+    "0[.,]5\\s?%"
+   ]
+  ],
+  "forbid": [],
+  "critical": true,
+  "basis": "kz-purchase-tax-olim: \"שיעורי המס על רכישת דירה יחידה ... עד 1,978,745 ₪ 0 מ-1,978,745 ₪ עד 6,055,070 ₪ 0.5%\""
+ },
+ {
+  "id": "d10-09",
+  "question": "Je suis olé et travailleur indépendant, comment obtenir mes points de crédit d'impôt ?",
+  "language": "fr",
+  "intent": "procedure",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "expect": [
+   [
+    "(?<!\\d)1301(?!\\d)",
+    "(?i)rapport annuel",
+    "(?i)d[ée]claration annuelle"
+   ],
+   [
+    "(?i)t[ée]oudat ol",
+    "(?i)certificat d'(ol[ée]|immigr)",
+    "תעודת עולה",
+    "(?i)carte d'ol[ée]"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "kz-credit-points-olim: \"עצמאים יצרפו תעודת עולה בעת הגשת הדוח השנתי למס הכנסה\"; govil-ch10: \"עצמאים – בטופס 1301\""
+ },
+ {
+  "id": "d10-10",
+  "question": "¿Cuánto vale un punto de crédito fiscal en 2026?",
+  "language": "es",
+  "intent": "specific",
+  "domain": "10",
+  "record": "tax-credit-points-olim",
+  "expect": [
+   [
+    "2[\\s,.  ]?904"
+   ],
+   [
+    "242"
+   ]
+  ],
+  "forbid": [],
+  "critical": false,
+  "basis": "kz-credit-points-olim: \"נכון לשנת 2026 ערכה השנתי של נקודת זיכוי הוא 2,904 ₪ וערכה החודשי הוא 242 ₪.\""
+ }
+]

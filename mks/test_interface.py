@@ -14,8 +14,11 @@ Administrators switch it off in the portal (Test lab → Public testing page; se
 """
 from __future__ import annotations
 
+import json
 import re
 import secrets
+import uuid
+from datetime import datetime, timezone
 import threading
 import time
 from collections import OrderedDict
@@ -66,6 +69,35 @@ def norm_language(lang: str | None) -> str | None:
     return lang if lang in SUPPORTED else None
 
 
+def version_info() -> dict:
+    """What is answering: application and pipeline versions, the deployed commit and time, the knowledge versions."""
+    from pathlib import Path
+
+    from . import PIPELINE_VERSION, __version__
+    from .rights_records import version as records_version
+    build = {}
+    try:
+        build = json.loads((Path(__file__).resolve().parent / "BUILD.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - a development checkout has no build stamp
+        pass
+    kb = "?"
+    try:
+        from .conversation import kb_version
+        from .db import SessionLocal
+        db = SessionLocal()
+        try:
+            kb = kb_version(db)
+        finally:
+            db.close()
+    except Exception:  # noqa: BLE001
+        pass
+    return {"application_version": __version__, "pipeline_version": PIPELINE_VERSION,
+            "git_commit": build.get("commit", "unknown"), "deployed_at_utc": build.get("deployed_at", "unknown"),
+            "knowledge_base_version": f"documents {kb.split('|')[0]} (last change {kb.split('|')[-1][:19]}); "
+                                      f"structured records {records_version()}",
+            "server_time_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"}
+
+
 # ------------------------------------------------------------------------------------------------ sessions
 def _expire(now: float) -> None:
     for sid in [s for s, v in _sessions.items() if now - v["last"] > SESSION_TTL]:
@@ -112,6 +144,8 @@ def end(sid: str | None) -> None:
 
 # ------------------------------------------------------------------------------------------------ asking
 def _limit(ip: str) -> None:
+    if ip == "local":                   # the QA runner on the AI PC itself (no public request carries this)
+        return
     now = time.monotonic()
     with _lock:
         q = [t for t in _hits.get(ip, []) if now - t < 300]
@@ -123,21 +157,18 @@ def _limit(ip: str) -> None:
             _hits.clear()
 
 
-def _domains(db, question: str, answer: str, language: str) -> list[dict]:
-    """The rights domains the production router (the resident app's rights map) links the question to."""
-    from . import rights as R
-    try:
-        routed = R.route_question(db, question, answer or "")
-        ids = routed.get("domains") or []
-        if not ids:
-            return []
-        labels = {d["id"]: d["label"] for d in R.public_view(db, language).get("domains", [])}
-        from sqlalchemy import select
-        names = dict(db.execute(select(R.RightsDomain.id, R.RightsDomain.name_he)).all())
-        return [{"id": i, "name": labels.get(i) or names.get(i, i), "name_he": names.get(i, i)} for i in ids]
-    except Exception:  # noqa: BLE001 - the domains are extra information, never a reason to fail the answer
-        db.rollback()
+def _domain_names(db, ids: list[str], language: str) -> list[dict]:
+    """The rights domains the pipeline identified, named in the answer's language (the registry's translations)."""
+    if not ids:
         return []
+    try:
+        from .rights_records import domain_labels
+        he = dict(domain_labels(db, "he"))
+        names = dict(domain_labels(db, language))
+        return [{"id": i, "name": names.get(i, i), "name_he": he.get(i, i)} for i in ids]
+    except Exception:  # noqa: BLE001 - names are extra information
+        db.rollback()
+        return [{"id": i, "name": i, "name_he": i} for i in ids]
 
 
 def _run(question: str, language: str | None, hist: list[dict], use_cache: bool = True) -> dict:
@@ -154,8 +185,10 @@ def _run(question: str, language: str | None, hist: list[dict], use_cache: bool 
                 out["sources"] = ev["sources"]
             elif ev["type"] == "done":
                 out.update(status=ev["status"], answer=ev.get("answer"), language=ev.get("language"),
-                           answer_path=ev.get("answer_path", "standard"))
-        out["domains"] = _domains(db, question, out.get("answer") or "", out.get("language") or "he")
+                           answer_path=ev.get("answer_path", "standard"),
+                           **{k: ev.get(k) for k in ("intent", "domains", "records", "conflict", "clarification",
+                                                     "timings", "followup", "aliyah_date")})
+        out["domain_names"] = _domain_names(db, out.get("domains") or [], out.get("language") or "he")
         return out
     finally:
         db.close()
@@ -174,20 +207,28 @@ NO_ANSWER = {
 def ask(question: str, *, language: str | None, session_id: str | None, ip: str, bypass_cache: bool = False) -> dict:
     """One question through the production conversation → the testing interface's result (JSON shape)."""
     t0 = time.perf_counter()
+    request_id = uuid.uuid4().hex
     question = clean_question(question)
     sid, hist, expired = session(session_id)
     detected = detect(question) if question else None
     base = {"question": question, "answer": None, "detected_language": detected, "response_language": None,
             "requested_language": language or "auto", "session_id": sid, "response_time_ms": 0,
-            "knowledge_sources": [], "detected_rights_domains": [], "status": "error", "answer_path": None,
-            "bypass_cache": bypass_cache,
+            "knowledge_sources": [], "detected_rights_domains": [], "detected_intent": None, "status": "error",
+            "answer_path": None, "cache_status": None, "timings_ms": {},
+            "bypass_cache": bypass_cache, "request_id": request_id,
             "error_message": None}
     if expired:
         base["notice"] = "The session id was unknown or expired (sessions last 30 minutes); a new session was started."
 
+    def stamp(d: dict) -> dict:
+        v = version_info()
+        return {**d, "generated_at_utc": v["server_time_utc"], "application_version": v["application_version"],
+                "pipeline_version": v["pipeline_version"], "git_commit": v["git_commit"],
+                "knowledge_base_version": v["knowledge_base_version"]}
+
     def fail(status: str, msg: str) -> dict:
-        return {**base, "status": status, "error_message": msg,
-                "response_time_ms": round((time.perf_counter() - t0) * 1000)}
+        return stamp({**base, "status": status, "error_message": msg,
+                      "response_time_ms": round((time.perf_counter() - t0) * 1000)})
 
     if not question:
         return fail("invalid", "Please enter a question.")
@@ -216,13 +257,31 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str,
     answer = r.get("answer")
     if r.get("status") == "no_knowledge" and not answer:
         answer = NO_ANSWER.get(lang, NO_ANSWER["en"])
-    sources = [{"n": s.get("n"), "title": s.get("title"), "url": s.get("url") if str(s.get("url") or "").startswith(
-        ("https://", "http://")) else None, "authority": s.get("authority"), "effective_date": s.get("effective_date"),
-        "excerpt": s.get("excerpt")} for s in r.get("sources") or []]
+    sources = []
+    seen = set()
+    for s in r.get("sources") or []:
+        url = s.get("url") if str(s.get("url") or "").startswith(("https://", "http://")) else None
+        key = url or s.get("title")
+        if key in seen:                       # one reference per official page
+            continue
+        seen.add(key)
+        sources.append({"n": s.get("n"), "title": s.get("title"), "url": url, "kind": s.get("kind") or "info",
+                        "authority": s.get("authority"), "effective_date": s.get("effective_date"),
+                        "record_id": s.get("record_id"), "excerpt": s.get("excerpt")})
+        if s.get("apply_url"):
+            sources.append({"n": s.get("n"), "title": s.get("title"), "url": s["apply_url"], "kind": "form",
+                            "authority": s.get("authority"), "effective_date": s.get("effective_date"),
+                            "record_id": s.get("record_id"), "excerpt": ""})
+    path = r.get("answer_path")
     out = {**base, "answer": answer, "response_language": lang, "knowledge_sources": sources,
-           "detected_rights_domains": r.get("domains") or [], "status": r.get("status") or "error",
-           "answer_path": r.get("answer_path"),
+           "detected_rights_domains": r.get("domain_names") or [], "detected_intent": r.get("intent"),
+           "structured_records": r.get("records") or [], "conflict": bool(r.get("conflict")),
+           "clarification_asked": bool(r.get("clarification")), "status": r.get("status") or "error",
+           "answer_path": path, "cache_status": "hit" if path == "cache" else ("bypassed" if bypass_cache else "miss"),
+           "timings_ms": r.get("timings") or {},
+           "aliyah_date_window": r.get("aliyah_date"),
            "response_time_ms": round((time.perf_counter() - t0) * 1000)}
+    out = stamp(out)
     _remember(sid, question, answer, {"status": out["status"], "language": lang, "ms": out["response_time_ms"],
                                       "sources": sources, "domains": out["detected_rights_domains"],
                                       "answer_path": out["answer_path"]})

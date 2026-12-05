@@ -20,8 +20,8 @@ _ACCENTS = {"fr": set("éèêàçùâîôœë"), "es": set("ñáíóúü¿¡")}
 # Distinctive short questions and greetings; shared stopwords cannot decide a language.
 _HINTS = {
     "en": "hello hi thanks please what where when how who can could need help rights discount rent school work benefits housing documents apply eligible yes do does there get returning",
-    "fr": "bonjour salut merci bonsoir où comment combien pourquoi puis pouvez voudrais souhaite besoin droits réduction logement loyer école travail aide démarches éligible oui quels quel quelle peut peux quoi centre sans francophones conseiller nouveaux avantage hypothécaire ont impôt crédit",
-    "es": "hola gracias buenos dónde cómo cuánto cuándo cuál puedo quiero necesito ayuda derechos descuento vivienda alquiler escuela trabajo trámites requisitos elegible sí qué quién puede servicios tiene pasa",
+    "fr": "bonjour salut merci bonsoir où comment combien pourquoi puis pouvez voudrais souhaite besoin droits réduction logement loyer école travail aide démarches éligible oui quels quel quelle peut peux quoi centre sans francophones conseiller nouveaux avantage hypothécaire ont impôt crédit je veux mon mes suis qui contacter faire reporter alyah olé",
+    "es": "hola gracias buenos dónde cómo cuánto cuándo cuál puedo quiero necesito ayuda derechos descuento vivienda alquiler escuela trabajo trámites requisitos elegible sí qué quién puede servicios tiene pasa llegué mayo enero hijo hija soy mi mis aliá olé",
 }
 _HINTS = {k: set(v.split()) for k,v in _HINTS.items()}
 _SHARED = {w for words in _STOP.values() for w in words if sum(w in x for x in _STOP.values()) > 1}
@@ -65,7 +65,19 @@ def resolve_language(text: str, hint: str | None = None, *, locked: bool = False
     """A flag explicitly chosen by the resident wins; an automatic hint is not a lock."""
     if locked and hint in SUPPORTED:
         return hint
-    return detect(text) or (hint if hint in SUPPORTED else "he")
+    found = detect(text)
+    if found:
+        return found
+    if hint in SUPPORTED:
+        return hint
+    # nothing decided: the script does ("forms", "where do I go" are not Hebrew)
+    if re.search(r"[a-zA-Z]", text) and not re.search(r"[\u0590-\u05FF\u1200-\u137F\u0400-\u04FF]", text):
+        return "en"
+    if re.search(r"[\u0400-\u04FF]", text):
+        return "ru"
+    if re.search(r"[\u1200-\u137F]", text):
+        return "am"
+    return "he"
 
 
 def answer_language_ok(text: str, expected: str) -> bool:
