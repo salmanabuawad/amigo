@@ -690,7 +690,8 @@ def excluded_variants(rec: dict, have: set[str]) -> list[tuple[dict, str]]:
 SPECIAL_GROUPS = {
     "disability": (r"נכ(ה|ות|ים)|סיעוד|עיוור|תלות בזולת", r"נכ(ה|ות|ים)|סיעוד|עיוור|disab|handicap|blind|aveugle|ciego|discapac|инвалид|слеп|አካል ጉዳ"),
     "seniors": (r"גיל פרישה|אזרח(ים)? ותיק|זקנה|פנסי", r"פרישה|ותיק|זקנ|פנסי|senior|retire|pension|elderly|retrait|jubil|пенси|пожил|ጡረ"),
-    "soldiers": (r"חייל|צה\"?ל|גיוס|שירות לאומי", r"חייל|צבא|צהל|גיוס|soldier|army|idf|armée|soldat|soldado|ejército|солдат|арми|ወታደ"),
+    "soldiers": (r"חייל|צה\"?ל|גיוס|שירות לאומי", r"חייל|צבא|צהל|גיוס|מתגייס|התגייס|לגייס|שירות לאומי|soldier|army|idf|enlist|draft|"
+                 r"armée|soldat|incorporation|soldado|ejército|alistamiento|солдат|арми|призыв|ወታደ"),
     "students": (r"סטודנט|תואר|מוסד להשכלה", r"סטודנט|תואר|student|étudiant|estudiant|студент|ተማሪ|universit"),
     "single_parent": (r"הור(ה|ים) (יחיד|עצמאי)|חד[- ]?הורי", r"חד[- ]?הורי|הורה (יחיד|עצמאי)|single (parent|mother|father)|parent isolé|mère seule|madre sola|одинок|ብቸኛ ወላጅ"),
 }

@@ -347,11 +347,12 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         # question answered from an arnona passage)
         from . import rights as R
         router = R.router_for(db)
-        dom = str(recs[0].get("domain"))
+        doms = {str(recs[0].get("domain"))} | {str(x) for x in it.domains}
 
         def same_topic(h) -> bool:
+            """the passage belongs to a domain the question is about (the record's, or the question's own)"""
             routed = router.route(h.title or "").get("domains") or []
-            return not routed or dom in routed
+            return not routed or bool(doms & {str(x) for x in routed})
         shown = [h for h in shown if same_topic(h)][:2]
     refs = RR.sources(recs) + [{**s, "n": s["n"] + len(recs)} for s in _sources(shown)]
     conflict = RR.unresolved(recs)
@@ -392,7 +393,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 log.warning("answer writing failed twice")
         # completeness: the key facts of the right's record must be in the answer; a short second call adds the missing
         # only an answer that used the record (cites it) is completed or offered more; a "no information" answer is not
-        used_record = bool(recs) and bool(re.search(r"\[(1|1\s*,[^\]]*)\]", " ".join(written)))
+        used_record = bool(recs) and bool(re.search(r"\[\d+(?:\s*,\s*\d+)*\]", " ".join(written)))
         if not used_record:
             extra = [x for x in extra if x is not more]
         if written and recs and used_record:

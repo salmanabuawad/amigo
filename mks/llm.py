@@ -72,6 +72,8 @@ Rules:
 - When a reference says official sources differ: if it is resolved, give the applicable value and why in a few words
   (e.g. Netanya's own rate); if UNRESOLVED, say the sources differ and whom to verify with."""
 
+REFS_BUDGET = 4200     # characters of references per request (measured: ~3,000 tokens with the instructions)
+
 TASK = {
     "specific": "Answer in 3 or 4 short sentences (it may be read aloud): what the right is, who may qualify, the benefit, "
                 "for how long, and in one sentence how or where to apply when the references say it.",
@@ -116,8 +118,20 @@ def stream(question: str, language: str, hits, records: list[dict] | None = None
     s = get_settings()
     lang = LANGUAGES.get(language, "the language of the question")
     # the model's context is 4,096 tokens: with structured records (the facts), the passages are only context
-    refs = "\n\n".join(x for x in (records_context(records or []),
-                                    _context(hits, start=len(records or []) + 1, limit=700 if records else 2400)) if x)
+    # the model's context is 4,096 tokens (~6,000 Hebrew characters with the instructions): the references are kept
+    # under a fixed budget — passages are dropped first, then the second record (the first record is the right asked
+    # about) — otherwise the request is refused and the resident gets no answer (QA d10-08: a 3-rule tax record)
+    records, hits = list(records or []), list(hits or [])
+    while True:
+        refs = "\n\n".join(x for x in (records_context(records),
+                                        _context(hits, start=len(records) + 1, limit=700 if records else 2400)) if x)
+        if len(refs) <= REFS_BUDGET or (len(records) <= 1 and not hits):
+            break
+        if hits:
+            hits.pop()
+        else:
+            records.pop()
+    refs = refs[:REFS_BUDGET + 1500]
     task = TASK.get(intent, TASK["unknown"])
     body = {"model": s.llm_model, "stream": True, "think": False, "keep_alive": "24h",
             "options": {"temperature": 0.2, "num_predict": 360},

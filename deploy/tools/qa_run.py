@@ -105,7 +105,7 @@ def _sentences(ans: str) -> list[str]:
     return [x for x in _SENT.split(ans) if x.strip()]
 
 
-def _bound(ans: str, pattern: str, ref: int | None, path: str | None) -> bool:
+def _bound(ans: str, pattern: str, ref: int | None, path: str | None, n_records: int = 99) -> bool:
     """A critical number counts only in a sentence that cites the expected right's record ([ref]) — or anywhere in a
     deterministic rendering of that single record. Otherwise "0.5%" from another paragraph could pass (BUG-005)."""
     if path == "structured":
@@ -114,7 +114,9 @@ def _bound(ans: str, pattern: str, ref: int | None, path: str | None) -> bool:
         return False
     for sent in _sentences(ans):
         cites = {int(n) for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", sent) for n in re.findall(r"\d+", grp)}
-        if ref in cites and (re.search(pattern, sent, re.I) or re.search(pattern, _spaced(sent), re.I)):
+        # the expected right's record, or a same-topic official passage (passages follow the records: n > records)
+        ok_cite = ref in cites or any(n > n_records for n in cites)
+        if ok_cite and (re.search(pattern, sent, re.I) or re.search(pattern, _spaced(sent), re.I)):
             return True
     return False
 
@@ -135,7 +137,7 @@ def _match(g, ans: str, c: dict, d: dict) -> bool:
         if not (re.search(p, ans, re.I) or re.search(p, sp, re.I)):
             continue
         if c.get("critical") and re.search(r"\d", p) and c.get("record"):
-            if _bound(ans, p, ref, d.get("answer_path")):
+            if _bound(ans, p, ref, d.get("answer_path"), len(recs)):
                 return True
             continue
         return True
