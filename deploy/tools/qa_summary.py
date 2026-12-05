@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 from collections import Counter
 from pathlib import Path
@@ -70,6 +71,19 @@ def block(rows: list[dict], cases: dict[str, dict]) -> dict:
     }
 
 
+def translation(rows: list[dict]) -> dict:
+    """Per answer language (not Hebrew): answers with a foreign script, a forbidden term, an added group or a sentence
+    in another language — the translation defects the semantic checks find."""
+    out = {}
+    for lang in ("en", "fr", "es", "ru", "am"):
+        mine = [r for r in rows if r.get("language") == lang]
+        bad = [r["id"] for r in mine if any(re.search(r"semantic:|foreign script|Arabic letters", x)
+                                            for x in r.get("incorrect_information") or [])]
+        out[lang] = {"answers": len(mine), "with_translation_defects": len(bad), "tests": bad,
+                     "terminology_verified_by_native_speaker": lang != "am"}
+    return out
+
+
 def suspected_false_positives(rows: list[dict], cases: dict[str, dict]) -> list[dict]:
     out = []
     for r in rows:
@@ -94,9 +108,11 @@ def main() -> None:
     summary = {
         "artifact": {k: data["meta"].get(k) for k in ("base", "git_commits", "build_hashes", "pipeline_versions",
                                                      "knowledge_base_versions", "cache", "run_started", "run_finished")},
-        "original_300": block([r for r in rows if r["id"] not in ind], cases),
+        "original_300": block([r for r in rows if r["id"] not in ind and r["category"] != "boundary"], cases),
+        "boundary_purchase_tax": block([r for r in rows if r["category"] == "boundary"], cases),
+        "translation_accuracy": translation(rows),
         "independent_60": block([r for r in rows if r["id"] in ind], cases),
-        "all_360": block(rows, cases),
+        "all_360": block([r for r in rows if r["category"] != "boundary"], cases),
         "suspected_false_positives": suspected_false_positives(rows, cases),
         "failed": [{"id": r["id"], "outcome": r.get("outcome"), "status": r.get("response_status"),
                     "reason": r["failure_reason"]} for r in rows if not r["passed"]],

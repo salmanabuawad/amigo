@@ -101,6 +101,26 @@ def asked_property(texts: list[str]) -> str | None:
     return "residential" if res and not bus else "business" if bus and not res else None
 
 
+_MONEY = re.compile(r"(\d{1,3}(?:[,.\s]\d{3})+|\d+(?:[.,]\d+)?)\s*(מיליון|million|millions|mill[oó]n|millones|миллион\w*|млн|ሚሊዮን)?\s*(?:de\s+)?"
+                    r"(₪|ש\"ח|שקל\w*|NIS|ILS|shekel\w*|sh[ée]kel\w*|шекел\w*|ሸቀል)", re.I)
+_MILLION_BEFORE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(מיליון|million|millions|mill[oó]n|millones|миллион\w*|млн|ሚሊዮን)", re.I)
+
+
+def stated_price(texts: list[str]) -> int | None:
+    """An amount in shekels the resident stated ("דירה ב-21 מיליון ₪", "a 3,500,000 NIS apartment"), or None."""
+    t = " ".join(texts)
+    m = _MONEY.search(t)
+    if m:
+        raw = m.group(1).strip()
+        if re.fullmatch(r"\d{1,3}(?:[,.\s]\d{3})+", raw):
+            n = float(re.sub(r"[,.\s]", "", raw))
+        else:
+            n = float(raw.replace(",", "."))
+        return int(n * 1_000_000) if m.group(2) else int(n)
+    m = _MILLION_BEFORE.search(t)
+    return int(float(m.group(1).replace(",", ".")) * 1_000_000) if m else None
+
+
 def filter_record(rec: dict, told: list[str], aliyah: tuple[date, date] | None, today: date | None = None) -> dict:
     """The record with only its applicable variants (unchanged when nothing can be decided). Records
     `_filtered` = the reasons, for the log and the QA."""
@@ -110,6 +130,9 @@ def filter_record(rec: dict, told: list[str], aliyah: tuple[date, date] | None, 
     today = today or date.today()
     keep, why = [], []
     prop = asked_property(told)
+    price = stated_price(told)
+    capped: list[tuple[dict, str]] = []
+    from .rights_records import caps
     for v in variants:
         lo, hi = aliyah_window(v)
         if aliyah and ((lo and aliyah[1] < lo) or (hi and aliyah[0] > hi)):
@@ -123,7 +146,15 @@ def filter_record(rec: dict, told: list[str], aliyah: tuple[date, date] | None, 
         if prop and kind and kind != prop:
             why.append("property type")
             continue
+        over = [text for text, cap in caps(v) if price is not None and price > cap]
+        if over:
+            why.append("price above the cap")
+            capped.append((v, over[0]))
+            continue
         keep.append(v)
+    if not keep and capped:
+        # the resident's stated price is above the right's cap: the direct answer is that it does not apply, and why
+        return {**rec, "variants": [capped[0][0]], "_exclusion": capped[0][1], "_filtered": why}
     if len(keep) == len(variants):
         return rec
     if not keep:

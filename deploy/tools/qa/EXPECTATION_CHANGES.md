@@ -35,3 +35,15 @@ author's mistake. None removes a fact the official source requires. Recorded her
 - **d02-09** — 'אינה ניתנת' / 'אינה מגיעה' ('is not given') are the same negation as 'לא ניתן'.
   - before: `[["אינם זכאים", "אינך זכאי", "אינך זכאית", "לא זכאי", "לא זכאית", "לא מגיע", "לא ניתן", "אינו ניתן", "לא תהיה זכאי"]]`
   - after: `[["אינם זכאים", "אינך זכאי", "אינך זכאית", "לא זכאי", "לא זכאית", "לא מגיע", "לא ניתן", "אינו ניתן", "לא תהיה זכאי", "אינה ניתנת", "אינו מגיע", "אינה מגיעה"]]`
+
+- **d02-04** (2026-12-06) — the rent-assistance service number is the granting office's own: the Ministry of Construction and Housing page (updated 12.10.2026) gives *8583 extension 3; *2310 appears only in Kol Zchut, citing a 2019 news item (external review asked to verify the *8583 extensions; resolved by the owner rule: the granting office is the source of truth).
+  - before: `{"expect": [["2310"]], "forbid": []}`
+  - after: `{"expect": [["8583"]], "forbid": ["2310"]}`
+
+- **d02-10** (2026-12-06) — the rent-assistance service number is the granting office's own: the Ministry of Construction and Housing page (updated 12.10.2026) gives *8583 extension 3; *2310 appears only in Kol Zchut, citing a 2019 news item (external review asked to verify the *8583 extensions; resolved by the owner rule: the granting office is the source of truth).
+  - before: `{"expect": [["2310"]], "forbid": []}`
+  - after: `{"expect": [["8583"]], "forbid": ["2310"]}`
+
+- **d10-08** (2026-12-06) — stricter (external review 72cd36b): the olim purchase-tax rates apply only to a home whose price does not exceed 20,183,565 ₪ (Kol Zchut, regulations 12/12A); the answer must state the cap.
+  - before: `[{"all": ["0[.,]5\\s?%", "1[ ,.]?978[ ,.]?745"], "scope": "sentence"}, ["квартир|жиль|жил"]]`
+  - after: `[{"all": ["0[.,]5\\s?%", "1[ ,.]?978[ ,.]?745"], "scope": "sentence"}, ["квартир|жиль|жил"], ["20[ ,.]?183[ ,.]?565"]]`

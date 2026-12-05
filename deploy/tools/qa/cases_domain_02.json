@@ -73,12 +73,14 @@
   "record": "rent-assistance-olim",
   "expect": [
    [
-    "2310"
+    "8583"
    ]
   ],
-  "forbid": [],
+  "forbid": [
+   "2310"
+  ],
   "critical": true,
-  "basis": "kz-rent-hotline-olim: \"ניתן להתקשר למוקד בטלפון *2310\""
+  "basis": "govil-moch-olim-rental-ch1: \"טלפון: 8583* (שלוחה 3)\" (the granting office's own page, updated 12.10.2026; *2310 appears only in Kol Zchut, citing a 2019 news item)"
  },
  {
   "id": "d02-05",
@@ -199,11 +201,13 @@
   "record": "rent-assistance-olim",
   "expect": [
    [
-    "2310"
+    "8583"
    ]
   ],
-  "forbid": [],
+  "forbid": [
+   "2310"
+  ],
   "critical": true,
-  "basis": "kz-rent-hotline-olim: \"ניתן להתקשר למוקד בטלפון *2310\""
+  "basis": "govil-moch-olim-rental-ch1: \"טלפון: 8583* (שלוחה 3)\" (the granting office's own page, updated 12.10.2026; *2310 appears only in Kol Zchut, citing a 2019 news item)"
  }
 ]

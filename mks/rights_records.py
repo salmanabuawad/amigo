@@ -530,6 +530,29 @@ _ARRIVAL = re.compile(r"עלי(תי|נו|ת)|עלה|עלתה|immigrat|arriv|made
                       r"alyah|arriv[ée]|llegu|lleg[óo]|inmigr|aliá|репатриир|приехал|переехал|ተሰደድ|መጣሁ|መጣን", re.I)
 
 
+_NUMBER_WORDS = [
+    (r"שנתיים", "2 שנים"), (r"חודשיים", "2 חודשים"), (r"חצי שנה", "6 חודשים"), (r"לפני שנה", "לפני 1 שנים"),
+    (r"לפני חודש\b", "לפני 1 חודשים"),
+    (r"\b(a|one) (year|month)s? ago", r"1 \2 ago"), (r"\byear and a half ago", "18 month ago"),
+    (r"\bгод назад", "1 год назад"), (r"\bмесяц назад", "1 месяц назад"), (r"полгода", "6 месяц"),
+    (r"\bil y a un an\b", "il y a 1 an"), (r"\bhace un año\b", "hace 1 año"),
+]
+_DIGIT_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six ": 6, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5,
+                "два": 2, "две": 2, "три": 3, "четыре": 4, "пять": 5, "шесть": 6,
+                "שלוש": 3, "שלושה": 3, "ארבע": 4, "ארבעה": 4, "חמש": 5, "חמישה": 5, "שש": 6, "שישה": 6}
+
+
+def _number_words(t: str) -> str:
+    """"two years ago" / "לפני שנתיים" / "два года назад" → digits, for the aliyah-date reading."""
+    for pat, rep in _NUMBER_WORDS:
+        t = re.sub(pat, rep, t, flags=re.I)
+    for w, n in _DIGIT_WORDS.items():
+        t = re.sub(rf"(?<![\w-]){re.escape(w.strip())}(?=\s+(שנים|חודשים|years?|months?|ans|mois|años|meses|год|лет|месяц))",
+                   str(n), t, flags=re.I)
+    return t
+
+
 def aliyah_date(texts: list[str]):
     """When the resident immigrated, as they said it (a date range: a month, or a whole year), or None. Only from a
     sentence about arriving / immigrating."""
@@ -538,6 +561,7 @@ def aliyah_date(texts: list[str]):
     for t in reversed(texts):
         if not _ARRIVAL.search(t):
             continue
+        t = _number_words(t)
         m = _AGO.search(t)
         if m:
             n = int(m.group(1) or m.group(3))
@@ -605,6 +629,25 @@ def _for_returning(r: dict) -> bool:
         "תושב חוזר" in g or "תושבים חוזרים" in g for g in groups))
 
 
+_CAP = re.compile(r"(?:לא\s+(?:עולה|יעלה|תעלה|עולים)\s+על|עד|מעל|יותר\s+מ-?|לא\s+יותר\s+מ-?)\s*(\d{1,3}(?:,\d{3})+|\d{4,})\s*(?:₪|ש\"ח|שקל)")
+
+
+def mandatory_conditions(v: dict) -> list[str]:
+    """A variant's conditions that limit the benefit by an amount ("מחיר הדירה לא עולה על 20,183,565 ₪"): whoever
+    states the benefit must state them (external QA d10-08: the purchase-tax cap was left out)."""
+    return [str(e) for e in v.get("eligibility_he") or [] if _CAP.search(str(e))]
+
+
+def caps(v: dict) -> list[tuple[str, int]]:
+    """(condition text, the amount it caps at) for "not exceeding / up to N ₪" conditions."""
+    out = []
+    for e in mandatory_conditions(v):
+        m = _CAP.search(e)
+        if m and not re.search(r"מעל|יותר\s+מ", m.group(0)):
+            out.append((e, int(m.group(1).replace(",", ""))))
+    return out
+
+
 def key_facts(rec: dict, intent: str, question: str) -> list[tuple[str, str]]:
     """The record's facts an answer to this question must state, as (text for the model, the fact's own text): its
     contact details for a contact question; otherwise the benefit and duration of each eligibility variant (at most
@@ -625,7 +668,9 @@ def key_facts(rec: dict, intent: str, question: str) -> list[tuple[str, str]]:
     for v in variants:
         texts = [v.get("benefit_he"), v.get("duration_he"),
                  # a condition with a deadline or a period ("בתוך 12 חודשים מיום קבלת מעמד עולה") is a key fact too
-                 *[e for e in (v.get("eligibility_he") or []) if re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e))]]
+                 *[e for e in (v.get("eligibility_he") or []) if re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e))],
+                 # and so is a condition capping the benefit by an amount (external QA d10-08)
+                 *mandatory_conditions(v)]
         for t in texts:
             if t and _NUMS.search(str(t)):
                 g = v.get("group_he")

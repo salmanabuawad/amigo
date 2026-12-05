@@ -69,6 +69,10 @@ def ok(he: str, tr: str, lang: str) -> str | None:
     if extra:
         return f"numbers added: {sorted(extra)}"
     from mks.script_check import days_kept, foreign
+    from mks.terminology import issues
+    sem = issues(he, tr, lang)
+    if sem:
+        return "terminology: " + "; ".join(sem)
     bad = foreign(tr, lang)
     if bad:
         return f"foreign script: {bad}"
@@ -108,9 +112,11 @@ def texts() -> list[str]:
 def call(batch: list[str], lang: str) -> dict[str, str]:
     s = get_settings()
     src = {str(i + 1): RR._days(t).replace("\"", "״") for i, t in enumerate(batch)}
+    from mks.terminology import approved_terms
+    system = PROMPT.format(lang=NAMES[lang]) + "\nControlled terms (use exactly these):\n" + approved_terms(lang)
     body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
             "options": {"temperature": 0.0, "num_predict": 3000, "num_ctx": 8192},
-            "messages": [{"role": "system", "content": PROMPT.format(lang=NAMES[lang])},
+            "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": json.dumps(src, ensure_ascii=False)}]}
     r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=600)
     raw = ((r.json().get("message") or {}).get("content") or "").strip()

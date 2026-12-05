@@ -1,0 +1,344 @@
+[
+ {
+  "id": "bnd-ptax-below-he",
+  "category": "boundary",
+  "language": "he",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "עלינו ב-2025 ואנחנו קונים דירה יחידה למגורים ב-3,000,000 ₪. כמה מס רכישה נשלם?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-at-he",
+  "category": "boundary",
+  "language": "he",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "עלינו ב-2025 ואנחנו קונים דירה יחידה למגורים ב-20,183,565 ₪. כמה מס רכישה נשלם?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-above-he",
+  "category": "boundary",
+  "language": "he",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "עלינו ב-2025 ואנחנו קונים דירה יחידה למגורים ב-21,000,000 ₪. כמה מס רכישה נשלם?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ],
+  "forbid": [
+   "0[.,]5\\s?%"
+  ]
+ },
+ {
+  "id": "bnd-ptax-below-en",
+  "category": "boundary",
+  "language": "en",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "We made aliyah in 2025 and are buying our only home for 3,000,000 ₪. How much purchase tax will we pay?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-at-en",
+  "category": "boundary",
+  "language": "en",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "We made aliyah in 2025 and are buying our only home for 20,183,565 ₪. How much purchase tax will we pay?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-above-en",
+  "category": "boundary",
+  "language": "en",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "We made aliyah in 2025 and are buying our only home for 21,000,000 ₪. How much purchase tax will we pay?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ],
+  "forbid": [
+   "0[.,]5\\s?%"
+  ]
+ },
+ {
+  "id": "bnd-ptax-below-fr",
+  "category": "boundary",
+  "language": "fr",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Nous avons fait notre alyah en 2025 et achetons notre unique logement pour 3,000,000 ₪. Quel impôt d'achat allons-nous payer ?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-at-fr",
+  "category": "boundary",
+  "language": "fr",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Nous avons fait notre alyah en 2025 et achetons notre unique logement pour 20,183,565 ₪. Quel impôt d'achat allons-nous payer ?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-above-fr",
+  "category": "boundary",
+  "language": "fr",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Nous avons fait notre alyah en 2025 et achetons notre unique logement pour 21,000,000 ₪. Quel impôt d'achat allons-nous payer ?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ],
+  "forbid": [
+   "0[.,]5\\s?%"
+  ]
+ },
+ {
+  "id": "bnd-ptax-below-es",
+  "category": "boundary",
+  "language": "es",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Hicimos aliá en 2025 y compramos nuestra única vivienda por 3,000,000 ₪. ¿Cuánto impuesto de compra pagaremos?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-at-es",
+  "category": "boundary",
+  "language": "es",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Hicimos aliá en 2025 y compramos nuestra única vivienda por 20,183,565 ₪. ¿Cuánto impuesto de compra pagaremos?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-above-es",
+  "category": "boundary",
+  "language": "es",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Hicimos aliá en 2025 y compramos nuestra única vivienda por 21,000,000 ₪. ¿Cuánto impuesto de compra pagaremos?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ],
+  "forbid": [
+   "0[.,]5\\s?%"
+  ]
+ },
+ {
+  "id": "bnd-ptax-below-ru",
+  "category": "boundary",
+  "language": "ru",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Мы репатриировались в 2025 году и покупаем единственную квартиру за 3,000,000 ₪. Какой налог на покупку мы заплатим?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-at-ru",
+  "category": "boundary",
+  "language": "ru",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Мы репатриировались в 2025 году и покупаем единственную квартиру за 20,183,565 ₪. Какой налог на покупку мы заплатим?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-above-ru",
+  "category": "boundary",
+  "language": "ru",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "Мы репатриировались в 2025 году и покупаем единственную квартиру за 21,000,000 ₪. Какой налог на покупку мы заплатим?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ],
+  "forbid": [
+   "0[.,]5\\s?%"
+  ]
+ },
+ {
+  "id": "bnd-ptax-below-am",
+  "category": "boundary",
+  "language": "am",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "በ2025 ወደ እስራኤል መጥተናል እና ብቸኛ ቤታችንን በ3,000,000 ₪ እየገዛን ነው። ምን ያህል የግዢ ግብር እንከፍላለን?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-at-am",
+  "category": "boundary",
+  "language": "am",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "በ2025 ወደ እስራኤል መጥተናል እና ብቸኛ ቤታችንን በ20,183,565 ₪ እየገዛን ነው። ምን ያህል የግዢ ግብር እንከፍላለን?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "0[.,]5\\s?%"
+   ],
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ]
+ },
+ {
+  "id": "bnd-ptax-above-am",
+  "category": "boundary",
+  "language": "am",
+  "intent": "personal",
+  "domain": "10",
+  "record": "tax-purchase-tax-olim",
+  "critical": true,
+  "question": "በ2025 ወደ እስራኤል መጥተናል እና ብቸኛ ቤታችንን በ21,000,000 ₪ እየገዛን ነው። ምን ያህል የግዢ ግብር እንከፍላለን?",
+  "basis": "kz-purchase-tax-olim: \"מחירה לא עולה על 20,183,565 ₪ (הסכום נכון עד 15.01.2028)\" (regulations 12/12A); boundary test asked by the external review of 72cd36b",
+  "expect": [
+   [
+    "20[ ,.]?183[ ,.]?565"
+   ]
+  ],
+  "forbid": [
+   "0[.,]5\\s?%"
+  ]
+ }
+]

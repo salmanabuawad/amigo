@@ -162,7 +162,8 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
 
     # a stated exclusion: the direct answer is that the right does not apply, and why (external QA d02-09)
     if rec.get("_exclusion"):
-        text = _sentence(EXCLUDED[lang].format(name=name, why=_tr(rec["_exclusion"], lang)), lang)
+        tmpl = CAPPED if "price above the cap" in (rec.get("_filtered") or []) else EXCLUDED
+        text = _sentence(tmpl[lang].format(name=name, why=_tr(rec["_exclusion"], lang)), lang)
         if rec.get("contact_he"):
             text += " " + _sentence(_tr(rec["contact_he"], lang), lang, "contact")
         return text
@@ -216,7 +217,8 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
             if v.get("duration_he") and (not asked & {"amount", "eligibility"} or asked & {"duration", "date"}):
                 sents.append(f"{L['period'][lang]}: {_tr(v['duration_he'], lang)}")
                 used.add(str(v["duration_he"]))
-                if aliyah and len(shown) == 1 and (p := personal_period(str(v["duration_he"]), aliyah, lang)):
+                if aliyah and len(shown) == 1 and (p := personal_period(str(v["duration_he"]), aliyah, lang)
+                                                   or personal_until(str(v["duration_he"]), aliyah, lang)):
                     personal.append(_sentence(p, lang))
             elif v.get("duration_he"):
                 omitted.add(str(v["duration_he"]))
@@ -224,6 +226,9 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
             # also when nothing narrower was asked
             conds = [e for e in v.get("eligibility_he") or [] if str(e) != str(v.get("duration_he")) and (
                      "eligibility" in asked or (not asked and re.search(r"\d+\s*(חודש|שנ|ימים|יום)", str(e))))]
+            # a condition capping the benefit by an amount is stated with the benefit, always (external QA d10-08)
+            if str(v.get("benefit_he")) in used:
+                conds += [m for m in RR.mandatory_conditions(v) if m not in conds]
             if conds:
                 sents.append(f"{L['conditions'][lang]}: {_tr(conds, lang)}")
                 used |= set(map(str, conds))
@@ -255,13 +260,59 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
 
 
 # ------------------------------------------------------------------------------------------------ personal dates
+UNTIL = {
+    "he": "לפי מועד העלייה שציינתם (בערך {aliyah}), התקופה מסתיימת בערך ב{end}; {left}, בתנאי שתעמדו בתנאים (תקופות שהכלל לא סופר מאריכות אותה)",
+    "en": "With the aliyah date you gave (about {aliyah}), the period ends around {end}; {left}, if you meet the conditions (periods the rule does not count extend it)",
+    "fr": "Avec la date d'alyah indiquée (vers {aliyah}), la période se termine vers {end} ; {left}, si vous remplissez les conditions (les périodes non comptées la prolongent)",
+    "es": "Con la fecha de aliá indicada (alrededor de {aliyah}), el período termina hacia {end}; {left}, si cumple las condiciones (los períodos no contados lo prolongan)",
+    "ru": "По указанной дате репатриации (примерно {aliyah}) срок заканчивается примерно в {end}; {left}, если вы соответствуете условиям (не засчитываемые периоды его продлевают)",
+    "am": "በገለጹት የስደት ቀን (በግምት {aliyah}) መሠረት፣ ጊዜው በግምት በ{end} ያበቃል፤ {left}፣ ሁኔታዎቹን ካሟሉ (ደንቡ የማይቆጥራቸው ጊዜያት ያራዝሙታል)",
+}
+LEFT = {
+    "he": ("נותרו כ-{n} חודשים", "לפי החישוב התקופה כבר הסתיימה"),
+    "en": ("about {n} months remain", "by this calculation the period has already ended"),
+    "fr": ("il reste environ {n} mois", "selon ce calcul, la période est déjà terminée"),
+    "es": ("quedan unos {n} meses", "según este cálculo, el período ya terminó"),
+    "ru": ("осталось около {n} мес.", "по этому расчёту срок уже истёк"),
+    "am": ("ወደ {n} ወራት ይቀራሉ", "በዚህ ስሌት ጊዜው አልፏል"),
+}
+
+
+def personal_until(text_he: str, aliyah, lang: str, today=None) -> str | None:
+    """"עד 3 שנים מהעלייה" for a resident who said when they immigrated: when the period ends and how much is left
+    (calendar arithmetic only; the rule's own exceptions are named in the rule shown after it)."""
+    from datetime import date
+    m = re.search(r"(?:עד|תוך|בתוך|במשך)\s*(\d{1,2})\s*(שנים|שנה|חודשים)\s*מ(?:יום\s*)?(?:ה)?(?:עלייה|עליה|קבלת\s*(?:ה)?מעמד)", text_he)
+    lo, hi = aliyah
+    if not m or (hi - lo).days > 62:
+        return None                                    # only a known month (or "N years ago", ± a month)
+    n = int(m.group(1)) * (12 if m.group(2).startswith("שנ") else 1)
+    mid = lo + (hi - lo) / 2
+    k = mid.year * 12 + mid.month - 1 + n
+    end_y, end_m = divmod(k, 12)
+    today = today or date.today()
+    left = (end_y * 12 + end_m) - (today.year * 12 + today.month - 1)
+    names = MONTHS[lang]
+    yes, no = LEFT[lang]
+    return UNTIL[lang].format(aliyah=f"{names[mid.month - 1]} {mid.year}", end=f"{names[end_m]} {end_y}",
+                              left=yes.format(n=left) if left > 0 else no)
+
+
 EXCLUDED = {
-    "he": "לפי הכללים הרשמיים, {name} אינו ניתן במצב שתיארתם: {why}",
+    "he": "לפי הכללים הרשמיים, הזכות \"{name}\" אינה חלה במצב שתיארתם: {why}",
     "en": "Under the official rules, {name} does not apply in the situation you described: {why}",
     "fr": "Selon les règles officielles, {name} ne s'applique pas dans votre situation : {why}",
     "es": "Según las reglas oficiales, {name} no corresponde en la situación que describió: {why}",
     "ru": "По официальным правилам {name} не предоставляется в описанной вами ситуации: {why}",
     "am": "በኦፊሴላዊ ደንቦች መሠረት፣ {name} እርስዎ በገለጹት ሁኔታ አይሰጥም፦ {why}",
+}
+CAPPED = {
+    "he": "לפי הכללים הרשמיים, הזכות \"{name}\" אינה חלה במחיר שציינתם. התנאי: {why}",
+    "en": "Under the official rules, {name} does not apply at the price you gave. The condition: {why}",
+    "fr": "Selon les règles officielles, {name} ne s'applique pas au prix indiqué. La condition : {why}",
+    "es": "Según las reglas oficiales, {name} no corresponde al precio indicado. La condición: {why}",
+    "ru": "По официальным правилам {name} не предоставляется при указанной цене. Условие: {why}",
+    "am": "በኦፊሴላዊ ደንቦች መሠረት፣ {name} በገለጹት ዋጋ አይሰጥም። ሁኔታው፦ {why}",
 }
 MONTHS = {
     "he": ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"],

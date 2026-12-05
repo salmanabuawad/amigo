@@ -201,6 +201,30 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
         bad = foreign(re.sub(r"\[[\d,\s]+\]", "", ans), lang_)
         if bad and bad != "hebrew":
             wrong.append(f"foreign script in the answer ({bad})")
+    # semantic checks against the verified records the answer used (external QA 72cd36b: "displaced students" for
+    # olim passed because the phone number matched; the purchase-tax cap was omitted and nothing noticed)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from mks import rights_records as _RR
+    from mks.terminology import answer_issues
+    _recs = {r["id"]: r for r in _RR.records()}
+    used = [_recs[x] for x in d.get("structured_records") or [] if x in _recs]
+    src_he = " ".join(_RR.context([u]) for u in used) + " " + (turn.get("q") or c.get("question") or "")
+    for issue in answer_issues(ans, c.get("language") or d.get("response_language"), src_he):
+        wrong.append("semantic: " + issue)
+    have = set(_RR._atoms(ans))
+    for u in used[:1]:
+        for v in u.get("variants") or []:
+            ben = _RR._atoms(str(v.get("benefit_he") or ""))
+            if len(ben) >= 2 and len(ben & have) >= 0.75 * len(ben):
+                for cond in _RR.mandatory_conditions(v):
+                    # the cap must be stated as a condition: its amount appears more often than in the benefit
+                    # itself (where it may only be a bracket boundary — external QA d10-08)
+                    plain = re.sub(r"[,\s.]", "", ans)
+                    for n in {n.replace(",", "") for n in _RR._atoms(cond) if len(n.replace(",", "")) >= 5}:
+                        in_benefit = re.sub(r"[,\s.]", "", str(v.get("benefit_he") or "")).count(n)
+                        if plain.count(n) <= in_benefit:
+                            missing.append("mandatory condition: " + cond[:80])
+                            break
     body = ans.split("\n\n")[0].strip()          # the answer itself (offers / questions follow after a blank line)
     listed = d.get("answer_path") in ("registry", "overview", "ambiguous") or d.get("detected_intent") in ("overview", "ambiguous")
     if body and not listed and not re.search(r"([.!?։።…]|\[\d+(?:\s*,\s*\d+)*\])[\s\"'”»)]*$", body):

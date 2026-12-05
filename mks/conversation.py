@@ -276,6 +276,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     # (no expired scheme), property type (home / business); mks/applicability.py (external QA d10-08)
     from . import applicability as APP
     recs = [APP.filter_record(r, told_texts, aliyah) for r in recs]
+    if recs and recs[0].get("_exclusion"):
+        meta["exclusion"] = recs[0]["_exclusion"]
     recs = [RR.for_audience(r, told_texts) for r in recs]      # an oleh's question: no returning-resident rules
     # resident context (BUG-004/006): what they said about themselves decides a right's stated exclusions
     have = RR.circumstances(told_texts)

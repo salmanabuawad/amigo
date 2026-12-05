@@ -88,3 +88,42 @@ def test_foreign_scripts_are_detected():
     assert foreign("ለስደተኞች የቤት ኪራይ ድጋፍ (Ministry of Housing)", "am") is None
     assert not days_kept("א'-ה' 8:00-16:00", "ሰኞ-ሐሙስ 8:00-16:00")
     assert days_kept("א'-ה' 8:00-16:00", "Sun-Thu 8:00-16:00")
+
+
+# ---------------------------------------------------------------------------------------------- 72cd36b review
+def test_terminology_rejects_displaced_students_police_and_mixed_language():
+    from mks import terminology as T
+    assert T.issues("מוקד סיוע בשכר דירה לעולים", "ለተሰደዱ ተማሪዎች የቤት ኪራይ ድጋፍ", "am")
+    assert T.issues("להירשם במשרד הפנים", "Register at the police registry", "en")
+    assert T.issues("מי שלא מימש", "Those who did not utilize the benefit: submit a tax refund request online or at the tax office", "fr")
+    assert not T.issues("מי שלא מימש", "Ceux qui n'ont pas utilisé l'avantage peuvent demander un remboursement", "fr")
+
+
+def test_purchase_tax_cap_boundaries():
+    from datetime import date
+    from mks import applicability as A
+    base = "עלינו ב-2025 ואנחנו קונים דירה יחידה ב-{} ₪"
+    for price, applies in (("20,183,565", True), ("20,183,566", False), ("21 מיליון", False), ("3,000,000", True)):
+        q = base.format(price)
+        r = A.filter_record(_rec("tax-purchase-tax-olim"), [q], RR.aliyah_date([q]), date(2026, 12, 5))
+        assert (not r.get("_exclusion")) == applies, price
+        text = SA.compose(r, q, "personal", "he", [q], search=q, aliyah=RR.aliyah_date([q]))
+        assert "20,183,565" in text
+        assert ("0.5%" in text) == applies
+
+
+def test_the_cap_is_stated_with_the_brackets():
+    q = "עלינו ב-2025 וקונים דירה יחידה, כמה מס רכישה?"
+    from datetime import date
+    from mks import applicability as A
+    r = A.filter_record(_rec("tax-purchase-tax-olim"), [q], RR.aliyah_date([q]), date(2026, 12, 5))
+    text = SA.compose(r, q, "personal", "he", [q], search=q, aliyah=RR.aliyah_date([q]))
+    assert text.count("20,183,565") >= 2                     # as a bracket boundary AND as the condition
+
+
+def test_customs_remaining_period_from_two_years_ago():
+    from datetime import date
+    q = "עד מתי יש לי פטור ממכס? עליתי לפני שנתיים"
+    p = SA.personal_until("עד 3 שנים מהעלייה", RR.aliyah_date([q]), "he", today=date(2026, 12, 6))
+    assert p and "2027" in p and "נותרו" in p
+    assert SA.personal_until("עד 3 שנים מהעלייה", (date(2020, 1, 1), date(2020, 1, 31)), "en", today=date(2026, 12, 6)).find("already ended") > 0

@@ -1,0 +1,131 @@
+{
+ "about": "Controlled multilingual terminology for AMIGO answers (external QA 72cd36b: 'new immigrant' rendered as 'displaced student', 'Ministry of Interior' as 'police registry'). For each official Hebrew term: the approved renderings per language (the translator must use one) and forbidden renderings (a text containing one is rejected). 'groups' lists eligibility groups a translation or answer may not introduce when the Hebrew source does not mention them. verification: who confirmed each language's terms; Amharic is NOT yet confirmed by a native speaker and is therefore not production-verified.",
+ "verification": {
+  "he": "source language",
+  "en": "reviewed against official English names (gov.il English pages) 2026-12-06",
+  "fr": "reviewed against official French names where published 2026-12-06",
+  "es": "reviewed against official Spanish names where published 2026-12-06",
+  "ru": "reviewed against official Russian names (gov.il / NII Russian pages) 2026-12-06",
+  "am": "UNVERIFIED — needs a native Amharic speaker (Netanya Klita department) before production"
+ },
+ "terms": [
+  {
+   "id": "oleh",
+   "he": "עולה חדש|עולים חדשים|עולות חדשות|\\bעול(ה|ים|ות)\\b|לעולים|העולים|העולה",
+   "approved": {
+    "en": "new immigrant|new immigrants|immigrant|oleh|olim",
+    "fr": "nouvel immigrant|nouveaux immigrants|nouvelle immigrante|immigrant|olé|olim",
+    "es": "nuevo inmigrante|nuevos inmigrantes|inmigrante|olé|olim",
+    "ru": "репатриант|новый репатриант|новых репатриантов|оле|олим|иммигрант",
+    "am": "አዲስ ገቢ|አዲስ ገቢዎች|ገቢዎች|ኦሌ|ኦሊም|ኦሌዎች"
+   },
+   "forbidden": {
+    "en": "displaced|refugee|asylum",
+    "fr": "déplacé|réfugié|demandeur d.asile",
+    "es": "desplazado|refugiado|asilo",
+    "ru": "беженц|перемещ[её]нн|вынужденн\\w* переселен",
+    "am": "ተፈናቀ|ተፈናቃይ|ስደተኞች ተማሪ|ተሰደዱ ተማሪ|ጥገኝነት"
+   }
+  },
+  {
+   "id": "interior",
+   "he": "משרד הפנים|רשות האוכלוסין|מרשם האוכלוסין",
+   "approved": {
+    "en": "Ministry of (the )?Interior|Population (and Immigration )?Authority|Population Registry",
+    "fr": "ministère de l.Intérieur|Autorité de la population|registre de la population",
+    "es": "Ministerio del Interior|Autoridad de Población|registro de población",
+    "ru": "МВД|Министерств\\w* внутренних дел|Управлени\\w* народонаселения|Рашут ха-Ухлусин|регистр\\w* населения",
+    "am": "የሀገር ውስጥ ጉዳይ ሚኒስቴር|የሕዝብ ምዝገባ|የሕዝብ ባለሥልጣን|የውስጥ ጉዳይ|መዝገብ"
+   },
+   "forbidden": {
+    "en": "\\bpolice\\b",
+    "fr": "\\bpolice\\b",
+    "es": "polic[íi]a",
+    "ru": "полици",
+    "am": "ፖሊስ"
+   }
+  },
+  {
+   "id": "aliyah-ministry",
+   "he": "משרד העלייה והקליטה",
+   "approved": {
+    "en": "Ministry of Aliyah and Integration|Ministry of Aliyah|Ministry of Immigration and Absorption",
+    "fr": "minist[eè]re de l.Ali?ya?h?|minist[eè]re de l.Immigration|minist[eè]re de l.Int[ée]gration",
+    "es": "Ministerio de Al[ií]?y?[aá]h?|Ministerio de Inmigraci[oó]n|Ministerio de (la )?Integraci[oó]n",
+    "ru": "Министерств\\w*[^;,.]{0,15}(алии|репатриац|абсорбц|иммиграц)",
+    "am": "የአሊያ|የስደት|የኢሚግሬሽን|የውህደት|ሚኒስቴር"
+   },
+   "forbidden": {}
+  },
+  {
+   "id": "housing-ministry",
+   "he": "משרד הבינוי והשיכון",
+   "approved": {
+    "en": "Ministry of Construction and Housing|Ministry of Housing",
+    "fr": "ministère de la Construction et du Logement|ministère du Logement",
+    "es": "Ministerio de Construcci[oó]n y Vivienda|Ministerio de Vivienda",
+    "ru": "Министерств\\w* строительства и жилищ|Министерств\\w* жилищного",
+    "am": "የግንባታ እና የቤቶች ሚኒስቴር|የቤቶች ሚኒስቴር|የሕንፃ|የቤቶች|የመኖሪያ|ሚኒስቴር"
+   },
+   "forbidden": {}
+  },
+  {
+   "id": "bituah-leumi",
+   "he": "ביטוח לאומי|המוסד לביטוח לאומי",
+   "approved": {
+    "en": "Bituah Leumi|National Insurance",
+    "fr": "Bitouah Leumi|Bituah Leumi|assurance nationale|Institut national d.assurance",
+    "es": "Bituaj Leumi|Bituah Leumi|Seguro Nacional|Instituto Nacional de Seguros",
+    "ru": "Битуах Леуми|Институт национального страхования|национального страхования|Bituah Leumi|Битуах",
+    "am": "ቢቱዋህ ሌኡሚ|ብሔራዊ ዋስትና|ብሄራዊ ኢንሹራንስ|Bituah Leumi|ቢቱዋ|ብሔራዊ|ብሄራዊ|ዋስትና"
+   },
+   "forbidden": {}
+  }
+ ],
+ "groups": [
+  {
+   "id": "students",
+   "he": "סטודנט|תלמיד|לימוד|לומד|מכינה|אוניברסיט|השכלה|בית ספר|בית הספר|ילדים|סטודנט|תעודת סטודנט|לימודים|גן|גני",
+   "text": {
+    "en": "student|pupil",
+    "fr": "étudiant|élève",
+    "es": "estudiante|alumno",
+    "ru": "\\bстудент|\\bученик|\\bучащ|\\bшкольник",
+    "am": "ተማሪ"
+   }
+  },
+  {
+   "id": "soldiers",
+   "he": "חייל|צבא|צה\"ל|גיוס|שירות לאומי|מתגייס",
+   "text": {
+    "en": "soldier",
+    "fr": "soldat",
+    "es": "soldado",
+    "ru": "солдат|военнослуж",
+    "am": "ወታደር"
+   }
+  },
+  {
+   "id": "refugees",
+   "he": "פליט|מבקשי מקלט",
+   "text": {
+    "en": "refugee|displaced",
+    "fr": "réfugié|déplacé",
+    "es": "refugiado|desplazado",
+    "ru": "беженц",
+    "am": "ተፈናቀ|ተፈናቃይ"
+   }
+  },
+  {
+   "id": "seniors",
+   "he": "גיל פרישה|ותיק|קשיש|זקנה|פנסי",
+   "text": {
+    "en": "pensioner|elderly|senior citizen",
+    "fr": "retraité|personnes âgées",
+    "es": "jubilado|personas mayores",
+    "ru": "пенсионер|пожил",
+    "am": "ጡረተኛ|አረጋውያን"
+   }
+  }
+ ]
+}

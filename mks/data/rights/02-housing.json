@@ -121,11 +121,11 @@
     "kind": "contact"
    }
   ],
-  "contact_he": "מוקד סיוע בשכר דירה לעולים (משרד הבינוי והשיכון): *2310; א'-ה' 8:00-16:00, ו' 8:00-12:00; פקס 077-6036792. מדריך gov.il מציין גם: *8583 שלוחה 4.",
+  "contact_he": "מוקד השירות לעולים של משרד הבינוי והשיכון: *8583 שלוחה 3; ימים א'-ה' 8:30-16:00; דוא\"ל ksd@moch.gov.il; פקס 077-6036790",
   "geography": "national",
   "source_authority": "כל-זכות (על פי משרד הבינוי והשיכון); מדריך זכויות לעולים החדשים, gov.il",
   "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025",
-  "last_verified": "2026-12-05",
+  "last_verified": "2026-12-06",
   "verification_status": "verified",
   "conflicts": [
    {
@@ -148,6 +148,19 @@
     "resolved": false,
     "verify_with_he": "משרד העלייה והקליטה *2994",
     "granting_office_note": "משרד הבינוי והשיכון הוא הגוף המעניק; אף אחד מהערכים אינו מעמוד של המשרד עצמו"
+   },
+   {
+    "field": "contact",
+    "values": [
+     "*8583 שלוחה 3, א'-ה' 8:30-16:00, פקס 077-6036790 (משרד הבינוי והשיכון – הדף שלו על הזכות, עודכן 12.10.2026)",
+     "*8583 שלוחה 4 'למידע עבור עולים' (מדריך הזכויות של משרד העלייה והקליטה, פרק 7, עודכן 20.10.2026)",
+     "*2310, א'-ה' 8:00-16:00, ו' 8:00-12:00, פקס 077-6036792 (כל-זכות, מפנה לידיעה מ-2019)"
+    ],
+    "resolution_he": "הגוף שמעניק את הזכות הוא משרד הבינוי והשיכון; הדף שלו (עודכן 12.10.2026) מציין רק את מוקד השירות לעולים *8583 שלוחה 3. שלוחה 4 מופיעה במדריך של משרד אחר, ו-*2310 מופיע בכל-זכות בלבד בהפניה לידיעה מ-2019 – שניהם לא אושרו בדף של הגוף המעניק ולכן אינם מוצגים. נבדק בדפדפן ב-6.12.2026.",
+    "resolved": true,
+    "resolved_by": "owner rule 2026-12-05: the office that grants the benefit is the source of truth",
+    "verified_at": "2026-12-06",
+    "verify_with_he": "משרד הבינוי והשיכון, מוקד השירות לעולים *8583 שלוחה 3"
    }
   ],
   "related": [
@@ -308,33 +321,28 @@
    },
    {
     "field": "contact_he",
-    "quote": "ניתן להתקשר למוקד בטלפון *2310",
-    "snapshot": "kz-rent-hotline-olim"
+    "quote": "טלפון: 8583* (שלוחה 3)",
+    "snapshot": "govil-moch-olim-rental-ch1"
    },
    {
     "field": "contact_he",
-    "quote": "ימים א'-ה' בשעות 8:00 - 16:00",
-    "snapshot": "kz-rent-hotline-olim"
+    "quote": "שעות הפעילות של המוקד הם בימים ראשון עד חמישי מ-8:30 עד 16:00",
+    "snapshot": "govil-moch-olim-rental-ch1"
    },
    {
     "field": "contact_he",
-    "quote": "ימי ו' בשעות 8:00 - 12:00",
-    "snapshot": "kz-rent-hotline-olim"
+    "quote": "דוא\"ל: ksd@moch.gov.il",
+    "snapshot": "govil-moch-olim-rental-ch1"
    },
    {
     "field": "contact_he",
-    "quote": "בפקס 077-6036792",
-    "snapshot": "kz-rent-hotline-olim"
+    "quote": "פקס: 077-6036790",
+    "snapshot": "govil-moch-olim-rental-ch1"
    },
    {
     "field": "contact_he",
-    "quote": "טלפון: 8583 * - למידע עבור עולים - שלוחה 4",
-    "snapshot": "govil-ch07"
-   },
-   {
-    "field": "contact_he",
-    "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994",
-    "snapshot": "kz-rent-olim"
+    "quote": "מוקד השירות לעולים",
+    "snapshot": "govil-moch-olim-rental-ch1"
    }
   ]
  },
