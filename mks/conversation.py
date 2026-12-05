@@ -295,6 +295,13 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             mine = [v for v in recs[0].get("variants") or []
                     if any(a in " ".join(str(v.get(f) or "") for f in ("group_he", "duration_he", "benefit_he")) for a in applies)]
             recs[0] = {**recs[0], "_applies": applies, **({"variants": mine} if mine else {})}
+    # a right for a special group (disability, seniors, soldiers, single parents…) is not the answer to a general
+    # question: the general right found with it comes first ("how do I apply for the arnona discount" is the olim
+    # discount, not the single-parent one)
+    if len(recs) > 1 and (g0 := RR.special_group(recs[0])) and not RR.mentions_group(told_texts, g0):
+        general = next((i for i, r in enumerate(recs) if not RR.special_group(r)), None)
+        if general:
+            recs.insert(0, recs.pop(general))
     # a right for a special group (disability, seniors, soldiers…) is a second reference only when the question says so
     if len(recs) > 1:
         recs = [recs[0]] + [r for r in recs[1:] if not (g := RR.special_group(r)) or RR.mentions_group(told_texts, g)]
@@ -311,19 +318,35 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             yield {"type": "done", "status": "partial", "answer": text, "language": language,
                    "answer_path": "date_no_match", **meta, "records": [primary["id"]], "timings": t.done()}
             return
-        # a single verified Hebrew right with one rule: its verified facts, rendered exactly (no model)
-        # only when the question itself named a right (not a record found for an unrelated question: "my neighbour's
-        # address" matched the first-steps record and was answered with it — QA oos-17/18)
-        if (language == "he" and len(recs) == 1 and AB.publishable(primary) and not hist and not picked
-                and classified in ("specific", "procedure") and len(primary.get("variants") or []) == 1):
-            text = AB.render_he(primary)
-            t.mark("retrieval_ms")
-            yield {"type": "sources", "verified": True, "sources": RR.sources([primary]), "under_review": False,
-                   "query": query, "language": language}
-            yield {"type": "delta", "text": text}
-            yield {"type": "done", "status": "answered", "answer": text, "language": language,
-                   "answer_path": "structured", **meta, "records": [primary["id"]], "timings": t.done()}
-            return
+        # a verified right asked about directly: the answer is the record's own verified facts for what the question
+        # asks (amount, period, documents, how to apply, contact, eligibility), in the resident's language, with no
+        # model call (mks/structured_answer.py; external QA d69d807 P1). Only when the question itself named a right
+        # (not a record found for an unrelated question — QA oos-17/18), on a first question or a clear follow-up, and
+        # not for a stated exclusion (the model explains it). Otherwise, or when a field or translation is missing,
+        # the model writes the answer as before.
+        if (classified in ("specific", "procedure", "personal", "municipal") and not picked
+                and not meta.get("exclusion") and _structured_answers_on(db)):
+            from . import structured_answer as SA
+            text = SA.compose(primary, f"{question} {resolved}", it.kind, language, told_texts)
+            if text:
+                t.mark("context_ms")
+                ask = RR.clarification(recs, told_texts, language) if it.kind == "personal" else None
+                more = None if ask else RR.more_offer(recs, it.kind, language)
+                notice = AB.conflict_notice(primary, language)
+                conflict = notice is not None
+                yield {"type": "sources", "verified": True, "sources": RR.sources([primary]), "under_review":
+                       any(not c.get("resolved") for c in primary.get("conflicts") or []), "query": query,
+                       "language": language, "final": True}
+                yield {"type": "delta", "text": text}
+                answer = text
+                for x in (notice, ask, more):
+                    if x:
+                        answer += "\n\n" + x
+                        yield {"type": "delta", "text": "\n\n" + x}
+                meta.update(records=[primary["id"]], conflict=conflict, clarification=bool(ask))
+                yield {"type": "done", "status": "partial" if conflict else "answered", "answer": answer,
+                       "language": language, "answer_path": "structured", **meta, "timings": t.done()}
+                return
         # (the patch's "one record only" is not kept: the QA showed the second record often holds the answer, e.g. the
         # Klita department's phone; 5 regressions. Records for another group are already excluded by the search.)
     hits = retrieve(db, query, collections=collections, k=K, language=language, strict_freshness=True)
@@ -414,7 +437,11 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             if it.kind in ("procedure", "personal") and RR.documents_missing(recs[0], " ".join(written)):
                 missing.append("המסמכים הנדרשים: " + "; ".join(recs[0]["documents_he"]))
             if missing:
-                for sentence in llm.complete(" ".join(written), missing[:3], language, sources_text):
+                from . import structured_answer as SA
+                # the missing facts in the record's own verified words (no second model call); the model completes
+                # only when a fact has no verified translation
+                det = SA.fact_sentences(missing[:3], language) if refs and refs[0].get("record_id") == recs[0]["id"] else None
+                for sentence in det if det is not None else llm.complete(" ".join(written), missing[:3], language, sources_text):
                     written.append(sentence)
                     yield {"type": "delta", "text": sentence + " "}
                 remaining = RR.missing_facts(RR.key_facts(recs[0], it.kind, f"{question} {resolved} {query}"),
@@ -449,6 +476,14 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     yield {"type": "delta", "text": answer}
     yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer, "language": language,
            "answer_path": "quoted", **meta, "timings": t.done()}
+
+
+def _structured_answers_on(db) -> bool:
+    try:
+        from . import appsettings
+        return bool(appsettings.get("answers", db).get("structured_deterministic", True))
+    except Exception:  # noqa: BLE001 - the default: on
+        return True
 
 
 def _repeats(sentence: str, earlier: list[str]) -> bool:

@@ -313,13 +313,19 @@ def main() -> int:
              "language_ok": j["language_ok"], "intent_ok": j["intent_ok"], "domain_ok": j["domain_ok"],
              "invalid_links": j["bad_links"], "passed": j["passed"], "failure_reason": j["failure_reason"],
              "outcome": j.get("outcome"), "response_status": d.get("response_status"), "request_id": d.get("request_id"), "generated_at_utc": d.get("generated_at_utc"),
-             "git_commit": d.get("git_commit"), "pipeline_version": d.get("pipeline_version"),
+             "git_commit": d.get("git_commit"), "build_hash": d.get("build_hash"), "pipeline_version": d.get("pipeline_version"),
              "knowledge_base_version": d.get("knowledge_base_version")}
         results.append(r)
         print(f"{'PASS' if r['passed'] else 'FAIL'} {r['id']:22} {r['response_time_ms'] or 0:6} ms  "
               f"{r['detected_intent'] or '-':9} {r['failure_reason'][:150]}", flush=True)
     meta = {"run_started": started.isoformat(), "run_finished": datetime.now(timezone.utc).isoformat(),
-            "base": a.base, "cases": len(results), "passed": sum(r["passed"] for r in results)}
+            "base": a.base, "cases": len(results), "passed": sum(r["passed"] for r in results),
+            # the artifact that answered: every response carries them; a run that saw more than one is not one build
+            "git_commits": sorted({r["git_commit"] for r in results if r.get("git_commit")}),
+            "build_hashes": sorted({r["build_hash"] for r in results if r.get("build_hash")}),
+            "pipeline_versions": sorted({r["pipeline_version"] for r in results if r.get("pipeline_version")}),
+            "knowledge_base_versions": sorted({r["knowledge_base_version"] for r in results if r.get("knowledge_base_version")}),
+            "cache": "bypassed" if a.bypass_cache else "on"}
     (out_dir / "latest.json").write_text(json.dumps({"meta": meta, "results": results}, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
     cols = ["id", "category", "outcome", "response_status", "language", "question", "expected_facts", "actual_answer", "response_language",

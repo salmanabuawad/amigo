@@ -77,7 +77,10 @@ DEFAULT_VOICE_SESSION = {"detect_language": "first_question", "max_question_seco
                          "end_after_idle_seconds": 60, "end_when_nobody_present": False, "nobody_present_seconds": 20,
                          "ask_repeat_when_unclear": True}
 
-DEFAULTS = {"assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
+# answers of verified structured rights written from the record's fields (no model call); off → the model writes them
+DEFAULT_ANSWERS = {"structured_deterministic": True}
+
+DEFAULTS = {"answers": DEFAULT_ANSWERS, "assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
             "elevenlabs": DEFAULT_ELEVENLABS, "test_interface": DEFAULT_TEST_INTERFACE,
             "voice_session": DEFAULT_VOICE_SESSION,
             # the resident app's municipal knowledge graph (mks/knowledge_graph.py; generator deploy/tools/build_knowledge_graph.py)
@@ -174,6 +177,8 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
         if v["spoken"] not in ("he", "each"):
             raise ValueError("spoken must be 'he' or 'each'")
         return v
+    if key == "answers":
+        return {"structured_deterministic": bool(value.get("structured_deterministic", True))}
     if key == "voice_session":
         v = {**DEFAULT_VOICE_SESSION, **{k: (previous or {})[k] for k in DEFAULT_VOICE_SESSION if k in (previous or {})},
              **{k: value[k] for k in DEFAULT_VOICE_SESSION if k in value}}

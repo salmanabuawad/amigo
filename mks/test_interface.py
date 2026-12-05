@@ -69,6 +69,26 @@ def norm_language(lang: str | None) -> str | None:
     return lang if lang in SUPPORTED else None
 
 
+_build_hash: str | None = None
+
+
+def build_hash() -> str:
+    """SHA-256 of the running package's own files (code, data, records, translations): identifies the exact deployed
+    artifact, whatever the commit says."""
+    global _build_hash
+    if _build_hash is None:
+        import hashlib
+        from pathlib import Path
+        root = Path(__file__).resolve().parent
+        h = hashlib.sha256()
+        for f in sorted(p for p in root.rglob("*") if p.is_file() and p.suffix in (".py", ".json", ".txt", ".md")
+                        and "__pycache__" not in p.parts and p.name != "BUILD.json"):
+            h.update(str(f.relative_to(root)).encode())
+            h.update(f.read_bytes())
+        _build_hash = h.hexdigest()[:16]
+    return _build_hash
+
+
 def version_info() -> dict:
     """What is answering: application and pipeline versions, the deployed commit and time, the knowledge versions."""
     from pathlib import Path
@@ -92,7 +112,7 @@ def version_info() -> dict:
     except Exception:  # noqa: BLE001
         pass
     return {"application_version": __version__, "pipeline_version": PIPELINE_VERSION,
-            "git_commit": build.get("commit", "unknown"), "deployed_at_utc": build.get("deployed_at", "unknown"),
+            "git_commit": build.get("commit", "unknown"), "build_hash": build_hash(), "deployed_at_utc": build.get("deployed_at", "unknown"),
             "knowledge_base_version": f"documents {kb.split('|')[0]} (last change {kb.split('|')[-1][:19]}); "
                                       f"structured records {records_version()}",
             "server_time_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z"}
@@ -225,7 +245,7 @@ def ask(question: str, *, language: str | None, session_id: str | None, ip: str,
         v = version_info()
         return {**d, "generated_at_utc": v["server_time_utc"], "application_version": v["application_version"],
                 "pipeline_version": v["pipeline_version"], "git_commit": v["git_commit"],
-                "knowledge_base_version": v["knowledge_base_version"]}
+                "build_hash": v["build_hash"], "knowledge_base_version": v["knowledge_base_version"]}
 
     def fail(status: str, msg: str) -> dict:
         return stamp({**base, "status": status, "error_message": msg,
