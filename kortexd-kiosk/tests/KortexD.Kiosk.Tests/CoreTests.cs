@@ -60,6 +60,19 @@ public class ManifestTests
     }
 
     [Fact]
+    public void The_published_release_verifies_with_the_key_built_into_the_kiosk()
+    {
+        // fixtures/release-1.0.0.json: the signed manifest as https://amigo.kortexd.com/api/kiosk/config returned it
+        var f = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "release-1.0.0.json"))).RootElement;
+        var rel = new SignedRelease { Manifest = f.GetProperty("manifest").GetString()!, Signature = f.GetProperty("signature").GetString()! };
+        var m = ManifestVerifier.Open(rel);                 // no key given: the embedded production key
+        Assert.NotNull(m);
+        Assert.Equal("1.0.0", m!.Version);
+        Assert.StartsWith("https://amigo.kortexd.com/kiosk/releases/1.0.0/", m.Files["package"].Url);
+        Assert.Null(ManifestVerifier.Open(new SignedRelease { Manifest = rel.Manifest.Replace("1.0.0", "1.0.9"), Signature = rel.Signature }));
+    }
+
+    [Fact]
     public void The_embedded_release_key_is_present() =>
         Assert.False(ManifestVerifier.Verify("{}", Convert.ToBase64String(new byte[70])));   // loads without throwing
 }
