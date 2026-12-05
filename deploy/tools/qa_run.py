@@ -66,14 +66,18 @@ def ask(client: httpx.Client, base: str, q: str, lang: str | None, sid: str | No
         params["session_id"] = sid
     if bypass:
         params["bypass_cache"] = "true"
-    for attempt in range(6):
+    for attempt in range(12):
         t0 = time.perf_counter()
         r = client.get(f"{base}/api/test/chat", params=params, timeout=180)
         wall = round((time.perf_counter() - t0) * 1000)
-        if r.status_code in (429, 503) and attempt < 5:
-            time.sleep(10 * (attempt + 1))
+        try:
+            d = r.json()
+        except ValueError:
+            d = {"status": "error", "error_message": f"HTTP {r.status_code}"}
+        # throttled by the public limits (nginx 429, or the node's own per-address limit): wait and ask again
+        if (r.status_code in (429, 503) or d.get("status") in ("rate_limited", "busy")) and attempt < 11:
+            time.sleep(15 * min(attempt + 1, 4))
             continue
-        d = r.json()
         d["_http"] = r.status_code
         d["_wall_ms"] = wall
         return d
