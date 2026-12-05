@@ -183,12 +183,15 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
                 elif key not in DEFAULT_SUBTOPICS:     # the general right of its domain is not penalized
                     score *= SUBTOPIC_PENALTY
         if cover >= MIN_COVER and score >= MIN_SCORE:
-            scored.append((score, r))
+            scored.append((score, cover, r))
     scored.sort(key=lambda x: -x[0])
     if not scored:
         return []
     top = scored[0][0]
-    return [r for sc, r in scored if sc >= 0.6 * top][:k]
+    second = scored[1][0] if len(scored) > 1 else 0.0
+    # how sure the search is: the share of the question the record covers, and its lead over the next record
+    return [{**r, "_cover": round(cv, 3), "_lead": round(sc / second, 2) if second else 99.0} if i == 0 else r
+            for i, (sc, cv, r) in enumerate(scored) if sc >= 0.6 * top][:k]
 
 
 # ------------------------------------------------------------------------------------------------ for the model

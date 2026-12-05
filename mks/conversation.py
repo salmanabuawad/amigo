@@ -324,7 +324,11 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         # (not a record found for an unrelated question — QA oos-17/18), on a first question or a clear follow-up, and
         # not for a stated exclusion (the model explains it). Otherwise, or when a field or translation is missing,
         # the model writes the answer as before.
-        if (classified in ("specific", "procedure", "personal", "municipal") and not picked
+        # the search must be sure of the right: it covers enough of the question and clearly leads the next record
+        # (measured on the 196 QA questions with an expected record: 99 of 155 right matches pass, 8 of 40 wrong ones;
+        # below it the model sees both records and the passages)
+        sure = primary.get("_cover", 0) >= SURE_COVER and primary.get("_lead", 0) >= SURE_LEAD
+        if (sure and classified in ("specific", "procedure", "personal", "municipal") and not picked
                 and not meta.get("exclusion") and _structured_answers_on(db)):
             from . import structured_answer as SA
             text = SA.compose(primary, f"{question} {resolved}", it.kind, language, told_texts)
@@ -476,6 +480,9 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     yield {"type": "delta", "text": answer}
     yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer, "language": language,
            "answer_path": "quoted", **meta, "timings": t.done()}
+
+
+SURE_COVER, SURE_LEAD = 0.4, 1.3
 
 
 def _structured_answers_on(db) -> bool:
