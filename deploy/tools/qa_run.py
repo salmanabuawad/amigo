@@ -54,7 +54,8 @@ def load_cases(only: str | None) -> list[dict]:
     for f in sorted(CASES.glob("*.json")):
         for c in json.loads(f.read_text(encoding="utf-8")):
             c.setdefault("category", "domain" if f.name.startswith("cases_domain_") else f.stem.replace("cases_", ""))
-            if not only or only in c["id"] or only == c["category"]:
+            ids = set(only.split(",")) if only and "," in only else None
+            if not only or (ids and c["id"] in ids) or (not ids and (only in c["id"] or only == c["category"])):
                 cases.append(c)
     return cases
 

@@ -28,7 +28,7 @@
   "source_authority": "משרד העלייה והקליטה",
   "source_version": null,
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "contact",
@@ -36,9 +36,10 @@
      "*8115 – דף מוקד המידע העסקי באתר 2binisrael של משרד העלייה והקליטה, וכל-זכות 'הטבות מס לעולים' (עודכן 8 במאי 2026)",
      "2994* שלוחה 2 – מדריך זכויות העולים של משרד העלייה והקליטה ב-gov.il (פרק הטבות במיסים)"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "מוקד משרד העלייה והקליטה: *2994"
+    "resolution_he": "ההטבה ניתנת על ידי משרד העלייה והקליטה, ולכן המידע של הגוף המעניק הוא הקובע (הנחיית בעל המערכת, 5.12.2026): 2994* שלוחה 2 – מדריך זכויות העולים של משרד העלייה והקליטה ב-gov.il (פרק הטבות במיסים)",
+    "resolved": true,
+    "verify_with_he": "מוקד משרד העלייה והקליטה: *2994",
+    "resolved_by": "owner rule 2026-12-05: the office that grants the benefit is the source of truth"
    }
   ],
   "related": [

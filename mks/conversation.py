@@ -48,6 +48,18 @@ _REPLY = {
 }
 
 
+_NO_WRITE = {
+    "en": "I could not phrase an answer right now. The official sources are listed below; the municipality's Klita "
+          "department can help: 09-9678142.",
+    "fr": "Je n'ai pas pu formuler de réponse pour le moment. Les sources officielles sont indiquées ci-dessous ; le "
+          "département Klita de la mairie peut vous aider : 09-9678142.",
+    "es": "No pude formular una respuesta en este momento. Las fuentes oficiales aparecen abajo; el departamento de "
+          "integración de la municipalidad puede ayudarle: 09-9678142.",
+    "ru": "Сейчас не удалось сформулировать ответ. Официальные источники указаны ниже; отдел абсорбции мэрии поможет: "
+          "09-9678142.",
+    "am": "አሁን መልስ ማዘጋጀት አልቻልኩም። ኦፊሴላዊ ምንጮቹ ከታች ተዘርዝረዋል፤ የማዘጋጃ ቤቱ የክሊታ ክፍል ሊረዳዎት ይችላል፦ 09-9678142።",
+}
+
 _PARTIAL_NOTICE = {
     "he": "המידע חלקי; עדיין לא ניתן לקבוע זכאות סופית.",
     "en": "This information is incomplete; final eligibility has not been established.",
@@ -74,7 +86,7 @@ def kb_version(db: Session) -> str:
     return _kb_version[1]
 
 
-CACHE_FORMAT = "3"       # bump to drop every cached answer (answer format or pipeline changed)
+CACHE_FORMAT = "4"       # bump to drop every cached answer (answer format or pipeline changed)
 CACHEABLE_INTENTS = {"overview", "ambiguous", "specific", "procedure", "municipal"}
 
 
@@ -93,7 +105,8 @@ def cacheable(done: dict) -> bool:
     unresolved conflict, a personal-eligibility answer, one that asks the resident a question, or a follow-up."""
     return (done.get("type") == "done" and done.get("status") == "answered" and bool(done.get("answer"))
             and done.get("intent") in CACHEABLE_INTENTS and not done.get("followup") and not done.get("conflict")
-            and not done.get("clarification") and done.get("answer_path") in ("llm", "registry"))
+            and not done.get("clarification") and not done.get("incomplete")
+            and done.get("answer_path") in ("llm", "registry", "structured"))
 
 
 def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
@@ -245,6 +258,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         query = f"{query} {llm.to_hebrew(query)}".strip()      # the sources are Hebrew: search in Hebrew too
     from .retrieval import _NAMES_CITY
     recs = RR.find(query, it.domains, city_named=bool(_NAMES_CITY.search(f"{question} {resolved}")))
+    classified = it.kind                     # what the question itself said, before any record matched
     if recs:                                 # the record is more precise than the keywords about the domain
         it.domains = list(dict.fromkeys([str(recs[0].get("domain"))] + it.domains))
         if it.kind == "unknown" or (it.kind == "municipal" and not str(recs[0].get("geography", "")).endswith("netanya")):
@@ -256,8 +270,34 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     if aliyah:
         recs = [RR.for_aliyah_date(r, aliyah) for r in recs]
         meta["aliyah_date"] = f"{aliyah[0].isoformat()}..{aliyah[1].isoformat()}"
+    from . import answer_builder as AB
     local = get_settings().local_jurisdiction
-    recs.sort(key=lambda r: 0 if r.get("geography") == local else 1)      # Netanya's own record first
+    # the search's relevance order stands (it already favours the city's own record when the city is named)
+    if recs:
+        primary = recs[0]
+        if primary.get("_date_no_match"):          # the stated aliyah date falls in none of the right's rule windows
+            text = AB.DATE_NO_MATCH.get(language, AB.DATE_NO_MATCH["en"])
+            yield {"type": "sources", "verified": True, "sources": RR.sources([primary]), "under_review": False,
+                   "query": query, "language": language}
+            yield {"type": "delta", "text": text}
+            yield {"type": "done", "status": "partial", "answer": text, "language": language,
+                   "answer_path": "date_no_match", **meta, "records": [primary["id"]], "timings": t.done()}
+            return
+        # a single verified Hebrew right with one rule: its verified facts, rendered exactly (no model)
+        # only when the question itself named a right (not a record found for an unrelated question: "my neighbour's
+        # address" matched the first-steps record and was answered with it — QA oos-17/18)
+        if (language == "he" and len(recs) == 1 and AB.publishable(primary) and not hist and not picked
+                and classified in ("specific", "procedure") and len(primary.get("variants") or []) == 1):
+            text = AB.render_he(primary)
+            t.mark("retrieval_ms")
+            yield {"type": "sources", "verified": True, "sources": RR.sources([primary]), "under_review": False,
+                   "query": query, "language": language}
+            yield {"type": "delta", "text": text}
+            yield {"type": "done", "status": "answered", "answer": text, "language": language,
+                   "answer_path": "structured", **meta, "records": [primary["id"]], "timings": t.done()}
+            return
+        # (the patch's "one record only" is not kept: the QA showed the second record often holds the answer, e.g. the
+        # Klita department's phone; 5 regressions. Records for another group are already excluded by the search.)
     hits = retrieve(db, query, collections=collections, k=K, language=language, strict_freshness=True)
     t.mark("retrieval_ms")
     # a conflict among the leading passages is material: say nothing rather than quote a disputed text
@@ -280,7 +320,9 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     if shown and shown[0].jurisdiction == local:
         shown = [h for h in shown if h.jurisdiction == local]
     if recs:
-        shown = shown[:2]                                     # the records carry the facts; passages add context
+        # the records carry the facts; up to two passages add context (the patch's "no passages" lost facts that are only
+        # in the knowledge base — the rights fair, the driving-license rule: 5 regressions in the QA)
+        shown = shown[:2]
     refs = RR.sources(recs) + [{**s, "n": s["n"] + len(recs)} for s in _sources(shown)]
     conflict = RR.unresolved(recs)
     yield {"type": "sources", "verified": True, "sources": refs, "under_review": any(r["under_review"] for r in refs),
@@ -289,7 +331,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     told = [question] + [m["content"] for m in hist if m["role"] == "user"]
     ask = RR.clarification(recs, told, language) if it.kind == "personal" else None
     more = None if ask else RR.more_offer(recs, it.kind, language)
-    extra = [x for x in (ask, more) if x]
+    notice = AB.conflict_notice(recs[0], language) if recs else None      # the uncertainty, said by the code
+    extra = [x for x in (notice, ask, more) if x]
     meta.update(records=[r["id"] for r in recs], conflict=conflict, clarification=bool(ask))
 
     # 5. the local model writes the answer from the records and passages; every sentence is checked
@@ -306,6 +349,32 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         except Exception:  # noqa: BLE001 - the model failed mid-way: the quoted passages follow
             log.warning("answer writing failed; quoting the passages")
         t.add(timing)
+        if not written:                       # nothing usable (all sentences rejected, or refused): one more try
+            try:
+                for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind),
+                                              sources_text, language):
+                    written.append(sentence)
+                    yield {"type": "delta", "text": sentence + " "}
+            except Exception:  # noqa: BLE001
+                log.warning("answer writing failed twice")
+        # completeness: the key facts of the right's record must be in the answer; a short second call adds the missing
+        # only an answer that used the record (cites it) is completed or offered more; a "no information" answer is not
+        used_record = bool(recs) and bool(re.search(r"\[(1|1\s*,[^\]]*)\]", " ".join(written)))
+        if not used_record:
+            extra = [x for x in extra if x is not more]
+        if written and recs and used_record:
+            c0 = perf_counter()
+            missing = RR.missing_facts(RR.key_facts(recs[0], it.kind, f"{question} {resolved} {query}"),
+                                       " ".join(written), f"{question} {resolved} {query}")
+            if missing:
+                for sentence in llm.complete(" ".join(written), missing[:3], language, sources_text):
+                    written.append(sentence)
+                    yield {"type": "delta", "text": sentence + " "}
+                remaining = RR.missing_facts(RR.key_facts(recs[0], it.kind, f"{question} {resolved} {query}"),
+                                             " ".join(written), f"{question} {resolved} {query}")
+                meta["completed_facts"] = max(0, len(missing) - len(remaining))
+                meta["incomplete"] = bool(remaining)        # recorded, and never cached
+            t.add({"completion_ms": round((perf_counter() - c0) * 1000)})
         if written:
             answer = " ".join(written)
             for x in extra:
@@ -317,7 +386,10 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             yield {"type": "done", "status": "partial" if partial else "answered", "answer": answer,
                    "language": language, "answer_path": "llm", **meta, "timings": t.done()}
             return
-    answer = RR.fallback_text(recs) if recs else extract_answer(shown)
+    if recs and language != "he":           # never raw Hebrew record text for a resident of another language
+        answer = _NO_WRITE.get(language, _NO_WRITE["en"])
+    else:
+        answer = RR.fallback_text(recs) if recs else extract_answer(shown)
     if partial:
         answer += "\n\n" + _PARTIAL_NOTICE.get(language, _PARTIAL_NOTICE["en"])
     yield {"type": "delta", "text": answer}

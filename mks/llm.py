@@ -148,7 +148,17 @@ _SENT_END = re.compile(r"(?<=[.!?։።])\s+|\n+")
 
 
 def _numbers(text: str) -> set[str]:
-    return {re.sub(r"[,]", "", n).strip(".:/-") for n in _NUM.findall(text)}
+    """A text's numbers; a range is also its parts ("8:00-19:00" → 8:00-19:00, 8:00, 19:00), so a range written
+    out ("from 8:00 to 19:00") is supported by the same source."""
+    out = set()
+    for n in _NUM.findall(text):
+        n = re.sub(r"[,]", "", n).strip(".:/-")
+        out.add(n)
+        parts = [p.strip(".:/") for p in re.split(r"[-–]", n) if p.strip(".:/")]
+        # times ("8:00-19:00") or short number ranges ("7-30"); never a phone number ("09-9678142")
+        if len(parts) > 1 and all(":" in p or (len(p) <= 4 and not p.startswith("0")) for p in parts):
+            out |= set(parts)
+    return out
 
 
 def _value(n: str) -> float | None:
@@ -221,6 +231,21 @@ _CONDITIONAL = re.compile(r"\b(if|when|provided|as long as|may|might|could)\b|(^
                           r"\bsi\b|\bsiempre que\b|\bpuede\b|\bpeut\b|\bесли\b|\bпри условии\b|\bможете\b|ከሆነ|ካሉ|ሊሆን", re.I)
 
 
+_MON = re.compile(r"\bmonday|\blundi|\blunes|понедельник|ሰኞ|יום שני", re.I)
+_FRI = re.compile(r"\bfriday|\bvendredi|\bviernes|пятниц|አርብ|יום שישי", re.I)
+_SUN = re.compile(r"\bsunday|\bdimanche|\bdomingo|воскресен|እሁድ|እሑድ|יום ראשון|א'", re.I)
+
+
+def days_ok(sentence: str, sources_text: str) -> bool:
+    """When the references give Sunday–Thursday, a sentence with a Monday-to-… or …-to-Friday range is a mistranslation
+    of the Hebrew weekdays (א'–ה')."""
+    if not re.search(r"א['׳]\s*[-–]\s*ה['׳]", sources_text) or re.search(r"\bMonday\b|ב['׳]\s*[-–]\s*ו['׳]", sources_text):
+        return True
+    if _SUN.search(sentence):
+        return True
+    return not (_MON.search(sentence) or _FRI.search(sentence))
+
+
 def confirms_eligibility(sentence: str) -> bool:
     """A sentence telling the resident, without any condition, that they are entitled (only the office decides)."""
     return bool(_CONFIRMED.search(sentence)) and not _CONDITIONAL.search(sentence)
@@ -238,7 +263,8 @@ def sentences(pieces: Iterator[str], sources_text: str, language: str | None = N
     def ok(s: str) -> bool:
         nonlocal check
         c0 = time.perf_counter()
-        good = bool(s) and grounded(s, sources_text) and script_ok(s, language) and not confirms_eligibility(s)
+        good = (bool(s) and grounded(s, sources_text) and script_ok(s, language) and not confirms_eligibility(s)
+                and days_ok(s, sources_text))
         check += time.perf_counter() - c0
         if s and not good:
             log.info("answer sentence dropped (unsupported number, another script, or a confirmed eligibility)")
@@ -384,3 +410,30 @@ def standalone(question: str, history: list[dict]) -> str:
         _standalone_cache.clear()
     _standalone_cache[key] = out
     return out
+
+
+COMPLETE = ("You complete a resident's answer. Below are verified facts from the official reference that the answer "
+            "left out. Write 1 or 2 short sentences in {language} that state exactly these facts: copy every number, "
+            "date and phone exactly, translate the Hebrew wording, keep who the fact applies to. Do not repeat the "
+            "answer, do not greet, no citations, no links. Hebrew weekdays: א' = Sunday, ה' = Thursday.")
+
+
+def complete(answer: str, facts: list[str], language: str, sources_text: str) -> list[str]:
+    """One short extra call when the answer left out key facts of the right's record: the missing facts, written in
+    the resident's language, each sentence checked like the answer's."""
+    import httpx
+
+    s = get_settings()
+    lang = LANGUAGES.get(language, "the language of the answer")
+    body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
+            "options": {"temperature": 0.1, "num_predict": 180},
+            "messages": [{"role": "system", "content": COMPLETE.format(language=lang)},
+                         {"role": "user", "content": f"Answer so far:\n{answer}\n\nMissing facts (Hebrew):\n"
+                                                     + "\n".join(f"- {_days(f)}" for f in facts)}]}
+    try:
+        r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=30)
+        text = ((r.json().get("message") or {}).get("content") or "").strip()
+    except Exception as e:  # noqa: BLE001 - the answer stays as written
+        log.warning("answer completion unavailable: %s", e)
+        return []
+    return list(sentences(iter([text]), sources_text, language))

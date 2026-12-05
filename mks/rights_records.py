@@ -40,7 +40,16 @@ def _words(text: str) -> list[str]:
     for w in re.findall(r"\w+", he_norm(text).lower()):
         if len(w) > 1 and w not in _STOP and w not in _HE_STOP and not w.isdigit():
             out += [x for x in he_roots(w) if len(x) > 1]
+            out += _SYNONYMS.get(w, []) + _SYNONYMS.get(w[1:], [])   # with or without a prefix letter
     return out
+
+
+# words residents use for the records' terms (both directions are listed where they differ)
+_SYNONYMS = {"קצבה": ["גמל"], "קצבת": ["גמל"], "גמלה": ["קצב"], "גמלת": ["קצב"], "זקנה": ["ותיק", "אזרח"],
+             "פנסיה": ["פרישה"], "קופח": ["קופת", "חולים"], "מכס": ["יבוא"], "יבוא": ["מכס"],
+             "אולפן": ["עברית"], "חדש": [], "שכירות": ["דירה", "שכר"], "תואר": ["השכלה"]}
+_RETURNING = re.compile(r"תושב(ים)? חוזר|toshav|returning resident|r[ée]sident de retour|residente (que regresa|retornante)|"
+                        r"возвращающ|second time|deuxième fois|segunda vez|בשנית|повторно", re.I)
 
 
 # field weights: the right's name says what it is; its description and conditions next; procedure details last
@@ -76,7 +85,9 @@ def records() -> list[dict]:
         recs, raw = [], b""
         rejected: set[str] = set()
         try:
-            rep = json.loads(VERIFICATION.read_text(encoding="utf-8"))
+            verification_bytes = VERIFICATION.read_bytes()
+            raw += verification_bytes                      # the verification result is part of the records' version
+            rep = json.loads(verification_bytes.decode("utf-8"))
             rejected = {k for k, v in rep.items() if not v.get("ok")}
         except Exception:  # noqa: BLE001 - no report yet: the files are trusted as shipped (verified in CI/QA)
             pass
@@ -119,6 +130,7 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
     question about something else gets none."""
     recs = records()
     idf = _state["idf"]
+    returning = bool(_RETURNING.search(query))
     qw = set(_words(query))
     known = [w for w in qw if w in idf]
     top_idf = max(idf.values()) if idf else 1.0
@@ -142,6 +154,9 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
             cover *= DOMAIN_BOOST
         if city_named and str(r.get("geography", "")).endswith("netanya"):
             score *= CITY_BOOST
+        # a record for returning residents answers an oleh's question only when the question says so
+        if _for_returning(r) and not returning:           # returning residents' right: not for an oleh's question
+            continue
         if cover >= MIN_COVER and score >= MIN_SCORE:
             scored.append((score, r))
     scored.sort(key=lambda x: -x[0])
@@ -494,6 +509,88 @@ def for_aliyah_date(r: dict, when) -> dict:
         if (lo and a_hi < lo) or (hi and a_lo > hi):
             continue
         keep.append(v)
-    if not keep or len(keep) == len(r.get("variants") or []):
+    if len(keep) == len(r.get("variants") or []):
         return r
-    return {**r, "variants": keep}
+    return {**r, "variants": keep, "_date_no_match": not keep}
+
+
+# ------------------------------------------------------------------------------------------------ completeness
+_CONTACT_Q = re.compile(r"טלפון|מספר|כתובת|איפה|שעות|ימים|מתי פתוח|phone|number|address|where|hours|days|open|"
+                        r"téléphone|adresse|horaires|jours|teléfono|dirección|horario|días|телефон|адрес|час|дни|"
+                        r"ስልክ|አድራሻ|ሰዓት|ቀናት|የት", re.I)
+_NUMS = re.compile(r"\d[\d,.:/\-]*\d|\d")
+
+
+def _for_returning(r: dict) -> bool:
+    """A record for returning residents: its name says so, or every eligibility variant is theirs."""
+    groups = [str(v.get("group_he") or "") for v in r.get("variants") or []]
+    return "תושב חוזר" in (r.get("name_he") or "") or (bool(groups) and all(
+        "תושב חוזר" in g or "תושבים חוזרים" in g for g in groups))
+
+
+def key_facts(rec: dict, intent: str, question: str) -> list[tuple[str, str]]:
+    """The record's facts an answer to this question must state, as (text for the model, the fact's own text): its
+    contact details for a contact question; otherwise the benefit and duration of each eligibility variant (at most
+    three, those sharing the most words with the question first). Only facts with a number are checked."""
+    if intent in ("overview", "ambiguous"):
+        return []
+    if _CONTACT_Q.search(question) and rec.get("contact_he"):
+        return [(rec["contact_he"], rec["contact_he"])]
+    qw = set(_words(question))
+    returning = bool(_RETURNING.search(question))
+
+    def rank(v):
+        g = " ".join(str(x) for x in [v.get("group_he"), *(v.get("eligibility_he") or [])] if x)
+        theirs = "תושב חוזר" in g or "תושבים חוזרים" in g
+        return (theirs and not returning, -len(qw & set(_words(g))))
+    variants = sorted(rec.get("variants") or [], key=rank)[:3]
+    out = []
+    for v in variants:
+        for k in ("benefit_he", "duration_he"):
+            t = v.get(k)
+            if t and _NUMS.search(t):
+                g = v.get("group_he")
+                out.append((f"{g}: {t}" if g else t, t))
+    return out
+
+
+def _atoms(t: str) -> set[str]:
+    """A text's numbers, ranges split ("8:00-19:00" → 8:00, 19:00; "09-9678142" → 09, 9678142)."""
+    out = set()
+    for n in _NUMS.findall(t):
+        for part in re.split(r"[-–/]", n.replace(",", "")):
+            part = part.strip(".:")
+            if part:
+                out.add(part)
+    return out
+
+
+_DAYS_Q = re.compile(r"ימים|יום|באילו|מתי|days?|hours|open|jours|horaires|días|horario|дни|час|ቀናት|ሰዓት", re.I)
+_SUNDAY = re.compile(r"\bsunday|\bdimanche|\bdomingo|воскресен|እሁድ|እሑድ|ראשון|א['׳]", re.I)
+
+
+def missing_facts(facts: list[tuple[str, str]], answer: str, question: str = "") -> list[str]:
+    """The facts (texts for the model) of which the answer states less than three quarters of the numbers; a
+    Sunday–Thursday reception (א'–ה') asked about but not named in the answer counts as missing too."""
+    have = _atoms(answer)
+    out = []
+    for text, own in facts:
+        need = _atoms(own)
+        days = bool(re.search(r"א['׳]\s*[-–]\s*[ד-ה]['׳]", own)) and bool(_DAYS_Q.search(question))
+        if (need and len(need & have) < 0.75 * len(need)) or (days and not _SUNDAY.search(answer)):
+            out.append(text)
+    return out
+
+
+def coverage(query: str, rec: dict) -> float:
+    """How much of the question's (rarity-weighted, Hebrew) words the record contains: 0..1."""
+    records()
+    idf = _state["idf"]
+    qw = set(_words(query))
+    known = [w for w in qw if w in idf]
+    top_idf = max(idf.values()) if idf else 1.0
+    unknown_he = [w for w in qw if w not in idf and re.match(r"[\u0590-\u05FF]", w) and len(w) > 2]
+    total = sum(idf[w] for w in known) + top_idf * len(unknown_he) / 2
+    if not total:
+        return 0.0
+    return sum(idf[w] for w in known if w in rec["_terms"]) / total

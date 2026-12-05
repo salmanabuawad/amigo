@@ -875,7 +875,7 @@
   "source_authority": "עיריית נתניה",
   "source_version": "תאריך בעמוד: 08/07/2026",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "benefit",
@@ -883,9 +883,10 @@
      "עד 80% לכל שטח הדירה לעולים התלויים בעזרת הזולת (כל-זכות; מדריך gov.il פרק 10)",
      "63% למקבלי גמלת סיעוד; 80% עד 130 מ\"ר לנכים עם 75% אי כושר (עיריית נתניה – עמוד כללי, ללא התייחסות לעולים)"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה 076-5300943"
+    "resolution_he": "ההטבה ניתנת על ידי עיריית נתניה, ולכן המידע של העירייה הוא הקובע (הנחיית בעל המערכת, 5.12.2026): 63% למקבלי גמלת סיעוד; 80% עד 130 מ\"ר לנכים עם 75% אי כושר (עיריית נתניה – עמוד כללי, ללא התייחסות לעולים)",
+    "resolved": true,
+    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה 076-5300943",
+    "resolved_by": "owner rule 2026-12-05: a benefit granted by Netanya municipality follows the municipality's own information"
    }
   ],
   "related": [

@@ -540,7 +540,7 @@
   "source_authority": "כל-זכות (על פי משרד העלייה והקליטה); משרד העלייה והקליטה (gov.il)",
   "source_version": "כל-זכות: עודכן לאחרונה 26 באוקטובר 2025",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "eligibility",
@@ -548,9 +548,10 @@
      "יוצאי אתיופיה: עלו בעשר השנים שקדמו לשירות (כל-זכות)",
      "עולי אתיופיה, תימן ובני מנשה: עד 15 שנים מהעלייה (מדריך הזכויות לעולים, gov.il)"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "מוקד משרד העלייה והקליטה 03-9733333 או *2994"
+    "resolution_he": "ההטבה ניתנת על ידי משרד העלייה והקליטה, ולכן המידע של הגוף המעניק הוא הקובע (הנחיית בעל המערכת, 5.12.2026): עולי אתיופיה, תימן ובני מנשה: עד 15 שנים מהעלייה (מדריך הזכויות לעולים, gov.il)",
+    "resolved": true,
+    "verify_with_he": "מוקד משרד העלייה והקליטה 03-9733333 או *2994",
+    "resolved_by": "owner rule 2026-12-05: the office that grants the benefit is the source of truth"
    },
    {
     "field": "eligibility",
@@ -558,9 +559,10 @@
      "הסיוע מיועד לחייל בודד/מתנדב בודד (כל-זכות)",
      "\"תקופת הזכאות לסיוע לחיילים: גיוס בתוך 5 שנים מהעלייה\" ללא ציון בודד (מדריך הזכויות לעולים, gov.il)"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "מוקד משרד העלייה והקליטה 03-9733333 או *2994"
+    "resolution_he": "ההטבה ניתנת על ידי משרד העלייה והקליטה, ולכן המידע של הגוף המעניק הוא הקובע (הנחיית בעל המערכת, 5.12.2026): \"תקופת הזכאות לסיוע לחיילים: גיוס בתוך 5 שנים מהעלייה\" ללא ציון בודד (מדריך הזכויות לעולים, gov.il)",
+    "resolved": true,
+    "verify_with_he": "מוקד משרד העלייה והקליטה 03-9733333 או *2994",
+    "resolved_by": "owner rule 2026-12-05: the office that grants the benefit is the source of truth"
    }
   ],
   "related": [

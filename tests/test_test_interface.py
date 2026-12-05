@@ -87,3 +87,22 @@ def test_a_stated_aliyah_date_is_answered(client):
     """Regression (QA 2026-12-05): a question with an aliyah date crashed the pipeline."""
     d = client.get("/api/test/chat", params={"q": "עליתי באפריל 2025. מאיזה חודש אקבל סיוע בשכר דירה?"}).json()
     assert d["status"] != "error" and d["answer"]
+
+
+def test_stabilization_rules():
+    """AMIGO_STABILIZATION_PATCH, as integrated: date windows, returning residents, conflict notice, Hebrew render."""
+    from datetime import date
+
+    from mks import answer_builder as AB
+    from mks import rights_records as RR
+    rent = RR.by_id("rent-assistance-olim")
+    if rent is None:          # records ship with the package; skip in a checkout without them
+        return
+    far = RR.for_aliyah_date(rent, (date(1995, 1, 1), date(1995, 1, 31)))
+    assert far["variants"] or far.get("_date_no_match") is not None
+    assert not any(r.get("id", "").startswith("customs-returning") for r in RR.find("עד מתי יש לי פטור ממכס עליתי", ["11"]))
+    assert AB.conflict_notice(rent, "en") is None                 # only a phone-number disagreement: no notice
+    ulpan = RR.by_id("ulpan-government-olim")
+    assert "differ" in (AB.conflict_notice(ulpan, "en") or "")
+    one = next(r for r in RR.records() if AB.publishable(r) and len(r.get("variants") or []) == 1)
+    assert one["name_he"] in AB.render_he(one)

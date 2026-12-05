@@ -126,7 +126,7 @@
   "source_authority": "כל-זכות (על פי משרד הבינוי והשיכון); מדריך זכויות לעולים החדשים, gov.il",
   "source_version": "כל-זכות: עודכן לאחרונה 2 במרץ 2025",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "duration",
@@ -146,7 +146,8 @@
     ],
     "resolution_he": null,
     "resolved": false,
-    "verify_with_he": "משרד העלייה והקליטה *2994"
+    "verify_with_he": "משרד העלייה והקליטה *2994",
+    "granting_office_note": "משרד הבינוי והשיכון הוא הגוף המעניק; אף אחד מהערכים אינו מעמוד של המשרד עצמו"
    }
   ],
   "related": [

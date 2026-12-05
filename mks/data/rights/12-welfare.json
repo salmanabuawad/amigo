@@ -348,7 +348,7 @@
   "source_authority": "כל-זכות (על פי נוהל משרד העלייה והקליטה 4.063); משרד העלייה והקליטה",
   "source_version": null,
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "benefit",
@@ -356,9 +356,10 @@
      "מדריך משרד העלייה והקליטה (פרק רווחה): סיוע מקרן מנהל המחוז הוא חד-פעמי",
      "כל-זכות (לפי נוהל 4.063): ניתן לקבל עד שני מענקים, 1,000-2,500 ₪ כל אחד"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "מרכז המידע של משרד העלייה והקליטה *2994 או 03-9733333, או יועץ הקליטה בלשכה"
+    "resolution_he": "ההטבה ניתנת על ידי משרד העלייה והקליטה, ולכן המידע של הגוף המעניק הוא הקובע (הנחיית בעל המערכת, 5.12.2026): מדריך משרד העלייה והקליטה (פרק רווחה): סיוע מקרן מנהל המחוז הוא חד-פעמי",
+    "resolved": true,
+    "verify_with_he": "מרכז המידע של משרד העלייה והקליטה *2994 או 03-9733333, או יועץ הקליטה בלשכה",
+    "resolved_by": "owner rule 2026-12-05: the office that grants the benefit is the source of truth"
    }
   ],
   "related": [
