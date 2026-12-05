@@ -19,14 +19,17 @@
      Administrators only);
    * installs the Microsoft WebView2 runtime if missing (the downloaded installer runs only if Microsoft-signed);
    * installs `C:\Program Files\KortexD\Kiosk` (versions, agent, scripts, docs);
-   * creates the restricted local user **kiosk** (standard user, random 36-character password never shown; automatic
-     sign-in with the password stored as the LSA secret, not in the registry);
+   * creates the restricted local user **kiosk** (standard user). Setup asks for its password: type the one you want
+     (to sign in as `kiosk` for maintenance), or press Enter for a random one nobody knows. Automatic sign-in stores it
+     as the LSA secret, never in the registry. Change it later with
+     `"C:\Program Files\KortexD\Kiosk\bin\setup.exe" /set-kiosk-password` (as Administrator) — this updates the
+     account and the automatic sign-in together; changing it with `net user` alone would break automatic sign-in;
    * installs the **KortexD Kiosk Service** (automatic, restarts on failure) and the **KortexD Kiosk Launcher**
      scheduled task (at the kiosk user's sign-in, restarted if it stops);
    * applies the lockdown below.
 4. Restart Windows.
 
-Unattended: `setup.exe /code=ABCD-EFGH-JKLM /quiet` (also `/user=name`, `/no-user`, `/lockdown=auto|shelllauncher|usershell|apponly|none`, `/server=https://…`).
+Unattended: `setup.exe /code=ABCD-EFGH-JKLM /quiet` (also `/kiosk-password=…`, `/user=name`, `/no-user`, `/lockdown=auto|shelllauncher|usershell|apponly|none`, `/server=https://…`).
 Uninstall: Settings → Apps → KortexD Kiosk, or `"C:\Program Files\KortexD\Kiosk\bin\setup.exe" /uninstall [/remove-user]`.
 
 ## Lockdown by Windows edition (`scripts\Set-KioskLockdown.ps1`)

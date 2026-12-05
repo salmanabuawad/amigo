@@ -11,6 +11,7 @@ namespace KortexD.Kiosk.Setup;
 /// <summary>KortexD Kiosk installer.
 ///   setup.exe                         interactive (asks for the enrollment code)
 ///   setup.exe /code=ABCD-EFGH-JKLM [/server=https://amigo.kortexd.com] [/user=kiosk | /no-user] [/lockdown=auto|shelllauncher|usershell|none] [/quiet]
+///   setup.exe /set-kiosk-password [/user=kiosk]   (asks for the kiosk user's new password; updates automatic sign-in too)
 ///   setup.exe /uninstall [/remove-user]
 /// </summary>
 public static class Program
@@ -36,6 +37,7 @@ public static class Program
                 return Fail("KortexD Kiosk needs 64-bit Windows 10 (1809 or later) or Windows 11.");
             OpLog.Component = "setup";
             if (a.ContainsKey("uninstall")) return Uninstall(a.ContainsKey("remove-user"));
+            if (a.ContainsKey("set-kiosk-password")) return SetKioskPassword(a.GetValueOrDefault("user", "kiosk"), a.GetValueOrDefault("kiosk-password"));
             return Install(a).GetAwaiter().GetResult();
         }
         catch (Exception ex)
@@ -123,7 +125,11 @@ public static class Program
         if (kioskUser is not null)
         {
             Say($"5/8 Creating the restricted kiosk user '{kioskUser}' with automatic sign-in…");
-            var pw = WinApi.RandomPassword();          // never shown, never written to disk in plain text
+            // the administrator may choose the kiosk user's password (to sign in as that user for maintenance);
+            // empty = a random one nobody knows. Never written to disk in plain text: the account and the LSA secret.
+            var pw = a.TryGetValue("kiosk-password", out var given) ? given
+                   : _quiet ? "" : AskSecret($"Password for the Windows user '{kioskUser}' (Enter = random, unknown to anyone)");
+            if (string.IsNullOrEmpty(pw)) pw = WinApi.RandomPassword();
             var rc = WinApi.CreateOrResetUser(kioskUser, pw, "KortexD Kiosk (restricted)");
             if (rc != 0) return Fail($"could not create the kiosk user (error {rc})");
             if (!WinApi.StoreAutoLogonSecret(pw)) return Fail("could not store the automatic sign-in secret");
@@ -173,6 +179,48 @@ public static class Program
         Say($"\nKortexD Kiosk {version} is installed. Restart Windows to start the kiosk" +
             (kioskUser is null ? "." : $" (it signs in as '{kioskUser}' automatically)."));
         Console.ResetColor();
+        return 0;
+    }
+
+    /// <summary>Read a secret from the console without showing it.</summary>
+    static string AskSecret(string question)
+    {
+        while (true)
+        {
+            Console.Write(question + ": ");
+            var first = ReadHidden();
+            if (first.Length == 0) return "";
+            Console.Write("Again: ");
+            if (ReadHidden() == first) return first;
+            Say("    the two entries differ; try again");
+        }
+    }
+
+    static string ReadHidden()
+    {
+        var sb = new System.Text.StringBuilder();
+        while (true)
+        {
+            var k = Console.ReadKey(intercept: true);
+            if (k.Key == ConsoleKey.Enter) { Console.WriteLine(); return sb.ToString(); }
+            if (k.Key == ConsoleKey.Backspace) { if (sb.Length > 0) sb.Length--; continue; }
+            if (!char.IsControl(k.KeyChar)) sb.Append(k.KeyChar);
+        }
+    }
+
+    /// <summary>Change the kiosk user's password and the automatic sign-in secret together.</summary>
+    static int SetKioskPassword(string user, string? given)
+    {
+        var pw = given ?? AskSecret($"New password for the Windows user '{user}'");
+        if (string.IsNullOrEmpty(pw)) return Fail("no password entered; nothing changed");
+        var rc = WinApi.CreateOrResetUser(user, pw, "KortexD Kiosk (restricted)");
+        if (rc != 0) return Fail($"could not set the password (Windows error {rc}; a password policy may require a longer or more complex one)");
+        using (var wl = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"))
+            if (string.Equals(wl?.GetValue("DefaultUserName") as string, user, StringComparison.OrdinalIgnoreCase)
+                && !WinApi.StoreAutoLogonSecret(pw))
+                return Fail("the password was changed but the automatic sign-in secret could not be updated");
+        OpLog.Info("setup.kiosk_password_changed", user);
+        Say($"The password of '{user}' was changed (automatic sign-in updated).");
         return 0;
     }
 
