@@ -123,9 +123,15 @@ def _rec_name(rid: str | None) -> str:
 def _other_subtopic(sent: str, expected_record: str | None) -> bool:
     """The sentence is about another subtopic than the expected right (a vehicle sentence for a household-goods
     right): its number does not prove the expected fact (external QA: 3 years for cars ≠ 3 years for belongings)."""
-    from mks.rights_records import SUBTOPICS
+    from mks.rights_records import SUBTOPICS, records
     name = _rec_name(expected_record)
+    recs = records()
+    dom = next((str(r.get("domain")) for r in recs if r["id"] == expected_record), None)
     for rec_pat, q_pat in SUBTOPICS.values():
+        # only a subtopic of the expected right's own domain (a "voucher" for vocational training is not the
+        # private-ulpan voucher)
+        if dom and not any(str(r.get("domain")) == dom and re.search(rec_pat, r.get("name_he") or "") for r in recs):
+            continue
         if not re.search(rec_pat, name) and re.search(q_pat, sent, re.I) and re.search(rec_pat, sent):
             return True
         if not re.search(rec_pat, name) and re.search(q_pat, sent, re.I) and not re.search(r"[\u0590-\u05FF]", sent):
@@ -217,12 +223,13 @@ def judge(c: dict, turn: dict, d: dict, urls: set[str]) -> dict:
             ben = _RR._atoms(str(v.get("benefit_he") or ""))
             if len(ben) >= 2 and len(ben & have) >= 0.75 * len(ben):
                 for cond in _RR.mandatory_conditions(v):
-                    # the cap must be stated as a condition: its amount appears more often than in the benefit
-                    # itself (where it may only be a bracket boundary — external QA d10-08)
-                    plain = re.sub(r"[,\s.]", "", ans)
-                    for n in {n.replace(",", "") for n in _RR._atoms(cond) if len(n.replace(",", "")) >= 5}:
-                        in_benefit = re.sub(r"[,\s.]", "", str(v.get("benefit_he") or "")).count(n)
-                        if plain.count(n) <= in_benefit:
+                    # the cap must be stated as a condition: in a sentence that is not a list of rates (no %), so a
+                    # bracket boundary alone does not count (external QA d10-08)
+                    sents = [re.sub(r"[,\s.]", "", x) for x in re.split(r"(?<=[.!?;።])\s+|\n+", ans) if "%" not in x]
+                    amounts = {n.replace(",", "") for n in _RR._atoms(cond)
+                               if not re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{2,4}", n) and len(n.replace(",", "")) >= 5}
+                    for n in amounts:                                     # the cap amount (not its validity date)
+                        if not any(n in x for x in sents):
                             missing.append("mandatory condition: " + cond[:80])
                             break
     body = ans.split("\n\n")[0].strip()          # the answer itself (offers / questions follow after a blank line)

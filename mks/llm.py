@@ -217,6 +217,13 @@ _ETHIOPIC = re.compile(r"[\u1200-\u139F\u2D80-\u2DDF]")
 _CYRILLIC = re.compile(r"[\u0400-\u04FF]")
 
 
+def _terms_ok(sentence: str, language: str | None, sources_text: str) -> bool:
+    """Controlled terminology (mks/data/terminology.json): no "police" for the Ministry of Interior, no group the
+    sources do not mention (external QA 72cd36b, mt-29)."""
+    from .terminology import sentence_ok
+    return sentence_ok(sentence, language, sources_text)
+
+
 def script_ok(sentence: str, language: str | None) -> bool:
     """The sentence is written in its language's script: no Arabic in any answer (Amigo has no Arabic), Ethiopic
     only in Amharic, Cyrillic only in Russian. Hebrew may appear (an address or official name as written)."""
@@ -307,7 +314,7 @@ def sentences(pieces: Iterator[str], sources_text: str, language: str | None = N
         nonlocal check
         c0 = time.perf_counter()
         good = (bool(s) and grounded(s, sources_text) and script_ok(s, language) and not confirms_eligibility(s)
-                and days_ok(s, sources_text))
+                and days_ok(s, sources_text) and _terms_ok(s, language, sources_text))
         check += time.perf_counter() - c0
         if s and not good:
             log.info("answer sentence dropped (unsupported number, another script, or a confirmed eligibility)")

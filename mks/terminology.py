@@ -63,6 +63,14 @@ def issues(source_he: str, text: str, lang: str) -> list[str]:
     return out
 
 
+def sentence_ok(sentence: str, lang: str | None, sources_he: str) -> bool:
+    """A model-written sentence keeps controlled terms and the sources' groups (dropped otherwise, like a sentence
+    with a number the sources do not have)."""
+    if not lang or lang == "he":
+        return True
+    return not (_forbidden(sentence, lang) or _groups_added(sources_he, sentence, lang))
+
+
 def answer_issues(answer: str, lang: str | None, source_he: str) -> list[str]:
     if not lang or lang == "he" or not answer:
         return []

@@ -527,7 +527,8 @@ _MONTHS = {
 _AGO = re.compile(r"(?:לפני|before|ago|il y a|hace|назад|በፊት)\D{0,12}?(\d{1,2})\s*(חודש|months?|mois|mes|месяц|ወር|שנ|years?|ans?|año|год|лет|ዓመት)|"
                   r"(\d{1,2})\s*(חודש|months?|mois|mes|месяц|ወር|שנ|years?|ans?|año|год|лет|ዓመት)\w*\s*(ago|назад|በፊት)", re.I)
 _ARRIVAL = re.compile(r"עלי(תי|נו|ת)|עלה|עלתה|immigrat|arriv|made aliyah|moved to israel|came to israel|aliyah in|"
-                      r"alyah|arriv[ée]|llegu|lleg[óo]|inmigr|aliá|репатриир|приехал|переехал|ተሰደድ|መጣሁ|መጣን", re.I)
+                      r"alyah|arriv[ée]|llegu|lleg[óo]|inmigr|aliá|репатриир|приехал|переехал|ተሰደድ|መጣሁ|መጣን|መጥተናል|መጥቻለሁ|"
+                      r"መጣች|መጣ |ገባሁ|ገባን|ገብተናል|ገብቻለሁ|ወደ እስራኤል", re.I)
 
 
 _NUMBER_WORDS = [
