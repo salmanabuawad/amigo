@@ -23,7 +23,7 @@ _RESIDENTIAL_V = re.compile(r"דירת מגורים|דירה יחידה|למגו
 _BUSINESS_V = re.compile(r"לעסק|עסקי|מבנה לעסק|מסחרי|לא למגורים")
 _RESIDENTIAL_Q = re.compile(
     r"דיר[הת]|מגורים|בית\b|квартир|жиль|жилой|\bдом\b|apartment|\bflat\b|\bhome\b|\bhouse\b|logement|appartement|maison|"
-    r"vivienda|\bpiso\b|\bcasa\b|departamento|ቤት|አፓርታማ", re.I)
+    r"vivienda|\bpiso\b|\bcasa\b|departamento|ቤት|ቤታ|ቤቴ|ቤቱ|ቤቶች|መኖሪያ|አፓርታማ", re.I)
 _BUSINESS_Q = re.compile(r"עסק|מסחרי|חנות|business|commercial|\boffice\b|\bshop\b|entreprise|commerc|bureau|negocio|"
                          r"comercial|\blocal\b|бизнес|коммерч|офис|магазин|ንግድ", re.I)
 
