@@ -103,7 +103,11 @@ def test_stabilization_rules():
     assert not any(r.get("id", "").startswith("customs-returning") for r in RR.find("עד מתי יש לי פטור ממכס עליתי", ["11"]))
     assert AB.conflict_notice(rent, "en") is None                 # only a phone-number disagreement: no notice
     ulpan = RR.by_id("ulpan-government-olim")
-    assert "differ" in (AB.conflict_notice(ulpan, "en") or "")
+    # an unresolved disagreement on a core fact gives the notice (the real ones were resolved on 2026-12-06)
+    disputed = {**ulpan, "conflicts": [{"field": "duration", "values": ["a", "b"], "resolved": False,
+                                        "verify_with_he": "משרד העלייה והקליטה *2994"}]}
+    assert "differ" in (AB.conflict_notice(disputed, "en") or "")
+    assert AB.conflict_notice(ulpan, "en") is None                # resolved by policy: no notice
     one = next(r for r in RR.records() if AB.publishable(r) and len(r.get("variants") or []) == 1)
     assert one["name_he"] in AB.render_he(one)
 
