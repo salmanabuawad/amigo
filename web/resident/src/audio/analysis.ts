@@ -57,10 +57,15 @@ class OutputAnalysis {
   private volumeListeners = new Set<(v: number) => void>();
   /** routing disabled by platform (Apple) or by ?audioroute=0 (diagnostics) */
   readonly canRoute = !!ACtor && !isApple && new URLSearchParams(location.search).get('audioroute') !== '0';
+  /** Apple devices ignore a media element's volume (iOS: read-only). Once the resident lowers the volume there, the
+   *  sound is routed through Web Audio after all — its gain is the only volume control iOS allows. */
+  private appleVolumeRoute = false;
+  private get routing() { return this.canRoute || (this.appleVolumeRoute && !!ACtor); }
 
   /** call during a tap: creates/resumes the context, then routes the registered elements */
   unlock() {
-    if (!this.canRoute) return;
+    if (isApple && this.volume < 1) this.appleVolumeRoute = true;   // a volume chosen earlier on this device
+    if (!this.routing) return;
     try {
       if (!this.ctx) {
         this.ctx = new ACtor!();
@@ -103,6 +108,8 @@ class OutputAnalysis {
   /** the volume buttons / slider on the screen: every playing and future sound follows at once */
   setVolume(v: number) {
     this.volume = Math.min(1, Math.max(0.05, v));
+    // iPhone / iPad: route through the gain node from now on (this runs inside the tap, so the context may start)
+    if (isApple && !this.appleVolumeRoute && this.volume < 1) { this.appleVolumeRoute = true; this.unlock(); }
     if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.03);
     for (const { el } of this.elements) if (!this.routed.has(el)) el.volume = this.volume;
     try { localStorage.setItem('amigo.volume', String(this.volume)); } catch { /* private mode: this visit only */ }
