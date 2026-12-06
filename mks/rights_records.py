@@ -659,9 +659,11 @@ def for_aliyah_date(r: dict, when) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ completeness
-_CONTACT_Q = re.compile(r"טלפון|מספר|כתובת|איפה|שעות|ימים|מתי פתוח|phone|number|address|where|hours|days|open|"
-                        r"téléphone|adresse|horaires|jours|teléfono|dirección|horario|días|телефон|адрес|час|дни|"
-                        r"ስልክ|አድራሻ|ሰዓት|ቀናት|የት", re.I)
+# whole words only: "час" is inside "частный" (private), "የት" begins "የትምህርት" (education), "ימים" ends "קיימים"
+_CONTACT_Q = re.compile(r"(?<![א-ת])[הבלומשכ]{0,2}(טלפון|מספר(?! ה?(נפשות|ילדים|חודשים|שנים))|כתובת|איפה|שעות|ימים|מתי פתוח)|"
+                        r"\b(phone|number|address|where|hours|days|open|téléphone|adresse|horaires|jours|teléfono|"
+                        r"dirección|horario|días|телефон\w*|адрес\w*|час(ы|ов|ам)?|дни|дней)\b|"
+                        r"ስልክ|አድራሻ|ሰዓት|ቀናት|(?<![\u1200-\u137F])የት(?![\u1200-\u137F])", re.I)
 _NUMS = re.compile(r"\d[\d,.:/\-]*\d|\d")
 
 

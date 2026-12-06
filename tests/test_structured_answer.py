@@ -127,3 +127,31 @@ def test_customs_remaining_period_from_two_years_ago():
     p = SA.personal_until("עד 3 שנים מהעלייה", RR.aliyah_date([q]), "he", today=date(2026, 12, 6))
     assert p and "2027" in p and "נותרו" in p
     assert SA.personal_until("עד 3 שנים מהעלייה", (date(2020, 1, 1), date(2020, 1, 31)), "en", today=date(2026, 12, 6)).find("ended around") > 0
+
+
+def test_aspect_words_are_whole_words():
+    """'час' inside 'частный', 'የት' at the start of 'የትምህርት', 'המס' at the start of 'המספר' are not aspect words."""
+    from mks import structured_answer as SA
+    assert SA.aspects("могу ли получить ваучер на частный ульпан?") == {"eligibility"}
+    assert SA.aspects("ለልጄ የትምህርት ክፍያ ድጋፍ ስንት ነው?") == {"amount"}
+    assert SA.aspects("מה המספר של המוקד") == {"contact"}
+    assert SA.aspects("מה הטלפון של אגף הקליטה") == {"contact"}
+    assert "contact" not in SA.aspects("כמה שעות עברית בשבוע מקבל תלמיד עולה")
+    assert "procedure" in SA.aspects("מה צריך לעשות כדי לקבל שובר לאולפן פרטי")
+
+
+def test_no_clarification_when_a_specific_fact_is_asked():
+    from mks import rights_records as RR
+    rec = next(r for r in RR.records() if r["id"] == "rent-assistance-olim")
+    q = "My official aliyah date is 1 March 2024. From which month do I get rent assistance, and until when?"
+    assert RR.clarification([rec], [q], "en") is None
+    assert RR.clarification([rec], ["עלינו לפני 3 חודשים ולא קיבלנו, מה לעשות?"], "he") is None
+
+
+def test_unstated_cap_is_found():
+    from mks import rights_records as RR
+    rec = next(r for r in RR.records() if r["id"] == "tax-purchase-tax-olim")
+    ans = ("The brackets valid from 15.08.2024 to 15.01.2028: 0 – 1,978,745 ₪: 0 (no tax); 1,978,745 – 6,055,070 ₪: "
+           "0.5%; 6,055,070 – 20,183,565 ₪: 8% [1].")
+    assert any("20,183,565" in c for c in RR.unstated_caps(rec, ans))
+    assert not RR.unstated_caps(rec, ans + " The apartment price must not exceed 20,183,565 ₪ [1].")

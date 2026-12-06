@@ -20,10 +20,10 @@ from . import rights_records as RR
 I18N = Path(__file__).parent / "data" / "rights" / "i18n"
 
 ASPECTS = {
-    "amount": r"כמה (כסף|זה|עולה|מקבל|משלמ|הנחה|מס|שעות)|how many hours|combien d.heures|cu[aá]ntas horas|сколько часов|ስንት ሰዓት|סכום|גובה ה|כמה אחוז|מה (המס|שיעור|גובה)|שיעור המס|how much|amount|"
+    "amount": r"כמה (כסף|זה|עולה|מקבל|משלמ|הנחה|מס|שעות)|how many hours|combien d.heures|cu[aá]ntas horas|сколько часов|ስንት ሰዓት|סכום|גובה ה|כמה אחוז|מה (המס(?![א-ת])|שיעור|גובה)|שיעור המס|how much|amount|"
               r"what (is the )?tax|tax rate|which tax|quel (est le )?(taux|imp[ôo]t|montant)|qu[eé] impuesto|tasa|какой налог|ставк|"
               r"combien|montant|cu[aá]nto (es|dinero|recib|pag)|"
-              r"importe|monto|сколько (денег|стоит|получ|плат)|размер|сумм|ምን ያህል (ገንዘብ|ብር)|መጠን",
+              r"importe|monto|сколько (денег|стоит|получ|плат)|размер|сумм|ምን ያህል (ገንዘብ|ብር)|መጠን|ስንት ነው|ስንት ብር",
     "duration": r"עד מתי|כמה זמן|לכמה זמן|למשך כמה|כמה חודשים|כמה שנים|מאיזה חודש|מתי (מתחיל|נגמר|מסתיים)|תקופ|"
                 r"how long|until when|how many (months|years)|from which month|combien de temps|jusqu.[àa] quand|"
                 r"pendant combien|dur[ée]e|cu[aá]nto tiempo|hasta cu[aá]ndo|durante cu[aá]nto|cu[aá]ntos (meses|a[nñ]os)|"
@@ -34,7 +34,8 @@ ASPECTS = {
                  r"እንዴት|ማመልከ",
     "eligibility": r"מי זכאי|האם (אני )?זכאי|זכאי|זכאית|מגיע לי|למי מגיע|who (is|can be) eligible|eligib|am i entitled|"
                    r"who can get|qui a droit|ai-je droit|[ée]ligib|qui peut|qui[eé]n tiene derecho|tengo derecho|"
-                   r"qui[eé]n puede|кто имеет право|имею ли|положен|кому положено|ብቁ|መብት አለኝ|ማን ሊያገኝ",
+                   r"qui[eé]n puede|кто имеет право|имею ли|положен|кому положено|могу ли|можно ли (мне|нам) получить|"
+                   r"ብቁ|መብት አለኝ|ማን ሊያገኝ|ማግኘት እችላለሁ",
 }
 ASPECTS["date"] = (r"מתי|עד מתי|תאריך|מועד|until when|\bwhen\b|deadline|which date|\bquand\b|jusqu.[àa] quand|date limite|"
                    r"cu[aá]ndo|hasta cu[aá]ndo|fecha|когда|до какого|срок подачи|дата|መቼ|እስከ መቼ|ቀን")
