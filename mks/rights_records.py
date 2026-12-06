@@ -50,7 +50,7 @@ def _words(text: str) -> list[str]:
 _SYNONYMS = {"קצבה": ["גמל"], "קצבת": ["גמל"], "גמלה": ["קצב"], "גמלת": ["קצב"], "זקנה": ["ותיק", "אזרח"],
              "פנסיה": ["פרישה"], "קופח": ["קופת", "חולים"], "מכס": ["יבוא"], "יבוא": ["מכס"],
              "אולפן": ["עברית"], "חדש": [], "שכירות": ["דירה", "שכר"], "תואר": ["השכלה"]}
-_RETURNING = re.compile(r"תושב(ים)? חוזר|toshav|returning resident|r[ée]sident de retour|residente (que regresa|retornante)|"
+_RETURNING = re.compile(r"תושב(ים)? חוזר|תושב(ת|ות) חוזר|toshav|returning resident|r[ée]sident de retour|residente (que regresa|retornante)|"
                         r"возвращающ|second time|deuxième fois|segunda vez|בשנית|повторно", re.I)
 
 
@@ -430,7 +430,7 @@ _KNOWN = {
     "housing_status": r"שוכר|שכירות|שכר דירה|בבעלות|דיור ציבורי|דירה משלי|public housing|logement social|vivienda pública|"
                       r"социальн\w* жиль|rent|loyer|alquiler|аренд|съём|съем|own (a|my)|locataire|propriétaire|alquil|propietari|снима|аренд|собствен|ተከራ",
     "children": r"ילד|children|kids?|enfants?|hijos?|дет|ребён|ልጅ",
-    "employment_status": r"עובד|מובטל|עצמאי|employ|work|job|travail|emploi|trabaj|empleo|работ|ሥራ|ስራ",
+    "employment_status": r"הכנסה|הכנסות|income|revenu|ingreso|доход|ገቢ የለኝ|עובד|מובטל|עצמאי|employ|work|job|travail|emploi|trabaj|empleo|работ|ሥራ|ስራ",
     "family_status": r"נשוי|נשואה|רווק|גרוש|אלמנ|הורה יחיד|חד[- ]?הורי|אם יחידנית|אב יחידני|married|single|divorc|widow|"
                      r"marié|célibataire|parent isolé|mère seule|casad|solter|viud|madre sola|padre solo|женат|замуж|одинок|"
                      r"мать-одиночка|отец-одиночка|ያገባ|ብቸኛ ወላጅ",
@@ -494,6 +494,10 @@ def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
     have = known_facts(told)
     if told and _ACTION_Q.search(told[0]):
         return None                                   # "what should I do": the steps apply to every group
+    if told:
+        from .structured_answer import aspects
+        if aspects(told[0]) & {"amount", "duration", "date", "documents", "procedure", "contact"}:
+            return None                               # a specific fact was asked: the answer states it for every group
     # a question is asked only while it can still tell the GENERAL rules apart. Special-case variants (soldiers,
     # seniors, low income, …) are exceptions the answer states; asking the resident about them after a complete
     # answer is an unnecessary question (external QA d02-01, d02-02, d02-08). One general rule left (after the aliyah

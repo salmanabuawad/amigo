@@ -459,8 +459,13 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 remaining = RR.missing_facts(RR.key_facts(recs[0], it.kind, f"{question} {resolved} {query}"),
                                              " ".join(written), f"{question} {resolved} {query}")
                 meta["completed_facts"] = max(0, len(missing) - len(remaining))
-                meta["incomplete"] = bool(remaining)        # recorded, and never cached
-                partial = partial or bool(remaining)
+                # partial only when the right's own benefit or period is still missing; an eligibility clause or
+                # another office's phone left out does not make the answer partial (the resident got the answer)
+                core = {str(v.get(f)) for v in recs[0].get("variants") or [] for f in ("benefit_he", "duration_he") if v.get(f)}
+                core_left = [m for m in remaining if any(m == c or m.endswith(": " + c) for c in core)]
+                meta["incomplete"] = bool(core_left)        # recorded, and never cached
+                meta["facts_left"] = len(remaining)
+                partial = partial or bool(core_left)
             t.add({"completion_ms": round((perf_counter() - c0) * 1000)})
         if written:
             answer = " ".join(written)
