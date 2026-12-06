@@ -163,3 +163,12 @@ def test_rejected_conflict_values_are_not_grounded():
     rec = next(r for r in RR.records() if r["id"] == "rent-assistance-olim")
     assert "2310" not in RR.text_for_grounding([rec])
     assert "2310" not in RR.context([rec])
+
+
+def test_refusal_sentences_are_recognised():
+    from mks.conversation import _REFUSAL
+    for s in ["Служба поддержки не содержит информации о том, как долго выплачивается корзина абсорбции.",
+              "El pasaje no proporciona información sobre la cantidad.", "אין לי מידע על כך.",
+              "ይህ መረጃ ስለ ንግድ ለመጀመር የመንግስት ዋስትና ብድር መጠን አይገልጽም።"]:
+        assert _REFUSAL.search(s)
+    assert not _REFUSAL.search("The discount is 81% for up to 100 m² [1].")

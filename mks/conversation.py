@@ -431,6 +431,21 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                                      + [f"{h.title}\n{h.text}" for h in shown])
             for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind, info=gen),
                                           sources_text, language, timing=timing, info=gen):
+                if not written and recs and _REFUSAL.search(sentence) and not re.search(r"\[\d", sentence):
+                    # the model says it has no information although a verified record of the right was found: the
+                    # record's own verified text answers instead (nothing has been sent or spoken yet)
+                    from . import structured_answer as SA
+                    det = SA.compose(recs[0], f"{question} {resolved}", it.kind, language, told_texts, search=query,
+                                     aliyah=aliyah)
+                    if det is None:
+                        facts = [f for f, _ in RR.key_facts(recs[0], "specific", query)][:3]
+                        got = SA.fact_sentences(facts, language) if facts else None
+                        det = " ".join(got) if got else None
+                    if det:
+                        meta["refusal_replaced"] = True
+                        written.append(det)
+                        yield {"type": "delta", "text": det + " "}
+                        break
                 if _repeats(sentence, written):          # BUG-008: the same fact said twice
                     continue
                 sentence = RR.transliterate(sentence, language)
@@ -571,6 +586,13 @@ class Timer:
 
     def done(self) -> dict:
         return {**self.ms, "total_ms": round((perf_counter() - self.t0) * 1000, 1)}
+
+
+# "I have no information about that" (in the answer languages)
+_REFUSAL = re.compile(r"אין (לי|בידי) מידע|לא מצאתי|אין מידע|no information|not (contain|provide|mention|include|specify)|"
+                      r"(don't|do not) have (any )?information|n'(ai|a) pas d'information|ne (contient|fournit|mentionne|précise) pas|"
+                      r"aucune information|no (tengo|contiene|proporciona|menciona|especifica|incluye)|no hay información|"
+                      r"не содерж|нет информации|не указ|не уточня|не предоставля|መረጃ የለ|አልተገለጸም|አይገልጽም|አልተጠቀሰም", re.I)
 
 
 def response_status(done: dict) -> str:
