@@ -11,6 +11,7 @@ import { output } from '../audio/analysis';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
 import { LangIcons } from './LangIcons';
+import { VolumeControl } from './VolumeControl';
 
 const AUTO_NEXT_MS = 3500;
 
@@ -57,7 +58,6 @@ function WelcomeMessageView({ msg, autoplay }: { msg: WelcomeMessage; autoplay: 
   const [line, setLine] = useState(msg.cues?.[0]?.text || '');
   const [playing, setPlaying] = useState(false);
   const [done, setDone] = useState(false);
-  const [muted, setMuted] = useState(false);
   const [started, setStarted] = useState(false);   // the first playback happened (▶ becomes ↻, the photo stops pulsing)
   const env = msg.env || '', fps = msg.fps || 25;
 
@@ -124,7 +124,6 @@ function WelcomeMessageView({ msg, autoplay }: { msg: WelcomeMessage; autoplay: 
     if (!started) { start(); return; }                         // first tap on the photo: the mayor speaks
     cancelAuto(); mediaRef.current?.pause(); finishWelcome();  // tap again (while he speaks or after): on to Amigo Netanya
   };
-  const onMute = () => { const m = mediaRef.current; if (!m) return; m.muted = !m.muted; setMuted(m.muted); };
   const onLang = (code: Lang) => {
     // the language of the welcome and of Amigo's opening only: the resident's first question decides the session's
     // language (owner's rule, 2026-12-05)
@@ -135,7 +134,6 @@ function WelcomeMessageView({ msg, autoplay }: { msg: WelcomeMessage; autoplay: 
   // landing page (no autoplay): ▶ until the first playback, then ↻; the photo itself can be tapped
   const firstPlay = !autoplay && !started;
   const playLabel = firstPlay ? w.listen : w.replay;
-  const muteLabel = muted ? w.unmute : w.mute;
   const photo = s.welcome?.photo;
   const portraitCls = `wl-portrait${talking ? ' talking' : !photo ? ' no-photo' : ''}${firstPlay ? ' tap-to-play' : ''}`;
   return (
@@ -161,9 +159,7 @@ function WelcomeMessageView({ msg, autoplay }: { msg: WelcomeMessage; autoplay: 
         <button type="button" className="wl-ctl" aria-label={playLabel} title={playLabel} onClick={start}>
           <Icon name={firstPlay ? 'play' : 'replay'} size={22} />
         </button>
-        <button type="button" className="wl-ctl" aria-label={muteLabel} title={muteLabel} aria-pressed={muted} onClick={onMute}>
-          <Icon name={muted ? 'mute' : 'speaker'} size={22} />
-        </button>
+        <VolumeControl lang={s.lang} className="vol-welcome" />
       </div>
       {photo && s.welcome?.photo_credit ? <p className="wl-credit">{w.credit}: {s.welcome.photo_credit}</p> : null}
       <LangIcons cls="wl-langbar" lang={s.lang} onPick={onLang} />

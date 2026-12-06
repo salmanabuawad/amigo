@@ -5,6 +5,7 @@ import { askCategory, canListen, canSpeak, replayClick, talkClick, useUi, voiceL
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
 import { LangIcons } from './LangIcons';
+import { VolumeControl } from './VolumeControl';
 import { Wave } from './Wave';
 
 export function VoiceScreen() {
@@ -49,7 +50,7 @@ export function VoiceScreen() {
           ) : null}
         </div>
         <div className="talk-row">
-          <span className="spacer" />
+          <VolumeControl lang={s.lang} className="vol-voice" />
           <button type="button" id="talk" className={`talk-btn${rec ? ' on' : ''}${speaking && !rec ? ' speaking' : ''}`}
             disabled={!listenOk} aria-label={talkLabel} onClick={talkClick}>
             <Icon name={rec || speaking ? 'stopSq' : 'mic'} size={38} /><span className="ring" />

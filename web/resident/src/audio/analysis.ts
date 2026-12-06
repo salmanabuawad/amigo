@@ -52,6 +52,9 @@ class OutputAnalysis {
   private slowRms = 0;
   private prevEnv = 0;
   private muted = false;
+  /** the resident's volume (0..1) for everything Amigo plays — the mayor's welcome and the answers */
+  private volume = (() => { try { const v = Number(localStorage.getItem('amigo.volume')); return v > 0 && v <= 1 ? v : 1; } catch { return 1; } })();
+  private volumeListeners = new Set<(v: number) => void>();
   /** routing disabled by platform (Apple) or by ?audioroute=0 (diagnostics) */
   readonly canRoute = !!ACtor && !isApple && new URLSearchParams(location.search).get('audioroute') !== '0';
 
@@ -63,7 +66,7 @@ class OutputAnalysis {
         this.ctx = new ACtor!();
         this.analyser = this.ctx.createAnalyser();
         this.analyser.fftSize = 1024; this.analyser.smoothingTimeConstant = 0.2;
-        this.gain = this.ctx.createGain(); this.gain.gain.value = this.muted ? 0 : 1;
+        this.gain = this.ctx.createGain(); this.gain.gain.value = this.muted ? 0 : this.volume;
         this.analyser.connect(this.gain); this.gain.connect(this.ctx.destination);
         this.time = new Float32Array(this.analyser.fftSize);
         this.freq = new Uint8Array(this.analyser.frequencyBinCount);
@@ -77,6 +80,7 @@ class OutputAnalysis {
   /** an element whose sound should move the sphere; envOf gives the server envelope for the fallback */
   register(el: HTMLMediaElement, envOf: EnvelopeOf) {
     if (!this.elements.some((e) => e.el === el)) this.elements.push({ el, envOf });
+    el.volume = this.routed.has(el) ? 1 : this.volume;
     el.addEventListener('play', () => { if (this.ctx && this.ctx.state !== 'running') void this.ctx.resume().catch(() => {}); this.route(el); });
     this.route(el);
   }
@@ -89,14 +93,26 @@ class OutputAnalysis {
       this.ctx.createMediaElementSource(el).connect(this.analyser);
       this.routed.add(el);
       el.muted = false;                       // the gain node mutes routed sound (so the analyser still hears it)
+      el.volume = 1;                          // … and sets its volume (applied once, after the analyser)
     } catch { /* already has a source, or not allowed: envelope fallback */ }
   }
   isRouted(el: HTMLMediaElement) { return this.routed.has(el); }
   get contextState() { return this.ctx?.state || 'none'; }
 
+  getVolume() { return this.volume; }
+  /** the volume buttons / slider on the screen: every playing and future sound follows at once */
+  setVolume(v: number) {
+    this.volume = Math.min(1, Math.max(0.05, v));
+    if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.03);
+    for (const { el } of this.elements) if (!this.routed.has(el)) el.volume = this.volume;
+    try { localStorage.setItem('amigo.volume', String(this.volume)); } catch { /* private mode: this visit only */ }
+    this.volumeListeners.forEach((f) => f(this.volume));
+  }
+  onVolume(f: (v: number) => void) { this.volumeListeners.add(f); return () => { this.volumeListeners.delete(f); }; }
+
   setMuted(m: boolean) {
     this.muted = m;
-    if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.03);
+    if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(m ? 0 : this.volume, this.ctx.currentTime, 0.03);
     for (const { el } of this.elements) el.muted = m && !this.routed.has(el);
   }
 
