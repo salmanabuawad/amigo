@@ -16,30 +16,20 @@ const LABEL: Record<string, { volume: string; louder: string; softer: string }> 
 export function VolumeControl({ lang, className = '' }: { lang: string; className?: string }) {
   const t = LABEL[lang] || LABEL.en;
   const [vol, setVol] = useState(output.getVolume());
-  const [open, setOpen] = useState(false);
   useEffect(() => output.onVolume(setVol), []);
-  useEffect(() => {
-    if (!open) return;
-    const close = setTimeout(() => setOpen(false), 8000);          // closes by itself after a few seconds
-    return () => clearTimeout(close);
-  }, [open, vol]);
   const set = (v: number) => output.setVolume(Math.round(v * 20) / 20);
   const pct = Math.round(vol * 100);
+  // always on the screen: − / slider / + (large targets for a touch screen); left-to-right in every language
   return (
-    <div className={`vol ${className}`} data-open={String(open)}>
-      <button type="button" className="vol-btn" aria-label={`${t.volume} ${pct}%`} title={`${t.volume} ${pct}%`}
-        aria-expanded={open} onClick={() => setOpen(!open)}>
-        <Icon name="speaker" size={26} />
+    <div className={`vol ${className}`} role="group" aria-label={`${t.volume} ${pct}%`} dir="ltr">
+      <button type="button" className="vol-step" aria-label={t.softer} title={t.softer} onClick={() => set(vol - 0.1)}>
+        <Icon name="speaker" size={18} /><span aria-hidden="true">−</span>
       </button>
-      {open ? (
-        <div className="vol-panel" role="group" aria-label={t.volume} dir="ltr">
-          <button type="button" className="vol-step" aria-label={t.softer} onClick={() => set(vol - 0.1)}>−</button>
-          <input type="range" min={5} max={100} step={5} value={pct} aria-label={t.volume}
-            onChange={(e) => set(Number(e.target.value) / 100)} />
-          <button type="button" className="vol-step" aria-label={t.louder} onClick={() => set(vol + 0.1)}>+</button>
-          <span className="vol-pct">{pct}%</span>
-        </div>
-      ) : null}
+      <input type="range" min={5} max={100} step={5} value={pct} aria-label={t.volume} aria-valuetext={`${pct}%`}
+        onChange={(e) => set(Number(e.target.value) / 100)} style={{ ['--pct' as string]: `${pct}%` }} />
+      <button type="button" className="vol-step" aria-label={t.louder} title={t.louder} onClick={() => set(vol + 0.1)}>
+        <Icon name="speaker" size={22} /><span aria-hidden="true">+</span>
+      </button>
     </div>
   );
 }

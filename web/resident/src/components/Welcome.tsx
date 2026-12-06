@@ -159,8 +159,8 @@ function WelcomeMessageView({ msg, autoplay }: { msg: WelcomeMessage; autoplay: 
         <button type="button" className="wl-ctl" aria-label={playLabel} title={playLabel} onClick={start}>
           <Icon name={firstPlay ? 'play' : 'replay'} size={22} />
         </button>
-        <VolumeControl lang={s.lang} className="vol-welcome" />
       </div>
+      <VolumeControl lang={s.lang} className="vol-welcome" />
       {photo && s.welcome?.photo_credit ? <p className="wl-credit">{w.credit}: {s.welcome.photo_credit}</p> : null}
       <LangIcons cls="wl-langbar" lang={s.lang} onPick={onLang} />
     </section>

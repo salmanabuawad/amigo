@@ -1071,27 +1071,40 @@ body.typing-mode .tabbar { display: none; }
   .akg { zoom: 1.35; width: min(71vw, 860px); }
 }
 
-/* volume on the screen (VolumeControl): a speaker button; tapped, it opens − / slider / + above it */
-.vol { position: relative; display: grid; place-items: center; }
-.vol-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; font: inherit; }
-.vol-welcome .vol-btn { color: #fff; background: rgb(255 255 255 / .18); backdrop-filter: blur(6px); }
-.vol-voice .vol-btn { color: #0078D4; background: #fff; border: 1px solid #CFE3F7; box-shadow: 0 4px 10px rgb(0 60 120 / .08); width: 56px; height: 56px; }
-.vol[data-open="true"] .vol-btn { outline: 3px solid #FFC107; outline-offset: 2px; }
-.vol-panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 50;
-  display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; align-items: center; gap: 8px 10px;
-  width: min(86vw, 340px); padding: 14px 16px; border-radius: 20px; background: #fff; color: #102039;
-  box-shadow: 0 14px 34px rgb(16 32 57 / .3); }
-.vol-panel input[type="range"] { width: 100%; accent-color: #0078D4; height: 28px; }
-.vol-step { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #EEF5FF; color: #0B4FA8; font: inherit;
-  font-size: 1.6rem; font-weight: 800; line-height: 1; cursor: pointer; }
+/* volume on the screen (VolumeControl): always visible − / slider / + */
+.vol { z-index: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: min(86vw, 380px); }
+.vol-step { height: 48px; min-width: 48px; padding: 0 12px; border-radius: 999px; border: 0; display: inline-flex; align-items: center;
+  justify-content: center; gap: 2px; font: inherit; font-size: 1.3rem; font-weight: 800; line-height: 1; cursor: pointer; }
 .vol-step:active { transform: scale(.94); }
-.vol-pct { grid-column: 1 / -1; text-align: center; font-weight: 800; font-size: .95rem; color: #0B4FA8; }
+.vol-welcome .vol-step { color: #fff; background: rgb(255 255 255 / .18); backdrop-filter: blur(6px); }
+.vol-voice .vol-step { color: #0078D4; background: #fff; border: 1px solid #CFE3F7; box-shadow: 0 4px 10px rgb(0 60 120 / .08); }
+.vol { --vc: #0078D4; --vt: #D6E6F7; --thumb: 30px; --track: 10px; }
+.vol-welcome { --vc: #FFC107; --vt: rgb(255 255 255 / .3); }
+.vol input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: calc(var(--thumb) + 8px); margin: 0;
+  background: transparent; cursor: pointer; }
+.vol input[type="range"]::-webkit-slider-runnable-track { height: var(--track); border-radius: 999px;
+  background: linear-gradient(to right, var(--vc) var(--pct, 100%), var(--vt) var(--pct, 100%)); }
+.vol input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); border-radius: 50%;
+  margin-top: calc((var(--track) - var(--thumb)) / 2); background: #fff; border: 4px solid var(--vc); box-shadow: 0 3px 8px rgb(0 0 0 / .25); }
+.vol input[type="range"]::-moz-range-track { height: var(--track); border-radius: 999px; background: var(--vt); }
+.vol input[type="range"]::-moz-range-progress { height: var(--track); border-radius: 999px; background: var(--vc); }
+.vol input[type="range"]::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border-radius: 50%; background: #fff;
+  border: 4px solid var(--vc); box-shadow: 0 3px 8px rgb(0 0 0 / .25); }
+.vol-voice { margin-top: 4px; }
+
+/* back to the mayor's welcome (talking screen, top corner) */
+.stage { position: relative; }
+.back-btn { position: absolute; top: max(12px, env(safe-area-inset-top)); inset-inline-start: 12px; z-index: 5; width: 52px; height: 52px;
+  border-radius: 50%; border: 1px solid #CFE3F7; background: #fff; color: #0078D4; display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 4px 12px rgb(0 60 120 / .12); }
+.back-btn:active { transform: scale(.94); }
+[dir="rtl"] .back-btn svg { transform: scaleX(-1); }
+
 @media (orientation: portrait) and (min-width: 600px) and (min-height: 1000px) {
-  .vol-btn { width: clamp(76px, 10vw, 120px); height: clamp(76px, 10vw, 120px); }
-  .vol-btn svg { width: 42%; height: 42%; }
-  .vol-voice .vol-btn { width: clamp(64px, 9vw, 110px); height: clamp(64px, 9vw, 110px); }
-  .vol-panel { width: min(80vw, 640px); padding: 2.4vh 3vw; gap: 1.4vh 2vw; border-radius: 28px; }
-  .vol-panel input[type="range"] { height: 48px; }
-  .vol-step { width: clamp(64px, 9vw, 100px); height: clamp(64px, 9vw, 100px); font-size: clamp(2rem, 4.4vw, 3.2rem); }
-  .vol-pct { font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
+  .vol { width: min(84vw, 900px); gap: 2.4vw; }
+  .vol-step { height: clamp(64px, 8.4vw, 100px); min-width: clamp(64px, 8.4vw, 100px); font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+  .vol-step svg { width: clamp(22px, 3vw, 36px); height: clamp(22px, 3vw, 36px); }
+  .vol { --thumb: clamp(44px, 6vw, 70px); --track: clamp(14px, 1.6vw, 20px); }
+  .back-btn { width: clamp(64px, 8.4vw, 100px); height: clamp(64px, 8.4vw, 100px); top: 2vh; inset-inline-start: 3vw; }
+  .back-btn svg { width: 42%; height: 42%; }
 }

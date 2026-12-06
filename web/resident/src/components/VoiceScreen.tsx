@@ -1,12 +1,15 @@
 // The voice conversation: header, Amigo, state line with level wave, one-line caption, note, the extra area, the big
 // talk button with replay, and the language flags. There is no text input.
 import { T } from '../i18n';
-import { askCategory, canListen, canSpeak, replayClick, talkClick, useUi, voiceLangPick } from '../engine';
+import { askCategory, backToWelcome, canListen, canSpeak, replayClick, talkClick, useUi, voiceLangPick } from '../engine';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
 import { LangIcons } from './LangIcons';
 import { VolumeControl } from './VolumeControl';
 import { Wave } from './Wave';
+
+const BACK: Record<string, string> = { he: 'חזרה לברכת ראש העיר', en: "Back to the mayor's welcome", fr: 'Retour au message du maire',
+  es: 'Volver al saludo del alcalde', ru: 'Назад к приветствию мэра', am: 'ወደ ከንቲባው መልእክት ይመለሱ' };
 
 export function VoiceScreen() {
   const s = useUi();
@@ -26,6 +29,10 @@ export function VoiceScreen() {
     <>
       {/* no top bar (owner's request): the chart starts at the top; the language shows on the flags below */}
       <section className="stage">
+        {s.welcome?.enabled ? (
+          <button type="button" className="back-btn" aria-label={BACK[s.lang] || BACK.en} title={BACK[s.lang] || BACK.en}
+            onClick={backToWelcome}><Icon name="back" size={26} /></button>
+        ) : null}
         <Avatar cls="avatar-big" state={s.amigo} cfg={s.avatar} />
         <div className="stage-state">
           <Wave state={s.amigo} />
@@ -50,7 +57,7 @@ export function VoiceScreen() {
           ) : null}
         </div>
         <div className="talk-row">
-          <VolumeControl lang={s.lang} className="vol-voice" />
+          <span className="spacer" />
           <button type="button" id="talk" className={`talk-btn${rec ? ' on' : ''}${speaking && !rec ? ' speaking' : ''}`}
             disabled={!listenOk} aria-label={talkLabel} onClick={talkClick}>
             <Icon name={rec || speaking ? 'stopSq' : 'mic'} size={38} /><span className="ring" />
@@ -58,6 +65,7 @@ export function VoiceScreen() {
           <button type="button" className="replay" id="replay" hidden={!s.lastAnswer || rec || speaking || s.busy}
             aria-label={tt.replay} title={tt.replay} onClick={replayClick}><Icon name="replay" size={22} /></button>
         </div>
+        <VolumeControl lang={s.lang} className="vol-voice" />
         {canSpeak() ? null : <p className="note center">{tt.noVoice}</p>}
       </section>
       <LangIcons cls="voice-langbar" lang={s.lang} onPick={voiceLangPick} />

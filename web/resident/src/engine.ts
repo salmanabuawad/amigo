@@ -386,6 +386,8 @@ const presence = (() => {
 // the language and the microphone are released and the starting screen returns for the next resident
 let endAfterReply = false;
 let lastActivityAt = Date.now();
+/** the back button on the talking screen: back to the mayor's welcome, as a new visit (nothing of this one kept) */
+export function backToWelcome() { endSession(); }
 function endSession() {
   endAfterReply = false; presence.stop(); lastActivityAt = Date.now();
   player.stop(); try { mic.finish(); if (!KEEP_MIC) mic.close(); } catch { /* */ }
