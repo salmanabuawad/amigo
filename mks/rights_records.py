@@ -492,9 +492,14 @@ def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
     # date, the resident's stated situation, an exclusion) needs no question.
     if not recs:
         return None
-    main = [v for v in recs[0].get("variants") or [] if not _exception_variant(v, told)]
+    allv = recs[0].get("variants") or []
+    if any(resident_group_variant(v, told) for v in allv):
+        return None                                   # the resident said which group: their rule is known
+    main = [v for v in allv if not _exception_variant(v, told)]
     if len(main) <= 1:
         return None
+    if len({(str(v.get("benefit_he")), str(v.get("duration_he"))) for v in main}) <= 1:
+        return None                                   # the rules do not differ in what the answer states
     for r in recs[:1]:
         for v in main:
             for key in v.get("clarify") or []:
@@ -689,7 +694,13 @@ def key_facts(rec: dict, intent: str, question: str) -> list[tuple[str, str]]:
         g = " ".join(str(x) for x in [v.get("group_he"), *(v.get("eligibility_he") or [])] if x)
         theirs = "תושב חוזר" in g or "תושבים חוזרים" in g
         return (theirs and not returning, -len(qw & set(_words(g))))
-    variants = sorted(rec.get("variants") or [], key=rank)[:3]
+    # only the rules that can apply to this resident: their own group's (when they said it), otherwise the general
+    # rules — not every special group's or origin's (an answer listing them all is both irrelevant and, before this,
+    # was still judged incomplete)
+    allv = rec.get("variants") or []
+    mine = [v for v in allv if resident_group_variant(v, [question])]
+    main = [v for v in allv if not _exception_variant(v, [question])] or allv
+    variants = sorted(mine or main, key=rank)[:3]
     out = []
     for v in variants:
         texts = [v.get("benefit_he"), v.get("duration_he"),
