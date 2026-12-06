@@ -352,6 +352,29 @@ TO_HEBREW = ("Translate the resident's question into Hebrew, for searching Israe
              "נהיגה, סיוע בשכר דירה). Do not answer it and do not add anything. Output only the Hebrew question.")
 
 
+# words residents use → the Hebrew term the offices use (a mistranslated term misleads the search: "aide sociale" became
+# "the office for fulfilling wishes", "reporter mon incorporation" became "postpone the installation")
+TO_HEBREW_GLOSSARY = """welfare / aide sociale / asistencia social / социальная помощь (social welfare) = רווחה
+social worker / assistant social / trabajador social / соцработник = עובד סוציאלי
+enlistment, draft / incorporation, service militaire / reclutamiento / призыв / ምልመላ = גיוס, שירות צבאי
+postpone / reporter / aplazar / отсрочить = לדחות (דחיית גיוס)
+customs / douane / aduana / таможня / ጉምሩክ = מכס; clothes / vêtements / ropa / одежда = בגדים, הלבשה והנעלה
+absorption basket / panier d'intégration / canasta de absorción / корзина абсорбции = סל קליטה
+absorption department / service d'intégration / departamento de absorción / отдел абсорбции = אגף הקליטה
+municipal tax / taxe municipale / impuesto municipal / муниципальный налог = ארנונה
+health fund / caisse maladie / caja de salud / больничная касса = קופת חולים
+National Insurance / Sécurité sociale / Seguro Nacional / Битуах Леуми = ביטוח לאומי
+after-school support for immigrant pupils / soutien scolaire / apoyo escolar / школьная поддержка = תגבור לימודי לתלמידים עולים (יע"ל ופל"א)
+education fee / frais de scolarité / cuota escolar / школьный сбор = אגרת חינוך
+old-age pension / pension de vieillesse / pensión de vejez / пенсия по старости = קצבת זקנה
+income support / revenu minimum / garantía de ingresos / пособие по обеспечению дохода = הבטחת הכנסה
+private ulpan voucher / bon pour oulpan privé / bono para ulpán privado / ваучер на частный ульпан = שובר לאולפן פרטי
+vocational training / formation professionnelle / formación profesional / профобучение = הכשרה מקצועית
+purchase tax / taxe d'acquisition / impuesto de compra / налог на покупку = מס רכישה
+returning resident / résident de retour / residente que regresa / возвращающийся житель = תושב חוזר
+daycare / crèche / guardería / ясли = מעון יום"""
+
+
 def to_hebrew(question: str) -> str:
     """The question in Hebrew (for the search only; cached). Empty when the model is unavailable."""
     global _down_until
@@ -364,7 +387,11 @@ def to_hebrew(question: str) -> str:
     s = get_settings()
     body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
             "options": {"temperature": 0.0, "num_predict": 80},
-            "messages": [{"role": "system", "content": TO_HEBREW}, {"role": "user", "content": question[:600]}]}
+            "messages": [{"role": "system", "content": TO_HEBREW + "\nTranslate the WHOLE question faithfully, as a full "
+                          "question with every detail (age, dates, situation). Glossary: when one of these words appears in "
+                          "the question, use its Hebrew term; never add a glossary term the question does not contain "
+                          "(\"help\" alone is סיוע, not רווחה):\n" + TO_HEBREW_GLOSSARY},
+                         {"role": "user", "content": question[:600]}]}
     try:
         r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=20)
         out = ((r.json().get("message") or {}).get("content") or "").strip().splitlines()
