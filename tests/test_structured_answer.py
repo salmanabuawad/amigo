@@ -155,3 +155,11 @@ def test_unstated_cap_is_found():
            "0.5%; 6,055,070 – 20,183,565 ₪: 8% [1].")
     assert any("20,183,565" in c for c in RR.unstated_caps(rec, ans))
     assert not RR.unstated_caps(rec, ans + " The apartment price must not exceed 20,183,565 ₪ [1].")
+
+
+def test_rejected_conflict_values_are_not_grounded():
+    """A resolved conflict's note names the rejected value (*2310); the model must not see it as a fact."""
+    from mks import rights_records as RR
+    rec = next(r for r in RR.records() if r["id"] == "rent-assistance-olim")
+    assert "2310" not in RR.text_for_grounding([rec])
+    assert "2310" not in RR.context([rec])

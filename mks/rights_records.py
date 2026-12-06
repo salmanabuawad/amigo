@@ -261,7 +261,7 @@ def context(recs: list[dict], start: int = 1) -> str:
             lines.append("an online application form exists (its link is shown with the sources)")
         for c in r.get("conflicts") or []:
             if c.get("resolved"):
-                lines.append(f"note (sources differ, resolved): {c.get('resolution_he')}")
+                continue          # the record holds the resolved value; the note names rejected values (*2310)
             else:
                 lines.append(f"UNRESOLVED: official sources differ ({'; '.join(c.get('values') or [])}); "
                              f"say so and tell the resident to verify with: {c.get('verify_with_he') or 'the responsible office'}")
@@ -279,9 +279,15 @@ def fallback_text(recs: list[dict]) -> str:
     return context(recs[:1]).replace("<<<", "").replace(">>>", "").strip()
 
 
+def _unresolved(conflicts) -> list:
+    return [c for c in conflicts or [] if not c.get("resolved")]
+
+
 def text_for_grounding(recs: list[dict]) -> str:
     """Every fact of the records (the answer's numbers are checked against it)."""
-    return "\n".join(json.dumps({k: v for k, v in r.items() if not k.startswith("_") and k != "evidence"},
+    # resolved conflicts are left out: their notes quote the rejected values, which must never be "grounded"
+    return "\n".join(json.dumps({k: (_unresolved(v) if k == "conflicts" else v) for k, v in r.items()
+                                 if not k.startswith("_") and k != "evidence"},
                                 ensure_ascii=False) for r in recs)
 
 
