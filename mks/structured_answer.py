@@ -41,6 +41,8 @@ ASPECTS["date"] = (r"מתי|עד מתי|תאריך|מועד|until when|\bwhen\b|
 _ASPECT = {k: re.compile(v, re.I) for k, v in ASPECTS.items()}
 _HE_MONTHS = "ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר"
 _HAS_DATE = re.compile(r"\d{1,2}[./]\d{1,2}([./]\d{2,4})?|\d{1,2}\s*ב?(" + _HE_MONTHS + ")")
+_LANG_Q = re.compile(r"שפה|שפות|באיזו שפה|languages?|langues?|idiomas?|язык|ቋንቋ", re.I)
+_LANG_NAMES = re.compile(r"אנגלית|רוסית|צרפתית|אמהרית|ספרדית|ערבית|English|Russian|French|Amharic|Spanish")
 _HAS_AMOUNT = re.compile(r"₪|%|ש\"ח|שקל")
 
 L = {   # sentence labels
@@ -123,7 +125,7 @@ def _relevant_items(rec: dict, shown: list[dict], search: str, asked: set[str], 
     idf = RR._state["idf"]
     qw = set(RR._words(search)) - set(RR._words(rec.get("name_he") or ""))
     cands: list[str] = []
-    for f in ("description_he", "procedure_he", "applicable_dates_he"):
+    for f in ("description_he", "procedure_he", "applicable_dates_he", "contact_he"):
         val = rec.get(f)
         for t in (val if isinstance(val, list) else re.split(r"(?<=[.!?])\s+", str(val or ""))):
             cands.append(str(t))
@@ -139,6 +141,8 @@ def _relevant_items(rec: dict, shown: list[dict], search: str, asked: set[str], 
             score += 4
         if "amount" in asked and _HAS_AMOUNT.search(t):
             score += 3
+        if _LANG_Q.search(search) and _LANG_NAMES.search(t):        # "which languages do they speak?"
+            score += 6
         if score >= 4 and ("date" not in asked or _HAS_DATE.search(t) or not any(_HAS_DATE.search(c) for c in cands)):
             scored.append((score, t))
     scored.sort(key=lambda x: -x[0])

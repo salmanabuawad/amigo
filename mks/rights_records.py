@@ -476,8 +476,10 @@ def _exception_variant(v: dict, told: list[str]) -> bool:
         return True                     # a rule for olim from particular countries, for a resident who did not say so
     # "recipients of subsistence allowances and low-income people" is a special group; "an oleh with no or low
     # income" is the right's main rule (health-insurance and National Insurance exemptions)
-    return (bool(re.search(_EXCEPTION, group)) and not re.search(r"עול", group)
-            and not re.search(r"הכנסה|קצב|income|revenu|ingreso|доход|ገቢ", said, re.I))
+    benefit_recipients = re.search(r"מקבל|נתמכ|קצבאות קיום|דמי קיום|הבטחת הכנסה", group)
+    return (bool(re.search(_EXCEPTION, group) or benefit_recipients)
+            and bool(benefit_recipients or not re.search(r"עול", group))
+            and not re.search(r"הכנסה|קצב|קיום|נתמכ|income|revenu|ingreso|доход|ገቢ|subsist", said, re.I))
 
 
 def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
