@@ -149,10 +149,12 @@ def _transcribe_local(data: bytes, hint: str | None, language: str | None) -> di
 
 
 # how readily a transcription counts as unclear: (language probability below, mean word log-probability below, share of
-# uncertain words at least). "high" is the 2026-12-05 calibration (correct transcriptions: mean ≥ -0.11, ≤ 9 % uncertain
-# words); "low" (the default since the owner asked for less sensitivity) asks to repeat only for clearly garbled speech
-# (noisy test recordings: mean -1.1 and below).
-NOISE_SENSITIVITY = {"low": (0.3, -0.5, 0.5), "medium": (0.4, -0.3, 0.35), "high": (0.5, -0.15, 0.25)}
+# uncertain words at least — only for 4+ words). Recalibrated 2026-12-06 on real speech (an iPhone, 2-word questions:
+# mean -0.41..-0.44 with high language certainty were rejected): real voices are far less "certain" than the synthetic
+# voices of the first calibration (-0.1). "low" (default) asks to repeat only for clearly garbled speech — the noisy
+# test recordings were -1.1 and below; a short question's one uncertain word no longer counts.
+NOISE_SENSITIVITY = {"low": (0.3, -0.8, 0.6), "medium": (0.4, -0.6, 0.5), "high": (0.5, -0.4, 0.4)}
+MIN_WORDS_FOR_SHARE = 4
 
 
 def unclear(quality: dict | None, sensitivity: str = "low") -> str | None:
@@ -167,7 +169,8 @@ def unclear(quality: dict | None, sensitivity: str = "low") -> str | None:
         return f"language uncertain ({lp:.2f})"
     if quality.get("mean_logprob") is not None and quality["mean_logprob"] < mean_min:
         return f"words uncertain (mean {quality['mean_logprob']})"
-    if quality.get("low_share") is not None and quality["low_share"] >= share_max:
+    if (quality.get("low_share") is not None and quality["words"] >= MIN_WORDS_FOR_SHARE
+            and quality["low_share"] >= share_max):
         return f"words uncertain ({int(quality['low_share'] * 100)} % of them)"
     return None
 
