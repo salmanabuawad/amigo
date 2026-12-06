@@ -917,5 +917,96 @@
    "ווטסאפ",
    "קבוצות וואטסאפ"
   ]
+ },
+ {
+  "id": "driving-license-conversion-olim",
+  "domain": "15",
+  "name_he": "המרת רישיון נהיגה זר לעולים",
+  "aliases_he": [
+   "רישיון נהיגה זר",
+   "רשיון נהיגה זר",
+   "המרת רישיון נהיגה",
+   "המרת רשיון נהיגה",
+   "להמיר רישיון נהיגה",
+   "להמיר את הרישיון",
+   "לנהוג עם רישיון זר",
+   "רישיון נהיגה מחו\"ל"
+  ],
+  "description_he": "ניתן לנהוג עם רישיון נהיגה זר בתוקף במשך שנה מיום הכניסה הקובעת לישראל. כדי להמשיך לנהוג לאחר שנה צריך לבצע המרה של הרישיון הזר לרישיון ישראלי על פי הנחיות משרד התחבורה. דרישות ההמרה תלויות בוותק הנהיגה.",
+  "variants": [
+   {
+    "group_he": "בעלי תעודת עולה עם רישיון נהיגה זר בתוקף",
+    "eligibility_he": [
+     "רישיון נהיגה זר בתוקף"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "נהיגה עם רישיון נהיגה זר בתוקף במשך שנה מיום הכניסה הקובעת לישראל; לאחר מכן המרה לרישיון ישראלי",
+    "duration_he": "נהיגה ברישיון הזר: שנה מיום הכניסה הקובעת לישראל; המרת הרישיון: עד 5 שנים מתאריך קבלת מעמד עולה (לאחריהן יש לעבור הליך כמי שאין לו ותק נהיגה)",
+    "applicable_dates_he": "שנה מיום הכניסה הקובעת; המרה עד 5 שנים מקבלת מעמד עולה",
+    "clarify": [
+     "aliyah_date"
+    ]
+   }
+  ],
+  "documents_he": [],
+  "procedure_he": [
+   "לתחילת הליך ההמרה יש למלא טופס דיגיטלי באתר משרד התחבורה ולפעול לפי ההנחיות באתר",
+   "תהליך ההמרה יכול לארוך זמן: מומלץ להתחיל אותו בהקדם",
+   "עולים הנדרשים להיבחן במבחן נהיגה עיוני (תיאוריה) רשאים להיבחן ברוסית, אמהרית, אנגלית, צרפתית או ספרדית"
+  ],
+  "authority_he": "משרד התחבורה",
+  "apply_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=15",
+  "info_url": "https://www.gov.il/he/pages/new-olim-rights-guide?chapterIndex=15",
+  "links": [],
+  "contact_he": "משרד הרישוי נתניה (משרד התחבורה): https://www.gov.il/he/departments/bureaus/licence-bureau-netanya",
+  "geography": "national",
+  "source_authority": "משרד העלייה והקליטה – מדריך זכויות העולים (gov.il)",
+  "source_version": null,
+  "last_verified": "2026-12-06",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "המרת רישיון נהיגה",
+    "snapshot": "govil-ch15"
+   },
+   {
+    "field": "description_he",
+    "quote": "ניתן לנהוג עם רישיון נהיגה זר בתוקף במשך שנה מיום הכניסה הקובעת לישראל.",
+    "snapshot": "govil-ch15"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "כדי להמשיך לנהוג לאחר שנה צריך לבצע המרה של הרישיון הזר לרישיון ישראלי על פי הנחיות משרד התחבורה.",
+    "snapshot": "govil-ch15"
+   },
+   {
+    "field": "variants[0].duration_he",
+    "quote": "תקופת הזכאות להמרת הרישיון לבעלי תעודת עולה: עד 5 שנים מתאריך קבלת מעמד עולה (לאחריהן יש לעבור הליך כמי שאין לו ותק נהיגה).",
+    "snapshot": "govil-ch15"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "לתחילת הליך ההמרה יש למלא טופס דיגיטלי באתר משרד התחבורה. לאחר מכן יש לפעול לפי ההנחיות המופיעות באתר.",
+    "snapshot": "govil-ch15"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "עולים הנדרשים להיבחן במבחן נהיגה עיוני (תיאוריה) רשאים להיבחן ברוסית, אמהרית, אנגלית, צרפתית או ספרדית.",
+    "snapshot": "govil-ch15"
+   },
+   {
+    "field": "contact_he",
+    "quote": "המרת רישיון נהיגה\n[https://www.gov.il/he/departments/bureaus/licence-bureau-netanya]",
+    "snapshot": "netanya-olim2netanya-step5"
+   },
+   {
+    "field": "authority_he",
+    "quote": "על פי הנחיות משרד התחבורה",
+    "snapshot": "govil-ch15"
+   }
+  ]
  }
 ]
