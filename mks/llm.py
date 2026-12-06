@@ -136,7 +136,7 @@ def stream(question: str, language: str, hits, records: list[dict] | None = None
         info["refs"] = len(records) + len(hits)        # citations above this number are invalid
     task = TASK.get(intent, TASK["unknown"])
     body = {"model": s.llm_model, "stream": True, "think": False, "keep_alive": "24h",
-            "options": {"temperature": 0.2, "num_predict": 520},
+            "options": {"temperature": 0.0, "seed": 7, "num_predict": 520},
             "messages": [{"role": "system", "content": SYSTEM.format(language=lang)},
                          {"role": "user", "content": f"{refs}\n\nTask: {task}\nQuestion: {question}"}]}
     base = s.llm_base_url.rstrip("/").removesuffix("/v1")
@@ -508,7 +508,7 @@ def complete(answer: str, facts: list[str], language: str, sources_text: str) ->
     s = get_settings()
     lang = LANGUAGES.get(language, "the language of the answer")
     body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
-            "options": {"temperature": 0.1, "num_predict": 260},
+            "options": {"temperature": 0.0, "seed": 7, "num_predict": 260},
             "messages": [{"role": "system", "content": COMPLETE.format(language=lang)},
                          {"role": "user", "content": f"Answer so far:\n{answer}\n\nMissing facts (Hebrew):\n"
                                                      + "\n".join(f"- {_days(f)}" for f in facts)}]}
