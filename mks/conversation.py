@@ -431,7 +431,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                                      + [f"{h.title}\n{h.text}" for h in shown])
             for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind, info=gen),
                                           sources_text, language, timing=timing, info=gen):
-                if not written and recs and _REFUSAL.search(sentence) and not re.search(r"\[\d", sentence):
+                if (not written and recs and _REFUSAL.search(sentence) and not re.search(r"\[\d", sentence)
+                        and recs[0].get("_cover", 0) >= SURE_COVER and recs[0].get("_lead", 0) >= SURE_LEAD):
                     # the model says it has no information although a verified record of the right was found: the
                     # record's own verified text answers instead (nothing has been sent or spoken yet)
                     from . import structured_answer as SA
