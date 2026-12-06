@@ -163,8 +163,12 @@ async def transcribe(request: Request, audio: UploadFile = File(...), language: 
     from ... import appsettings  # noqa: PLC0415
     vs = appsettings.get("voice_session")
     why = sp.unclear(res.get("quality"), vs.get("noise_sensitivity", "low")) if vs.get("ask_repeat_when_unclear", True) else None
-    if why:
-        log.info("unclear speech: %s", why)
+    # what was heard, without the words (privacy): enough to see why a resident is not understood
+    q = res.get("quality") or {}
+    log.warning("voice-heard lang_sent=%s detected=%s seconds=%s words=%s mean_logprob=%s low_share=%s lang_prob=%s "
+                "unclear=%s chars=%s", language, res.get("language"), res.get("seconds"), q.get("words"),
+                q.get("mean_logprob"), q.get("low_share"), q.get("language_probability"), why or "no",
+                len((res.get("text") or "").strip()))
     return {"text": (res.get("text") or "").strip(), "language": res.get("language"), "seconds": res.get("seconds"),
             "detected": auto, "unclear": bool(why), "unclear_reason": why}
 
