@@ -480,7 +480,7 @@
      "אינו דורש עבודה, אינו לומד בקורס ואין לו רכב (אלא אם זכאי לגמלת ניידות)"
     ],
     "exclusions_he": [],
-    "benefit_he": "סיוע חודשי לפי הרכב המשפחה (נכון לשנת 2021) – ראו סתירה בסכום המינימלי",
+    "benefit_he": "סיוע חודשי בין 2,897 ₪ ל-4,400 ₪ לפי הרכב המשפחה (נכון לשנת 2021)",
     "duration_he": "עד 6 חודשים – מהחודש ה-7 לעלייה עד סוף השנה הראשונה",
     "applicable_dates_he": null,
     "clarify": [
@@ -550,7 +550,7 @@
   "source_authority": "כל-זכות (על פי נוהל משרד העלייה והקליטה 9.165); משרד העלייה והקליטה",
   "source_version": "סכומים נכון לשנת 2021 (כל-זכות, עודכן 2 במרץ 2025) – ייתכן שאינם עדכניים",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "variants[1].benefit_he",
@@ -558,9 +558,11 @@
      "כל-זכות, תקציר הדף: 1,730-4,400 ₪ בחודש",
      "כל-זכות, פרק גובה הסיוע באותו דף: 2,897-4,400 ₪ בחודש"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "משרד העלייה והקליטה *2994 או יועץ הקליטה בלשכה (טבלת סכומי הבטחת קיום לנתמכים)"
+    "resolution_he": "הטווח 2,897-4,400 ₪ מופיע בפרק הסכומים של הדף הייעודי להורה עצמאי; הטווח 1,730-4,400 ₪ הוא תקציר כללי לכל הקבוצות הנתמכות – לכל קבוצה מוצג הסכום שלה.",
+    "resolved": true,
+    "verify_with_he": "משרד העלייה והקליטה *2994 או יועץ הקליטה בלשכה (טבלת סכומי הבטחת קיום לנתמכים)",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — applicability (the group's own amounts)",
+    "verified_at": "2026-12-06"
    }
   ],
   "related": [
@@ -733,6 +735,11 @@
     "field": "contact_he",
     "quote": "משרד העלייה והקליטה אתר [https://www.gov.il/he/Departments/ministry_of_aliyah_and_integration] *2994 *2994",
     "snapshot": "kz-supported-under65-olim"
+   },
+   {
+    "field": "benefit_he",
+    "quote": "סכום הסיוע החודשי נע בין 2,897 ₪ ל-4,400 ₪ (נכון לשנת 2021)",
+    "snapshot": "kz-supported-single-parent-olim"
    }
   ]
  },

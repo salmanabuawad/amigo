@@ -13,7 +13,7 @@
     ],
     "exclusions_he": [],
     "benefit_he": "לימודים באולפן ללא תשלום, 420 עד 450 שעות לימוד; אולפן בוקר נמשך בדרך כלל כ-5 חודשים (5 ימים בשבוע) ואולפן ערב עד 10 חודשים (3 ימים בשבוע); למקבלי סל קליטה דמי הנסיעה לאולפן נכללים בסל",
-    "duration_he": "18 חודשים (שנה וחצי) מיום העלייה; מי שדחו את הלימודים בעקבות היריון ולידה, טיפול בילדים, שינוי מקום המגורים, מצוקה משפחתית או מחלה יכולים לבקש הארכה בסניף משרד העלייה והקליטה",
+    "duration_he": "שנה וחצי מהעלייה; על פי הוראת השעה הנוכחית: עד 10 שנים מהעלייה",
     "applicable_dates_he": null,
     "clarify": [
      "aliyah_date",
@@ -79,10 +79,12 @@
      "gov.il (מדריך זכויות העולים, פרק לימוד עברית): ׳תקופת הזכאות: שנה וחצי מהעלייה. על פי הוראת השעה הנוכחית: עד 10 שנים מהעלייה׳ – בלי לפרט לאיזה מסלול חלים 10 השנים ועד מתי בתוקף הוראת השעה",
      "כל-זכות (עודכן 10.3.2025): אולפן משרד החינוך – 18 חודשים מיום העלייה (24 חודשים למקבלי הבטחת הכנסה); 10 שנים מקבלת מעמד עולה (15 לעולי אתיופיה, תימן ובני מנשה) – רק למסלול שוברים ללימוד באולפן פרטי"
     ],
-    "resolution_he": null,
-    "resolved": false,
+    "resolution_he": "מדריך הזכויות של משרד העלייה והקליטה (הגוף המעניק, עודכן 20.10.2026) קובע: שנה וחצי מהעלייה, ולפי הוראת השעה הנוכחית עד 10 שנים; כל-זכות (10.3.2025) ישן יותר ואינו הגוף המעניק.",
+    "resolved": true,
     "verify_with_he": "יועץ הקליטה בסניף משרד העלייה והקליטה, מוקד *2994",
-    "granting_office_note": "אחריות משותפת (משרד העלייה והקליטה, משרד החינוך, הסוכנות היהודית): אין גוף מעניק יחיד"
+    "granting_office_note": "אחריות משותפת (משרד העלייה והקליטה, משרד החינוך, הסוכנות היהודית): אין גוף מעניק יחיד",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — granting office + effective date",
+    "verified_at": "2026-12-06"
    }
   ],
   "related": [
@@ -169,6 +171,11 @@
     "field": "conflicts",
     "quote": "הוראת שעה מס' 372 - משרד העלייה והקליטה [https://www.gov.il/BlobFolder/policy/ulpanim_procedures/he/372.pdf] - סיוע נוסף בלימוד השפה העברית לעולים",
     "snapshot": "kz-ulpan-hebrew"
+   },
+   {
+    "field": "duration_he",
+    "quote": "תקופת הזכאות: שנה וחצי מהעלייה. על פי הוראת השעה הנוכחית: עד 10 שנים מהעלייה.",
+    "snapshot": "govil-ch06"
    }
   ]
  },
@@ -496,7 +503,7 @@
   "source_authority": "עיריית נתניה",
   "source_version": "תאריך בדף: 04/10/2026",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "variants[1]",
@@ -504,9 +511,11 @@
      "דף האולפן הראשי: ׳אולפן כיתות מבוגרים (גיל 60+)׳, 2-3 פעמים בשבוע, כ-10 חודשים",
      "דף ׳עברית ברמה א׳׳: ׳כיתות פנסיונרים (לתלמידים מעל גיל 65)׳, פעמיים בשבוע, 10 חודשים"
     ],
-    "resolution_he": "שני דפים של אותו אולפן נותנים גיל סף שונה (60+ / מעל 65) ותדירות שונה; הדפים אינם מציינים איזה עדכני יותר (רק הדף הראשי נושא תאריך 04/10/2026).",
-    "resolved": false,
-    "verify_with_he": "משרד האולפן במתנ״ס נאות הרצל, רח׳ שמעון ברכה 12, בימי שלישי וחמישי"
+    "resolution_he": "שתי כיתות שונות באולפן: 'כיתות מבוגרים (גיל 60+)' בדף הראשי, ו'כיתות פנסיונרים (מעל גיל 65)' בדף עברית ברמה א'. מוצג כל אחד כפי שהדף שלו מתאר.",
+    "resolved": true,
+    "verify_with_he": "משרד האולפן במתנ״ס נאות הרצל, רח׳ שמעון ברכה 12, בימי שלישי וחמישי",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — applicability (two different classes)",
+    "verified_at": "2026-12-06"
    },
    {
     "field": "contact_he",

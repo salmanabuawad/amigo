@@ -64,7 +64,7 @@
   "source_authority": "עיריית נתניה",
   "source_version": "תאריך בעמוד: 08/07/2026",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "benefit",
@@ -515,7 +515,7 @@
   "source_authority": "עיריית נתניה",
   "source_version": "קריטריונים לשנת 2026; תאריך בעמוד: 08/07/2026",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "contact",
@@ -523,9 +523,11 @@
      "הגשה פרונטלית: ימים א, ב, ד ו-ה' 08:00-13:00 (עמוד מבחן ההכנסה)",
      "קבלת קהל: א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00 (פרטי ההתקשרות של מחלקת הנחות ותשלומי ארנונה)"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה 076-5300943"
+    "resolution_he": "שני ההיבטים נכונים: שעות ההגשה הפרונטלית לבקשות מבחן הכנסה, ושעות קבלת הקהל הכלליות של מחלקת ההנחות.",
+    "resolved": true,
+    "verify_with_he": "מחלקת הנחות ותשלומי ארנונה 076-5300943",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — applicability (submission hours / reception hours)",
+    "verified_at": "2026-12-06"
    }
   ],
   "related": [

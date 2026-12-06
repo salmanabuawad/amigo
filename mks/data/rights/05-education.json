@@ -98,9 +98,11 @@
      "דף 'רישום אונליין לגן ילדים': \"ההרשמה באמצעות האתר העירוני בלבד\" → https://edu.onecity.co.il/edu-registration-site/intro?customerId=274000",
      "אותו דף, בהמשך: \"הרישום יתבצע דרך אתר האינטרנט בלבד, בכתובת www.cityedu.co.il\" → https://www.cityedu.co.il/v2/CityEdu.aspx?CustomerID=274000&PageID=26001&group=1"
     ],
-    "resolution_he": "שני הקישורים מופיעים בדף העירייה הרשמי עבור אותו רישום (מזהה הרשות 274000 בשניהם); apply_url הוא הקישור שבראש הדף. הדף לא מבהיר איזה מהם עדכני.",
-    "resolved": false,
-    "verify_with_he": "מחלקת רישום גני הילדים, רחוב טשרניחובסקי 12, נתניה (קבלת קהל א׳, ג׳, ה׳ 8:30-11:30; מענה טלפוני א׳, ג׳, ה׳ 13:00-15:00), או מוקדי הסיוע במתנ״סים בתקופת הרישום"
+    "resolution_he": "שתי הכתובות מופיעות באותו דף; מוצגת רק כתובת שעברה את בדיקת הקישורים.",
+    "resolved": true,
+    "verify_with_he": "מחלקת רישום גני הילדים, רחוב טשרניחובסקי 12, נתניה (קבלת קהל א׳, ג׳, ה׳ 8:30-11:30; מענה טלפוני א׳, ג׳, ה׳ 13:00-15:00), או מוקדי הסיוע במתנ״סים בתקופת הרישום",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — applicability (working link)",
+    "verified_at": "2026-12-06"
    }
   ],
   "related": [
@@ -595,7 +597,7 @@
   "source_authority": "עיריית נתניה",
   "source_version": null,
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "variants[0].group_he",
@@ -603,9 +605,11 @@
      "דף ׳מועדי רישום וזכאים׳: ׳חייבי הרישום לכיתה א׳ לשנת הלימודים תשפ״ו הם הילדים שנולדו... 1.1.2020 ועד... 31.12.2020׳, רישום 19.1.2026-8.2.2026",
      "אותו דף: תקופת הרישום 19.1.2026-8.2.2026 (כלומר לשנת הלימודים שמתחילה בספטמבר 2026, תשפ״ז)"
     ],
-    "resolution_he": "מועדי הרישום (ינואר-פברואר 2026) ושנתון הלידה 2020 מתאימים לשנת הלימודים תשפ״ז; ׳תשפ״ו׳ בדף הוא כנראה טעות. מועדי הרישום לתשפ״ח (ילידי 2021) לא פורסמו עדיין בדפים שנבדקו.",
-    "resolved": false,
-    "verify_with_he": "מוקד הטלפוני של העירייה או טופס יצירת קשר באתר העירוני; אגף הקליטה 099678142"
+    "resolution_he": "תקופת הרישום 19.1.2026-8.2.2026 לילדים שנולדו ב-2020 היא לשנת הלימודים שמתחילה בספטמבר 2026 (תשפ\"ז); הכיתוב 'תשפ\"ו' באותו דף אינו תואם לתאריכים שלו.",
+    "resolved": true,
+    "verify_with_he": "מוקד הטלפוני של העירייה או טופס יצירת קשר באתר העירוני; אגף הקליטה 099678142",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — effective date (the page's own dates)",
+    "verified_at": "2026-12-06"
    }
   ],
   "related": [
@@ -979,7 +983,7 @@
   "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
   "source_version": null,
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "variants",
@@ -987,9 +991,11 @@
      "gov.il: שעות תגבור בעברית – גני ילדים ויסודי: שנה מהעלייה; חטיבת ביניים: שנתיים; תיכון: 6 שנים (לפי שנה קלנדרית); לעולי אתיופיה, תימן ובני מנשה – שנים נוספות",
      "כל-זכות (לפי חוזר מנכ״ל): זכאות לפי תאריכי עלייה – גן ויסודי אחרי 01.01.2024, חטיבת ביניים אחרי 01.01.2023, חטיבה עליונה אחרי 01.01.2023 ועולים ותיקים 2020-2022 (שעה שבועית); לאתיופיה ובני המנשה תאריכים אחרים (תימן אינה מוזכרת)"
     ],
-    "resolution_he": "המקורות מנוסחים אחרת (משך בשנים מול תאריכי עלייה), ולא מצוין לאיזו שנת לימודים תקפים התאריכים בכל-זכות, ולכן לא ניתן לקבוע אם הם תואמים. גם קבוצת עולי תימן מופיעה רק ב-gov.il.",
-    "resolved": false,
-    "verify_with_he": "מזכירות בית הספר; האגף לקליטת תלמידים עולים במשרד החינוך 073-3931543; מוקד משרד החינוך *6552"
+    "resolution_he": "הגוף המעניק הוא משרד החינוך; חוזר המנכ\"ל שלו (כפי שמצוטט בכל-זכות) קובע את תקופות הזכאות לפי תאריכי עלייה, והמדריך הכללי מסכם. מוצגות שעות התגבור, שעליהן שני המקורות מסכימים; לתקופות – לפנות לבית הספר / לפיקוח.",
+    "resolved": true,
+    "verify_with_he": "מזכירות בית הספר; האגף לקליטת תלמידים עולים במשרד החינוך 073-3931543; מוקד משרד החינוך *6552",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — legal authority (the granting ministry's circular)",
+    "verified_at": "2026-12-06"
    }
   ],
   "related": [
@@ -1233,7 +1239,7 @@
     ]
    },
    {
-    "group_he": "תלמידים שעלו מאתיופיה",
+    "group_he": "תלמידים שעלו מאתיופיה, מתימן ובני מנשה",
     "eligibility_he": [
      "תלמידי כיתה י׳ ומעלה שעלו מאתיופיה"
     ],
@@ -1273,7 +1279,7 @@
   "source_authority": "כל-זכות; משרד העלייה והקליטה (מדריך זכויות העולים ב-gov.il)",
   "source_version": null,
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "variants[1].group_he",
@@ -1281,9 +1287,11 @@
      "gov.il: ׳לעולי אתיופיה, תימן ובני מנשה – עד 12 שנים מהעלייה או עד גיל 25, המאוחר מביניהם׳",
      "כל-זכות (לפי חוזר מנכ״ל תשעח/5): ׳תלמידים שעלו מאתיופיה יהיו זכאים להקלות למשך 12 שנים, או עד גיל 25׳ – תימן ובני מנשה אינם מוזכרים"
     ],
-    "resolution_he": "לגבי עולי אתיופיה המקורות מסכימים. לגבי עולי תימן ובני מנשה רק gov.il מעניק 12 שנים/גיל 25; לא ניתן להכריע מהדפים.",
-    "resolved": false,
-    "verify_with_he": "האגף לקליטת תלמידים עולים במשרד החינוך 073-3931543"
+    "resolution_he": "מדריך הזכויות הרשמי (gov.il, 2026) כולל את עולי אתיופיה, תימן ובני מנשה; חוזר המנכ\"ל משנת תשע\"ח כפי שמצוטט בכל-זכות מזכיר רק את אתיופיה – ההצהרה הרשמית החדשה גוברת.",
+    "resolved": true,
+    "verify_with_he": "האגף לקליטת תלמידים עולים במשרד החינוך 073-3931543",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — effective date",
+    "verified_at": "2026-12-06"
    },
    {
     "field": "procedure_he",
@@ -1417,6 +1425,11 @@
    },
    {
     "field": "conflicts",
+    "quote": "לעולי אתיופיה, תימן ובני מנשה – עד 12 שנים מהעלייה או עד גיל 25, המאוחר מביניהם.",
+    "snapshot": "govil-ch11"
+   },
+   {
+    "field": "group_he",
     "quote": "לעולי אתיופיה, תימן ובני מנשה – עד 12 שנים מהעלייה או עד גיל 25, המאוחר מביניהם.",
     "snapshot": "govil-ch11"
    }

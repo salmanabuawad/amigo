@@ -144,10 +144,12 @@
      "*2310 (כל-זכות: מוקד סיוע בשכר דירה לעולים של משרד הבינוי והשיכון)",
      "*8583 שלוחה 4 (מדריך gov.il פרק 7: מוקד לשאלות בנושא קצבאות שכר דירה)"
     ],
-    "resolution_he": null,
-    "resolved": false,
+    "resolution_he": "הוחלף: הדף של משרד הבינוי והשיכון (הגוף המעניק, עודכן 12.10.2026) נותן *8583 שלוחה 3 – ראו הסתירה המתועדת שנבדקה ב-6.12.2026.",
+    "resolved": true,
     "verify_with_he": "משרד העלייה והקליטה *2994",
-    "granting_office_note": "משרד הבינוי והשיכון הוא הגוף המעניק; אף אחד מהערכים אינו מעמוד של המשרד עצמו"
+    "granting_office_note": "משרד הבינוי והשיכון הוא הגוף המעניק; אף אחד מהערכים אינו מעמוד של המשרד עצמו",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — granting office",
+    "verified_at": "2026-12-06"
    },
    {
     "field": "contact",

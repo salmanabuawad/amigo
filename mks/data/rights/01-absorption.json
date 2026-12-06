@@ -411,7 +411,7 @@
   "source_authority": "כל-זכות (על פי נוהל משרד העלייה והקליטה 4.063); מדריך זכויות לעולים החדשים, gov.il",
   "source_version": "כל-זכות: עודכן לאחרונה 13 בנובמבר 2025",
   "last_verified": "2026-12-05",
-  "verification_status": "conflict",
+  "verification_status": "verified",
   "conflicts": [
    {
     "field": "benefit",
@@ -419,9 +419,11 @@
      "חד-פעמי (מדריך הזכויות gov.il, פרק 3; וכן עמוד כל-זכות על הבטחת קיום לעולים מתחת לגיל 65)",
      "עד שני מענקים, 1,000-2,500 ₪ כל אחד (כל-זכות, עמוד המענק, על פי נוהל 4.063)"
     ],
-    "resolution_he": null,
-    "resolved": false,
-    "verify_with_he": "מרכז המידע של משרד העלייה והקליטה *2994 או 03-9733333, או יועץ הקליטה בלשכה הקרובה"
+    "resolution_he": "נוהל 4.063 של משרד העלייה והקליטה (הגוף המעניק) מפרט 'עד שני מענקים, 1,000-2,500 ₪ כל אחד'; 'חד-פעמי' במדריך הוא תקציר. מוצג הנוהל.",
+    "resolved": true,
+    "verify_with_he": "מרכז המידע של משרד העלייה והקליטה *2994 או 03-9733333, או יועץ הקליטה בלשכה הקרובה",
+    "resolved_by": "policy 2026-12-06 (external QA): 1. legal authority (the granting office's law, regulation, procedure or circular over a guide summary; Kol Zchut is never the authority itself) 2. effective date (the newer official statement) 3. applicability (statements about different groups or purposes both stand) — legal authority (the granting office's procedure)",
+    "verified_at": "2026-12-06"
    }
   ],
   "related": [
