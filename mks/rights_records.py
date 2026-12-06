@@ -433,7 +433,7 @@ _KNOWN = {
     "employment_status": r"הכנסה|הכנסות|income|revenu|ingreso|доход|ገቢ የለኝ|עובד|מובטל|עצמאי|employ|work|job|travail|emploi|trabaj|empleo|работ|ሥራ|ስራ",
     "family_status": r"נשוי|נשואה|רווק|גרוש|אלמנ|הורה יחיד|חד[- ]?הורי|אם יחידנית|אב יחידני|married|single|divorc|widow|"
                      r"marié|célibataire|parent isolé|mère seule|casad|solter|viud|madre sola|padre solo|женат|замуж|одинок|"
-                     r"мать-одиночка|отец-одиночка|ያገባ|ብቸኛ ወላጅ",
+                     r"мать-одиночка|отец-одиночка|ያገባ|ያላገባ|ነጠላ|ባለትዳር|ብቸኛ ወላጅ",
     "apartment_size": r"\d+\s*(מ\"?ר|מטר|m2|m²|sqm|square|mètres|metros|кв|ካሬ)",
     "military_status": r"חייל|גיוס|שירות|soldier|army|idf|armée|soldado|ejército|солдат|арми|ወታደ",
     "student_status": r"סטודנט|לומד|ללמוד|לימודי|תואר|אוניברסיט|מכללה|student|studies|study|degree|universit|college|"
@@ -512,12 +512,30 @@ def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
         return None
     if len({(str(v.get("benefit_he")), str(v.get("duration_he"))) for v in main}) <= 1:
         return None                                   # the rules do not differ in what the answer states
+    # only a question about what the rules' groups differ by: "when did you immigrate" does not tell "no income" from
+    # "receives subsistence payments" (external QA d08-09)
+    groups = " ".join(str(v.get("group_he") or "") for v in main)
     for r in recs[:1]:
         for v in main:
             for key in v.get("clarify") or []:
-                if key in CLARIFY and key not in have:
+                if key in CLARIFY and key not in have and re.search(_GROUP_DIM.get(key, r"$^"), groups):
                     return CLARIFY[key].get(lang, CLARIFY[key]["en"])
     return None
+
+
+# the words in a rule's group name that show which of the resident's details the rules differ by
+_GROUP_DIM = {
+    "aliyah_date": r"עלו|עלה|(19|20)\d\d|מעמד|שנים מ|חודשים מ",
+    "age_group": r"גיל|בני \d|מעל \d|מתחת ל|קטינ|ותיק|פנסי|פרישה",
+    "housing_status": r"שוכר|שכירות|בעלות|דיור|דירה|בית",
+    "children": r"ילד|הורים|הורה",
+    "employment_status": r"עובד|מובטל|עצמאי|שכיר|הכנסה|מעסיק|עסק",
+    "family_status": r"יחיד|זוג|משפחה|נשוי|הורה יחיד|חד[- ]הורי",
+    "apartment_size": r"מ\"ר|מטר",
+    "military_status": r"חייל|שירות|צבא|משוחרר|גיוס",
+    "student_status": r"סטודנט|לומד|לימודים|תואר",
+    "health_status": r"נכות|נכה|סיעוד|חול|רפואי",
+}
 
 
 MORE = {

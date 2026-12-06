@@ -452,8 +452,18 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 from . import structured_answer as SA
                 # the missing facts in the record's own verified words (no second model call); the model completes
                 # only when a fact has no verified translation
-                det = SA.fact_sentences(missing[:3], language) if refs and refs[0].get("record_id") == recs[0]["id"] else None
-                for sentence in det if det is not None else llm.complete(" ".join(written), missing[:3], language, sources_text):
+                # the right's own benefit and period first, then conditions; each fact in its verified translation
+                # when there is one, the model only for the rest
+                core0 = {str(v.get(f)) for v in recs[0].get("variants") or [] for f in ("benefit_he", "duration_he") if v.get(f)}
+                is_core = lambda m: any(m == c or m.endswith(": " + c) for c in core0)   # noqa: E731
+                todo = sorted(missing, key=lambda m: not is_core(m))[:4]
+                same = bool(refs) and refs[0].get("record_id") == recs[0]["id"]
+                det_part, rest = [], []
+                for m in todo:
+                    one = SA.fact_sentences([m], language) if same else None
+                    (det_part.extend(one) if one is not None else rest.append(m))
+                added = det_part + (llm.complete(" ".join(written), rest, language, sources_text) if rest else [])
+                for sentence in added:
                     written.append(sentence)
                     yield {"type": "delta", "text": sentence + " "}
                 remaining = RR.missing_facts(RR.key_facts(recs[0], it.kind, f"{question} {resolved} {query}"),
