@@ -163,8 +163,15 @@ def end(sid: str | None) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ asking
+def _unlimited() -> set[str]:
+    """Addresses whose QA runs are not rate-limited: MKS_QA_UNLIMITED_IPS (comma-separated), e.g. the AI PC's own
+    public address. Everyone else keeps the limits."""
+    import os
+    return {x.strip() for x in os.environ.get("MKS_QA_UNLIMITED_IPS", "").split(",") if x.strip()}
+
+
 def _limit(ip: str) -> None:
-    if ip == "local":                   # the QA runner on the AI PC itself (no public request carries this)
+    if ip == "local" or ip in _unlimited():   # the QA runner on the AI PC (locally or through the public address)
         return
     now = time.monotonic()
     with _lock:
