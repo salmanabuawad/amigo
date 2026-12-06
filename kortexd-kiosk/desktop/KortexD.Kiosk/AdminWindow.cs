@@ -34,6 +34,8 @@ public sealed class AdminWindow : Window
         Background = new SolidColorBrush(Color.FromRgb(0xf4, 0xf6, 0xf9));
         FontFamily = new FontFamily("Segoe UI");
         Content = _body;
+        var f = KioskWindow.ScreenFactor();                       // larger on a large (portrait) screen
+        _body.LayoutTransform = new ScaleTransform(f, f);
         _autoClose.Tick += (_, _) => { OpLog.Info("admin.timeout"); Close(); };      // never left open
         _autoClose.Start();
         PreviewMouseDown += (_, _) => { _autoClose.Stop(); _autoClose.Start(); };

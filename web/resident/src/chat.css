@@ -1015,3 +1015,58 @@ body.typing-mode .tabbar { display: none; }
   .followups.domains::-webkit-scrollbar { display: none; }
   .followups.domains .fu { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; font-size: 13px; padding: 6px 11px; }
 }
+
+/* ===================================================================== large portrait screens (kiosk 1080×1920)
+   A tall, large screen (not a phone): everything scales with the screen so the page fills it — the mayor's photo,
+   titles, captions, buttons and the language flags. Phones (narrower than 600px) and landscape screens are unchanged. */
+@media (orientation: portrait) and (min-width: 600px) and (min-height: 1000px) {
+  :root { --fs: clamp(18px, 2.1vw, 28px); }
+
+  /* welcome: the mayor's message */
+  .welcome.wl-msg { justify-content: flex-start; gap: 2.2vh; padding-top: 7vh; }
+  .wl-msg .wl-portrait { width: min(66vw, 42vh); margin-top: 2vh; }
+  .wl-portrait img, .wl-portrait.talking video { border-width: max(6px, .6vw); }
+  .wl-title { font-size: clamp(2rem, 4.4vw, 3.6rem); margin-top: 2vh; }
+  .wl-label { font-size: clamp(1rem, 2vw, 1.6rem); padding: .35em .8em; }
+  .wl-msg .wl-line, .wl-line { font-size: clamp(1.7rem, 3.6vw, 3rem); max-width: 88vw; min-height: 3.4em; }
+  .wl-msg .wl-title { font-size: clamp(2rem, 4.4vw, 3.6rem); }
+  .wl-bar { width: min(80vw, 860px); height: 12px; border-radius: 12px; }
+  .wl-ctls { gap: 4vw; margin-top: 1vh; }
+  .wl-ctl { width: clamp(76px, 10vw, 120px); height: clamp(76px, 10vw, 120px); }
+  .wl-ctl svg { width: 46%; height: 46%; }
+  .wl-credit { font-size: clamp(.9rem, 1.5vw, 1.2rem); }
+
+  /* welcome: choosing the language */
+  .wl-brand .wordmark { font-size: clamp(1.6rem, 3.6vw, 2.8rem); }
+  .wl-mascot { width: clamp(96px, 13vw, 150px); }
+  .wl-choose { font-size: clamp(1.8rem, 3.8vw, 3rem); }
+  .wl-choose span:not(:first-child) { font-size: clamp(1.1rem, 2.2vw, 1.7rem); }
+  .wl-grid { width: min(88vw, 960px); gap: 2.4vw; }
+  .wl-tile { min-height: 15vh; border-radius: 32px; }
+  .wl-hello { font-size: clamp(2rem, 4.4vw, 3.4rem); } .wl-name { font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
+  .wl-hellos span { font-size: clamp(42px, 8vw, 90px); }
+
+  /* the language flags along the bottom */
+  .lang-icons { width: min(92vw, 1000px); gap: 2vw; padding-bottom: calc(2.4vh + env(safe-area-inset-bottom)); }
+  .wl-lang-ico b { width: clamp(72px, 10vw, 116px); height: clamp(72px, 10vw, 116px); border-width: 3px; }
+  .wl-lang-ico span { font-size: clamp(1rem, 1.9vw, 1.5rem); }
+
+  /* the conversation */
+  .stage { gap: 2vh; padding: 2vh 4vw 3vh; }
+  .avatar-big, .amigo-video.avatar-big { width: min(62vw, 36vh); }
+  .stage-state { font-size: clamp(1.1rem, 2.2vw, 1.7rem); }
+  .caption { max-width: 90vw; font-size: clamp(1.8rem, 3.6vw, 3rem); }
+  .caption.muted { font-size: clamp(1.4rem, 2.8vw, 2.2rem); }
+  .talk-row { grid-template-columns: clamp(64px, 9vw, 110px) auto clamp(64px, 9vw, 110px); gap: 4vw; }
+  .talk-btn { width: clamp(130px, 18vw, 210px); height: clamp(130px, 18vw, 210px); }
+  .talk-btn svg { width: 40%; height: 40%; }
+  .talk-label { font-size: clamp(1.2rem, 2.4vw, 1.9rem); }
+  .followups { gap: 1.6vw; justify-content: center; }
+  .fu { font-size: clamp(1.15rem, 2.3vw, 1.8rem); padding: .7em 1.1em; border-radius: 20px; }
+  .voice-head h2 { font-size: clamp(1.5rem, 3vw, 2.4rem); }
+  .vnote { font-size: clamp(1.1rem, 2.1vw, 1.7rem); }
+}
+/* the map of offices is drawn in pixels: on a screen 1000+ CSS pixels wide in portrait it is enlarged as a whole */
+@media (orientation: portrait) and (min-width: 1000px) and (min-height: 1600px) {
+  .akg { zoom: 1.35; width: min(71vw, 860px); }
+}

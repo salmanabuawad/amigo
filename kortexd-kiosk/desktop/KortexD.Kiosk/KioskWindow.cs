@@ -438,13 +438,18 @@ public sealed class KioskWindow : Window
             var text = string.Format(Strings.Text[kind][lang], $"{hours.Open}–{hours.Close}");
             _overlayText.Children.Add(new TextBlock
             {
-                Text = text, Foreground = Brushes.White, FontSize = lang == "he" ? 44 : 30, Margin = new Thickness(40, 14, 40, 14),
+                Text = text, Foreground = Brushes.White, FontSize = (lang == "he" ? 44 : 30) * ScreenFactor(), Margin = new Thickness(40, 14, 40, 14),
                 TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, FontFamily = new FontFamily("Segoe UI, Nyala, Ebrima"),
                 FlowDirection = rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
             });
         }
         _overlay.Visibility = Visibility.Visible;
     }
+
+    /// <summary>How much larger the host's own screens draw on a large display (1 on a laptop; ~1.2 on a 1080×1920
+    /// portrait screen at 100 % scaling), from the smaller screen side in device-independent pixels.</summary>
+    internal static double ScreenFactor() =>
+        Math.Clamp(Math.Min(SystemParameters.PrimaryScreenWidth, SystemParameters.PrimaryScreenHeight) / 900.0, 1.0, 2.0);
 
     void HideOverlay()
     {
