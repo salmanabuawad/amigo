@@ -214,7 +214,12 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
                 used.add(str(v["benefit_he"]))
             elif v.get("benefit_he"):
                 omitted.add(str(v["benefit_he"]))
-            if v.get("duration_he") and (not asked & {"amount", "eligibility"} or asked & {"duration", "date"}):
+            # with the resident's aliyah date, a period counted from aliyah decides "am I (still) entitled?": shown
+            # with their own dates even for an eligibility question (deterministic eligibility, external QA)
+            from_aliyah = bool(aliyah and v.get("duration_he") and re.search(r"עלי|מעמד", str(v["duration_he"]))
+                               and re.search(r"\d|השביעי|השמיני|חודש", str(v["duration_he"]))
+                               and not asked & {"amount", "documents", "procedure", "contact"})
+            if v.get("duration_he") and (not asked & {"amount", "eligibility"} or asked & {"duration", "date"} or from_aliyah):
                 sents.append(f"{L['period'][lang]}: {_tr(v['duration_he'], lang)}")
                 used.add(str(v["duration_he"]))
                 if aliyah and len(shown) == 1 and (p := personal_period(str(v["duration_he"]), aliyah, lang)
@@ -240,6 +245,11 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
                 continue
             facts.append(_sentence(f"{lead}: {sents[0]}", lang))
             facts += [_sentence(x, lang) for x in sents[1:]]
+    ended_mark = ENDED[lang].split("{end}")[0].split("{aliyah}")[-1].strip(" ),")   # the "the period ended" words
+    if personal and any(ended_mark and ended_mark in p for p in personal):
+        # the resident's period has already ended: the answer is that, with the rule; conditions would mislead
+        facts = [f for f in facts if not f.startswith(f"{L['conditions'][lang]}:") and not f.startswith(f"{L['exclusions'][lang]}:")]
+        return " ".join(personal + facts)
     extra = [_sentence(_tr(t, lang), lang) for t in _relevant_items(rec, shown, search or question, asked, used)]
     # the direct answer first: the resident's own dates; for "when / until when", the dates found; then the rule,
     # then how to apply
@@ -260,6 +270,14 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
 
 
 # ------------------------------------------------------------------------------------------------ personal dates
+ENDED = {
+    "he": "לפי מועד העלייה שציינתם (בערך {aliyah}), התקופה הסתיימה בערך ב{end}, אלא אם היו תקופות שהכלל לא סופר (הן מאריכות אותה)",
+    "en": "With the aliyah date you gave (about {aliyah}), the period ended around {end}, unless periods the rule does not count extend it",
+    "fr": "Avec la date d'alyah indiquée (vers {aliyah}), la période s'est terminée vers {end}, sauf si des périodes non comptées la prolongent",
+    "es": "Con la fecha de aliá indicada (alrededor de {aliyah}), el período terminó hacia {end}, salvo que períodos no contados lo prolonguen",
+    "ru": "По указанной дате репатриации (примерно {aliyah}) срок закончился примерно в {end}, если его не продлевают незасчитываемые периоды",
+    "am": "በገለጹት የስደት ቀን (በግምት {aliyah}) መሠረት፣ ጊዜው በግምት በ{end} አብቅቷል፤ ደንቡ የማይቆጥራቸው ጊዜያት ካላራዘሙት በስተቀር",
+}
 UNTIL = {
     "he": "לפי מועד העלייה שציינתם (בערך {aliyah}), התקופה מסתיימת בערך ב{end}; {left}, בתנאי שתעמדו בתנאים (תקופות שהכלל לא סופר מאריכות אותה)",
     "en": "With the aliyah date you gave (about {aliyah}), the period ends around {end}; {left}, if you meet the conditions (periods the rule does not count extend it)",
@@ -282,7 +300,7 @@ def personal_until(text_he: str, aliyah, lang: str, today=None) -> str | None:
     """"עד 3 שנים מהעלייה" for a resident who said when they immigrated: when the period ends and how much is left
     (calendar arithmetic only; the rule's own exceptions are named in the rule shown after it)."""
     from datetime import date
-    m = re.search(r"(?:עד|תוך|בתוך|במשך)\s*(\d{1,2})\s*(שנים|שנה|חודשים)\s*מ(?:יום\s*)?(?:ה)?(?:עלייה|עליה|קבלת\s*(?:ה)?מעמד)", text_he)
+    m = re.search(r"(?:(?:עד|תוך|בתוך|במשך)\s*)?(\d{1,2})\s*(שנים|שנה|חודשים)\s*מ(?:יום\s*)?(?:ה)?(?:עלייה|עליה|קבלת\s*(?:ה)?מעמד)", text_he)
     lo, hi = aliyah
     if not m or (hi - lo).days > 62:
         return None                                    # only a known month (or "N years ago", ± a month)
@@ -293,9 +311,10 @@ def personal_until(text_he: str, aliyah, lang: str, today=None) -> str | None:
     today = today or date.today()
     left = (end_y * 12 + end_m) - (today.year * 12 + today.month - 1)
     names = MONTHS[lang]
-    yes, no = LEFT[lang]
-    return UNTIL[lang].format(aliyah=f"{names[mid.month - 1]} {mid.year}", end=f"{names[end_m]} {end_y}",
-                              left=yes.format(n=left) if left > 0 else no)
+    when, end = f"{names[mid.month - 1]} {mid.year}", f"{names[end_m]} {end_y}"
+    if left <= 0:
+        return ENDED[lang].format(aliyah=when, end=end)
+    return UNTIL[lang].format(aliyah=when, end=end, left=LEFT[lang][0].format(n=left))
 
 
 EXCLUDED = {

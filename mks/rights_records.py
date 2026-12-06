@@ -141,6 +141,14 @@ DOMAIN_BOOST = 1.35    # the registry's keywords named the record's domain
 CITY_BOOST = 1.2       # the question names Netanya and the record is the city's own
 
 
+_ASPECT_WORDS: set[str] = set()
+
+
+def _aspect_words() -> set[str]:
+    return set(_words("כתובת הכתובת טלפון הטלפון מספר מספרים שעות שעה ימים יום קבלת קהל פתוח פתוחה איפה היכן מיקום "
+                      "פקס מייל דואר אלקטרוני מתי עד מתי כמה זמן מסמכים המסמכים"))
+
+
 def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -> list[dict]:
     """The records a question is about, searched over every record (name, description, conditions, benefit,
     documents…), each word weighted by how rare it is among the records. The rights domains the registry's
@@ -148,8 +156,12 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
     question about something else gets none."""
     recs = records()
     idf = _state["idf"]
+    if not _ASPECT_WORDS:
+        _ASPECT_WORDS.update(_aspect_words())
     returning = bool(_RETURNING.search(query))
-    qw = set(_words(query))
+    # words that say what kind of fact is wanted (address, phone, days, hours, documents…) do not say which right:
+    # "the Klita department's address" is not about the "first steps" record's address registration
+    qw = set(_words(query)) - _ASPECT_WORDS
     known = [w for w in qw if w in idf]
     top_idf = max(idf.values()) if idf else 1.0
     # a Hebrew word no record has ("מזג", "אוויר") is part of the question too: it counts against the coverage
@@ -160,10 +172,12 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
         return []
     distinctive = math.log(1 + len(recs) / max(1, 0.2 * len(recs)))   # a word in at most a fifth of the records
     scored = []
+    qn = he_norm(query)
     for r in recs:
         terms = r["_terms"]
         hit = [w for w in known if w in terms]
-        if not any(idf[w] >= distinctive for w in hit):      # "נתניה", "עולים" alone say nothing about the right
+        alias = any(he_norm(a) in qn for a in r.get("aliases_he") or [])
+        if not alias and not any(idf[w] >= distinctive for w in hit):   # "נתניה", "עולים" alone say nothing
             continue
         cover = sum(idf[w] for w in hit) / total
         score = sum(idf[w] * terms[w] for w in hit)
@@ -182,6 +196,9 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
                     score *= SUBTOPIC_BOOST
                 elif key not in DEFAULT_SUBTOPICS:     # the general right of its domain is not penalized
                     score *= SUBTOPIC_PENALTY
+        # a name residents use for this office or right ("אגף הקליטה"): the question is about this record
+        if any(he_norm(a) in qn for a in r.get("aliases_he") or []):
+            score, cover = max(score, MIN_SCORE) * 3, max(cover, 1.0)
         if cover >= MIN_COVER and score >= MIN_SCORE:
             scored.append((score, cover, r))
     scored.sort(key=lambda x: -x[0])
@@ -430,8 +447,11 @@ def known_facts(texts: list[str]) -> set[str]:
 
 
 _EXCEPTION = r"הכנסה נמוכה|קצבאות? קיום|הבטחת הכנסה"
-_ORIGIN = r"אתיופיה|מתימן|תימן|בני מנשה|חבר העמים|מזרח אירופה"
+_ORIGIN = r"אתיופיה|מתימן|תימן|בני מנשה|חבר העמים|מזרח אירופה|ארצות הברית|ארה\"ב|מצרפת|מבריטניה|מאנגליה|מקנדה|מארגנטינה|מרוסיה|מאוקראינה"
 _ORIGIN_SAID = (r"אתיופ|תימן|מנשה|ethiop|[ée]thiop|etiop|эфиоп|ኢትዮጵ|yemen|y[ée]men|йемен|menash|менаше|"
+                r"ארצות הברית|ארה\"ב|אמריק|\bus\b|\busa\b|united states|america|[ée]tats-unis|estados unidos|сша|америк|አሜሪካ|"
+                r"צרפת|france|francia|франц|בריטניה|אנגליה|\buk\b|britain|england|קנדה|canada|канад|ארגנטינה|argentin|"
+                r"רוסיה|russia|росси|אוקראינה|ukrain|украин|"
                 r"חבר העמים|ussr|cis\b|ex-urss|снг|советск")
 
 
@@ -454,7 +474,10 @@ def _exception_variant(v: dict, told: list[str]) -> bool:
             return True
     if re.search(_ORIGIN, group) and not re.search(_ORIGIN_SAID, said, re.I):
         return True                     # a rule for olim from particular countries, for a resident who did not say so
-    return bool(re.search(_EXCEPTION, group)) and not re.search(r"הכנסה|קצב|income|revenu|ingreso|доход|ገቢ", said, re.I)
+    # "recipients of subsistence allowances and low-income people" is a special group; "an oleh with no or low
+    # income" is the right's main rule (health-insurance and National Insurance exemptions)
+    return (bool(re.search(_EXCEPTION, group)) and not re.search(r"עול", group)
+            and not re.search(r"הכנסה|קצב|income|revenu|ingreso|доход|ገቢ", said, re.I))
 
 
 def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:

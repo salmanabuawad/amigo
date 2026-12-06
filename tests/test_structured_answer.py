@@ -126,4 +126,4 @@ def test_customs_remaining_period_from_two_years_ago():
     q = "עד מתי יש לי פטור ממכס? עליתי לפני שנתיים"
     p = SA.personal_until("עד 3 שנים מהעלייה", RR.aliyah_date([q]), "he", today=date(2026, 12, 6))
     assert p and "2027" in p and "נותרו" in p
-    assert SA.personal_until("עד 3 שנים מהעלייה", (date(2020, 1, 1), date(2020, 1, 31)), "en", today=date(2026, 12, 6)).find("already ended") > 0
+    assert SA.personal_until("עד 3 שנים מהעלייה", (date(2020, 1, 1), date(2020, 1, 31)), "en", today=date(2026, 12, 6)).find("ended around") > 0
