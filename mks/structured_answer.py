@@ -88,7 +88,7 @@ def _tr(text, lang: str) -> str:
     if not out:
         raise _Missing(t)
     from .script_check import days_kept, foreign
-    if (foreign(out, lang) not in (None, "hebrew") or not days_kept(t, out)) and out != t:
+    if (foreign(out, lang) not in (None, "hebrew") or not days_kept(t, out, lang)) and out != t:
         raise _Missing(t)                     # a corrupted translation is never shown (the model writes instead)
     return RR.transliterate(out, lang)
 

@@ -76,7 +76,7 @@ def ok(he: str, tr: str, lang: str) -> str | None:
     bad = foreign(tr, lang)
     if bad:
         return f"foreign script: {bad}"
-    if not days_kept(he, tr):
+    if not days_kept(he, tr, lang):
         return "weekday range changed (Sunday–Thursday)"
     letters = re.sub(r"[\W\d_]", "", tr)
     heb = len(_HEB.findall(tr))
@@ -109,9 +109,27 @@ def texts() -> list[str]:
     return list(seen)
 
 
+_DAY_NAMES = {   # Hebrew day letters, in the target language (an English hint was copied into Russian answers)
+    "en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "fr": ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi"],
+    "es": ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes"],
+    "ru": ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница"],
+    "am": ["እሁድ", "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ"],
+}
+
+
+def _days_for(text: str, lang: str) -> str:
+    """"א'–ה'" → "א'–ה' (воскресенье–четверг)": the day range's meaning in the language being written."""
+    from mks.llm import _DAY_RANGE
+    names = _DAY_NAMES.get(lang, _DAY_NAMES["en"])
+    order = "אבגדהו"
+    return _DAY_RANGE.sub(lambda m: f"{m.group(0)} ({names[order.index(m.group(1))]}–{names[order.index(m.group(2))]})"
+                          if m.group(1) in order and m.group(2) in order else m.group(0), text)
+
+
 def call(batch: list[str], lang: str) -> dict[str, str]:
     s = get_settings()
-    src = {str(i + 1): RR._days(t).replace("\"", "״") for i, t in enumerate(batch)}
+    src = {str(i + 1): _days_for(t, lang).replace("\"", "״") for i, t in enumerate(batch)}
     from mks.terminology import approved_terms
     system = PROMPT.format(lang=NAMES[lang]) + "\nControlled terms (use exactly these):\n" + approved_terms(lang)
     body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",

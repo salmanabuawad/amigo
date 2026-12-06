@@ -80,6 +80,54 @@
     "am": "ቢቱዋህ ሌኡሚ|ብሔራዊ ዋስትና|ብሄራዊ ኢንሹራንስ|Bituah Leumi|ቢቱዋ|ብሔራዊ|ብሄራዊ|ዋስትና"
    },
    "forbidden": {}
+  },
+  {
+   "id": "netanya",
+   "he": "נתניה",
+   "approved": {
+    "en": "Netanya",
+    "fr": "Netanya",
+    "es": "Netanya",
+    "ru": "Нетани",
+    "am": "ኔታንያ|ናታንያ"
+   },
+   "forbidden": {
+    "ru": "Нетн|Нетян|Натани|Нетанья",
+    "en": "Natanya|Netania\\b",
+    "fr": "Natanya|Netania\\b",
+    "es": "Natanya|Netania\\b",
+    "am": "ነትንያ|ኔትንያ|ናትንያ|ኔታኒያ|ነታንያ"
+   }
+  },
+  {
+   "id": "ulpan",
+   "he": "אולפן|אולפנים|האולפן|לאולפן|באולפן",
+   "approved": {
+    "en": "ulpan",
+    "fr": "oulpan|ulpan",
+    "es": "ulp[aá]n",
+    "ru": "ульпан",
+    "am": "ኡልፓን"
+   },
+   "forbidden": {
+    "en": "\\bstudio|workshop",
+    "fr": "\\bstudio|atelier",
+    "es": "estudio de|taller",
+    "ru": "студи|мастерск",
+    "am": "አውደ ጥበብ|ስቱዲዮ"
+   }
+  },
+  {
+   "id": "arnona",
+   "he": "ארנונה|בארנונה|הארנונה",
+   "approved": {
+    "en": "arnona|municipal (property )?tax|property tax",
+    "fr": "arnona|taxe (municipale|foncière|d'habitation)",
+    "es": "arnona|impuesto municipal",
+    "ru": "арнон|муниципальн\\w* налог",
+    "am": "አርኖና|የማዘጋጃ ቤት ግብር"
+   },
+   "forbidden": {}
   }
  ],
  "groups": [

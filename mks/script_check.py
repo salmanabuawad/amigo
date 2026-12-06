@@ -25,7 +25,10 @@ _RX = {k: re.compile(f"[{v}]") for k, v in _RANGES.items()}
 OWN = {"he": "hebrew", "ru": "cyrillic", "am": "ethiopic", "en": None, "fr": None, "es": None}
 
 _SUNDAY = re.compile(r"\bsunday|\bsun\b|\bdimanche|\bdim\b|\bdomingo|\bdom\b|воскресен|\bвс\b|እሁድ|እሑድ|ראשון", re.I)
-_MONDAY_FIRST = re.compile(r"\b(monday|lundi|lunes)\s*[-–—]|понедельник\w*\s*[-–—]|ሰኞ\s*[-–—]", re.I)
+_MONDAY_FIRST = re.compile(r"\b(monday|lundi|lunes)\s*[-–—]|понедельник\w*\s*[-–—]|ሰኞ\s*[-–—]|from monday|du lundi|de lunes|"
+                           r"с понедельника|ከሰኞ", re.I)
+_OWN_SUNDAY = {"fr": re.compile(r"dimanche", re.I), "es": re.compile(r"domingo", re.I),
+               "ru": re.compile(r"воскресен", re.I), "am": re.compile(r"እሁድ|እሑድ")}
 _HE_DAY_RANGE = re.compile(r"(?<![א-ת])א['׳]\s*[-–,]\s*[ב-ה]['׳]")
 
 
@@ -48,8 +51,19 @@ def foreign(text: str, lang: str | None) -> str | None:
     return None
 
 
-def days_kept(he: str, tr: str) -> bool:
-    """A Sunday–Thursday range (א'–ה') must stay a Sunday range in the translation (Amharic "ሰኞ-ሐሙስ" was wrong)."""
+def days_kept(he: str, tr: str, lang: str | None = None) -> bool:
+    """A Sunday–Thursday range (א'–ה') must stay a Sunday range in the translation (Amharic "ሰኞ-ሐሙס" was wrong; Russian
+    "с понедельника по четверг (Sunday–Thursday)" kept only the English hint): the language's own Sunday word, no
+    range starting on Monday, and no English day hint left in another language."""
     if not _HE_DAY_RANGE.search(he):
         return True
-    return bool(_SUNDAY.search(tr)) and not _MONDAY_FIRST.search(tr)
+    if _MONDAY_FIRST.search(tr):
+        return False
+    if lang and lang != "en":
+        own = _OWN_SUNDAY.get(lang)
+        if own and not own.search(tr):
+            return False
+        if re.search(r"\b(sunday|monday|thursday|friday)\b", tr, re.I) and lang not in ("he",):
+            return False
+        return True
+    return bool(_SUNDAY.search(tr))
