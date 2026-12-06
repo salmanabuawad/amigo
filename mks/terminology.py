@@ -30,13 +30,24 @@ def _data() -> dict:
     return d
 
 
+def _readable(pattern: str) -> str:
+    """A rendering pattern as words for the translator: "minist[eè]re de l.Ali?ya?h?" → "ministère de l'Aliyah"."""
+    x = re.sub(r"\[([^\]])[^\]]*\]", r"\1", pattern)          # [eè] → e … (first choice)
+    x = re.sub(r"\[([^\]]*)\]", r"\1", x)
+    x = re.sub(r"\\w\*|\\b|\\s\??|\(\?[^)]*\)", lambda m: " " if m.group(0).startswith("\\s") else "", x)
+    x = re.sub(r"\((?:[^()|]*\|)*([^()|]*)\)\??", lambda m: m.group(0).strip("()?").split("|")[0], x)
+    x = x.replace("?", "").replace("\\", "")
+    x = re.sub(r"(?<=\b[lLdD])\.(?=[A-ZÉa-zé])", "'", x)
+    return re.sub(r"\s+", " ", x).strip()
+
+
 def approved_terms(lang: str) -> str:
     """The dictionary as lines for the translator's instructions."""
     out = []
     for t in _data()["terms"]:
         if lang in t["approved"]:
-            first = t["approved"][lang].split("|")[0].replace("\\", "")
-            out.append(f"- {t['he'].split('|')[0]} = {first}")
+            forms = (t.get("display") or {}).get(lang) or " / ".join(_readable(x) for x in t["approved"][lang].split("|")[:3])
+            out.append(f"- {t['he'].split('|')[0]} = {forms}")
     return "\n".join(out)
 
 
@@ -58,7 +69,7 @@ def issues(source_he: str, text: str, lang: str) -> list[str]:
         ok = t["_ok"].get(lang)
         if ok and t["id"] != "oleh" and t["_he"].search(source_he) and not ok.search(text):
             out.append(f"'{t['id']}' not rendered with an approved term")
-    if lang in _LATIN and other_latin_language(text, lang):
+    if lang in _LATIN and (other_latin_language(text, lang) or english_in(text, lang)):
         out.append("a sentence in another language")
     return out
 
@@ -77,7 +88,7 @@ def answer_issues(answer: str, lang: str | None, source_he: str) -> list[str]:
     out = _forbidden(answer, lang) + _groups_added(source_he, answer, lang)
     if lang in _LATIN:
         for s in re.split(r"(?<=[.!?:;])\s+|\n+", answer):
-            if other_latin_language(s, lang):
+            if other_latin_language(s, lang) or english_in(s.split(":")[0], lang):
                 out.append(f"a sentence in another language: {s[:60]!r}")
                 break
     return out
@@ -93,6 +104,21 @@ _STOP = {
     "es": set("el la los las del de y para con quien que es son ser por no este estos han ha será puede o su usted sus "
               "ellos ella en al un una".split()),
 }
+
+
+_EN_ONLY = set("who which the from until within arrived years year months date and of with after before reached "
+               "retirement age immigrants new".split())
+
+
+def english_in(text: str, lang: str) -> bool:
+    """A short French / Spanish text that is in fact English ("Immigrants who arrived until 29.2.2024"): two or more
+    English-only words and none of the language's own function words."""
+    if lang not in ("fr", "es"):
+        return False
+    words = re.findall(r"[a-záéíóúñüàâçèêëîïôûœ']+", text.lower())
+    en = sum(w in _EN_ONLY for w in words)
+    own = sum(w in _STOP[lang] for w in words)
+    return en >= 2 and own == 0
 
 
 def other_latin_language(sentence: str, lang: str) -> bool:

@@ -333,12 +333,12 @@ def personal_until(text_he: str, aliyah, lang: str, today=None) -> str | None:
 
 
 EXCLUDED = {
-    "he": "לפי הכללים הרשמיים, הזכות \"{name}\" אינה חלה במצב שתיארתם: {why}",
-    "en": "Under the official rules, {name} does not apply in the situation you described: {why}",
-    "fr": "Selon les règles officielles, {name} ne s'applique pas dans votre situation : {why}",
-    "es": "Según las reglas oficiales, {name} no corresponde en la situación que describió: {why}",
-    "ru": "По официальным правилам {name} не предоставляется в описанной вами ситуации: {why}",
-    "am": "በኦፊሴላዊ ደንቦች መሠረት፣ {name} እርስዎ በገለጹት ሁኔታ አይሰጥም፦ {why}",
+    "he": "לא. לפי הכללים הרשמיים, אינכם זכאים ל\"{name}\" במצב שתיארתם: {why}",
+    "en": "No. Under the official rules, you are not eligible for {name} in the situation you described: {why}",
+    "fr": "Non. Selon les règles officielles, vous n'avez pas droit à {name} dans votre situation : {why}",
+    "es": "No. Según las reglas oficiales, usted no tiene derecho a {name} en la situación que describió: {why}",
+    "ru": "Нет. По официальным правилам вам не положено: {name} в описанной вами ситуации: {why}",
+    "am": "አይ። በኦፊሴላዊ ደንቦች መሠረት፣ እርስዎ በገለጹት ሁኔታ ለ{name} ብቁ አይደሉም፦ {why}",
 }
 CAPPED = {
     "he": "לפי הכללים הרשמיים, הזכות \"{name}\" אינה חלה במחיר שציינתם. התנאי: {why}",

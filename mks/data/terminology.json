@@ -21,10 +21,17 @@
    },
    "forbidden": {
     "en": "displaced|refugee|asylum",
-    "fr": "déplacé|réfugié|demandeur d.asile",
-    "es": "desplazado|refugiado|asilo",
+    "fr": "déplacé|réfugié|demandeur d.asile|nouvel immigrants",
+    "es": "desplazado|refugiado|asilo|nuevo inmigrantes",
     "ru": "беженц|перемещ[её]нн|вынужденн\\w* переселен",
     "am": "ተፈናቀ|ተፈናቃይ|ስደተኞች ተማሪ|ተሰደዱ ተማሪ|ጥገኝነት"
+   },
+   "display": {
+    "en": "new immigrant / new immigrants (oleh / olim)",
+    "fr": "nouvel immigrant / nouveaux immigrants (olé / olim)",
+    "es": "nuevo inmigrante / nuevos inmigrantes (olé / olim)",
+    "ru": "репатриант / репатрианты",
+    "am": "አዲስ ገቢ / አዲስ ገቢዎች"
    }
   },
   {
@@ -43,6 +50,13 @@
     "es": "polic[íi]a",
     "ru": "полици",
     "am": "ፖሊስ"
+   },
+   "display": {
+    "en": "Population and Immigration Authority (Ministry of the Interior)",
+    "fr": "Autorité de la population et de l'immigration (ministère de l'Intérieur)",
+    "es": "Autoridad de Población e Inmigración (Ministerio del Interior)",
+    "ru": "Управление народонаселения и иммиграции (МВД)",
+    "am": "የሕዝብ እና የኢሚግሬሽን ባለሥልጣን (የሀገር ውስጥ ጉዳይ ሚኒስቴር)"
    }
   },
   {
@@ -55,7 +69,14 @@
     "ru": "Министерств\\w*[^;,.]{0,15}(алии|репатриац|абсорбц|иммиграц)",
     "am": "የአሊያ|የስደት|የኢሚግሬሽን|የውህደት|ሚኒስቴር"
    },
-   "forbidden": {}
+   "forbidden": {},
+   "display": {
+    "en": "Ministry of Aliyah and Integration",
+    "fr": "ministère de l'Aliyah et de l'Intégration",
+    "es": "Ministerio de Aliá e Integración",
+    "ru": "Министерство алии и интеграции",
+    "am": "የአሊያ እና ውህደት ሚኒስቴር"
+   }
   },
   {
    "id": "housing-ministry",
@@ -67,7 +88,14 @@
     "ru": "Министерств\\w* строительства и жилищ|Министерств\\w* жилищного",
     "am": "የግንባታ እና የቤቶች ሚኒስቴር|የቤቶች ሚኒስቴር|የሕንፃ|የቤቶች|የመኖሪያ|ሚኒስቴር"
    },
-   "forbidden": {}
+   "forbidden": {},
+   "display": {
+    "en": "Ministry of Construction and Housing",
+    "fr": "ministère de la Construction et du Logement",
+    "es": "Ministerio de Construcción y Vivienda",
+    "ru": "Министерство строительства и жилищного хозяйства",
+    "am": "የግንባታ እና የቤቶች ሚኒስቴር"
+   }
   },
   {
    "id": "bituah-leumi",
@@ -79,7 +107,14 @@
     "ru": "Битуах Леуми|Институт национального страхования|национального страхования|Bituah Leumi|Битуах",
     "am": "ቢቱዋህ ሌኡሚ|ብሔራዊ ዋስትና|ብሄራዊ ኢንሹራንስ|Bituah Leumi|ቢቱዋ|ብሔራዊ|ብሄራዊ|ዋስትና"
    },
-   "forbidden": {}
+   "forbidden": {},
+   "display": {
+    "en": "Bituah Leumi (National Insurance Institute)",
+    "fr": "Bitouah Leumi (Institut national d'assurance)",
+    "es": "Bituaj Leumí (Instituto Nacional de Seguros)",
+    "ru": "Битуах Леуми (Институт национального страхования)",
+    "am": "ቢቱዋህ ሌኡሚ (ብሔራዊ ዋስትና ተቋም)"
+   }
   },
   {
    "id": "netanya",
@@ -97,6 +132,13 @@
     "fr": "Natanya|Netania\\b",
     "es": "Natanya|Netania\\b",
     "am": "ነትንያ|ኔትንያ|ናትንያ|ኔታኒያ|ነታንያ"
+   },
+   "display": {
+    "en": "Netanya",
+    "fr": "Netanya",
+    "es": "Netanya",
+    "ru": "Нетания (в Нетании)",
+    "am": "ኔታንያ"
    }
   },
   {
@@ -115,6 +157,13 @@
     "es": "\\btaller\\b",
     "ru": "студи|мастерск",
     "am": "አውደ ጥበብ|ስቱዲዮ"
+   },
+   "display": {
+    "en": "ulpan",
+    "fr": "oulpan",
+    "es": "ulpán",
+    "ru": "ульпан",
+    "am": "ኡልፓን"
    }
   },
   {
@@ -127,7 +176,14 @@
     "ru": "арнон|муниципальн\\w* налог",
     "am": "አርኖና|የማዘጋጃ ቤት ግብር"
    },
-   "forbidden": {}
+   "forbidden": {},
+   "display": {
+    "en": "arnona (municipal property tax)",
+    "fr": "arnona (taxe municipale)",
+    "es": "arnona (impuesto municipal)",
+    "ru": "арнона (муниципальный налог)",
+    "am": "አርኖና (የማዘጋጃ ቤት ግብር)"
+   }
   },
   {
    "id": "yoel-solomon",
@@ -141,6 +197,13 @@
    },
    "forbidden": {
     "am": "ዩኤል|ዮዔል"
+   },
+   "display": {
+    "en": "Yoel Solomon",
+    "fr": "Yoel Solomon",
+    "es": "Yoel Solomon",
+    "ru": "Йоэль Соломон",
+    "am": "ዮኤል ሰለሞን"
    }
   }
  ],

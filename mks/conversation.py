@@ -261,6 +261,18 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         query = f"{query} {llm.to_hebrew(query)}".strip()      # the sources are Hebrew: search in Hebrew too
     from .retrieval import _NAMES_CITY
     recs = RR.find(query, it.domains, city_named=bool(_NAMES_CITY.search(f"{question} {resolved}")))
+    prev_users = [m["content"] for m in hist if m["role"] == "user"]
+    if not recs and prev_users:
+        # a follow-up ("and how long can I use that benefit?", often in another language) that names no right keeps
+        # the conversation's subject: searched again with the previous question
+        prev = prev_users[-1]
+        prev_q = search_question(prev, [])
+        if not re.search(r"[\u0590-\u05FF]", prev_q):
+            prev_q = f"{prev_q} {llm.to_hebrew(prev_q)}".strip()
+        recs = RR.find(f"{prev_q} {query}", it.domains,
+                       city_named=bool(_NAMES_CITY.search(f"{prev} {question} {resolved}")))
+        if recs:
+            meta["carried_subject"] = True
     classified = it.kind                     # what the question itself said, before any record matched
     if recs:                                 # the record is more precise than the keywords about the domain
         it.domains = list(dict.fromkeys([str(recs[0].get("domain"))] + it.domains))
