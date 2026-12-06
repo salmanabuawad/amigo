@@ -47,3 +47,9 @@ author's mistake. None removes a fact the official source requires. Recorded her
 - **d10-08** (2026-12-06) — stricter (external review 72cd36b): the olim purchase-tax rates apply only to a home whose price does not exceed 20,183,565 ₪ (Kol Zchut, regulations 12/12A); the answer must state the cap.
   - before: `[{"all": ["0[.,]5\\s?%", "1[ ,.]?978[ ,.]?745"], "scope": "sentence"}, ["квартир|жиль|жил"]]`
   - after: `[{"all": ["0[.,]5\\s?%", "1[ ,.]?978[ ,.]?745"], "scope": "sentence"}, ["квартир|жиль|жил"], ["20[ ,.]?183[ ,.]?565"]]`
+
+## 2026-12-06 — d08-08, d15 (Bituach Leumi spelling)
+
+"Bituach Leumi" (with *ch*) is a common, correct transliteration of ביטוח לאומי in French and English texts; the
+expectation listed only "Bitouah / Bituah / Bitua'h". Added "Bituach" as an accepted alternative. No answer content
+changed.

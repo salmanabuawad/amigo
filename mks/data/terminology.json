@@ -110,9 +110,9 @@
     "am": "ኡልፓን"
    },
    "forbidden": {
-    "en": "\\bstudio|workshop",
-    "fr": "\\bstudio|atelier",
-    "es": "estudio de|taller",
+    "en": "\\bstudio\\b|workshop",
+    "fr": "\\bstudio\\b|atelier",
+    "es": "\\btaller\\b",
     "ru": "студи|мастерск",
     "am": "አውደ ጥበብ|ስቱዲዮ"
    }
@@ -128,6 +128,20 @@
     "am": "አርኖና|የማዘጋጃ ቤት ግብር"
    },
    "forbidden": {}
+  },
+  {
+   "id": "yoel-solomon",
+   "he": "יואל סולומון|יואל סלומון",
+   "approved": {
+    "en": "Yoel Solomon",
+    "fr": "Yoel Solomon",
+    "es": "Yoel Solomon",
+    "ru": "Йоэль Соломон|Йоэля Соломона",
+    "am": "ዮኤል ሰለሞን|ዮኤል ሶሎሞን"
+   },
+   "forbidden": {
+    "am": "ዩኤል|ዮዔል"
+   }
   }
  ],
  "groups": [

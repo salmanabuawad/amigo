@@ -467,6 +467,15 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 meta["facts_left"] = len(remaining)
                 partial = partial or bool(core_left)
             t.add({"completion_ms": round((perf_counter() - c0) * 1000)})
+        if written and recs and used_record:
+            # a cap that limits the stated benefit is always said as a condition (external QA d10-08, boundary tests)
+            caps_left = RR.unstated_caps(recs[0], " ".join(written))
+            if caps_left:
+                from . import structured_answer as SA
+                det = SA.fact_sentences(caps_left[:2], language)
+                for sentence in det if det is not None else llm.complete(" ".join(written), caps_left[:2], language, sources_text):
+                    written.append(sentence)
+                    yield {"type": "delta", "text": sentence + " "}
         if written:
             answer = " ".join(written)
             # BUG-009: the sources the answer actually cites (records first, then passages)

@@ -100,6 +100,8 @@ def aspects(question: str) -> set[str]:
     a = {k for k, rx in _ASPECT.items() if rx.search(question)}
     if RR._CONTACT_Q.search(question) and not _HOURS_COUNT.search(question):   # "how many hours a week" is a quantity
         a.add("contact")
+    if RR._ACTION_Q.search(question):
+        a.add("procedure")             # "what do I need to do to get …" asks for the steps
     if "procedure" in a and "documents" in a:
         a.discard("procedure")         # "which documents do I need to apply" asks for the documents
     return a
@@ -201,6 +203,9 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
         if rec.get("procedure_he"):
             out.append(_sentence(_tr(rec["procedure_he"], lang), lang, "procedure"))
             used |= set(map(str, rec["procedure_he"]))
+        if rec.get("documents_he") and "documents" not in asked:      # applying needs the documents too
+            out.append(_sentence(_tr(rec["documents_he"], lang), lang, "documents"))
+            used |= set(map(str, rec["documents_he"]))
         if rec.get("contact_he") and "documents" not in asked:
             out.append(_sentence(_tr(rec["contact_he"], lang), lang, "contact"))
     facts: list[str] = []

@@ -681,6 +681,24 @@ def mandatory_conditions(v: dict) -> list[str]:
     return [str(e) for e in v.get("eligibility_he") or [] if _CAP.search(str(e))]
 
 
+def unstated_caps(rec: dict, answer: str) -> list[str]:
+    """The cap conditions of the variants whose benefit the answer states, when the cap amount is not said as a
+    condition (in a sentence that is not a list of rates): a bracket boundary alone is not the condition."""
+    have = set(_atoms(answer))
+    sents = [re.sub(r"[,\s.]", "", x) for x in re.split(r"(?<=[.!?;።])\s+|\n+", answer) if "%" not in x]
+    out = []
+    for v in rec.get("variants") or []:
+        ben = _atoms(str(v.get("benefit_he") or ""))
+        if len(ben) < 2 or len(ben & have) < 0.75 * len(ben):
+            continue
+        for cond in mandatory_conditions(v):
+            amounts = {n.replace(",", "") for n in _atoms(cond)
+                       if not re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{2,4}", n) and len(n.replace(",", "")) >= 5}
+            if any(not any(n in x for x in sents) for n in amounts) and cond not in out:
+                out.append(cond)
+    return out
+
+
 def caps(v: dict) -> list[tuple[str, int]]:
     """(condition text, the amount it caps at) for "not exceeding / up to N ₪" conditions."""
     out = []
