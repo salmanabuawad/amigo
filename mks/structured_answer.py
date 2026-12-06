@@ -20,7 +20,7 @@ from . import rights_records as RR
 I18N = Path(__file__).parent / "data" / "rights" / "i18n"
 
 ASPECTS = {
-    "amount": r"כמה (כסף|זה|עולה|מקבל|משלמ|הנחה|מס)|סכום|גובה ה|כמה אחוז|מה (המס|שיעור|גובה)|שיעור המס|how much|amount|"
+    "amount": r"כמה (כסף|זה|עולה|מקבל|משלמ|הנחה|מס|שעות)|how many hours|combien d.heures|cu[aá]ntas horas|сколько часов|ስንት ሰዓት|סכום|גובה ה|כמה אחוז|מה (המס|שיעור|גובה)|שיעור המס|how much|amount|"
               r"what (is the )?tax|tax rate|which tax|quel (est le )?(taux|imp[ôo]t|montant)|qu[eé] impuesto|tasa|какой налог|ставк|"
               r"combien|montant|cu[aá]nto (es|dinero|recib|pag)|"
               r"importe|monto|сколько (денег|стоит|получ|плат)|размер|сумм|ምን ያህል (ገንዘብ|ብር)|መጠን",
@@ -43,6 +43,8 @@ _HE_MONTHS = "ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|�
 _HAS_DATE = re.compile(r"\d{1,2}[./]\d{1,2}([./]\d{2,4})?|\d{1,2}\s*ב?(" + _HE_MONTHS + ")")
 _LANG_Q = re.compile(r"שפה|שפות|באיזו שפה|languages?|langues?|idiomas?|язык|ቋንቋ", re.I)
 _LANG_NAMES = re.compile(r"אנגלית|רוסית|צרפתית|אמהרית|ספרדית|ערבית|English|Russian|French|Amharic|Spanish")
+# "(החל ב-01.01.2026)": when a figure took effect, not when the resident can act
+_EFFECTIVE = re.compile(r"\(?\s*(החל|בתוקף|נכון ל)\s*(ב|מ|מה|מיום)?-?\s*\d{1,2}[./]\d{1,2}[./]\d{2,4}\s*\)?")
 _HAS_AMOUNT = re.compile(r"₪|%|ש\"ח|שקל")
 
 L = {   # sentence labels
@@ -91,9 +93,12 @@ def _tr(text, lang: str) -> str:
     return RR.transliterate(out, lang)
 
 
+_HOURS_COUNT = re.compile(r"כמה שעות|how many hours|combien d.heures|cu[aá]ntas horas|сколько часов|ስንት ሰዓት", re.I)
+
+
 def aspects(question: str) -> set[str]:
     a = {k for k, rx in _ASPECT.items() if rx.search(question)}
-    if RR._CONTACT_Q.search(question):
+    if RR._CONTACT_Q.search(question) and not _HOURS_COUNT.search(question):   # "how many hours a week" is a quantity
         a.add("contact")
     if "procedure" in a and "documents" in a:
         a.discard("procedure")         # "which documents do I need to apply" asks for the documents
@@ -137,7 +142,7 @@ def _relevant_items(rec: dict, shown: list[dict], search: str, asked: set[str], 
         if len(t) < 6 or t == "None" or t in used:
             continue
         score = sum(idf.get(w, 0) for w in qw & set(RR._words(t)))
-        if "date" in asked and _HAS_DATE.search(t):
+        if "date" in asked and _HAS_DATE.search(_EFFECTIVE.sub("", t)):
             score += 4
         if "amount" in asked and _HAS_AMOUNT.search(t):
             score += 3
@@ -181,7 +186,7 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
     used: set[str] = set()
     omitted: set[str] = set()       # facts left out on purpose: the question asks about something else
 
-    if "contact" in asked and not asked & {"amount", "duration", "eligibility", "documents", "date"}:
+    if "contact" in asked and not asked & {"amount", "duration", "eligibility", "documents", "date", "procedure"}:
         if not rec.get("contact_he"):
             return None
         return _sentence(f"{name} — {_tr(rec['contact_he'], lang)}", lang)
