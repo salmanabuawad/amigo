@@ -31,7 +31,7 @@ ASPECTS = {
     "documents": r"מסמכ|אישורים|documents?|papers|pi[èe]ces|justificatif|documentos|papeles|документ|справк|ሰነድ",
     "procedure": r"איך|כיצד|הגש|לרשום|רושמ|להירשם|לממש|מממש|how (do|can|to)|apply|register|claim|comment|demande|"
                  r"s.inscrire|c[oó]mo|solicit|inscrib|как (подать|получить|оформить|записаться)|подать|оформ|"
-                 r"እንዴት|ማመልከ",
+                 r"እንዴት|ማመልከ|መመዝገብ|እመዘገባ|ልመዘገብ|ይመዘገባ|ምዝገባ|ተመዝገብ",
     "eligibility": r"מי זכאי|האם (אני )?זכאי|זכאי|זכאית|מגיע לי|למי מגיע|who (is|can be) eligible|eligib|am i entitled|"
                    r"who can get|qui a droit|ai-je droit|[ée]ligib|qui peut|qui[eé]n tiene derecho|tengo derecho|"
                    r"qui[eé]n puede|кто имеет право|имею ли|положен|кому положено|могу ли|можно ли (мне|нам) получить|"
