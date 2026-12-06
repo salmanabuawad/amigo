@@ -436,7 +436,8 @@ _KNOWN = {
                      r"мать-одиночка|отец-одиночка|ያገባ|ብቸኛ ወላጅ",
     "apartment_size": r"\d+\s*(מ\"?ר|מטר|m2|m²|sqm|square|mètres|metros|кв|ካሬ)",
     "military_status": r"חייל|גיוס|שירות|soldier|army|idf|armée|soldado|ejército|солдат|арми|ወታደ",
-    "student_status": r"סטודנט|לומד|student|étudiant|estudiant|студент|ተማሪ",
+    "student_status": r"סטודנט|לומד|ללמוד|לימודי|תואר|אוניברסיט|מכללה|student|studies|study|degree|universit|college|"
+                      r"étudiant|études|diplôme|licence|estudiant|estudi|carrera|título|студент|учёб|учеб|вуз|диплом|ተማሪ|ዲግሪ|ዩኒቨርሲቲ",
     "health_status": r"נכות|חול|disab|sick|handicap|malad|discapacid|enferm|инвалид|болез|አካል ጉዳ",
 }
 
@@ -482,10 +483,17 @@ def _exception_variant(v: dict, told: list[str]) -> bool:
             and not re.search(r"הכנסה|קצב|קיום|נתמכ|income|revenu|ingreso|доход|ገቢ|subsist", said, re.I))
 
 
+_ACTION_Q = re.compile(r"מה (לעשות|עושים|עליי לעשות|צריך לעשות|אפשר לעשות)|למי (לפנות|פונים)|what (should|do|can|must) (i|we) do|"
+                       r"que (dois-je|devons-nous|faut-il) faire|que faire|qué (hago|debo hacer|tengo que hacer|puedo hacer)|"
+                       r"что (делать|мне делать|нужно сделать|нам делать)|ምን (ላድርግ|ማድረግ|እናድርግ)", re.I)
+
+
 def clarification(recs: list[dict], told: list[str], lang: str) -> str | None:
     """The one question that tells which of a right's eligibility variants applies to the resident, when they have
     not said it yet (only for the right asked about; never an identifying detail)."""
     have = known_facts(told)
+    if told and _ACTION_Q.search(told[0]):
+        return None                                   # "what should I do": the steps apply to every group
     # a question is asked only while it can still tell the GENERAL rules apart. Special-case variants (soldiers,
     # seniors, low income, …) are exceptions the answer states; asking the resident about them after a complete
     # answer is an unnecessary question (external QA d02-01, d02-02, d02-08). One general rule left (after the aliyah
