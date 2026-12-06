@@ -37,6 +37,8 @@ public sealed class KioskWindow : Window
     DateTime _lastActivity = DateTime.MinValue, _sessionStart = DateTime.MinValue, _nextRetry = DateTime.MinValue,
              _lastStatus = DateTime.MinValue, _adminHoldStart = DateTime.MinValue;
     long _lastControlSeq = -1;
+    string? _siteVersion;
+    DateTime _nextSiteCheck = DateTime.MinValue;
     Dictionary<string, object> _devices = [];
 
     public KioskWindow()
@@ -166,6 +168,8 @@ public sealed class KioskWindow : Window
             if (e.IsSuccess && e.HttpStatusCode is >= 200 and < 400)
             {
                 _pageLoaded = true;
+                _siteVersion = null;                 // the version just loaded is read at the next check
+                _nextSiteCheck = DateTime.UtcNow.AddSeconds(30);
                 _reconnect.Reset();
                 HideOverlay();
                 SetState(KioskState.IDLE);
@@ -214,6 +218,24 @@ public sealed class KioskWindow : Window
         ShowOverlay("unavailable");
         if (_webReady && _web.CoreWebView2.Source != "about:blank") _web.CoreWebView2.Navigate("about:blank");  // stops mic & audio
         _nextRetry = DateTime.UtcNow + _reconnect.Next(DateTime.UtcNow);
+    }
+
+    /// <summary>The page's version as the server states it (ETag / Last-Modified of the application URL); when it
+    /// differs from the one loaded, the site is reloaded (only between visitors).</summary>
+    async Task CheckSiteVersion()
+    {
+        try
+        {
+            using var r = await _probe.SendAsync(new HttpRequestMessage(HttpMethod.Head, _cfg.AppUrl));
+            var v = r.Headers.ETag?.Tag ?? r.Content.Headers.LastModified?.ToString("R");
+            if (string.IsNullOrEmpty(v)) return;
+            if (_siteVersion is null) { _siteVersion = v; return; }
+            if (v == _siteVersion || _state != KioskState.IDLE) return;
+            OpLog.Info("site.updated", "reloading the new version of the site");
+            _siteVersion = v;
+            await Connect();
+        }
+        catch (Exception) { /* checked again later */ }
     }
 
     // ------------------------------------------------------------------------------------------ page messages
@@ -334,6 +356,13 @@ public sealed class KioskWindow : Window
         if (_overlayKind is "disabled" or "maintenance" or "closed") { HideOverlay(); _ = Connect(); return; }
 
         if (_state == KioskState.OFFLINE && now >= _nextRetry) { _ = Connect(); return; }
+
+        // a new version of the site (its page changed on the server): reload it while nobody is using the kiosk
+        if (_state == KioskState.IDLE && _pageLoaded && now >= _nextSiteCheck)
+        {
+            _nextSiteCheck = now.AddMinutes(5);
+            _ = CheckSiteVersion();
+        }
 
         // inactivity: no touch and no sound for the configured time
         if (_state is KioskState.ACTIVE_SESSION or KioskState.USER_DETECTED && !_playingAudio && !AdminOpen
