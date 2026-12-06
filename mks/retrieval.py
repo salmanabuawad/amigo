@@ -269,7 +269,8 @@ _HE_STOP = set("""
 _HE_PREFIX = re.compile(r"^(?:ו?(?:ש|כש|מ|ב|ל|כ|ה)|ו)(?=[\u0590-\u05FF]{4,})")
 
 
-_NAMES_CITY = re.compile(r"נתניה|עירי(י)?ה|אגף הקליטה|netanya|municipality|klita department|נתני", re.I)
+_NAMES_CITY = re.compile(r"נתניה|עירי(י)?ה|אגף הקליטה|netanya|netania|natanya|municipality|klita department|נתני|"
+                         r"mairie|municipalit|municipalidad|municipio|ayuntamiento|нетани|муниципалитет|мэри|ናታንያ|ኔታንያ|ናታኒያ|ማዘጋጃ", re.I)
 
 
 # words that say who asks or where, not what about ("new", "resident", "live"): not the question's subject
