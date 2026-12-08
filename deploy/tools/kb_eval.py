@@ -19,24 +19,24 @@ import time
 # (case id, question, first source external id, [required patterns: each "a|b" means any], [forbidden patterns])
 CASES = [
     # ---------------------------------------------------------------- Netanya: arnona (the case that started this)
-    ("arnona-he-1", "הנחת ארנונה בנתניה", "manual:arnona", ["81", "100"], ["90%", "תושבים חוזרים זכאי"]),
-    ("arnona-he-2", "כמה הנחה בארנונה מקבל עולה חדש?", "manual:arnona", ["81", "100", "24"], ["90%"]),
-    ("arnona-he-3", "אני עולה חדש עם דירה של 120 מטר, כמה הנחה בארנונה?", "manual:arnona", ["81", "100", r"20|השאר|יתר"], ["90%"]),
+    ("arnona-he-1", "הנחת ארנונה בנתניה", "manual:arnona", ["81", "100"], ["תושבים חוזרים זכאי"]),
+    ("arnona-he-2", "כמה הנחה בארנונה מקבל עולה חדש?", "manual:arnona", ["81", "100", "24"], []),
+    ("arnona-he-3", "אני עולה חדש עם דירה של 120 מטר, כמה הנחה בארנונה?", "manual:arnona", ["81", "100", r"20|השאר|יתר"], []),
     ("arnona-he-4", "לכמה זמן מקבלים הנחה בארנונה?", "manual:arnona", [r"שנה אחת|שנה", "24"], []),
     ("arnona-he-5", "אני תושב חוזר, מגיעה לי הנחה בארנונה?", ("manual:arnona", "manual:olim-dept"), [r"עול(ה|ים) חד"], [r"תושבים חוזרים זכאים להנחה"]),
     # Hebrew forms of one root (the owner's example: הנחה / הנחת / הנחות) and prefix letters
-    ("forms-1", "אילו הנחות יש בארנונה לעולים?", "manual:arnona", ["81"], ["90%"]),
+    ("forms-1", "אילו הנחות יש בארנונה לעולים?", "manual:arnona", ["81"], []),
     ("forms-2", "הנחת ארנונה לעולה", "manual:arnona", ["81"], []),
     ("forms-3", "מה הזכאות של עולה חדש להנחה בארנונה?", "manual:arnona", ["81"], []),
     ("forms-4", "ההנחות בארנונה בעיריית נתניה", "manual:arnona", ["81"], []),
     ("forms-5", "זכויות עולים בארנונה", "manual:arnona", ["81"], []),
-    ("arnona-en", "What arnona discount do I get in Netanya?", "manual:arnona", ["81", "100"], ["90%", r"returning residents (are|get)"]),
-    ("arnona-ru", "Какая скидка на арнону в Нетании?", "manual:arnona", ["81", "100"], ["90%"]),
-    ("arnona-fr", "Quelle réduction d'arnona pour un nouvel immigrant à Netanya ?", "manual:arnona", ["81", "100"], ["90%"]),
-    ("arnona-es", "¿Qué descuento de arnona tiene un nuevo inmigrante en Netanya?", "manual:arnona", ["81", "100"], ["90%"]),
-    ("arnona-am", "በናታንያ ለአዲስ ስደተኛ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81", "100"], ["90%"]),
-    ("arnona-am-2", "ለኦሌ የአርኖና ቅናሽ ለምን ያህል ጊዜ ነው?", "manual:arnona", ["81|24"], ["90%"]),
-    ("arnona-am-3", "120 ካሬ ሜትር ቤት አለኝ፣ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81", "100"], ["90%"]),
+    ("arnona-en", "What arnona discount do I get in Netanya?", "manual:arnona", ["81", "100"], [r"returning residents (are|get)"]),
+    ("arnona-ru", "Какая скидка на арнону в Нетании?", "manual:arnona", ["81", "100"], []),
+    ("arnona-fr", "Quelle réduction d'arnona pour un nouvel immigrant à Netanya ?", "manual:arnona", ["81", "100"], []),
+    ("arnona-es", "¿Qué descuento de arnona tiene un nuevo inmigrante en Netanya?", "manual:arnona", ["81", "100"], []),
+    ("arnona-am", "በናታንያ ለአዲስ ስደተኛ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81", "100"], []),
+    ("arnona-am-2", "ለኦሌ የአርኖና ቅናሽ ለምን ያህል ጊዜ ነው?", "manual:arnona", ["81|24"], []),
+    ("arnona-am-3", "120 ካሬ ሜትር ቤት አለኝ፣ የአርኖና ቅናሽ ስንት ነው?", "manual:arnona", ["81", "100"], []),
     ("contact-am", "የክሊታ ክፍል ስልክ ቁጥር ስንት ነው?", "manual:contact", ["09-9678142"], []),
     ("fair-am", "ዓውደ ርዕዩ መቼ ነው?", "manual:fair-2026", ["9.12.2026"], []),
     # ---------------------------------------------------------------- Netanya: contact details
@@ -139,6 +139,12 @@ def run(only: str | None) -> int:
                 probs.append(f"sources {srcs}, expected {first}")
             probs += [f"missing /{p}/" for p in need if not re.search(p, answer, re.I)]
             probs += [f"must not say /{p}/" for p in never if re.search(p, answer, re.I)]
+            # Netanya's numbers only (owner 2026-12-08): never the national "up to 90%"; Netanya's own 90% (the
+            # income-test table) only with its income condition
+            if re.search(r"(עד|up to|до|jusqu.à|hasta( el)?)\s*90\s*%", answer, re.I):
+                probs.append("the national 'up to 90%' figure")
+            elif re.search(r"90\s*%", answer) and not re.search(r"הכנס|income|revenu|ingreso|доход|ገቢ", answer, re.I):
+                probs.append("90% without its income condition")
             if re.search(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]", answer):
                 probs.append("Arabic letters in the answer")
             fails += bool(probs)

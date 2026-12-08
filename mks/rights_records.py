@@ -212,11 +212,32 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
     scored.sort(key=lambda x: -x[0])
     if not scored:
         return []
+    scored = _netanya_rules(scored)
     top = scored[0][0]
     second = scored[1][0] if len(scored) > 1 else 0.0
     # how sure the search is: the share of the question the record covers, and its lead over the next record
     return [{**r, "_cover": round(cv, 3), "_lead": round(sc / second, 2) if second else 99.0} if i == 0 else r
             for i, (sc, cv, r) in enumerate(scored) if sc >= 0.6 * top][:k]
+
+
+def _netanya_rules(scored: list[tuple]) -> list[tuple]:
+    """Netanya's numbers only (owner 2026-12-08: "stick to Netanya numbers"): a national record whose resolved conflict
+    says the city's own record applies to Netanya residents (arnona: the national "up to 90%" → Netanya's 81%) is
+    replaced by that record, in its place; never both."""
+    have = {r["id"] for _, _, r in scored}
+    out = []
+    for sc, cv, r in scored:
+        if not str(r.get("geography", "")).endswith("netanya"):
+            own = [x for c in r.get("conflicts") or [] if c.get("resolved")
+                   for x in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", str(c.get("resolution_he") or ""))
+                   if (rec := by_id(x)) and str(rec.get("geography", "")).endswith("netanya")]
+            if own:
+                if own[0] not in have:
+                    have.add(own[0])
+                    out.append((sc, cv, by_id(own[0])))
+                continue
+        out.append((sc, cv, r))
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ for the model
