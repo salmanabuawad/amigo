@@ -151,6 +151,9 @@ def _time(m: re.Match) -> str:
     return f"{h}" if mi == 0 else (f"{h} וחצי" if mi == 30 else f"{h} ו{mi}")
 
 
+_CONSTRUCT_NEXT = r"(?!\s+ה?(ספר|חולים|כנסת|משפט|אבות|תמחוי|קפה|מרקחת|דין|עלמין|מלאכה|ספרות|כלא|הארחה|מגורים|עסק)(?![\u0590-\u05FF]))"
+
+
 def _hebrew(t: str) -> str:
     """Hebrew a voice reads well: dates with month names, ranges with "עד", "אחוז", decimals and abbreviations in words,
     times ("10:00" -> עשר), day ranges ("א'–ה'" -> ראשון עד חמישי), no source references ("[1]")."""
@@ -185,7 +188,9 @@ def _hebrew(t: str) -> str:
 
 _BAYIT_FORMS = {"": "בַּיִת", "ב": "בַּבַּיִת", "כ": "כְּבַיִת", "ל": "לַבַּיִת", "ה": "הַבַּיִת", "מה": "מֵהַבַּיִת", "ו": "וּבַיִת",
                 "וב": "וּבַבַּיִת", "בה": "בַּבַּיִת", "לה": "לַבַּיִת", "וה": "וְהַבַּיִת"}
-_BAYIT = re.compile(r"(?<![\u0590-\u05FF])(מה|וב|בה|לה|וה|[בכלהו]?)בית(?=\s*[.,!?;:)]|\s*$|\s+ה[\u05D0-\u05EA])")
+# not before a definite construct noun: "בבית החולים", "בבית הכנסת" are "be-veit" (only "הבית החדש" is "bayit")
+_BAYIT = re.compile(r"(?<![\u0590-\u05FF])(מה|וב|בה|לה|וה|[בכלהו]?)בית(?=\s*[.,!?;:)]|\s*$|\s+ה[\u05D0-\u05EA]|"
+                    r"\s+של(י|ך|ו|ה|נו|כם|כן|הם|הן)(?![\u0590-\u05FF]))" + _CONSTRUCT_NEXT)
 
 
 def speakable(text: str, lang: str) -> str:
