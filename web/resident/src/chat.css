@@ -1108,3 +1108,17 @@ body.typing-mode .tabbar { display: none; }
   .back-btn { width: clamp(64px, 8.4vw, 100px); height: clamp(64px, 8.4vw, 100px); top: 2vh; inset-inline-start: 3vw; }
   .back-btn svg { width: 42%; height: 42%; }
 }
+
+/* =================================================================== /switch: the AI server bar on top of the chat */
+.switch-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px;
+  padding: 8px 12px; background: #0B2545; color: #fff; font: 600 14px/1.3 var(--font); z-index: 50;
+  padding-top: max(8px, env(safe-area-inset-top)); }
+.switch-title { opacity: .8; font-weight: 600; }
+.switch-seg { display: inline-flex; background: rgb(255 255 255 / .12); border-radius: 999px; padding: 3px; gap: 2px; }
+.switch-seg button { font: inherit; color: #fff; background: none; border: 0; border-radius: 999px; padding: 6px 14px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
+.switch-seg button[aria-pressed="true"] { background: #fff; color: #0B2545; }
+.switch-seg button:focus-visible { outline: 2px solid #FFC107; outline-offset: 2px; }
+.switch-dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa7b7; display: inline-block; }
+.switch-dot.up { background: #2EC27E; } .switch-dot.down { background: #E5484D; }
+.switch-now { opacity: .9; font-weight: 500; } .switch-now b { font-weight: 700; }

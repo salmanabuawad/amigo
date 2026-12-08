@@ -94,6 +94,17 @@ export async function speak(text: string, language: Lang, format: string): Promi
   });
 }
 
+/** The AMIGO node (AI server) that wrote the last answer, from the web server's X-Amigo-Node header ("pc", "pod");
+ *  shown by the switch bar on /switch (components/SwitchBar.tsx). */
+export const lastNode = (() => {
+  let v = ''; const subs = new Set<(n: string) => void>();
+  return {
+    get: () => v,
+    set: (n: string | null) => { if (n && n !== v) { v = n; subs.forEach((f) => f(v)); } },
+    on: (f: (n: string) => void) => { subs.add(f); return () => { subs.delete(f); }; },
+  };
+})();
+
 export const waitingUrl = (lang: Lang, fmt: string) => `/api/public/voice/waiting?lang=${lang}&fmt=${fmt}`;
 
 /** POST /api/public/chat/stream and hand each SSE event (`sources`, `delta`, `done`) to onEvent. Resolves with the
@@ -105,6 +116,7 @@ export async function streamChat(
   const r = await fetch('/api/public/chat/stream', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   });
+  lastNode.set(r.headers.get('X-Amigo-Node'));
   if (!r.ok || !r.body) return { ok: false, status: r.status };
   const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = '';
   for (;;) {

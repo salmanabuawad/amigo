@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useUi } from './engine';
 import { VoiceScreen } from './components/VoiceScreen';
 import { WelcomeLangs, WelcomeScreen } from './components/Welcome';
+import { SWITCH_PAGE, SwitchBar } from './components/SwitchBar';
 
 export function App() {
   const s = useUi();
@@ -11,6 +12,7 @@ export function App() {
   useEffect(() => { if (view.current) view.current.scrollTop = 0; }, [s.screen, s.welcomeKey]);
   return (
     <>
+      {SWITCH_PAGE ? <SwitchBar /> : null}
       <main className="view" id="view" tabIndex={-1} ref={view}>
         {s.screen === 'voice' ? <VoiceScreen />
           : s.screen === 'welcome' ? <WelcomeScreen />
