@@ -47,7 +47,9 @@ TERMS = """Official names (write them like this):
 PROMPT = ("You translate official Israeli rights information from Hebrew into {lang} for new immigrants. Translate "
           "faithfully and plainly: keep every number, amount, date, percentage, phone number and condition exactly; add "
           "nothing, drop nothing, no explanations. Write every number and date exactly as in the Hebrew (1.1.2022 stays "
-          "1.1.2022, 09-9678142 stays 09-9678142); do not turn words into numbers.\n" + TERMS + "\nYou get a JSON object {{\"1\": hebrew, \"2\": hebrew, "
+          "1.1.2022, 09-9678142 stays 09-9678142); do not turn words into numbers. ראשון, שני, שלישי, רביעי, חמישי "
+          "without יום / ימי / א'–ה' are ordinals (first, second, third, fourth, fifth: \"חמישי ואילך\" = the fifth child "
+          "and on), never weekdays.\n" + TERMS + "\nYou get a JSON object {{\"1\": hebrew, \"2\": hebrew, "
           "...}}. Answer with the same keys and the {lang} translations: {{\"1\": translation, ...}}.")
 
 _HEB = re.compile(r"[א-ת]")
@@ -58,6 +60,17 @@ def atoms(t: str) -> set[str]:
     return RR._atoms(t)
 
 
+_HE_NUMBER_WORDS = {
+    1: r"(?<![א-ת])(אחד|אחת|שנה|חודש|יום|שבוע|הראשון|הראשונה)(?![א-ת])",
+    2: r"שנתיים|חודשיים|יומיים|שבועיים|(?<![א-ת])(שניים|שתיים|שני|שתי|השני|השנייה|השניה)(?![א-ת])",
+    3: r"(?<![א-ת])(שלוש|שלושה|השלישי|השלישית)(?![א-ת])", 4: r"(?<![א-ת])(ארבע|ארבעה|הרביעי|הרביעית)(?![א-ת])",
+    5: r"(?<![א-ת])(חמש|חמישה|החמישי|החמישית)(?![א-ת])", 6: r"(?<![א-ת])(שש|שישה|השישי|השישית)|חצי שנה",
+    7: r"(?<![א-ת])(שבע|שבעה|השביעי|השביעית)(?![א-ת])", 8: r"(?<![א-ת])(שמונה|השמיני|השמינית)(?![א-ת])",
+    9: r"(?<![א-ת])(תשע|תשעה|התשיעי|התשיעית)(?![א-ת])", 10: r"(?<![א-ת])(עשר|עשרה|העשירי|העשירית)(?![א-ת])",
+    12: r"(?<![א-ת])שנה(?![א-ת])", 18: r"שנה וחצי",
+}
+
+
 def ok(he: str, tr: str, lang: str) -> str | None:
     """None when the translation passes; otherwise why not."""
     if not tr or not tr.strip():
@@ -66,6 +79,9 @@ def ok(he: str, tr: str, lang: str) -> str | None:
     if miss:
         return f"numbers missing: {sorted(miss)}"
     extra = atoms(tr) - atoms(he) - atoms(RR._days(he))
+    # a number written as a Hebrew word ("שנתיים", "שבעה", "השביעי") may be a digit in the translation
+    extra = {n for n in extra if not (n.isdigit() and int(n) in _HE_NUMBER_WORDS
+                                      and re.search(_HE_NUMBER_WORDS[int(n)], he))}
     if extra:
         return f"numbers added: {sorted(extra)}"
     from mks.script_check import days_kept, foreign

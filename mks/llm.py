@@ -380,7 +380,9 @@ private ulpan voucher / bon pour oulpan privé / bono para ulpán privado / ва
 vocational training / formation professionnelle / formación profesional / профобучение = הכשרה מקצועית
 purchase tax / taxe d'acquisition / impuesto de compra / налог на покупку = מס רכישה
 returning resident / résident de retour / residente que regresa / возвращающийся житель = תושב חוזר
-daycare / crèche / guardería / ясли = מעון יום"""
+daycare / crèche / guardería / ясли = מעון יום
+bagrut (matriculation exams) / bac / ባግሩት / багрут = בגרות
+child allowance, monthly allowance per child / allocation familiale / asignación por hijo / пособие на детей / የልጆች አበል = קצבת ילדים"""
 
 
 def to_hebrew(question: str) -> str:

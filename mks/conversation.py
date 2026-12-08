@@ -345,6 +345,29 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         # (measured on the 196 QA questions with an expected record: 99 of 155 right matches pass, 8 of 40 wrong ones;
         # below it the model sees both records and the passages)
         sure = primary.get("_cover", 0) >= SURE_COVER and primary.get("_lead", 0) >= SURE_LEAD
+        # a question with several parts — several people ("me and my brother, a returning resident"), or several
+        # rights ("how long for National Insurance, and for health insurance?") — each part composed from its own
+        # verified record (mks/multipart.py); otherwise the paths below
+        if not picked and _structured_answers_on(db) and classified in ("specific", "procedure", "personal", "municipal", "unknown"):
+            from . import multipart as MP
+            mp = None
+            if primary.get("_cover", 0) >= SURE_COVER:
+                mp = MP.answer_people(question, primary, query, language, it.domains)
+            if mp is None:
+                mp = MP.answer_rights(question, language, it.domains, told_texts, aliyah,
+                                      lambda q: llm.to_hebrew(search_question(q, [])),
+                                      city_named=bool(_NAMES_CITY.search(f"{question} {resolved}")))
+            if mp:
+                text, mrecs = mp
+                t.mark("context_ms")
+                yield {"type": "sources", "verified": True, "sources": RR.sources(mrecs), "under_review":
+                       any(not c.get("resolved") for r in mrecs for c in r.get("conflicts") or []), "query": query,
+                       "language": language, "final": True}
+                yield {"type": "delta", "text": text}
+                meta.update(records=[r["id"] for r in mrecs], conflict=False, clarification=False)
+                yield {"type": "done", "status": "answered", "answer": text, "language": language,
+                       "answer_path": "multipart", **meta, "timings": t.done()}
+                return
         if ((sure or meta.get("exclusion")) and classified in ("specific", "procedure", "personal", "municipal")
                 and not picked and _structured_answers_on(db)):
             from . import structured_answer as SA

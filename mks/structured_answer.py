@@ -265,7 +265,12 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
         # the resident's period has already ended: the answer is that, with the rule; conditions would mislead
         facts = [f for f in facts if not f.startswith(f"{L['conditions'][lang]}:") and not f.startswith(f"{L['exclusions'][lang]}:")]
         return " ".join(personal + facts)
-    extra = [_sentence(_tr(t, lang), lang) for t in _relevant_items(rec, shown, search or question, asked, used)]
+    extra = []
+    for t in _relevant_items(rec, shown, search or question, asked, used):
+        try:                                   # an optional related fact without a verified translation is left out
+            extra.append(_sentence(_tr(t, lang), lang))
+        except _Missing:
+            continue
     # the direct answer first: the resident's own dates; for "when / until when", the dates found; then the rule,
     # then how to apply
     if "date" in asked and extra and not personal:
@@ -286,12 +291,12 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
 
 # ------------------------------------------------------------------------------------------------ personal dates
 ENDED = {
-    "he": "לפי מועד העלייה שציינתם (בערך {aliyah}), התקופה הסתיימה בערך ב{end}, אלא אם היו תקופות שהכלל לא סופר (הן מאריכות אותה)",
-    "en": "With the aliyah date you gave (about {aliyah}), the period ended around {end}, unless periods the rule does not count extend it",
-    "fr": "Avec la date d'alyah indiquée (vers {aliyah}), la période s'est terminée vers {end}, sauf si des périodes non comptées la prolongent",
-    "es": "Con la fecha de aliá indicada (alrededor de {aliyah}), el período terminó hacia {end}, salvo que períodos no contados lo prolonguen",
-    "ru": "По указанной дате репатриации (примерно {aliyah}) срок закончился примерно в {end}, если его не продлевают незасчитываемые периоды",
-    "am": "በገለጹት የስደት ቀን (በግምት {aliyah}) መሠረት፣ ጊዜው በግምት በ{end} አብቅቷል፤ ደንቡ የማይቆጥራቸው ጊዜያት ካላራዘሙት በስተቀር",
+    "he": "כבר לא – לפי מועד העלייה שציינתם (בערך {aliyah}), התקופה שלכם הסתיימה בערך ב{end}, אלא אם היו תקופות שהכלל לא סופר (הן מאריכות אותה)",
+    "en": "No longer — with the aliyah date you gave (about {aliyah}), your period ended around {end}, unless periods the rule does not count extend it",
+    "fr": "Plus maintenant — avec la date d'alyah indiquée (vers {aliyah}), votre période s'est terminée vers {end}, sauf si des périodes non comptées la prolongent",
+    "es": "Ya no — con la fecha de aliá indicada (alrededor de {aliyah}), su período terminó hacia {end}, salvo que períodos no contados lo prolonguen",
+    "ru": "Уже нет — по указанной вами дате репатриации (примерно {aliyah}) ваш срок закончился примерно в {end}, если его не продлевают незасчитываемые периоды",
+    "am": "አሁን አይደለም — በገለጹት የስደት ቀን (በግምት {aliyah}) መሠረት፣ የእርስዎ ጊዜ በግምት በ{end} አብቅቷል፤ ደንቡ የማይቆጥራቸው ጊዜያት ካላራዘሙት በስተቀር",
 }
 UNTIL = {
     "he": "לפי מועד העלייה שציינתם (בערך {aliyah}), התקופה מסתיימת בערך ב{end}; {left}, בתנאי שתעמדו בתנאים (תקופות שהכלל לא סופר מאריכות אותה)",
@@ -317,9 +322,16 @@ def personal_until(text_he: str, aliyah, lang: str, today=None) -> str | None:
     from datetime import date
     m = re.search(r"(?:(?:עד|תוך|בתוך|במשך)\s*)?(\d{1,2})\s*(שנים|שנה|חודשים)\s*מ(?:יום\s*)?(?:ה)?(?:עלייה|עליה|קבלת\s*(?:ה)?מעמד)", text_he)
     lo, hi = aliyah
-    if not m or (hi - lo).days > 62:
-        return None                                    # only a known month (or "N years ago", ± a month)
+    if not m:
+        return None
     n = int(m.group(1)) * (12 if m.group(2).startswith("שנ") else 1)
+    if (hi - lo).days > 62:
+        # only an approximate date ("we have lived here 11 years"): said only when the period ended even counted
+        # from the latest possible aliyah date
+        today_ = today or date.today()
+        k_hi = hi.year * 12 + hi.month - 1 + n
+        if k_hi >= today_.year * 12 + today_.month - 1:
+            return None
     mid = lo + (hi - lo) / 2
     k = mid.year * 12 + mid.month - 1 + n
     end_y, end_m = divmod(k, 12)

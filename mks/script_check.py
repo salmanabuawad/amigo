@@ -51,12 +51,23 @@ def foreign(text: str, lang: str | None) -> str | None:
     return None
 
 
+_WEEKDAY_ANY = re.compile(r"\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday|dimanche|lundi|mardi|mercredi|jeudi|"
+                          r"vendredi|samedi|domingo|lunes|martes|miércoles|jueves|viernes|sábado)\b|воскресен|понедельн|"
+                          r"вторник|четверг|пятниц|суббот|(?<![\u1200-\u137F])(እሁድ|ሰኞ|ማክሰኞ|ረቡዕ|ሐሙስ|ዓርብ|ቅዳሜ)(?![\u1200-\u137F])", re.I)
+_HE_ORDINAL = re.compile(r"(?<![א-ת])(ראשון|שני|שלישי|רביעי|חמישי|שישי)(?![א-ת])")
+_DAY_WORD = re.compile(r"\b(days?|d[ií]as?)\b|(?<!à )\bjours?\b|\bд(ень|ня|ней)\b", re.I)
+_HE_DAY_CONTEXT = re.compile(r"(?<![א-ת])[בלוהמ]?(ימי|יום|ימים|שבת|שבתות|יומיים|היום)(?![א-ת])|(?<![א-ת])[א-ו]['׳]|"
+                             r"חג|ערב|24/7|בחודש|לחודש")
+
+
 def days_kept(he: str, tr: str, lang: str | None = None) -> bool:
     """A Sunday–Thursday range (א'–ה') must stay a Sunday range in the translation (Amharic "ሰኞ-ሐሙס" was wrong; Russian
     "с понедельника по четверг (Sunday–Thursday)" kept only the English hint): the language's own Sunday word, no
     range starting on Monday, and no English day hint left in another language."""
     if not _HE_DAY_RANGE.search(he):
-        return True
+        # a weekday in the translation of a text that names no day: "חמישי ואילך" (the fifth child on) is not "Friday"
+        ordinals = bool(_HE_ORDINAL.search(he))       # "ראשון … חמישי ואילך": the risky Hebrew (also weekday names)
+        return not ((_WEEKDAY_ANY.search(tr) or (ordinals and _DAY_WORD.search(tr))) and not _HE_DAY_CONTEXT.search(he))
     if _MONDAY_FIRST.search(tr):
         return False
     if lang and lang != "en":

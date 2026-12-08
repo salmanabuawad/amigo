@@ -462,12 +462,37 @@ _ORIGIN_SAID = (r"אתיופ|תימן|מנשה|ethiop|[ée]thiop|etiop|эфио�
                 r"חבר העמים|ussr|cis\b|ex-urss|снг|советск")
 
 
+# a rule for olim from particular countries applies to a resident from THAT country (the rule for Ethiopia, Yemen and
+# Bnei Menashe is not an Argentinian's: external QA ind-16)
+ORIGINS = {
+    "ethiopia": (r"אתיופ", r"אתיופ|ethiop|[ée]thiop|etiop|эфиоп|ኢትዮጵ"),
+    "yemen": (r"תימן", r"תימן|yemen|y[ée]men|йемен|የመን"),
+    "bnei_menashe": (r"מנשה", r"מנשה|menash|менаше"),
+    "cis": (r"חבר העמים|מזרח אירופה|רוסיה|אוקראינה", r"חבר העמים|רוסיה|אוקראינה|ussr|\bcis\b|ex-urss|снг|советск|росси|russia|"
+            r"украин|ukrain|ucrania|бывш"),
+    "usa": (r"ארצות הברית|ארה\"ב", r"ארצות הברית|ארה\"ב|אמריק|\busa?\b|united states|america|[ée]tats-unis|estados unidos|"
+            r"сша|америк|አሜሪካ"),
+    "france": (r"צרפת", r"צרפת|france|francia|франц|ፈረንሳይ"),
+    "uk": (r"בריטניה|אנגליה", r"בריטניה|אנגליה|\buk\b|britain|england|angleterre|inglaterra|британ|англи"),
+    "canada": (r"קנדה", r"קנדה|canada|canad[aá]|канад"),
+    "argentina": (r"ארגנטינה", r"ארגנטינה|argentin|аргентин"),
+}
+
+
+def _origins_in(group: str) -> set[str]:
+    return {k for k, (g, _) in ORIGINS.items() if re.search(g, group)}
+
+
+def _origins_said(text: str) -> set[str]:
+    return {k for k, (_, s) in ORIGINS.items() if re.search(s, text, re.I)}
+
+
 def resident_group_variant(v: dict, told: list[str]) -> bool:
     """A variant for a special group or origin the resident said they belong to (their own rule)."""
     group = re.sub(r"\([^)]*\)|כולל[^,;]*", "", str(v.get("group_he") or ""))
     if any(re.search(pat, group) and mentions_group(told, key) for key, (pat, _) in SPECIAL_GROUPS.items()):
         return True
-    return bool(re.search(_ORIGIN, group)) and bool(re.search(_ORIGIN_SAID, " ".join(told), re.I))
+    return bool(_origins_in(group) & _origins_said(" ".join(told)))
 
 
 def _exception_variant(v: dict, told: list[str]) -> bool:
@@ -479,7 +504,7 @@ def _exception_variant(v: dict, told: list[str]) -> bool:
     for key, (rec_pat, _) in SPECIAL_GROUPS.items():
         if re.search(rec_pat, group) and not mentions_group(told, key):
             return True
-    if re.search(_ORIGIN, group) and not re.search(_ORIGIN_SAID, said, re.I):
+    if _origins_in(group) and not (_origins_in(group) & _origins_said(said)):
         return True                     # a rule for olim from particular countries, for a resident who did not say so
     # "recipients of subsistence allowances and low-income people" is a special group; "an oleh with no or low
     # income" is the right's main rule (health-insurance and National Insurance exemptions)
@@ -620,12 +645,26 @@ def _number_words(t: str) -> str:
     return t
 
 
+_IN_IL = r"(?:בארץ|בישראל|in israel|in the country|en isra[eë]l|en israel|в израиле|в стране|በእስራኤል|በአገሪቱ)"
+_YRS = r"(?:שנים|שנה|years?|ans|años|лет|года?|ዓመት|አመት)"
+_LIVED = re.compile(
+    rf"{_IN_IL}\s*(?:כבר|already|depuis|desde hace|уже)?\s*(\d{{1,2}})\s*{_YRS}|"
+    rf"(\d{{1,2}})\s*{_YRS}\s*(?:כבר\s*)?{_IN_IL}|"
+    rf"(?:lived|living|live|vivons|vivimos|vivo|живём|живем|живу|גרים|גר|גרה)\s*{_IN_IL}\s*(?:for|depuis|desde hace|уже|כבר)?\s*(\d{{1,2}})\s*{_YRS}",
+    re.I)
+
+
 def aliyah_date(texts: list[str]):
     """When the resident immigrated, as they said it (a date range: a month, or a whole year), or None. Only from a
     sentence about arriving / immigrating."""
     from datetime import date, timedelta
     today = date.today()
     for t in reversed(texts):
+        lived = _LIVED.search(_number_words(t))
+        if lived:                     # "we have lived in Israel for 11 years": immigrated about 11 years ago
+            n = int(next(g for g in lived.groups() if g and g.isdigit()))
+            d = today - timedelta(days=n * 365)
+            return (d - timedelta(days=183), d + timedelta(days=183))
         if not _ARRIVAL.search(t):
             continue
         t = _number_words(t)
@@ -788,7 +827,7 @@ _SUNDAY = re.compile(r"\bsunday|\bdimanche|\bdomingo|воскресен|እሁ�
 
 _TIME_HE = r"(שנ|חודש|ימים|יום|שבוע)"
 _TIME_ANY = (r"שנ|חודש|ימים|יום|שבוע|year|month|day|week|an(s|née)?\b|mois|jour|semaine|año|mes|día|semana|"
-             r"год|лет|месяц|дн|недел|ዓመት|ወር|ቀን|ሳምንት")
+             r"год|лет|месяц|дн|недел|ዓመት|ዓመታት|አመት|ዕድሜ|ወር|ወራት|ቀን|ቀናት|ሳምንት")
 _MONEY_ANY = r"₪|%|ש\"?ח|shekel|nis|ils|шек|шекел|ሰቅል|por ?ciento|pour ?cent|процент"
 
 
