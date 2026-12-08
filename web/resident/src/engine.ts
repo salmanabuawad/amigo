@@ -61,6 +61,7 @@ export interface UiState {
   welcome: WelcomeConfig | null;
   welcomeMsg: WelcomeMessage | null;
   welcomeAutoplay: boolean;
+  welcomeAttract: boolean;   // started by the idle timer (attract mode): stays on the mayor's page when it ends
   /** changes each time the welcome message is (re)opened, so the screen restarts */
   welcomeKey: number;
 }
@@ -69,7 +70,7 @@ let ui: UiState = {
   screen: 'boot', lang: 'he', amigo: 'welcoming', caption: { text: '', muted: false }, note: '',
   recording: false, speaking: false, busy: false, lastAnswer: '', searching: false, graph: { id: 0, phase: 'idle', sources: [], verified: false }, knowledge: null, rights: null, rightsRun: { id: 0, kind: 'none', domains: [], providers: [], lit: false }, fault: false, toast: null,
   avatar: { mode: 'orb' }, voice: null, config: { categories: [] }, welcome: null,
-  welcomeMsg: null, welcomeAutoplay: false, welcomeKey: 0,
+  welcomeMsg: null, welcomeAutoplay: false, welcomeAttract: false, welcomeKey: 0,
 };
 const listeners = new Set<() => void>();
 function set(patch: Partial<UiState>) { ui = { ...ui, ...patch }; listeners.forEach((l) => l()); }
@@ -161,6 +162,7 @@ function onPlayerIdle() {
   if (amigoState === 'speaking') setAmigo(busy ? 'thinking' : (lastClarify ? 'clarify' : 'completed'));
   paintTalk();
   if (busy) return;
+  lastActivityAt = Date.now();   // the quiet period is counted from the end of the answer, not from the question
   if (endAfterReply) { setTimeout(endSession, 600); return; }      // the thank-you reply has been said
   unwatch();
   if (handsFree && !paused && tab === 'voice') {
@@ -388,6 +390,39 @@ let endAfterReply = false;
 let lastActivityAt = Date.now();
 /** the back button on the talking screen: back to the mayor's welcome, as a new visit (nothing of this one kept) */
 export function backToWelcome() { endSession(); }
+
+// The quiet period (admin setting "end_after_idle_seconds", e.g. 300 = 5 minutes), checked on a timer:
+// - on the talking screen: when nothing happens for that long, the session ends and the mayor's welcome returns (the
+//   listening loop gives up after about 2 minutes of silence, so a longer period is only reached by this timer);
+// - on the mayor's page (attract mode, owner 2026-12-08): when nobody touches it for that long, the mayor's welcome
+//   plays by itself in a randomly chosen language, a different one each time, and the page stays there afterwards.
+// Nothing counts as quiet while Amigo answers or speaks or the mayor's welcome plays; a tap, a key or a question on
+// the page starts the period again.
+let welcomePlaying = false, attractLang = '';
+/** the welcome player reports whether the mayor's message is playing (components/Welcome.tsx) */
+export function setWelcomePlaying(on: boolean) { welcomePlaying = on; if (on) lastActivityAt = Date.now(); }
+function playAttract() {
+  const langs = (ui.welcome?.languages || []).filter(isLang);
+  const pool = langs.filter((c) => c !== lang && c !== attractLang);
+  const choices = pool.length ? pool : langs.filter((c) => c !== lang);
+  if (!choices.length) return;
+  const code = choices[Math.floor(Math.random() * choices.length)];
+  attractLang = code; lastActivityAt = Date.now();
+  applyLang(code);
+  void showWelcomeMessage({ autoplay: true, attract: true });
+}
+const touch = () => { lastActivityAt = Date.now(); };
+if (typeof window !== 'undefined') {
+  for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const) window.addEventListener(ev, touch, { passive: true });
+  setInterval(() => {
+    const idleS = vs().end_after_idle_seconds;
+    if (!(idleS > 0)) return;
+    if (busy || player.busy || welcomePlaying) { lastActivityAt = Date.now(); return; }   // waiting for speech is not activity
+    if (Date.now() - lastActivityAt <= idleS * 1000) return;
+    if (tab === 'voice') endSession();
+    else if (tab === 'welcome' && ui.screen === 'welcome' && ui.welcome?.enabled) playAttract();
+  }, 5000);
+}
 function endSession() {
   endAfterReply = false; presence.stop(); lastActivityAt = Date.now();
   player.stop(); try { mic.finish(); if (!KEEP_MIC) mic.close(); } catch { /* */ }
@@ -512,14 +547,14 @@ export function showWelcomeLangs() {
   tab = 'welcome';
   set({ screen: 'welcome-langs' });
 }
-export async function showWelcomeMessage({ autoplay = true }: { autoplay?: boolean } = {}) {
+export async function showWelcomeMessage({ autoplay = true, attract = false }: { autoplay?: boolean; attract?: boolean } = {}) {
   player.stop();
   tab = 'welcome';
   const avail = ui.welcome?.languages || [];
   if (avail.length && !avail.includes(lang)) applyLang(avail.includes('he') ? 'he' : avail[0]);
   const msg = await api.getWelcomeMessage(lang);
   if (!msg) { finishWelcome(); return; }
-  set({ screen: 'welcome', welcomeMsg: msg, welcomeAutoplay: autoplay, welcomeKey: ui.welcomeKey + 1 });
+  set({ screen: 'welcome', welcomeMsg: msg, welcomeAutoplay: autoplay, welcomeAttract: attract, welcomeKey: ui.welcomeKey + 1 });
 }
 export const welcomeHas = (code: string) => (ui.welcome?.languages || []).includes(code);
 export const isWelcomeTab = () => tab === 'welcome';
