@@ -5,11 +5,13 @@ import { useUi } from './engine';
 import { VoiceScreen } from './components/VoiceScreen';
 import { WelcomeLangs, WelcomeScreen } from './components/Welcome';
 import { SWITCH_PAGE, SwitchBar } from './components/SwitchBar';
+import { KioskOnly } from './components/KioskOnly';
 
 export function App() {
   const s = useUi();
   const view = useRef<HTMLElement>(null);
   useEffect(() => { if (view.current) view.current.scrollTop = 0; }, [s.screen, s.welcomeKey]);
+  if (s.config?.access && !s.config.access.allowed) return <KioskOnly />;   // the chat is at the kiosks only
   return (
     <>
       {SWITCH_PAGE ? <SwitchBar /> : null}

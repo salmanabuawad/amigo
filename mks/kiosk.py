@@ -407,3 +407,31 @@ def device_view(k: KioskDevice, db: Session | None = None) -> dict:
             "uptime_s": k.uptime_s, "health": k.health or {}, "server_connectivity": k.server_connectivity,
             "last_error": k.last_error, "last_heartbeat": k.last_heartbeat.isoformat() if k.last_heartbeat else None,
             "last_ip": k.last_ip, "created_at": k.created_at.isoformat() if k.created_at else None}
+
+
+# ------------------------------------------------------------------------------------------------ resident chat access
+# The resident chat can be limited to the KortexD kiosks (owner 2026-12-09: "whole chat kiosk-only"; setting
+# chat_access.kiosk_only). A kiosk's background service (SYSTEM) gets a short-lived chat token with its device
+# credential and leaves it where the kiosk screen can read it; the screen sends it with its requests (X-Kiosk-Chat).
+# The device secret itself never reaches the screen. Token: "<kiosk_id>.<expiry unix>.<hmac>", valid 24 hours.
+CHAT_TOKEN_SECONDS = 24 * 3600
+
+
+def chat_token(kiosk_id: str, now: float | None = None) -> tuple[str, int]:
+    import time
+    exp = int((now or time.time()) + CHAT_TOKEN_SECONDS)
+    return f"{kiosk_id}.{exp}.{_hmac(f'chat:{kiosk_id}:{exp}')}", exp
+
+
+def chat_token_kiosk(db: Session, token: str | None, now: float | None = None) -> KioskDevice | None:
+    """The enrolled, enabled kiosk a valid, unexpired chat token names, or None."""
+    import time
+    if not token or token.count(".") != 2:
+        return None
+    kid, exp, mac = token.split(".")
+    if not exp.isdigit() or int(exp) < (now or time.time()):
+        return None
+    if not hmac.compare_digest(mac, _hmac(f"chat:{kid}:{exp}")):
+        return None
+    k = db.get(KioskDevice, kid)
+    return k if k and k.enabled else None

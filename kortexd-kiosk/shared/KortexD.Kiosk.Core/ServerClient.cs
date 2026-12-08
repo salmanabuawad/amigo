@@ -72,6 +72,13 @@ public sealed class ServerClient : IDisposable
 
     public Task<JsonNode> Version(CancellationToken ct = default) => Send(HttpMethod.Get, "api/kiosk/version", null, ct);
 
+    /// <summary>A short-lived resident-chat token for the kiosk screen (24 hours).</summary>
+    public async Task<ChatToken> ChatToken(CancellationToken ct = default)
+    {
+        var j = await Send(HttpMethod.Post, "api/kiosk/chat-token", new { }, ct);
+        return new ChatToken { Token = (string?)j["token"] ?? "", ExpiresUnix = (long?)j["expires_unix"] ?? 0 };
+    }
+
     /// <summary>Download to a file (the caller verifies the SHA-256 before using it).</summary>
     public async Task Download(string url, string dest, long maxBytes, CancellationToken ct = default)
     {

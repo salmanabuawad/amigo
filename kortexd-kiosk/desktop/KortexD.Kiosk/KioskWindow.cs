@@ -128,6 +128,19 @@ public sealed class KioskWindow : Window
         s.IsBuiltInErrorPageEnabled = false;             // our own multilingual screen instead
         w.Profile.PreferredTrackingPreventionLevel = CoreWebView2TrackingPreventionLevel.Strict;
 
+        // the resident chat may be limited to the kiosks: requests to AMIGO's own address carry the kiosk's short-lived
+        // chat token (state\chat-token.json, renewed by the service) — never to any other site
+        if (Uri.TryCreate(_cfg.AppUrl, UriKind.Absolute, out var app))
+        {
+            w.AddWebResourceRequestedFilter($"{app.Scheme}://{app.Host}/*", CoreWebView2WebResourceContext.All);
+            w.WebResourceRequested += (_, e) =>
+            {
+                if (!Uri.TryCreate(e.Request.Uri, UriKind.Absolute, out var u) || u.Host != app.Host || u.Scheme != "https") return;
+                var t = ChatTokenNow();
+                if (t.Length > 0) e.Request.Headers.SetHeader("X-Kiosk-Chat", t);
+            };
+        }
+
         w.NavigationStarting += (_, e) =>
         {
             if (!UrlPolicy.Allowed(e.Uri, _cfg.AllowedOrigins))
@@ -397,6 +410,19 @@ public sealed class KioskWindow : Window
             _ = ResetSession("inactivity");
         if (_state == KioskState.USER_DETECTED && _lastActivity == DateTime.MinValue)
             _lastActivity = now;
+    }
+
+    string _chatToken = "";
+    DateTime _chatTokenRead = DateTime.MinValue;
+
+    /// <summary>The current chat token, re-read from disk at most once a minute.</summary>
+    string ChatTokenNow()
+    {
+        if (DateTime.UtcNow - _chatTokenRead < TimeSpan.FromMinutes(1)) return _chatToken;
+        _chatTokenRead = DateTime.UtcNow;
+        var t = Json.Read<ChatToken>(Paths.ChatToken);
+        _chatToken = t is not null && t.ExpiresUnix > DateTimeOffset.UtcNow.ToUnixTimeSeconds() ? t.Token : "";
+        return _chatToken;
     }
 
     bool Blocked() => !_cfg.Enabled || _cfg.Maintenance || _localMaintenance

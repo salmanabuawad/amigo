@@ -133,6 +133,15 @@ class HeartbeatIn(BaseModel):
     last_error: str = Field("", max_length=500)
 
 
+@router.post("/api/kiosk/chat-token")
+def kiosk_chat_token(k: K.KioskDevice = Depends(device)):
+    """A short-lived token the kiosk screen sends with its resident-chat requests (mks/kiosk.py chat_token)."""
+    if not k.enabled:
+        raise HTTPException(403, "kiosk disabled")
+    token, exp = K.chat_token(k.id)
+    return {"token": token, "expires_unix": exp}
+
+
 @router.post("/api/kiosk/heartbeat")
 def heartbeat(body: HeartbeatIn, request: Request, k: K.KioskDevice = Depends(device), db: Session = Depends(get_db)):
     if body.state not in K.STATES:

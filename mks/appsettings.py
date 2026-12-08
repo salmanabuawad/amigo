@@ -73,6 +73,8 @@ DEFAULT_RUNPOD = {"api_key_enc": ""}
 
 # The public text testing page (/test, /api/test/chat; mks/test_interface.py): on unless an administrator turns it off.
 DEFAULT_TEST_INTERFACE = {"enabled": True}
+# who may use the resident chat (text and voice): everyone, or only the KortexD kiosks (and signed-in portal staff)
+DEFAULT_CHAT_ACCESS = {"kiosk_only": False}
 
 # Resident voice sessions (owner, 2026-12-05): language detection, question length, how a session ends. No biometrics:
 # a session ends on "thank you", after a quiet period, or (optional, kiosk camera) when nobody is in front of it —
@@ -86,7 +88,7 @@ DEFAULT_ANSWERS = {"structured_deterministic": True}
 
 DEFAULTS = {"answers": DEFAULT_ANSWERS, "assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
             "elevenlabs": DEFAULT_ELEVENLABS, "runpod": DEFAULT_RUNPOD, "test_interface": DEFAULT_TEST_INTERFACE,
-            "voice_session": DEFAULT_VOICE_SESSION,
+            "voice_session": DEFAULT_VOICE_SESSION, "chat_access": DEFAULT_CHAT_ACCESS,
             # the resident app's municipal knowledge graph (mks/knowledge_graph.py; generator deploy/tools/build_knowledge_graph.py)
             "knowledge_graph": _graph_seed()}
 SECRET_FIELDS: dict[str, tuple[str, ...]] = {"elevenlabs": ("api_key_enc",), "runpod": ("api_key_enc",)}
@@ -212,6 +214,8 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
         return v
     if key == "test_interface":
         return {"enabled": bool(value.get("enabled", True))}
+    if key == "chat_access":
+        return {"kiosk_only": bool(value.get("kiosk_only", False))}
     if key == "knowledge_graph":
         from .knowledge_graph import validate as validate_graph
         return validate_graph(value)

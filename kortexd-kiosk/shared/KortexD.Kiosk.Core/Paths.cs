@@ -34,6 +34,8 @@ public static class Paths
     public static string ActiveFile => Path.Combine(State, "active.json");
     public static string AppStatus => Path.Combine(Runtime, "app-status.json");
     public static string HeadsetStatus => Path.Combine(Runtime, "headset.json");
+    /// <summary>Written by the service (SYSTEM), read by the kiosk screen: state, which the kiosk user cannot change.</summary>
+    public static string ChatToken => Path.Combine(State, "chat-token.json");
     public static string ControlFile => Path.Combine(Runtime, "control.json");
     public static string RequestFile => Path.Combine(Runtime, "request.json");
     public static string LogOutbox => Path.Combine(Runtime, "outbox");

@@ -7,7 +7,9 @@ export interface Category {
 }
 export interface VoiceSession { detect_language: 'first_question' | 'every_question'; max_question_seconds: number; end_on_thanks: boolean;
   end_after_idle_seconds: number; end_when_nobody_present: boolean; nobody_present_seconds: number }
-export interface PublicConfig { categories: Category[]; voice_answers_default?: boolean; voice_session?: VoiceSession }
+export interface PublicConfig { categories: Category[]; voice_answers_default?: boolean; voice_session?: VoiceSession;
+  /** kiosk-only mode (owner 2026-12-09): allowed=false means this browser is not a kiosk and not signed-in staff */
+  access?: { kiosk_only: boolean; allowed: boolean } }
 export interface VoiceInfo { stt?: Partial<Record<string, boolean>>; tts?: Partial<Record<string, boolean>>; max_seconds?: number }
 export interface Visemes { url: string; levels: number; cols: number; tile_w: number; tile_h: number; box?: [number, number, number, number] }
 export interface AvatarConfig { mode: 'orb' | 'illustrated' | 'video' | string; clips?: Record<string, string>; visemes?: Visemes; aspect?: number }

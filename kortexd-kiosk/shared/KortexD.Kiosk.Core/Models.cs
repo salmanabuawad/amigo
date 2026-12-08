@@ -65,6 +65,16 @@ public sealed class KioskSettings
     [JsonPropertyName("headset_microphone")] public bool HeadsetMicrophone { get; set; } = true;
 }
 
+/// <summary>state\chat-token.json — the short-lived token the kiosk screen sends with its resident-chat requests
+/// (header X-Kiosk-Chat), obtained by the service with the device credential (POST api/kiosk/chat-token). The resident
+/// chat can be limited to the kiosks (server setting chat_access.kiosk_only); the device secret never reaches the
+/// screen.</summary>
+public sealed class ChatToken
+{
+    [JsonPropertyName("token")] public string Token { get; set; } = "";
+    [JsonPropertyName("expires_unix")] public long ExpiresUnix { get; set; }
+}
+
 /// <summary>runtime\headset.json — the service's view of the configured Bluetooth headset, rewritten when it changes.
 /// The application routes AMIGO's sound (and microphone) to the named endpoints while Connected.</summary>
 public sealed class HeadsetStatus

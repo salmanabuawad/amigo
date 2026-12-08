@@ -97,6 +97,7 @@ public sealed class ServiceLoop
         {
             _connectivity = "unreachable";
         }
+        await RefreshChatToken(server, ct);
         await UploadLogs(server, ct);
         OpLog.Prune();
     }
@@ -144,6 +145,23 @@ public sealed class ServiceLoop
     }
 
     // ------------------------------------------------------------------------------------------ commands
+    /// <summary>Keeps state\chat-token.json valid: a new token when fewer than 6 of its 24 hours are left.</summary>
+    async Task RefreshChatToken(ServerClient server, CancellationToken ct)
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var have = Json.Read<ChatToken>(Paths.ChatToken);
+        if (have is not null && have.ExpiresUnix - now > 6 * 3600) return;
+        try
+        {
+            var t = await server.ChatToken(ct);
+            if (t.Token.Length > 0) Json.WriteAtomic(Paths.ChatToken, t);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or ServerException)
+        {
+            OpLog.Write("warn", "chat_token", "the resident-chat token could not be renewed", new { error = ex.GetType().Name });
+        }
+    }
+
     async Task RunCommands(ServerClient server, CancellationToken ct)
     {
         foreach (var (id, cmd) in await server.Commands(ct))

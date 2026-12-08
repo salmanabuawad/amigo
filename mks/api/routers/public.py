@@ -67,8 +67,21 @@ def _kw(body: ChatIn) -> dict:
             "session": body.session}
 
 
+def _guard(request: Request) -> None:
+    """The resident chat may be limited to the kiosks (mks/chat_access.py); 403 "kiosk_only" otherwise."""
+    from ... import chat_access
+    if not chat_access.kiosk_only():
+        return
+    db = SessionLocal()
+    try:
+        chat_access.require(request, db)
+    finally:
+        db.close()
+
+
 @router.post("/chat")
 def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
+    _guard(request)
     _limit(request, "chat", get_settings().public_chat_limit)
     return chat_once(db, body.question.strip(), **_kw(body))
 
@@ -76,6 +89,7 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
 @router.post("/chat/stream")
 def chat_stream(body: ChatIn, request: Request):
     """Server-sent events: `language`, `sources`, the quoted answer as `delta`, then `done`."""
+    _guard(request)
     _limit(request, "chat", get_settings().public_chat_limit)
     question, kw = body.question.strip(), _kw(body)
 
@@ -149,6 +163,7 @@ def voice_info():
 
 @router.post("/voice/transcribe")
 async def transcribe(request: Request, audio: UploadFile = File(...), language: str = Form("he", max_length=12)):
+    _guard(request)
     _limit(request, "voice", 120)
     sp = _speech()
     data = await audio.read(int(sp.get_settings().voice_max_mb * 1024 * 1024) + 1)
@@ -238,6 +253,7 @@ class SpeakIn(BaseModel):
 @router.post("/voice/speak")
 def speak(body: SpeakIn, request: Request):
     """One sentence (or a few) as OGG/Opus; the page asks sentence by sentence so playback starts quickly."""
+    _guard(request)
     _limit(request, "voice", 120)
     if body.language not in VOICE_LANGS:
         raise HTTPException(422, "unsupported language")
@@ -299,14 +315,20 @@ def warm_up_voice() -> None:
 
 
 @router.get("/config")
-def config():
-    """What the resident app shows: languages and the conversation categories (administrators edit them)."""
-    from ... import appsettings  # noqa: PLC0415
+def config(request: Request):
+    """What the resident app shows: languages and the conversation categories (administrators edit them), and whether
+    this browser may use the chat (kiosk-only mode: the app shows that AMIGO is at the kiosks)."""
+    from ... import appsettings, chat_access  # noqa: PLC0415
     from ...models import LANGUAGES  # noqa: PLC0415
+    db = SessionLocal()
+    try:
+        access = {"kiosk_only": chat_access.kiosk_only(), "allowed": chat_access.allowed(request, db)}
+    finally:
+        db.close()
 
     cats = [c for c in appsettings.get("assistant.categories")["categories"] if c.get("enabled", True)]
     return {"languages": [{"code": k, "name": v} for k, v in LANGUAGES.items()], "categories": cats,
-            "voice_answers_default": True, "voice_session": appsettings.get("voice_session")}
+            "voice_answers_default": True, "voice_session": appsettings.get("voice_session"), "access": access}
 
 
 @router.get("/rights")

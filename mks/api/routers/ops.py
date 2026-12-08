@@ -34,7 +34,7 @@ _failed: dict[str, list[datetime]] = {}
 
 
 @router.post("/api/auth/login")
-def login(body: LoginIn, db: Session = Depends(get_db)):
+def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
     now = datetime.now(timezone.utc)
     recent = [t for t in _failed.get(body.username, []) if t > now - timedelta(minutes=15)]
     if len(recent) >= 10:
@@ -48,8 +48,14 @@ def login(body: LoginIn, db: Session = Depends(get_db)):
     _failed.pop(body.username, None)
     audit.record(db, f"user:{u.username}", "auth.login", "user", u.id)
     db.commit()
-    return {"token": issue_token(u), "user": {"id": u.id, "username": u.username, "display_name": u.display_name,
-                                              "role": u.role.value}}
+    token = issue_token(u)
+    # signed-in staff may also use the resident chat when it is limited to the kiosks (mks/chat_access.py): the same
+    # token as a cookie only the chat endpoints receive, never readable by page scripts
+    from ...chat_access import STAFF_COOKIE
+    response.set_cookie(STAFF_COOKIE, token, max_age=get_settings().jwt_ttl_minutes * 60, path="/api/public",
+                        secure=True, httponly=True, samesite="strict")
+    return {"token": token, "user": {"id": u.id, "username": u.username, "display_name": u.display_name,
+                                     "role": u.role.value}}
 
 
 @router.get("/api/auth/me")
