@@ -205,3 +205,20 @@ def put_translation(body: dict, db: Session = Depends(get_db), p: Principal = De
                  status=row.status, he=row.src_he, text=row.text)
     db.commit()
     return {"he": row.src_he, "lang": row.lang, "text": row.text, "status": row.status}
+
+
+# ------------------------------------------------------------------------------------------------ registry
+@router.get("/api/admin/rights-registry")
+def rights_registry(p: Principal = Depends(require("dashboard.read"))):
+    """The structured immigrant rights registry in the brief's field names (mks/registry.py); null = not held."""
+    from ... import registry
+    return registry.registry()
+
+
+@router.get("/api/admin/rights-registry/coverage")
+def rights_registry_coverage(p: Principal = Depends(require("dashboard.read"))):
+    """The coverage matrix (markdown): rights per domain, missing fields, translations."""
+    from fastapi.responses import PlainTextResponse
+
+    from ... import registry
+    return PlainTextResponse(registry.coverage_markdown(), media_type="text/markdown; charset=utf-8")

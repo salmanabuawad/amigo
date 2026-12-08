@@ -392,6 +392,24 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         if fits:
             recs.insert(0, recs.pop(fits))
     if recs:
+        # deterministic eligibility status of the right asked about (mks/eligibility.py): reported, never guessed
+        from . import eligibility as EL
+        meta["eligibility"] = {"right": recs[0]["id"], "status": EL.evaluate(recs[0], prof, told_texts)}
+        if meta["eligibility"]["status"] == "APPLICATION_DEADLINE_PASSED":
+            # the stated aliyah date is past the right's period: the direct answer is that, never the benefit
+            from . import structured_answer as SA
+            try:
+                rname = SA._tr(recs[0].get("name_he") or "", language)
+            except Exception:  # noqa: BLE001
+                rname = recs[0].get("name_he") or ""
+            text = EL.EXPIRED.get(language, EL.EXPIRED["en"]).format(name=rname) + " [1]"
+            yield {"type": "sources", "verified": True, "sources": RR.sources([recs[0]]), "under_review": False,
+                   "query": query, "language": language, "final": True}
+            yield {"type": "delta", "text": text}
+            yield {"type": "done", "status": "answered", "answer": text, "language": language,
+                   "answer_path": "eligibility_expired", **meta, "records": [recs[0]["id"]], "timings": t.done()}
+            return
+    if recs:
         primary = recs[0]
         if primary.get("_date_no_match"):          # the stated aliyah date falls in none of the right's rule windows
             text = AB.DATE_NO_MATCH.get(language, AB.DATE_NO_MATCH["en"])

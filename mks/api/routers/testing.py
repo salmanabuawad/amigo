@@ -358,6 +358,7 @@ def _qa_result(q: str, language: str | None, session_id: str | None, new: bool, 
            "response_time_ms": r.get("response_time_ms"), "session_id": name, "conversation_turns": turns,
            "status": r.get("status"), "error_message": r.get("error_message"),
            "detected_language": r.get("detected_language"), "answer_path": r.get("answer_path"),
+           "eligibility": r.get("eligibility"),
            "knowledge_base_version": r.get("knowledge_base_version"), "git_commit": r.get("git_commit"),
            "generated_at_utc": r.get("generated_at_utc")}
     return out, r.get("status") or "error"

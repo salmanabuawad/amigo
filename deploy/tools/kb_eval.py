@@ -95,6 +95,11 @@ CASES = [
     ("discovery-en", "I arrived from France two months ago with my wife and three children", "",
      [r"absorption basket", r"[Aa]rnona", r"health fund", r"school"], []),
     ("discovery-ru", "Мы приехали из России 3 месяца назад, у нас двое детей", "", [r"корзин", r"арнон"], []),
+    # deterministic eligibility (owner 2026-12-08): a right counted from aliyah is over for an old aliyah date
+    ("expired-arnona-en", "I made aliyah in 2015, can I get an arnona discount in Netanya?", "manual:arnona",
+     [r"no longer|ended"], [r"is eligible for an 81%"]),
+    ("expired-arnona-he", "עליתי ב-2018, מגיעה לי הנחה בארנונה בנתניה?", "manual:arnona", [r"כבר לא|הסתיימה"], []),
+    ("expired-tax-en", "I made aliyah in 2010, how long do I get income tax credit points?", "manual:ch10", [r"no longer|ended"], []),
     ("license-en", "How do I convert my driving license?", "manual:ch15", [r"year|licen[cs]"], []),
     ("ulpan-he", "איך לומדים עברית באולפן?", "manual:ch06", [r"אולפן"], []),
     ("tax-he", "אילו הטבות מס יש לעולים?", "manual:ch10", [r"נקודות זיכוי|מס"], []),
