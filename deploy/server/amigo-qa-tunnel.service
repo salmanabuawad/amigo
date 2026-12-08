@@ -1,0 +1,18 @@
+# A temporary Cloudflare quick tunnel to the external QA gateway (deploy/server/amigo-qa-tunnel.conf, 127.0.0.1:18300).
+# No Cloudflare account; the public address is https://<random>.trycloudflare.com, printed in the journal
+# (journalctl -u amigo-qa-tunnel | grep trycloudflare) and new on every restart. Stop it when QA is done:
+#   systemctl disable --now amigo-qa-tunnel
+[Unit]
+Description=AMIGO external QA gateway (Cloudflare quick tunnel)
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18300
+Restart=on-failure
+RestartSec=10
+DynamicUser=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

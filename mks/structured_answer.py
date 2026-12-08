@@ -133,7 +133,7 @@ def _sentence(text: str, lang: str, label: str | None = None) -> str:
 # phone, an address, hours or an e-mail (in any of the six languages: the verified translations keep the parts).
 _C_ASK = {
     "phone": r"טלפון|מספר|להתקשר|phone|number|call|téléphone|numéro|appeler|tel[ée]fono|n[uú]mero|llamar|телефон|номер|позвонить|ስልክ|ቁጥር",
-    "address": r"איפה|כתובת|היכן|נמצא|where|address|located|o[uù]\b|adresse|se trouve|d[oó]nde|direcci[oó]n|где|адрес|находится|расположен|የት|አድራሻ",
+    "address": r"איפה|כתובת(?!\s*ה?(מייל|דוא|אימייל|e-?mail))|היכן|נמצא|where|address|located|o[uù]\b|adresse|se trouve|d[oó]nde|direcci[oó]n|где|адрес|находится|расположен|የት|አድራሻ",
     "hours": r"מתי|שעות|ימים|פתוח|קבלת קהל|when|hours|days|open|quand|horaires|jours|ouvert|cu[aá]ndo|horario|d[ií]as|abiert|когда|час|дни|открыт|принима|መቼ|ሰዓት|ቀናት|ክፍት",
     "email": r"מייל|דוא|אימייל|e-?mail|courriel|correo|почт|ኢሜይል",
 }
@@ -145,7 +145,17 @@ _C_PART = {
 }
 
 
-def contact_parts(text: str, question: str) -> str:
+_NOT_PUBLISHED = {
+    "email": {"he": "לא מצאתי כתובת דואר אלקטרוני רשמית שפורסמה; אפשר לפנות בטלפון או דרך טופס הפנייה באתר העירייה",
+              "en": "No official e-mail address is published; you can call or use the contact form on the municipality's website",
+              "fr": "Aucune adresse e-mail officielle n'est publiée ; vous pouvez appeler ou utiliser le formulaire de contact du site de la mairie",
+              "es": "No hay una dirección de correo oficial publicada; puede llamar o usar el formulario de contacto del sitio de la municipalidad",
+              "ru": "Официальный адрес электронной почты не опубликован; можно позвонить или воспользоваться формой обращения на сайте муниципалитета",
+              "am": "ኦፊሴላዊ የኢሜይል አድራሻ አልታተመም፤ በስልክ ወይም በማዘጋጃ ቤቱ ድረ-ገጽ የመገናኛ ቅጽ ማግኘት ይችላሉ"},
+}
+
+
+def contact_parts(text: str, question: str, lang: str = "en") -> str:
     asked = [k for k, rx in _C_ASK.items() if re.search(rx, question, re.I)]
     if not asked or len(asked) == len(_C_ASK):
         return text
@@ -159,6 +169,12 @@ def contact_parts(text: str, question: str) -> str:
                 return k
         return ""
     keep = [p for p in parts if kind(p) in asked]
+    # asked only for a field this office does not publish (an e-mail): say so, and give its phone (QA 2026-12-08:
+    # the department's services were listed instead)
+    if not keep and asked == ["email"]:
+        phone = [p for p in parts if kind(p) == "phone"][:1]
+        note = _NOT_PUBLISHED["email"].get(lang, _NOT_PUBLISHED["email"]["en"])
+        return f"{note}: {phone[0]}" if phone else note
     if "phone" in asked:              # a fax number is not what a resident who asks for the phone wants to hear
         keep = [re.sub(r",?\s*(פקס|fax|t[ée]l[ée]copie|факс|ፋክስ)\s*:?\s*[\d\-]+", "", p, flags=re.I) for p in keep]
     if not keep:
@@ -249,7 +265,7 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
     if "contact" in asked and not asked & {"amount", "duration", "eligibility", "documents", "date", "procedure"}:
         if not rec.get("contact_he"):
             return None
-        said = contact_parts(_tr(rec['contact_he'], lang), question)
+        said = contact_parts(_tr(rec['contact_he'], lang), question, lang)
         # the contact text names its office ("אגף הקליטה, עיריית נתניה: …"): the right's name is not said before it too
         return _sentence(said if re.match(r"[^:;\d]{4,80}:", said) else f"{name} — {said}", lang)
     if "documents" in asked:

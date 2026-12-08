@@ -65,6 +65,8 @@ Rules:
   абсорбции, the Klita department = отдел абсорбции (муниципалитета Нетании), health fund = больничная касса, National
   Insurance = Битуах Леуми, Ministry of the Interior (משרד הפנים) = МВД (Министерство внутренних дел), Netanya =
   Нетания (в Нетании, муниципалитет Нетании), lone soldier = одинокий солдат, Garin Tzabar = Гарин Цабар.
+- "אולפן א׳" / "אולפן א'" is Ulpan Aleph (the beginners' level), not a weekday. "אזרח עולה וקטין חוזר" = citizen-olim
+  and returning minors (never "returning citizens"); "הורה עצמאי" = a single parent (not self-employed).
 - Hebrew weekdays: יום א' = Sunday, ב' = Monday, ג' = Tuesday, ד' = Wednesday, ה' = Thursday, ו' = Friday, שבת =
   Saturday; "א'–ה'" means Sunday to Thursday.
 - Two different offices: "אגף הקליטה" (בעיריית נתניה) is the municipality's Klita (integration) department;
@@ -342,9 +344,9 @@ def soften(sentence: str) -> str:
 
 
 _META = re.compile(
-    r"^\s*(?:(?:the|these) (?:passages?|documents?|references?|sources?)(?: provided)? (?:state|states|say|says|mention|"
-    r"mentions|indicate|indicates|show|shows|explain|explains)(?: that)?|according to the (?:passages?|documents?|"
-    r"references?|sources?),?|(?:לפי|על פי) (?:המסמכים|המקורות|הקטעים),?|(?:המסמכים|המקורות|הקטעים) (?:מציינים|מציין|"
+    r"^\s*(?:(?:the|these) (?:provided )?(?:passages?|documents?|references?|sources?)(?: provided)? (?:states|state|says|say|mentions|"
+    r"mention|indicates|indicate|shows|show|explains|explain)\b(?: that)?|according to the (?:passages?|documents?|"
+    r"references?|sources?)\b,?|(?:לפי|על פי) (?:המסמכים|המקורות|הקטעים),?|(?:המסמכים|המקורות|הקטעים) (?:מציינים|מציין|"
     r"אומרים) (?:ש|כי)|selon les (?:passages|documents|sources),?|seg[uú]n los (?:pasajes|documentos|textos),?|"
     r"согласно (?:документам|источникам|отрывкам),?)\s*", re.I)
 

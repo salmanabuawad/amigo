@@ -46,3 +46,12 @@ def test_without_session_each_question_stands_alone(client):
     t = client.get("/api/qa/ask", params={"q": "hello", "format": "text"}).text
     assert "one question" in t
     assert client.get("/api/qa/ask", params={"q": "hello"}).status_code == 200
+
+
+def test_health_is_readable_and_reveals_no_infrastructure(client):
+    r = client.get("/api/qa/health")
+    assert r.status_code in (200, 503) and r.headers["content-type"].startswith("text/plain")
+    for k in ("application: available", "ai engine:", "knowledge base:", "qa interface:", "application version:", "server time utc:"):
+        assert k in r.text
+    assert "127.0.0.1" not in r.text and "11434" not in r.text and "http://" not in r.text
+    assert "ok" in client.get("/api/qa/health", params={"format": "json"}).json()

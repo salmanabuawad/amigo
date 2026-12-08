@@ -77,6 +77,7 @@ class Intent:
     domains: list[str] = field(default_factory=list)
     followup: bool = False
     loose: bool = False            # overview by a broad pattern, not the registry's own general phrases
+    own_subject: bool = False      # names its own rights subject: not searched together with the earlier question
 
     def as_dict(self) -> dict:
         return {"intent": self.kind, "domains": self.domains, "followup": self.followup}
@@ -89,6 +90,14 @@ def classify(db, question: str, history: list[dict] | None = None) -> Intent:
     if not hist and ambiguous(question):
         return Intent("ambiguous", [], False)
     router = R.router_for(db)
+    own_subject = False
+    if hist and not _REFERS_BACK.search(question.strip()):
+        # a question that names its own subject ("what arnona discount does a new oleh in Netanya get?", six words)
+        # starts that subject: the earlier question is not searched with it (2026-12-08: an Amharic arnona question
+        # after a Russian tax question was answered with the tax record)
+        from .glossary import hebrew_terms
+        if router.route(f"{question} {hebrew_terms(question)}").get("domains"):
+            own_subject, followup = True, False
     routed = router.route(question)
     domains = list(routed.get("domains") or [])
     if routed.get("kind") == "general" and not domains:
@@ -120,7 +129,7 @@ def classify(db, question: str, history: list[dict] | None = None) -> Intent:
         kind = "specific"
     else:
         kind = "unknown"
-    return Intent(kind, domains, followup)
+    return Intent(kind, domains, followup, own_subject=own_subject)
 
 
 # "1" … "15" (or "number 3", "домен 3") after the overview: the resident picked a domain from the list

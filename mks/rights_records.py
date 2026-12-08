@@ -764,7 +764,7 @@ def for_aliyah_date(r: dict, when) -> dict:
 # ------------------------------------------------------------------------------------------------ completeness
 # whole words only: "час" is inside "частный" (private), "የት" begins "የትምህርት" (education), "ימים" ends "קיימים"
 _CONTACT_Q = re.compile(r"(?<![א-ת])[הבלומשכ]{0,2}(טלפון|מספר(?! ה?(נפשות|ילדים|חודשים|שנים))|כתובת|איפה|שעות|ימים|מתי פתוח|"
-                        r"קבלת קהל|פתוחים|פתוחה|דוא\W{0,2}ל|מייל)|"
+                        r"קבלת קהל|פתוחים|פתוחה|דוא\W{0,2}ל|מייל|אימייל)|\b(e-?mail|courriel|correo)\b|почт\w*|ኢሜይል|"
                         r"\b(phone|number|address|where|hours|days|open|téléphone|adresse|horaires|jours|teléfono|"
                         r"dirección|horario|días|d[oó]nde|телефон\w*|адрес\w*|час(ы|ов|ам)?|дни|дней|где|находится|расположен\w*)\b|"
                         r"(?<!\w)où(?!\w)|se trouve|"

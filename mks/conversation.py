@@ -214,6 +214,14 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     language = resolve_language(question, language, locked=language_locked)
     timer.mark("language_ms")
     yield {"type": "language", "language": language}
+    # 0. an obvious emergency: the national emergency numbers at once, before anything else (mks/scope.py)
+    from . import scope
+    if scope.emergency(question):
+        text = scope.reply(scope.EMERGENCY_REPLY, language)
+        yield {"type": "delta", "text": text}
+        yield {"type": "done", "status": "answered", "answer": text, "language": language, "answer_path": "emergency",
+               "intent": "safety_critical", "timings": timer.done()}
+        return
     for kind, pat in _SMALLTALK.items():
         if pat.match(question):
             text = _REPLY[kind].get(language, _REPLY[kind]["en"])
@@ -284,7 +292,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         return
 
     # 4. retrieval: the structured records of the right, and the official passages that explain it
-    query = search_question(resolved, [] if resolved != question or picked else hist)
+    query = search_question(resolved, [] if resolved != question or picked or it.own_subject else hist)
     if language != "he" and not re.search(r"[\u0590-\u05FF]", resolved):
         query = f"{query} {llm.to_hebrew(query)}".strip()      # the sources are Hebrew: search in Hebrew too
     from .retrieval import _NAMES_CITY
@@ -301,6 +309,14 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                        city_named=bool(_NAMES_CITY.search(f"{prev} {question} {resolved}")))
         if recs:
             meta["carried_subject"] = True
+    # a general municipal service request that names no immigrant right (a streetlight, garbage, parking fines…):
+    # AMIGO's purpose and the municipal hotline, briefly — not the nearest immigrant passage (mks/scope.py)
+    if not recs and not it.domains and scope.municipal_service(question):
+        text = scope.reply(scope.OUT_OF_SCOPE_REPLY, language)
+        yield {"type": "delta", "text": text}
+        yield {"type": "done", "status": "answered", "answer": text, "language": language, "answer_path": "out_of_scope",
+               **{**meta, "intent": "out_of_scope"}, "timings": t.done()}
+        return
     classified = it.kind                     # what the question itself said, before any record matched
     if recs:                                 # the record is more precise than the keywords about the domain
         it.domains = list(dict.fromkeys([str(recs[0].get("domain"))] + it.domains))
@@ -402,8 +418,14 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 yield {"type": "done", "status": "answered", "answer": text, "language": language,
                        "answer_path": "multipart", **meta, "timings": t.done()}
                 return
-        if ((sure or meta.get("exclusion")) and classified in ("specific", "procedure", "personal", "municipal")
-                and not picked and _structured_answers_on(db)):
+        # a yes/no question, or one that checks a figure ("is it 90%?", "open on Fridays?"), is answered by the model:
+        # its first word is the yes or no (QA 2026-12-08: record answers never said it)
+        record_question = ((sure or meta.get("exclusion")) and classified in ("specific", "procedure", "personal", "municipal")
+                           and not picked and _structured_answers_on(db))
+        claim_check = bool(_YES_NO.search(question) and _CLAIM.search(question))
+        if record_question and claim_check:
+            recs = [primary]          # the model checks the claim about THIS right only (rent ≠ arnona)
+        if record_question and not claim_check:
             from . import structured_answer as SA
             text = SA.compose(primary, f"{question} {resolved}", it.kind, language, told_texts,
                               search=f"{question} {resolved} {query}", aliyah=aliyah)
@@ -493,7 +515,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         try:
             sources_text = "\n".join([question, resolved, RR.text_for_grounding(recs)]
                                      + [f"{h.title}\n{h.text}" for h in shown])
-            for sentence in llm.sentences(llm.stream(resolved, language, shown, records=recs, intent=it.kind, info=gen),
+            asked = resolved + (YES_NO_HINT if _YES_NO.search(question) and _CLAIM.search(question) else "")
+            for sentence in llm.sentences(llm.stream(asked, language, shown, records=recs, intent=it.kind, info=gen),
                                           sources_text, language, timing=timing, info=gen):
                 if (not written and recs and _REFUSAL.search(sentence) and not re.search(r"\[\d", sentence)
                         and recs[0].get("_cover", 0) >= SURE_COVER and recs[0].get("_lead", 0) >= SURE_LEAD):
@@ -684,6 +707,22 @@ class Timer:
 
 
 # "I have no information about that" (in the answer languages)
+YES_NO_HINT = ("\n(This is a yes/no question or it checks a figure: the answer's first word is \"Yes\" or \"No\" in the "
+               "answer's language, then the correct facts — e.g. \"No — in Netanya it is 81%; up to 90% is only the "
+               "national ceiling\".)")
+# a yes/no question that checks a figure, a claim or a day ("is it 90%?", "12 months?", "I heard…", "open on Friday?")
+_CLAIM = re.compile(r"\d|%|\b(right|true|correct|heard|friday|saturday|sunday|weekend)\b|נכון|שמעתי|שישי|שבת|"
+                    r"vrai|entendu|vendredi|samedi|verdad|o[ií]do|viernes|s[aá]bado|правда|верно|слышал|пятниц|суббот|"
+                    r"እውነት|ሰማሁ|ዓርብ|ቅዳሜ", re.I)
+_YES_NO = re.compile(
+    r"^\s*(is|are|do|does|did|can|could|will|would|should|may|am)\b|\b(is (that|it|this) (right|true|correct))\b|"
+    r"(?<![א-ת])האם(?![א-ת])|נכון ש|זה נכון|"
+    r"^\s*(est-ce|est-il|peut-on|puis-je|ai-je|y a-t-il)\b|c'est vrai|"
+    r"^\s*¿?\s*(es|está|puedo|tengo|hay|son)\b|es verdad|"
+    r"\bли\b|это правда|верно ли|"
+    r"ነው\?|ነውን|ይቻላል\?", re.I)
+
+
 _REFUSAL = re.compile(r"אין (לי|בידי) מידע|לא מצאתי|אין מידע|(אינם|אינו|אינה|לא) (מכיל|מכילים|מכילה|כולל|כוללים|מזכיר|מזכירים|מציין|מציינים|מכסה|מכסים|מתייחס|מתייחסים)|no information|not (contain|provide|mention|include|specify)|"
                       r"(don't|do not) have (any )?information|n'(ai|a) pas d'information|ne (contient|fournit|mentionne|précise) pas|"
                       r"aucune information|no (tengo|contiene|proporciona|menciona|especifica|incluye)|no hay información|"

@@ -432,6 +432,56 @@ def _qa_page(out: dict, code: int) -> HTMLResponse:
                         f'<title>AMIGO QA answer</title><style>{CSS}</style></head><body>{body}</body></html>', code, headers=_QA_HEADERS)
 
 
+def _qa_health_data() -> dict:
+    """Readable availability of the parts a QA answer needs — no addresses, hosts or internal names."""
+    import httpx
+
+    from ... import llm
+    from ...config import get_settings
+    from ...db import SessionLocal
+    from ...models import Document
+    from ...rights_records import records
+    from sqlalchemy import func, select
+    v = T.version_info()
+    ai = False
+    try:
+        s = get_settings()
+        if llm.available():
+            base = s.llm_base_url.rstrip("/").removesuffix("/v1")
+            tags = httpx.get(f"{base}/api/tags", timeout=4).json().get("models") or []
+            ai = any(m.get("name", "").split(":")[0] == s.llm_model.split(":")[0] for m in tags)
+    except Exception:  # noqa: BLE001
+        ai = False
+    docs, recs = 0, 0
+    try:
+        with SessionLocal() as db:
+            docs = db.scalar(select(func.count()).select_from(Document)) or 0
+        recs = len(records())
+    except Exception:  # noqa: BLE001
+        pass
+    qa = T.enabled()
+    return {"application": "available", "ai_engine": "available" if ai else "unavailable",
+            "knowledge_base": "available" if docs and recs else "unavailable",
+            "knowledge_base_size": f"{docs} documents, {recs} structured rights records",
+            "qa_interface": "available" if qa else "switched off",
+            "application_version": v["application_version"], "git_commit": v["git_commit"],
+            "server_time_utc": v["server_time_utc"]}
+
+
+@router.get("/api/qa/health")
+def qa_health(format: str = "text"):
+    """Is the QA path working end to end? (application, local AI model, knowledge base, QA interface)"""
+    d = _qa_health_data()
+    ok = d["ai_engine"] == "available" and d["knowledge_base"] == "available" and d["qa_interface"] == "available"
+    code = 200 if ok else 503
+    if format == "json":
+        return JSONResponse({"ok": ok, **d}, status_code=code, headers=_QA_HEADERS)
+    lines = ["AMIGO Netanya — QA health", "", *[f"{k.replace('_', ' ')}: {val}" for k, val in d.items()],
+             "", f"overall: {'OK' if ok else 'NOT READY'}",
+             "", "Ask: https://amigo.kortexd.com/api/qa/ask?language=en&q=QUESTION"]
+    return Response("\n".join(lines) + "\n", code, media_type="text/plain; charset=utf-8", headers=_QA_HEADERS)
+
+
 QA_HELP = """AMIGO Netanya — external QA API (the production answer pipeline: same model, knowledge base, retrieval,
 prompts, source priority, conflict resolution and conversation handling as the residents' chat).
 
