@@ -313,7 +313,7 @@ export async function ask(text: string, { via, label }: { via?: string; label?: 
   watchBargeIn();
   try {
     const r = await api.streamChat(
-      { question: text, language: lang, language_locked: langLocked, history, mode: 'voice' },
+      { question: text, language: lang, language_locked: langLocked, history, mode: 'voice', session: conv?.id },
       (ev) => {
         if (ev.type === 'language') {
           if (!langLocked && isLang(ev.language) && ev.language !== lang) switchTo(ev.language);

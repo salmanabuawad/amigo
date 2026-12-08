@@ -14,7 +14,7 @@ from ...config import get_settings
 from ...db import get_db
 from ...models import (
     AUTHORITY_LEVELS, LANGUAGES, ApiClient, ApprovalRequest, ApprovalStatus, AuditLog, Chunk, Collection, Conflict,
-    ConflictStatus, Document, DocStatus, EligibilityRule, Job, KnowledgeGap, KnowledgeSource, ProcessingError, Role,
+    ChatLog, ConflictStatus, Document, DocStatus, EligibilityRule, Job, KnowledgeGap, KnowledgeSource, ProcessingError, Role,
     SourceType, SyncRun, User, Visibility,
 )
 from ...security.auth import Principal, current_user, hash_password, issue_token, new_api_key, require, verify_password
@@ -228,6 +228,60 @@ def patch_gap(gid: int, body: GapPatch, db: Session = Depends(get_db), p: Princi
     audit.record(db, p.actor, "gap.updated", "knowledge_gap", g.id, status=body.status)
     db.commit()
     return {"ok": True}
+
+
+# ------------------------------------------------------------------------------------------------ chat log
+
+
+def _chat_rows(db: Session, q: str | None, language: str | None, days: int, session: str | None, limit: int,
+               before_id: int | None = None):
+    stmt = select(ChatLog).order_by(ChatLog.id.desc())
+    if days > 0:
+        stmt = stmt.where(ChatLog.at >= datetime.now(timezone.utc) - timedelta(days=days))
+    if language:
+        stmt = stmt.where(ChatLog.language == language)
+    if session:
+        stmt = stmt.where(ChatLog.session == session)
+    if before_id:
+        stmt = stmt.where(ChatLog.id < before_id)
+    if q:
+        like = f"%{q.strip()[:200]}%"
+        stmt = stmt.where(or_(ChatLog.question.ilike(like), ChatLog.answer.ilike(like)))
+    return db.scalars(stmt.limit(min(max(limit, 1), 5000)))
+
+
+def _chat_row(r: ChatLog) -> dict:
+    return {"id": r.id, "at": r.at, "session": r.session, "caller": r.caller, "mode": r.mode, "language": r.language,
+            "question": r.question, "previous": r.previous, "answer": r.answer, "status": r.status,
+            "answer_path": r.answer_path, "intent": r.intent, "records": r.records or [], "node": r.node, "ms": r.ms}
+
+
+@router.get("/api/admin/chat-log")
+def chat_log(q: str | None = None, language: str | None = None, days: int = 7, session: str | None = None,
+             before_id: int | None = None, limit: int = 200, db: Session = Depends(get_db),
+             p: Principal = Depends(require("audit.read"))):
+    """Residents' questions and the answers given, newest first (mks/chat_log.py)."""
+    return [_chat_row(r) for r in _chat_rows(db, q, language, days, session, limit, before_id)]
+
+
+@router.get("/api/admin/chat-log.csv")
+def chat_log_csv(q: str | None = None, language: str | None = None, days: int = 7, session: str | None = None,
+                 db: Session = Depends(get_db), p: Principal = Depends(require("audit.read"))):
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["time", "conversation", "language", "mode", "question", "earlier question", "answer", "status",
+                "how answered", "records", "node", "ms"])
+    for r in _chat_rows(db, q, language, days, session, 5000):
+        w.writerow([r.at.isoformat() if r.at else "", r.session or "", r.language or "", r.mode, r.question,
+                    r.previous or "", r.answer or "", r.status or "", r.answer_path or "", " ".join(r.records or []),
+                    r.node or "", r.ms or ""])
+    audit.record(db, p.actor, "chat_log.exported", "chat_log", "csv", days=days, language=language or "")
+    db.commit()
+    # UTF-8 with BOM: Excel opens Hebrew, Russian and Amharic correctly
+    return Response("\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": "attachment; filename=amigo-conversations.csv"})
 
 
 # ------------------------------------------------------------------------------------------------ audit

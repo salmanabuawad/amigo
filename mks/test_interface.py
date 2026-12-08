@@ -140,6 +140,27 @@ def session(sid: str | None) -> tuple[str, list[dict], bool]:
         return new, [], bool(sid)
 
 
+# Named QA sessions (/api/qa/ask, owner 2026-12-08: external black-box QA): the evaluator names its own synthetic
+# session ("external-qa-001") so a follow-up can be sent as a plain URL. They live beside the server-issued ones under
+# "qa:<name>" (a server id never has a colon), expire the same way, and hold only the QA conversation itself.
+QA_SESSION = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+
+
+def qa_session(name: str | None) -> tuple[str, list[dict], bool]:
+    """(internal key, history, whether this is a new session) for a caller-named QA session."""
+    if not name or not QA_SESSION.match(name):
+        return session(None)
+    key = f"qa:{name}"
+    now = time.monotonic()
+    with _lock:
+        _expire(now)
+        if key in _sessions:
+            _sessions.move_to_end(key)
+            return key, list(_sessions[key]["history"]), False
+        _sessions[key] = {"history": [], "last": now}
+        return key, [], True
+
+
 def history(sid: str | None) -> list[dict]:
     with _lock:
         s = _sessions.get(sid or "")
@@ -232,12 +253,18 @@ NO_ANSWER = {
 }
 
 
-def ask(question: str, *, language: str | None, session_id: str | None, ip: str, bypass_cache: bool = False) -> dict:
-    """One question through the production conversation → the testing interface's result (JSON shape)."""
+def ask(question: str, *, language: str | None, session_id: str | None, ip: str, bypass_cache: bool = False,
+        qa_name: str | None = None) -> dict:
+    """One question through the production conversation → the testing interface's result (JSON shape). qa_name: a
+    caller-named QA session (/api/qa/ask) instead of a server-issued one."""
     t0 = time.perf_counter()
     request_id = uuid.uuid4().hex
     question = clean_question(question)
-    sid, hist, expired = session(session_id)
+    if qa_name is not None:
+        sid, hist, _new = qa_session(qa_name)
+        expired = False
+    else:
+        sid, hist, expired = session(session_id)
     detected = detect(question) if question else None
     base = {"question": question, "answer": None, "detected_language": detected, "response_language": None,
             "requested_language": language or "auto", "session_id": sid, "response_time_ms": 0,

@@ -58,11 +58,13 @@ class ChatIn(BaseModel):
     language_locked: bool = False
     history: list[Turn] = Field(default_factory=list, max_length=20)
     mode: str = Field("chat", pattern="^(chat|voice)$")  # kept for older pages; both get the same text answer
+    session: str | None = Field(None, max_length=40, pattern=r"^[A-Za-z0-9_-]*$")  # one conversation (chat log)
 
 
 def _kw(body: ChatIn) -> dict:
     return {"language": body.language, "history": [t.model_dump() for t in body.history],
-            "collections": PUBLIC_COLLECTIONS, "caller": "resident-web", "mode": body.mode, "language_locked": body.language_locked}
+            "collections": PUBLIC_COLLECTIONS, "caller": "resident-web", "mode": body.mode, "language_locked": body.language_locked,
+            "session": body.session}
 
 
 @router.post("/chat")

@@ -420,6 +420,28 @@ class KnowledgeGap(Base):
     last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class ChatLog(Base):
+    """Each resident question and the answer given (owner 2026-12-08: "write each question asked by the chat and the
+    system answer, so we can check later"). Kept chat_log_days (default 90), then deleted; read in the portal's
+    Conversations page (audit.read). Not written for automated checks (kb-eval)."""
+    __tablename__ = "chat_log"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    session: Mapped[str | None] = mapped_column(String(40), nullable=True, index=True)   # one conversation
+    caller: Mapped[str] = mapped_column(String(40), default="")         # resident-web | test | api client …
+    mode: Mapped[str] = mapped_column(String(10), default="chat")       # chat (typed) | voice (spoken)
+    language: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    question: Mapped[str] = mapped_column(Text)
+    previous: Mapped[str | None] = mapped_column(Text, nullable=True)   # the resident's earlier question (follow-ups)
+    answer: Mapped[str | None] = mapped_column(Text, nullable=True)
+    status: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    answer_path: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    intent: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    records: Mapped[list] = mapped_column(JSONB, default=list)
+    node: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
 class AuditLog(Base):
     """Append-only, hash-chained audit trail (each row commits to the previous one)."""
     __tablename__ = "audit_log"

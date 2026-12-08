@@ -56,6 +56,7 @@ class Settings(BaseSettings):
     conflict_similarity: float = 0.5     # word overlap (Jaccard) of two passages about the same thing
     rule_support_similarity: float = 0.5  # another source supports a rule whose source went offline (word overlap)
     answer_cache: bool = True   # replay verified first answers while the knowledge base is unchanged
+    chat_log_days: int = 90      # questions and answers kept for review (0 = not recorded)
     local_jurisdiction: str = "municipal:netanya"   # the city Amigo serves: its own sources are preferred
     local_jurisdiction_boost: float = 1.18
     # the national olim rights guide (web chapters and the ALIYA-TOVA PDFs): the preferred national reference

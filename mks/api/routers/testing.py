@@ -314,3 +314,144 @@ def test_suite_results(ext: str):
     media = "application/json" if ext == "json" else "text/csv; charset=utf-8"
     return Response(f.read_bytes(), media_type=media, headers={
         "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Content-Disposition": f'attachment; filename="amigo-qa-results.{ext}"'})
+
+
+# ------------------------------------------------------------------------------------------------ external QA API
+# POST/GET /api/qa/ask (owner 2026-12-08: independent black-box QA by external evaluators, including AI assistants
+# that can only open URLs). The same production conversation as /test and the residents' chat (T.ask → chat_events):
+# no separate engine, prompts or knowledge. Caller-named synthetic sessions ("external-qa-001") carry follow-ups; the
+# per-address and concurrency limits of /test apply; nothing is stored beyond the 30-minute session; responses are
+# never cached or indexed.
+_QA_HEADERS = {"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Expires": "0",
+               "X-Robots-Tag": "noindex, nofollow, noarchive"}
+
+
+class QaAskIn(BaseModel):
+    question: str = Field(min_length=1, max_length=4000)
+    language: str | None = "auto"
+    session_id: str | None = Field(None, max_length=64)
+    new_conversation: bool = False
+
+
+def _qa_name(session_id: str | None) -> tuple[str, bool]:
+    """(session name, whether it is a one-question conversation): without a valid session_id each call stands alone —
+    unrelated evaluators never share a conversation."""
+    name = (session_id or "").strip()
+    if T.QA_SESSION.match(name):
+        return name, False
+    import secrets
+    return f"single-{secrets.token_hex(6)}", True
+
+
+def _qa_result(q: str, language: str | None, session_id: str | None, new: bool, request: Request) -> tuple[dict, str]:
+    name, single = _qa_name(session_id)
+    if new:
+        T.end(f"qa:{name}")
+    r = T.ask(q, language=T.norm_language(language), session_id=None, ip=_ip(request), qa_name=name)
+    turns = len(T.history(f"qa:{name}")) // 2
+    if single:
+        T.end(f"qa:{name}")
+        name = None
+    out = {"answer": r.get("answer"), "language": r.get("response_language"), "question": r.get("question"),
+           "sources": [{"n": s.get("n"), "title": s.get("title"), "url": s.get("url"), "authority": s.get("authority"),
+                        "kind": s.get("kind")} for s in r.get("knowledge_sources") or []],
+           "response_time_ms": r.get("response_time_ms"), "session_id": name, "conversation_turns": turns,
+           "status": r.get("status"), "error_message": r.get("error_message"),
+           "detected_language": r.get("detected_language"), "answer_path": r.get("answer_path"),
+           "knowledge_base_version": r.get("knowledge_base_version"), "git_commit": r.get("git_commit"),
+           "generated_at_utc": r.get("generated_at_utc")}
+    return out, r.get("status") or "error"
+
+
+def _qa_disabled(fmt: str) -> Response:
+    msg = "The QA interface is switched off."
+    if fmt == "json":
+        return JSONResponse({"status": "disabled", "error_message": msg}, 503, headers=_QA_HEADERS)
+    return Response(msg, 503, media_type="text/plain; charset=utf-8", headers=_QA_HEADERS)
+
+
+@router.post("/api/qa/ask")
+def qa_ask_post(body: QaAskIn, request: Request):
+    """Ask AMIGO one question (JSON). Send the same session_id again for a follow-up; new_conversation=true starts over."""
+    if not T.enabled():
+        return _qa_disabled("json")
+    out, status = _qa_result(body.question, body.language, body.session_id, body.new_conversation, request)
+    return JSONResponse(out, status_code=_CODES.get(status, 200), headers=_QA_HEADERS)
+
+
+@router.head("/api/qa/ask", include_in_schema=False)
+def qa_ask_head():
+    return Response(status_code=200 if T.enabled() else 503, media_type="text/html", headers=_QA_HEADERS)
+
+
+@router.get("/api/qa/ask")
+def qa_ask_get(request: Request, q: str = "", question: str = "", language: str = "auto", lang: str = "",
+               session_id: str | None = None, new: str = "", format: str = "html"):
+    """Ask AMIGO one question by URL: readable HTML (default), format=text (plain text) or format=json."""
+    fmt = format if format in ("html", "text", "json") else "html"
+    if not T.enabled():
+        return _qa_disabled(fmt)
+    question_ = (q or question).strip()
+    if not question_:
+        return _qa_help(fmt)
+    out, status = _qa_result(question_, lang or language, session_id, T.truthy(new), request)
+    code = _CODES.get(status, 200)
+    if fmt == "json":
+        return JSONResponse(out, status_code=code, headers=_QA_HEADERS)
+    if fmt == "text":
+        lines = [f"Question: {out['question']}", f"Language: {out['language']}", "",
+                 out["answer"] or f"[{out['status']}] {out['error_message'] or ''}", ""]
+        if out["sources"]:
+            lines.append("Sources:")
+            lines += [f"[{s['n']}] {s['title']}" + (f" — {s['url']}" if s["url"] else "") for s in out["sources"]]
+        lines += ["", (f"Session: {out['session_id']} (turn {out['conversation_turns']})" if out["session_id"]
+                       else "Session: none — one question (add &session_id=NAME to hold a conversation)"),
+                  f"Response time: {out['response_time_ms']} ms", f"Status: {out['status']}"]
+        return Response("\n".join(lines) + "\n", code, media_type="text/plain; charset=utf-8", headers=_QA_HEADERS)
+    return _qa_page(out, code)
+
+
+def _qa_page(out: dict, code: int) -> HTMLResponse:
+    rtl = out.get("language") == "he"
+    src = "".join(f"<li>{escape(s['title'] or '')}" + (f' — <a href="{escape(s["url"])}">{escape(s["url"])}</a>' if s["url"] else "")
+                  + "</li>" for s in out["sources"])
+    sname = out["session_id"] or "my-qa-session"
+    nxt = "/api/qa/ask?" + urlencode({"session_id": sname, "q": "QUESTION"})
+    new = "/api/qa/ask?" + urlencode({"session_id": sname, "new": "1", "q": "QUESTION"})
+    body = (f'<main><h1>AMIGO Netanya — QA answer</h1>'
+            f'<div class="card"><p class="q" dir="auto">Q: {escape(out["question"] or "")}</p>'
+            f'<div class="a" dir="{"rtl" if rtl else "auto"}">{escape(out["answer"] or ("[" + str(out["status"]) + "] " + str(out["error_message"] or "")))}</div>'
+            + (f'<h2>Sources</h2><ol>{src}</ol>' if src else "")
+            + f'<dl><dt>Language</dt><dd>{escape(str(out["language"]))}</dd><dt>Status</dt><dd>{escape(str(out["status"]))}</dd>'
+              f'<dt>Response time</dt><dd>{out["response_time_ms"]} ms</dd><dt>Session</dt><dd>' + (f'<code>{escape(out["session_id"])}</code> (turn {out["conversation_turns"]})'
+                                         if out["session_id"] else 'none — one question') + f'</dd><dt>Knowledge base</dt><dd><code>{escape(str(out["knowledge_base_version"]))}</code></dd></dl></div>'
+              f'<div class="card meta">Follow-up in this conversation: <code>{escape(nxt)}</code><br>'
+              f'New conversation: <code>{escape(new)}</code><br>Also: <code>&amp;format=text</code> or <code>&amp;format=json</code>.</div></main>')
+    return HTMLResponse(f'<!doctype html><html lang="{escape(str(out["language"] or "en"))}"><head><meta charset="utf-8">'
+                        f'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">'
+                        f'<title>AMIGO QA answer</title><style>{CSS}</style></head><body>{body}</body></html>', code, headers=_QA_HEADERS)
+
+
+QA_HELP = """AMIGO Netanya — external QA API (the production answer pipeline: same model, knowledge base, retrieval,
+prompts, source priority, conflict resolution and conversation handling as the residents' chat).
+
+GET  /api/qa/ask?q=QUESTION&language=en&session_id=external-qa-001     readable HTML answer with sources
+     add &format=text (plain text) or &format=json; &new=1 starts the session over
+POST /api/qa/ask   {"question": "...", "language": "en", "session_id": "external-qa-001", "new_conversation": false}
+     -> {"answer", "language", "sources": [{"n", "title", "url"}], "response_time_ms", "session_id", "status", ...}
+
+language: auto (default), he, en, fr, es, ru, am. session_id: 1-64 letters, digits, "-", "_" or "."; the same id again
+is a follow-up in the same conversation (kept 30 minutes). Limits: 60 questions per 5 minutes per address, 2 answered
+at a time. Responses are not cached and not indexed. The interactive page is /test.
+"""
+
+
+def _qa_help(fmt: str) -> Response:
+    if fmt == "json":
+        return JSONResponse({"help": QA_HELP}, headers=_QA_HEADERS)
+    if fmt == "text":
+        return Response(QA_HELP, media_type="text/plain; charset=utf-8", headers=_QA_HEADERS)
+    return HTMLResponse(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
+                        f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>AMIGO QA API</title>'
+                        f'<style>{CSS}</style></head><body><main><h1>AMIGO Netanya — QA API</h1><div class="card"><pre style="white-space:pre-wrap">'
+                        f'{escape(QA_HELP)}</pre></div></main></body></html>', headers=_QA_HEADERS)

@@ -121,7 +121,8 @@ export const waitingUrl = (lang: Lang, fmt: string) => `/api/public/voice/waitin
 /** POST /api/public/chat/stream and hand each SSE event (`sources`, `delta`, `done`) to onEvent. Resolves with the
  *  HTTP status (0 when there was no readable body). Throws on network failure. */
 export async function streamChat(
-  body: { question: string; language: Lang | null; language_locked?: boolean; history: HistoryTurn[]; mode: 'voice' | 'chat' },
+  body: { question: string; language: Lang | null; language_locked?: boolean; history: HistoryTurn[]; mode: 'voice' | 'chat';
+          session?: string },
   onEvent: (ev: StreamEvent) => void,
 ): Promise<{ ok: boolean; status: number }> {
   const r = await retrying(() => fetch('/api/public/chat/stream', {

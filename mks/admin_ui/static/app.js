@@ -530,6 +530,7 @@ const NAV = [
   { id: 'test', label: 'Test lab', perm: 'test.answer' },
   { id: 'kiosks', label: 'Kiosks', perm: 'kiosks.read' },
   { section: 'Administration', any: ['audit.read', 'users.manage', 'collections.manage', 'clients.manage'] },
+  { id: 'conversations', label: 'Conversations', perm: 'audit.read' },
   { id: 'audit', label: 'Audit log', perm: 'audit.read' },
   { id: 'settings', label: 'Settings', anyPerm: ['users.manage', 'collections.manage', 'clients.manage'] },
 ];
@@ -615,6 +616,7 @@ const ROUTES = [
   { re: /^\/kiosks\/enrollments$/, nav: 'kiosks', perm: 'kiosks.manage', render: (r) => screenKioskEnrollments(r) },
   { re: /^\/kiosks\/releases$/, nav: 'kiosks', perm: 'kiosks.read', render: (r) => screenKioskReleases(r) },
   { re: /^\/kiosks\/(k-[0-9a-f]+)$/, nav: 'kiosks', perm: 'kiosks.read', render: (r, m) => screenKioskDetail(r, m[1]) },
+  { re: /^\/conversations$/, nav: 'conversations', perm: 'audit.read', render: (r, m, q) => screenConversations(r, q) },
   { re: /^\/audit$/, nav: 'audit', perm: 'audit.read', render: (r, m, q) => screenAudit(r, q) },
   { re: /^\/settings$/, nav: 'settings', anyPerm: ['users.manage', 'collections.manage', 'clients.manage'], render: (r, m, q) => screenSettings(r, q) },
 ];
@@ -1967,6 +1969,64 @@ async function screenAudit(root, query) {
   }) });
   root.append(pageHead('Audit log', 'Every administrative action, hash-chained so tampering can be detected.', verify), verifyOut,
     card(null, h('div', { class: 'filters' }, field('Action starts with', f.action), field('Actor contains', f.actor), field('Entity type', f.entity_type), field('Entity ID', f.entity_id)),
+      wrap, h('div', { class: 'row', style: { marginTop: '.75rem' } }, more)));
+  await load(true);
+}
+
+/* =========================================================================================== 12b. conversations */
+
+const CONV_PATH = { llm: 'Written by the model', structured: 'From a verified record', cache: 'Repeated (cache)',
+  registry: 'Rights overview', multipart: 'Several questions', date_no_match: 'Aliyah date did not match',
+  smalltalk: 'Small talk' };
+
+async function screenConversations(root, query) {
+  const f = {
+    q: h('input', { type: 'search', dir: 'auto', value: query.q || '', placeholder: 'Words in the question or answer' }),
+    language: h('select', null, h('option', { value: '' }, 'All languages'),
+      WLANGS.map(([code, name]) => h('option', { value: code, selected: query.language === code ? '' : null }, name))),
+    days: h('select', null, [['1', 'Last 24 hours'], ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days']]
+      .map(([v, l]) => h('option', { value: v, selected: (query.days || '7') === v ? '' : null }, l))),
+    session: h('input', { type: 'text', value: query.session || '', placeholder: 'Conversation id' }),
+  };
+  const list = h('div', { class: 'conv-list' });
+  const wrap = h('div', null, list);
+  const more = btn('Load older');
+  let lastId = null;
+  const item = (c) => {
+    const ans = h('div', { class: 'conv-a', dir: 'auto', style: { whiteSpace: 'pre-wrap' } }, c.answer || '— no answer —');
+    const meta = [timeEl(c.at), c.language ? (WNAME[c.language] || c.language) : '', c.mode === 'voice' ? 'voice' : 'typed',
+      CONV_PATH[c.answer_path] || c.answer_path || c.status || '', c.node ? (/^[0-9a-f]{12}$/.test(c.node) ? 'RunPod' : 'AI PC') : '', c.ms != null ? `${(c.ms / 1000).toFixed(1)} s` : '']
+      .filter(Boolean);
+    const convLink = c.session ? h('a', { href: `#/conversations?session=${encodeURIComponent(c.session)}&days=90`, title: 'Show this whole conversation' }, 'whole conversation') : null;
+    return h('article', { class: 'card', style: { marginBottom: '.6rem' } },
+      h('div', { class: 'muted', style: { fontSize: '.85em', display: 'flex', gap: '.6rem', flexWrap: 'wrap' } }, ...meta.map((m) => h('span', null, m)), convLink),
+      c.previous ? h('div', { class: 'muted', dir: 'auto', style: { fontSize: '.85em', marginTop: '.3rem' } }, 'Earlier: ', c.previous) : null,
+      h('div', { class: 'conv-q', dir: 'auto', style: { fontWeight: 600, margin: '.35rem 0' } }, 'Q: ', c.question),
+      ans,
+      c.records && c.records.length ? h('div', { class: 'muted', style: { fontSize: '.8em', marginTop: '.3rem' } }, 'Records: ', c.records.join(', ')) : null);
+  };
+  const params = () => ({ q: f.q.value.trim(), language: f.language.value, days: f.days.value, session: f.session.value.trim() });
+  async function load(reset) {
+    const p = params();
+    if (reset) { replaceQuery(p); lastId = null; list.replaceChildren(loading()); }
+    const rows = await api.get('/api/admin/chat-log', { ...p, before_id: lastId || undefined, limit: 100 });
+    if (reset) list.replaceChildren();
+    if (reset && !rows.length) list.replaceChildren(emptyState('No questions match'));
+    rows.forEach((c) => list.append(item(c)));
+    if (rows.length) lastId = rows[rows.length - 1].id;
+    more.hidden = rows.length < 100;
+  }
+  const reload = () => load(true).catch((e) => list.replaceChildren(errorBox(e)));
+  [f.q, f.session].forEach((el) => el.addEventListener('input', debounce(reload, 400)));
+  [f.language, f.days].forEach((el) => el.addEventListener('change', reload));
+  more.addEventListener('click', () => withBusy(more, () => load(false)));
+  const csv = btn('Download CSV', { onClick: (ev) => withBusy(ev.currentTarget, async () => {
+    const qs = new URLSearchParams(Object.entries(params()).filter(([, v]) => v)).toString();
+    const a = h('a', { href: await authedBlobUrl(`/api/admin/chat-log.csv?${qs}`), download: 'amigo-conversations.csv' });
+    document.body.append(a); a.click(); a.remove();
+  }) });
+  root.append(pageHead('Conversations', 'Each question residents asked and the answer AMIGO gave, newest first. Kept 90 days.', csv),
+    card(null, h('div', { class: 'filters' }, field('Search', f.q), field('Language', f.language), field('Period', f.days), field('Conversation', f.session)),
       wrap, h('div', { class: 'row', style: { marginTop: '.75rem' } }, more)));
   await load(true);
 }

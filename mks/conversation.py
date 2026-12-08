@@ -125,9 +125,23 @@ def cacheable(done: dict) -> bool:
 
 def chat_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
                 collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False,
-                use_cache: bool = True) -> Iterator[dict]:
+                use_cache: bool = True, session: str | None = None) -> Iterator[dict]:
     """The answer events, from the answer cache when the same first question was answered before (use_cache=False:
-    always answered afresh, and the fresh answer replaces the cached one)."""
+    always answered afresh, and the fresh answer replaces the cached one). Each question and its answer is written to
+    the chat log (mks/chat_log.py)."""
+    from . import chat_log
+    t0 = perf_counter()
+    for ev in _answer_events(db, question, language=language, history=history, collections=collections, caller=caller,
+                             mode=mode, language_locked=language_locked, use_cache=use_cache):
+        if ev.get("type") == "done":
+            chat_log.record(question, ev, history=history, caller=caller, mode=mode, session=session,
+                            ms=round((perf_counter() - t0) * 1000))
+        yield ev
+
+
+def _answer_events(db: Session, question: str, *, language: str | None, history: list[dict] | None,
+                   collections: list[str], caller: str, mode: str = "chat", language_locked: bool = False,
+                   use_cache: bool = True) -> Iterator[dict]:
     key = None
     if not history and get_settings().answer_cache:
         try:
