@@ -309,6 +309,26 @@ def strip_bad_citations(s: str, max_ref: int | None) -> str:
     return re.sub(r"\s*\[(\d+(?:\s*,\s*\d+)*)\]", lambda m: (" " if fix(m) else "") + fix(m), s).strip()
 
 
+# A Hebrew weekday copied into a non-Hebrew sentence ("le יום רביעי, 9.12.2026") would make the script check drop the
+# whole sentence — the one with the date (2026-12-08, the fair in French): it is translated instead.
+_WEEKDAYS = {
+    "en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "fr": ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+    "es": ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+    "ru": ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"],
+    "am": ["እሁድ", "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ"],
+}
+_HE_WEEKDAY = re.compile(r"(?<![\u0590-\u05FF])ב?יום\s+(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?![\u0590-\u05FF])")
+_HE_WEEKDAY_I = {"ראשון": 0, "שני": 1, "שלישי": 2, "רביעי": 3, "חמישי": 4, "שישי": 5, "שבת": 6}
+
+
+def he_weekdays(s: str, language: str | None) -> str:
+    names = _WEEKDAYS.get(language or "")
+    if not names or not re.search(r"[\u0590-\u05FF]", s):
+        return s
+    return _HE_WEEKDAY.sub(lambda m: names[_HE_WEEKDAY_I[m.group(1)]], s)
+
+
 def sentences(pieces: Iterator[str], sources_text: str, language: str | None = None,
               timing: dict | None = None, info: dict | None = None) -> Iterator[str]:
     """Complete, checked sentences from the model's stream; a sentence with an unsupported number, written partly in
@@ -333,12 +353,12 @@ def sentences(pieces: Iterator[str], sources_text: str, language: str | None = N
         buf += p
         parts = _SENT_END.split(buf)
         for s in parts[:-1]:
-            s = strip_bad_citations(_citations(s), (info or {}).get("refs"))
+            s = he_weekdays(strip_bad_citations(_citations(s), (info or {}).get("refs")), language)
             if ok(s):
                 first = first or time.perf_counter()
                 yield s
         buf = parts[-1]
-    last = strip_bad_citations(_citations(buf), (info or {}).get("refs"))
+    last = he_weekdays(strip_bad_citations(_citations(buf), (info or {}).get("refs")), language)
     # the end of the stream: an unfinished fragment (token limit, timeout) is never shown or spoken
     if last and not complete_sentence(last):
         log.info("unfinished last sentence dropped (%s)", (info or {}).get("done_reason"))
@@ -427,6 +447,9 @@ STANDALONE = ("You rewrite a resident's follow-up message to an olim rights assi
               "repeat the resident's own situation (a lone soldier, a single parent) unless the message is about it. "
               "A message whose pronoun points back (their, it, they, them, there, that, אותו, אותה, שלהם, הם, שם, он, она, их, "
               "там, leur, il, ils, y, su, ellos, allí) is NOT complete: replace the pronoun with what it refers to. "
+              "Name an office exactly as the resident did: Netanya's Klita (integration) department is \"אגף הקליטה\" "
+              "(the municipality's), never \"משרד הקליטה\" (the government ministry), and the ministry is never the "
+              "department. "
               "Keep the message's language and meaning; do not answer it and do not add facts. If the "
               "message is already a complete question, or starts a new subject, return it unchanged. Output only the "
               "question.")

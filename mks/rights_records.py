@@ -201,6 +201,14 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
             score, cover = max(score, MIN_SCORE) * 3, max(cover, 1.0)
         if cover >= MIN_COVER and score >= MIN_SCORE:
             scored.append((score, cover, r))
+    if not city_named:
+        # the granting office's own rule wins (owner): when a national record of the same domain also matches, the
+        # city's record is preferred as if the question named Netanya (2026-12-08: a returning resident's arnona
+        # question got the national guide's 90% first, not Netanya's 81%)
+        city = lambda r: str(r.get("geography", "")).endswith("netanya")   # noqa: E731
+        national = {str(r.get("domain")) for _, _, r in scored if not city(r)}
+        scored = [(sc * CITY_BOOST if city(r) and str(r.get("domain")) in national else sc, cv, r)
+                  for sc, cv, r in scored]
     scored.sort(key=lambda x: -x[0])
     if not scored:
         return []
@@ -725,7 +733,8 @@ def for_aliyah_date(r: dict, when) -> dict:
 # whole words only: "час" is inside "частный" (private), "የት" begins "የትምህርት" (education), "ימים" ends "קיימים"
 _CONTACT_Q = re.compile(r"(?<![א-ת])[הבלומשכ]{0,2}(טלפון|מספר(?! ה?(נפשות|ילדים|חודשים|שנים))|כתובת|איפה|שעות|ימים|מתי פתוח)|"
                         r"\b(phone|number|address|where|hours|days|open|téléphone|adresse|horaires|jours|teléfono|"
-                        r"dirección|horario|días|телефон\w*|адрес\w*|час(ы|ов|ам)?|дни|дней)\b|"
+                        r"dirección|horario|días|d[oó]nde|телефон\w*|адрес\w*|час(ы|ов|ам)?|дни|дней|где|находится|расположен\w*)\b|"
+                        r"(?<!\w)où(?!\w)|se trouve|"
                         r"ስልክ|አድራሻ|ሰዓት|ቀናት|(?<![\u1200-\u137F])የት(?![\u1200-\u137F])", re.I)
 _NUMS = re.compile(r"\d[\d,.:/\-]*\d|\d")
 
@@ -857,6 +866,26 @@ def missing_facts(facts: list[tuple[str, str]], answer: str, question: str = "")
                 or not _unit_bound(own, answer):
             out.append(text)
     return out
+
+
+def covered_variants(rec: dict, answer: str) -> list[dict]:
+    """The record's variants whose benefit the answer already states (three quarters of its numbers or more)."""
+    have = _atoms(answer)
+    out = []
+    for v in rec.get("variants") or []:
+        ben = _atoms(str(v.get("benefit_he") or ""))
+        if ben and len(ben & have) >= 0.75 * len(ben):
+            out.append(v)
+    return out
+
+
+def variant_of(rec: dict, fact: str) -> dict | None:
+    """The variant a key fact (as key_facts / missing_facts give it: the fact, or "group: fact") belongs to."""
+    for v in rec.get("variants") or []:
+        for t in [v.get("benefit_he"), v.get("duration_he"), *(v.get("eligibility_he") or [])]:
+            if t and (fact == str(t) or fact.endswith(": " + str(t))):
+                return v
+    return None
 
 
 def coverage(query: str, rec: dict) -> float:

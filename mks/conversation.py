@@ -23,6 +23,19 @@ from .config import get_settings
 from .retrieval import _link_list, extract_answer, record_gap, retrieve
 
 log = logging.getLogger("mks.conversation")
+
+# The written answer's length (owner 2026-12-08: "correct and not too long", "do not cut answers in the middle"):
+# facts completed after the model's answer are added only while it stays within these, citations not counted, and
+# only as whole sentences: a fact that does not fit is left out (the follow-up offer covers the rest), never cut.
+ANSWER_MAX_CHARS = 650
+ANSWER_MAX_SENTENCES = 6
+COMPLETION_MAX_CHARS = 250       # a completed fact longer than this is a table, not a sentence to read aloud
+_CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
+
+
+def _fits(written: list[str], sentence: str) -> bool:
+    body = [_CITE.sub("", s) for s in [*written, sentence]]
+    return len(" ".join(body)) <= ANSWER_MAX_CHARS and len(body) <= ANSWER_MAX_SENTENCES
 MAX_TURNS = 6
 NO_GAP_CALLERS = {"test-interface"}   # the public testing page stores nothing it is asked
 K = 5
@@ -490,7 +503,14 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 log.warning("answer writing failed twice")
         # completeness: the key facts of the right's record must be in the answer; a short second call adds the missing
         # only an answer that used the record (cites it) is completed or offered more; a "no information" answer is not
-        used_record = bool(recs) and bool(re.search(r"\[\d+(?:\s*,\s*\d+)*\]", " ".join(written)))
+        # (2026-12-08: cites THIS record — an answer about the fair [2] got the top record's medical-course facts [1])
+        cited_ns = {int(n) for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", " ".join(written))
+                    for n in re.findall(r"\d+", grp)}
+        rec_ns = {r["n"] for r in refs if recs and r.get("record_id") == recs[0]["id"]}
+        used_record = bool(recs) and bool(cited_ns) and (bool(cited_ns & rec_ns) or not rec_ns)
+        # an answer that starts by saying the references do not cover the question is not completed with the record's
+        # figures (2026-12-08: "no information for returning residents" was followed by the olim's 90% lines)
+        used_record = used_record and not (written and _REFUSAL.search(written[0]))
         if not used_record:
             extra = [x for x in extra if x is not more]
         if written and recs and used_record:
@@ -508,22 +528,45 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 core0 = {str(v.get(f)) for v in recs[0].get("variants") or [] for f in ("benefit_he", "duration_he") if v.get(f)}
                 is_core = lambda m: any(m == c or m.endswith(": " + c) for c in core0)   # noqa: E731
                 todo = sorted(missing, key=lambda m: not is_core(m))[:4]
+                # when the answer already states a rule's benefit (of this record or of another one it cites), only
+                # that rule's own missing facts are completed: never other groups' rules appended after the answer
+                # (owner 2026-12-08: the olim answer got the income-test table's 90% and "all residents" lines)
+                said = " ".join(written)
+                covered = [v for r in recs for v in RR.covered_variants(r, said)]
+                if covered:
+                    todo = [m for m in todo if m.startswith("המסמכים הנדרשים: ")
+                            or any(RR.variant_of(recs[0], m) is v for v in covered)]
                 same = bool(refs) and refs[0].get("record_id") == recs[0]["id"]
-                det_part, rest = [], []
+                # each fact as whole sentences, added only within the answer's length (_fits); a fact left out for
+                # length is not a missing fact (the follow-up offer covers it) — 2026-12-08
+                groups: list[tuple[list[str], list[str]]] = []      # (facts, their sentences)
+                rest = []
                 for m in todo:
                     one = SA.fact_sentences([m], language) if same else None
-                    (det_part.extend(one) if one is not None else rest.append(m))
-                added = det_part + (llm.complete(" ".join(written), rest, language, sources_text) if rest else [])
-                for sentence in added:
-                    written.append(sentence)
-                    yield {"type": "delta", "text": sentence + " "}
+                    (groups.append(([m], one)) if one is not None else rest.append(m))
+                if rest:
+                    groups.append((rest, llm.complete(" ".join(written), rest, language, sources_text)))
+                skipped: set[str] = set()
+                for facts, sentences in groups:
+                    for sentence in sentences:
+                        asked = it.kind == "procedure" and facts[0].startswith("המסמכים הנדרשים: ")  # what was asked
+                        if not asked and (len(_CITE.sub("", sentence)) > COMPLETION_MAX_CHARS
+                                          or not _fits(written, sentence)):
+                            skipped.update(facts)
+                            meta["completion_skipped_long"] = meta.get("completion_skipped_long", 0) + 1
+                            continue
+                        written.append(sentence)
+                        yield {"type": "delta", "text": sentence + " "}
                 remaining = RR.missing_facts(RR.key_facts(recs[0], it.kind, f"{question} {resolved} {query}"),
                                              " ".join(written), f"{question} {resolved} {query}")
                 meta["completed_facts"] = max(0, len(missing) - len(remaining))
                 # partial only when the right's own benefit or period is still missing; an eligibility clause or
                 # another office's phone left out does not make the answer partial (the resident got the answer)
                 core = {str(v.get(f)) for v in recs[0].get("variants") or [] for f in ("benefit_he", "duration_he") if v.get(f)}
-                core_left = [m for m in remaining if any(m == c or m.endswith(": " + c) for c in core)]
+                core_left = [m for m in remaining if any(m == c or m.endswith(": " + c) for c in core)
+                             and m not in skipped
+                             # an answer stating one rule's benefit is not partial for the other groups' rules
+                             and (not covered or any(RR.variant_of(recs[0], m) is v for v in covered))]
                 meta["incomplete"] = bool(core_left)        # recorded, and never cached
                 meta["facts_left"] = len(remaining)
                 partial = partial or bool(core_left)
@@ -613,7 +656,7 @@ class Timer:
 
 
 # "I have no information about that" (in the answer languages)
-_REFUSAL = re.compile(r"אין (לי|בידי) מידע|לא מצאתי|אין מידע|no information|not (contain|provide|mention|include|specify)|"
+_REFUSAL = re.compile(r"אין (לי|בידי) מידע|לא מצאתי|אין מידע|(אינם|אינו|אינה|לא) (מכיל|מכילים|מכילה|כולל|כוללים|מזכיר|מזכירים|מציין|מציינים|מכסה|מכסים|מתייחס|מתייחסים)|no information|not (contain|provide|mention|include|specify)|"
                       r"(don't|do not) have (any )?information|n'(ai|a) pas d'information|ne (contient|fournit|mentionne|précise) pas|"
                       r"aucune information|no (tengo|contiene|proporciona|menciona|especifica|incluye)|no hay información|"
                       r"не содерж|нет информации|не указ|не уточня|не предоставля|መረጃ የለ|አልተገለጸም|አይገልጽም|አልተጠቀሰም", re.I)

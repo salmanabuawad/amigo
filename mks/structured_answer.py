@@ -108,7 +108,14 @@ def aspects(question: str) -> set[str]:
     return a
 
 
+EXTRA_BUDGET = 650       # characters: optional related facts are added only while the answer stays within this
+_URL = re.compile(r"\s*(?:https?://|www\.)\S+")
+
+
 def _sentence(text: str, lang: str, label: str | None = None) -> str:
+    # never a web address in the answer (it is read aloud; the official links are shown separately)
+    text = _URL.sub("", text)
+    text = re.sub(r"\s*[:;,]\s*(?=[;,.]|$)", "", text)
     text = re.sub(r"[\s.;:,።]+$", "", text)
     body = f"{L[label][lang]}: {text}" if label else text
     return f"{body} [1]{_END.get(lang, '.')}"
@@ -274,11 +281,16 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
         facts = [f for f in facts if not f.startswith(f"{L['conditions'][lang]}:") and not f.startswith(f"{L['exclusions'][lang]}:")]
         return " ".join(personal + facts)
     extra = []
+    size = sum(len(x) for x in personal + facts + out)
     for t in _relevant_items(rec, shown, search or question, asked, used):
         try:                                   # an optional related fact without a verified translation is left out
-            extra.append(_sentence(_tr(t, lang), lang))
+            one = _sentence(_tr(t, lang), lang)
         except _Missing:
             continue
+        if size + len(one) > EXTRA_BUDGET:     # optional: only within the answer's length (2026-12-08), never cut
+            continue
+        extra.append(one)
+        size += len(one)
     # the direct answer first: the resident's own dates; for "when / until when", the dates found; then the rule,
     # then how to apply
     if "date" in asked and extra and not personal:

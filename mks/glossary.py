@@ -29,7 +29,7 @@ _TERMS: list[tuple[str, str]] = [
      r"часы (работы|при[её]ма)|дни при[её]ма|когда принимает|принимает|የሥራ ሰዓት|ክፍት", "קבלת קהל שעות פתיחה ימים"),
     (r"klita department|absorption department|integration department|d[ée]partement (de l.)?(int[ée]gration|klita)|"
      r"departamento de (absorci[óo]n|integraci[óo]n|klita)|отдел\w* абсорбци|отдел\w* клит|ክሊታ ክፍል", "אגף הקליטה"),
-    (r"\bfair\b|foire|salon des droits|feria|ярмарк|ዓውደ ርዕይ|ኤግዚቢሽን", "יריד מיצוי זכויות"),
+    (r"\bfair\b|foire|salon des droits|feria|ярмарк|ዓውደ\s*ርዕ[ይዩዪያዬእዮ]|ኤግዚቢሽን", "יריד מיצוי זכויות"),
     (r"municipality|city hall|mairie|municipalit[ée]|ayuntamiento|municipio|муниципалитет|мэри|ማዘጋጃ", "עיריית נתניה"),
     # added 2026-12-03 from the Smart FAQ multilingual check (terms that left non-Hebrew questions without Hebrew keys)
     (r"\bid card|identity card|teudat zehut|carte d.identit|tarjeta de identidad|documento de identidad|удостоверени\w* личност|"
