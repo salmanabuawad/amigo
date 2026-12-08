@@ -4,7 +4,9 @@
   account (AMIGO already starts at every sign-in), no sleep, Windows Update restarts outside opening hours.
 
 .DESCRIPTION
-  Run once on the kiosk PC, in PowerShell opened as Administrator, after KortexD Kiosk is installed:
+  Run once on the kiosk PC after KortexD Kiosk is installed. Easiest: open
+  https://amigo.kortexd.com/kiosk/download/AMIGO-AutoStart.cmd on the kiosk PC and run the downloaded file
+  (it fetches this script and starts it as Administrator). Or, in PowerShell:
 
     powershell -ExecutionPolicy Bypass -File .\Enable-AmigoAutoStart.ps1                    # account "amigo", asks for its password
     powershell -ExecutionPolicy Bypass -File .\Enable-AmigoAutoStart.ps1 -User station1
@@ -35,7 +37,18 @@ $ErrorActionPreference = "Stop"
 
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Write-Host "Run this script in PowerShell opened as Administrator." -ForegroundColor Red; exit 1
+    # not elevated: start again as Administrator (Windows asks), in a window that stays open, with the same options
+    if (-not $PSCommandPath) { Write-Host "Run this script in PowerShell opened as Administrator." -ForegroundColor Red; exit 1 }
+    $argv = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-NoExit", "-File", "`"$PSCommandPath`"")
+    foreach ($k in $PSBoundParameters.Keys) {
+        $v = $PSBoundParameters[$k]
+        if ($v -is [SecureString]) { continue }                       # a password is asked again in the new window
+        if ($v -is [System.Management.Automation.SwitchParameter]) { if ($v) { $argv += "-$k" } }
+        else { $argv += "-$k"; $argv += "`"$v`"" }
+    }
+    try { Start-Process powershell.exe -Verb RunAs -ArgumentList $argv }
+    catch { Write-Host "Administrator permission is needed (answer Yes when Windows asks)." -ForegroundColor Red; exit 1 }
+    exit 0
 }
 
 # --- LSA secret "DefaultPassword" (encrypted by Windows; read only by Winlogon) ---------------------------------
