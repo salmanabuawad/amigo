@@ -68,6 +68,11 @@ CASES = [
     ("tax-es", "¿Qué beneficios fiscales tienen los nuevos inmigrantes?", "manual:ch10", [r"101|42|54|3[.,]5|4[.,]5"],
      [r"15 áreas"]),
     ("tax-ru", "Какие налоговые льготы есть у репатриантов?", "manual:ch10", [r"101|42|54|3[.,]5|4[.,]5"], [r"арнон"]),
+    # Russian (2026-12-08, owner: "check the russian answers"): the Russian term reaches the Hebrew record, Sunday not
+    # Monday, the city's Russian forms, no Hebrew letters inside Russian words
+    ("basket-ru", "Что такое корзина абсорбции?", "manual:ch01", [r"6|шест"], [r"не содерж|нет информации"]),
+    ("klita-days-ru", "Когда работает отдел абсорбции?", "manual:contact", [r"воскресен"], [r"понедельник", r"Нетани(?![яи])"]),
+    ("seniors-ru", "Какие льготы для пожилых репатриантов?", "manual:ch16", [r"1[ ,.]?838|пособи|пенси"], [r"Уклон|ульим|оль\b"]),
     ("license-en", "How do I convert my driving license?", "manual:ch15", [r"year|licen[cs]"], []),
     ("ulpan-he", "איך לומדים עברית באולפן?", "manual:ch06", [r"אולפן"], []),
     ("tax-he", "אילו הטבות מס יש לעולים?", "manual:ch10", [r"נקודות זיכוי|מס"], []),
@@ -156,6 +161,8 @@ def run(only: str | None) -> int:
                 probs.append("the national 'up to 90%' figure")
             elif re.search(r"90\s*%", answer) and not re.search(r"הכנס|income|revenu|ingreso|доход|ገቢ", answer, re.I):
                 probs.append("90% without its income condition")
+            if re.search(r"[\u05D0-\u05EA][A-Za-zЀ-ԯ\u1200-\u137F]|[A-Za-zЀ-ԯ\u1200-\u137F][\u05D0-\u05EA]", answer):
+                probs.append("a word mixing Hebrew with another script")
             if re.search(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]", answer):
                 probs.append("Arabic letters in the answer")
             fails += bool(probs)

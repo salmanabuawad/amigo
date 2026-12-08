@@ -42,6 +42,9 @@ def foreign(text: str, lang: str | None) -> str | None:
             continue
         if rx.search(text):
             return name
+    # one word in two scripts ("Уולים", "Аגф") is never a name: a mangled Hebrew term (2026-12-08, Russian answers)
+    if lang != "he" and re.search(r"[\u05D0-\u05EA][A-Za-zЀ-ԯ\u1200-\u137F]|[A-Za-zЀ-ԯ\u1200-\u137F][\u05D0-\u05EA]", text):
+        return "mixed"
     if lang != "he" and _RX["hebrew"].search(text):
         # a Hebrew name / address is allowed only with its reading in brackets, and never as running text
         letters = len(re.sub(r"[\W\d_]", "", text))

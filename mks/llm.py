@@ -58,7 +58,13 @@ Rules:
 - Write only in the script of {language}; never use Arabic words or letters.
 - Amharic terms (Ethiopian-Israeli olim use them): a new immigrant (oleh) = ኦሌ / አዲስ ስደተኛ, immigrants (olim) =
   ኦሊም, arnona = አርኖና, ulpan = ኡልፓን, absorption basket = ሳል ክሊጣ, the Klita department = የክሊታ ክፍል,
-  health fund = ኩፓት ሆሊም, National Insurance = ቢቱዋህ ሌኡሚ, municipality = ማዘጋጃ ቤት.
+  health fund = ኩፓት ሆሊም, National Insurance = ቢቱዋህ ሌኡሚ, municipality = ማዘጋጃ ቤት, Netanya = ናታንያ (በናታንያ); never
+  Hebrew letters inside an Amharic word.
+- Russian terms (write them in Russian, never in Hebrew letters or as "оль/ульим/олим"): a new immigrant (oleh) =
+  новый репатриант, immigrants (olim) = репатрианты, arnona = арнона, ulpan = ульпан, absorption basket = корзина
+  абсорбции, the Klita department = отдел абсорбции (муниципалитета Нетании), health fund = больничная касса, National
+  Insurance = Битуах Леуми, Ministry of the Interior (משרד הפנים) = МВД (Министерство внутренних дел), Netanya =
+  Нетания (в Нетании, муниципалитет Нетании), lone soldier = одинокий солдат, Garin Tzabar = Гарин Цабар.
 - Hebrew weekdays: יום א' = Sunday, ב' = Monday, ג' = Tuesday, ד' = Wednesday, ה' = Thursday, ו' = Friday, שבת =
   Saturday; "א'–ה'" means Sunday to Thursday.
 - Two different offices: "אגף הקליטה" (בעיריית נתניה) is the municipality's Klita (integration) department;
@@ -116,6 +122,17 @@ def _context(hits, start: int = 1, limit: int = 2400) -> str:
     return "\n\n".join(out)
 
 
+def _he_hint(question: str, language: str) -> str:
+    """The question's terms as the Hebrew references write them ("корзина абсорбции" = סל קליטה): without them the
+    model did not connect a Russian question to the Hebrew record it was given and said it had no information
+    (2026-12-08). Only to help it read the references; the answer stays in the resident's language."""
+    if language == "he":
+        return ""
+    from .glossary import hebrew_terms
+    terms = (hebrew_terms(question) or "").strip()
+    return f"\n(The question's terms in the references' Hebrew: {terms})" if terms else ""
+
+
 def stream(question: str, language: str, hits, records: list[dict] | None = None,
            intent: str = "unknown", info: dict | None = None) -> Iterator[str]:
     """Text pieces of the answer as the model writes them (Ollama's native chat API, streamed). The structured records
@@ -147,7 +164,7 @@ def stream(question: str, language: str, hits, records: list[dict] | None = None
     body = {"model": s.llm_model, "stream": True, "think": False, "keep_alive": "24h",
             "options": {"temperature": 0.0, "seed": 7, "num_predict": 520},
             "messages": [{"role": "system", "content": SYSTEM.format(language=lang)},
-                         {"role": "user", "content": f"{refs}\n\nTask: {task}\nQuestion: {question}"}]}
+                         {"role": "user", "content": f"{refs}\n\nTask: {task}\nQuestion: {question}{_he_hint(question, language)}"}]}
     base = s.llm_base_url.rstrip("/").removesuffix("/v1")
     try:
         with httpx.stream("POST", f"{base}/api/chat", json=body, timeout=s.llm_timeout_s) as r:
@@ -290,9 +307,12 @@ def days_ok(sentence: str, sources_text: str) -> bool:
     of the Hebrew weekdays (א'–ה')."""
     if not re.search(r"א['׳]\s*[-–]\s*ה['׳]", sources_text) or re.search(r"\bMonday\b|ב['׳]\s*[-–]\s*ו['׳]", sources_text):
         return True
-    if _SUN.search(sentence):
+    # the Hebrew letters in brackets ("(א'-ה')") are not the translated day: "с понедельника по четверг (א'-ה')"
+    # is still a Monday mistranslation (2026-12-08)
+    said = re.sub(r"[\u05D0-\u05EA]['׳]", "", sentence)
+    if _SUN.search(said):
         return True
-    return not (_MON.search(sentence) or _FRI.search(sentence))
+    return not (_MON.search(said) or _FRI.search(said))
 
 
 # A sentence that confirms eligibility is said with "may" instead of being dropped (2026-12-08: "As a lone soldier, you

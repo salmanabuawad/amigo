@@ -97,9 +97,16 @@ def _tr(text, lang: str) -> str:
 _HOURS_COUNT = re.compile(r"כמה שעות|how many hours|combien d.heures|cu[aá]ntas horas|сколько часов|ስንት ሰዓት", re.I)
 
 
+_OPEN_Q = re.compile(r"(?<![א-ת])(פתוח|פתוחה|פתוחים|עובד(ים)?|קבלת קהל)(?![א-ת])|\b(open|opening|ouvert\w*|abiert\w*|"
+                     r"работа\w*|открыт\w*|принима\w*)\b|ክፍት", re.I)
+
+
 def aspects(question: str) -> set[str]:
     a = {k for k, rx in _ASPECT.items() if rx.search(question)}
     if RR._CONTACT_Q.search(question) and not _HOURS_COUNT.search(question):   # "how many hours a week" is a quantity
+        a.add("contact")
+    if _OPEN_Q.search(question):        # "when is it open / when does it work" asks for the hours, not a date
+        a.discard("date")
         a.add("contact")
     if RR._ACTION_Q.search(question):
         a.add("procedure")             # "what do I need to do to get …" asks for the steps
@@ -154,13 +161,14 @@ def contact_parts(text: str, question: str) -> str:
     keep = [p for p in parts if kind(p) in asked]
     if "phone" in asked:              # a fax number is not what a resident who asks for the phone wants to hear
         keep = [re.sub(r",?\s*(פקס|fax|t[ée]l[ée]copie|факс|ፋክስ)\s*:?\s*[\d\-]+", "", p, flags=re.I) for p in keep]
-    # the office's own name (the first part names it) stays when its phone is not what was asked
-    if keep and keep[0] != parts[0] and ":" in parts[0]:
-        keep.insert(0, parts[0].split(":", 1)[0])
     if not keep:
         return text
     sep = "፤ " if re.search(r"[\u1200-\u137F]", text) else "; "
-    return sep.join(re.sub(r"[\s.;:,።]+$", "", p) for p in keep)
+    said = sep.join(re.sub(r"[\s.;:,።]+$", "", p) for p in keep)
+    # the office's own name (the first part names it, "Office: phone") leads, once, when its phone was not asked
+    if keep[0] != parts[0] and ":" in parts[0]:
+        said = f"{parts[0].split(':', 1)[0].strip()}: {said}"
+    return said
 
 
 def compose(rec: dict, question: str, intent: str, lang: str, told: list[str] | None = None, search: str = "",
