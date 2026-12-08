@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LANG_ORDER, T, TW, type Lang } from '../i18n';
 import type { WelcomeMessage } from '../api';
-import { applyLang, finishWelcome, isWelcomeTab, player, setWelcomePlaying, showWelcomeMessage, useUi, welcomeHas } from '../engine';
+import { applyLang, finishWelcome, isWelcomeTab, player, showWelcomeMessage, useUi, welcomeHas } from '../engine';
 import { audioFmt } from '../audio/platform';
 import { output } from '../audio/analysis';
 import { Avatar } from './Avatar';
@@ -41,10 +41,10 @@ export function WelcomeLangs() {
 export function WelcomeScreen() {
   const s = useUi();
   if (!s.welcomeMsg) return null;
-  return <WelcomeMessageView key={s.welcomeKey} msg={s.welcomeMsg} autoplay={s.welcomeAutoplay} attract={s.welcomeAttract} />;
+  return <WelcomeMessageView key={s.welcomeKey} msg={s.welcomeMsg} autoplay={s.welcomeAutoplay} />;
 }
 
-function WelcomeMessageView({ msg, autoplay, attract }: { msg: WelcomeMessage; autoplay: boolean; attract: boolean }) {
+function WelcomeMessageView({ msg, autoplay }: { msg: WelcomeMessage; autoplay: boolean }) {
   const s = useUi();
   const w = TW[s.lang] || TW.en;
   const talking = !!msg.video;
@@ -91,12 +91,11 @@ function WelcomeMessageView({ msg, autoplay, attract }: { msg: WelcomeMessage; a
       const d = (isFinite(media.duration) && media.duration > 0) ? media.duration : (msg.duration_s || 1);   // Ogg streams report Infinity
       if (fillRef.current) fillRef.current.style.width = `${Math.min(100, (media.currentTime / d) * 100)}%`;
     };
-    const onPlay = () => { setWelcomePlaying(true); setPlaying(true); setStarted(true); if (env) { clearInterval(pulse); pulse = window.setInterval(ringTick, 40); } };
+    const onPlay = () => { setPlaying(true); setStarted(true); if (env) { clearInterval(pulse); pulse = window.setInterval(ringTick, 40); } };
     const onStopRing = () => { clearInterval(pulse); portrait.style.setProperty('--lvl', '0'); };
-    const onPause = () => { setWelcomePlaying(false); onStopRing(); setPlaying(false); };
+    const onPause = () => { onStopRing(); setPlaying(false); };
     const onEnded = () => {
-      setWelcomePlaying(false); onStopRing(); setPlaying(false); setDone(true);
-      if (attract) return;   // played by itself (attract mode): stay on the mayor's page for the next visitor
+      onStopRing(); setPlaying(false); setDone(true);
       const bar = barRef.current;
       cancelAuto();
       if (bar) { bar.style.setProperty('--auto-ms', `${AUTO_NEXT_MS}ms`); void bar.offsetWidth; bar.classList.add('auto'); }
@@ -115,7 +114,7 @@ function WelcomeMessageView({ msg, autoplay, attract }: { msg: WelcomeMessage; a
       media.removeEventListener('play', onPlay);
       media.removeEventListener('pause', onPause);
       media.removeEventListener('ended', onEnded);
-      media.pause(); setWelcomePlaying(false);
+      media.pause();
     };
     // the view is keyed by message: these never change during its life
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -52,6 +52,10 @@ DEFAULT_CONFIG = {
     "heartbeat_seconds": 30,
     "update_window": {"start": "02:00", "end": "05:00"},   # updates install only when idle, preferably here
     "exit_key": "x",                     # this key (no modifier, not while typing in a field) stops the kiosk; "" = off
+    # a paired Bluetooth headset (its address, AA:BB:CC:DD:EE:FF; "" = none): the kiosk service keeps it connected
+    # and AMIGO's sound (and, with headset_microphone, the microphone) goes to it while it is connected
+    "bluetooth_headset": "",
+    "headset_microphone": True,          # False: the kiosk's own microphone (the headset then plays at full quality)
 }
 
 # commands a kiosk executes; nothing else is ever sent or run (no shell, no scripts)
@@ -262,7 +266,19 @@ def valid_config(value: dict, previous: dict | None = None) -> dict:
     v["exit_key"] = ek
     for key in ("preferred_microphone", "preferred_camera", "preferred_speaker"):
         v[key] = str(v[key] or "")[:120]
+    v["bluetooth_headset"] = bluetooth_address(v.get("bluetooth_headset"))
+    v["headset_microphone"] = bool(v.get("headset_microphone", True))
     return v
+
+
+def bluetooth_address(raw) -> str:
+    """A Bluetooth address as AA:BB:CC:DD:EE:FF ("" = none); accepts - or no separators and any case."""
+    hexes = re.sub(r"[\s:\-.]", "", str(raw or "")).upper()
+    if not hexes:
+        return ""
+    if not re.fullmatch(r"[0-9A-F]{12}", hexes) or hexes in ("000000000000", "FFFFFFFFFFFF"):
+        raise ValueError("the Bluetooth headset address must look like AA:BB:CC:DD:EE:FF (12 hexadecimal digits)")
+    return ":".join(hexes[i:i + 2] for i in range(0, 12, 2))
 
 
 # ------------------------------------------------------------------------------------------------ releases

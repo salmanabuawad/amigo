@@ -58,6 +58,44 @@ public sealed class KioskSettings
     [JsonPropertyName("update_window")] public TimeWindow UpdateWindow { get; set; } = new();
     /// <summary>One letter that stops the kiosk (not while typing in a field); "" = no exit key.</summary>
     [JsonPropertyName("exit_key")] public string ExitKey { get; set; } = "x";
+    /// <summary>A paired Bluetooth headset's address (AA:BB:CC:DD:EE:FF; "" = none): the service keeps it connected
+    /// (and pairs exactly this address when it is in pairing mode); the application sends its sound there.</summary>
+    [JsonPropertyName("bluetooth_headset")] public string BluetoothHeadset { get; set; } = "";
+    /// <summary>Use the headset's microphone (true), or the kiosk's own one (the headset then plays at full quality).</summary>
+    [JsonPropertyName("headset_microphone")] public bool HeadsetMicrophone { get; set; } = true;
+}
+
+/// <summary>runtime\headset.json — the service's view of the configured Bluetooth headset, rewritten when it changes.
+/// The application routes AMIGO's sound (and microphone) to the named endpoints while Connected.</summary>
+public sealed class HeadsetStatus
+{
+    [JsonPropertyName("address")] public string Address { get; set; } = "";
+    [JsonPropertyName("name")] public string Name { get; set; } = "";
+    /// <summary>none | not paired | pairing | not connected | connecting | connected | error</summary>
+    [JsonPropertyName("state")] public string State { get; set; } = "none";
+    [JsonPropertyName("connected")] public bool Connected { get; set; }
+    /// <summary>Windows endpoint names (as browsers list them) to play to and to record from; "" = Windows default.</summary>
+    [JsonPropertyName("speaker")] public string Speaker { get; set; } = "";
+    [JsonPropertyName("microphone")] public string Microphone { get; set; } = "";
+    [JsonPropertyName("detail")] public string Detail { get; set; } = "";
+    [JsonPropertyName("ts")] public DateTime Ts { get; set; }
+}
+
+/// <summary>Bluetooth addresses: "AA:BB:CC:DD:EE:FF" (any case, ':' '-' or none) to the 48-bit number Windows uses.</summary>
+public static class BluetoothAddress
+{
+    public static ulong? Parse(string? text)
+    {
+        var hex = new string((text ?? "").Where(Uri.IsHexDigit).ToArray());
+        if (hex.Length != 12 || (text ?? "").Any(c => !Uri.IsHexDigit(c) && c is not (':' or '-' or ' ' or '.'))) return null;
+        var v = Convert.ToUInt64(hex, 16);
+        return v is 0 or 0xFFFFFFFFFFFF ? null : v;
+    }
+
+    public static string Format(ulong v) => string.Join(":", Enumerable.Range(0, 6).Select(i => ((v >> (8 * (5 - i))) & 0xFF).ToString("X2")));
+
+    /// <summary>The 12 hexadecimal digits without separators, as Windows writes them in device paths.</summary>
+    public static string Compact(ulong v) => v.ToString("X12");
 }
 
 public sealed class SignedRelease

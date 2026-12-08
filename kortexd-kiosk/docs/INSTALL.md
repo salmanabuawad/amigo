@@ -42,6 +42,19 @@ Uninstall: Settings → Apps → KortexD Kiosk, or `"C:\Program Files\KortexD\Ki
   maintenance screen, close AMIGO.
 * **Central management:** portal → Kiosks (status, configuration, commands, logs, versions).
 
+## Bluetooth headset (1.2.0 and later)
+
+1. The computer needs Bluetooth: built in (Device Manager → Bluetooth) or a USB Bluetooth 5.x dongle.
+2. Portal → Kiosks → the computer → **Bluetooth headset address (MAC)**: the headset's address (AA:BB:CC:DD:EE:FF;
+   any case, with `:` `-` or nothing between). Untick **Use the headset's microphone** to keep the kiosk's own
+   microphone (the headset then plays at full quality; with its microphone, Windows plays at phone-call quality).
+3. Switch the headset on in **pairing mode** near the kiosk. The KortexD Kiosk Service pairs exactly that address
+   (never any other device; a headset that asks for a PIN gets 0000) and turns on its audio. Or pair it once in
+   Windows Bluetooth settings.
+4. From then on the service reconnects it whenever it is on and in range (at start, after sleep, after it drops), and
+   AMIGO's sound and microphone go to it while it is connected; when it is not, the kiosk's own devices are used.
+5. The portal shows it under Application health → headset (connected / not connected / not paired, with a hint).
+
 ## Computers installed with an earlier version (1.0.x, kiosk mode)
 
 Versions 1.0.0–1.0.2 created a restricted Windows user `kiosk` with automatic sign-in. Running the 1.1.0 setup (or

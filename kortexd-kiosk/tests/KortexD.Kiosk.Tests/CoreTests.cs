@@ -271,3 +271,38 @@ public class PolicyTests : KioskFolderTest
 
 [CollectionDefinition("kiosk-folders", DisableParallelization = true)]
 public class KioskFoldersCollection;
+
+public class BluetoothHeadsetTests
+{
+    [Theory]
+    [InlineData("A4:C1:38:5F:22:9E")]
+    [InlineData("a4-c1-38-5f-22-9e")]
+    [InlineData("a4c1385f229e")]
+    public void Addresses_in_every_common_form(string text)
+    {
+        var v = BluetoothAddress.Parse(text);
+        Assert.Equal(0xA4C1385F229EUL, v);
+        Assert.Equal("A4:C1:38:5F:22:9E", BluetoothAddress.Format(v!.Value));
+        Assert.Equal("A4C1385F229E", BluetoothAddress.Compact(v.Value));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(null)]
+    [InlineData("A4:C1:38:5F:22")]
+    [InlineData("00:00:00:00:00:00")]
+    [InlineData("FF:FF:FF:FF:FF:FF")]
+    [InlineData("A4:C1:38:5F:22:9G")]
+    public void Not_an_address(string? text) => Assert.Null(BluetoothAddress.Parse(text));
+
+    [Fact]
+    public void Settings_default_to_no_headset_and_its_microphone()
+    {
+        var s = JsonSerializer.Deserialize<KioskSettings>("{}")!;
+        Assert.Equal("", s.BluetoothHeadset);
+        Assert.True(s.HeadsetMicrophone);
+        var t = JsonSerializer.Deserialize<KioskSettings>("{\"bluetooth_headset\":\"A4:C1:38:5F:22:9E\",\"headset_microphone\":false}")!;
+        Assert.Equal("A4:C1:38:5F:22:9E", t.BluetoothHeadset);
+        Assert.False(t.HeadsetMicrophone);
+    }
+}

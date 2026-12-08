@@ -291,13 +291,40 @@ public sealed class KioskWindow : Window
     {
         if (!_webReady) return;
         var s = _cfg.Settings;
+        // the Bluetooth headset (runtime\headset.json, written by the service): while it is connected, AMIGO plays
+        // through it (and records with its microphone when the portal says so); otherwise the preferred devices
+        var hs = HeadsetRoute();
         _web.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new
         {
             type = "config", kiosk_id = _cfg.KioskId, presence_detection = s.PresenceDetection,
-            inactivity_seconds = s.InactivitySeconds, preferred_microphone = s.PreferredMicrophone,
-            preferred_camera = s.PreferredCamera, preferred_speaker = s.PreferredSpeaker, orientation = ScreenOrientation(),
-            exit_key = s.ExitKey,
+            inactivity_seconds = s.InactivitySeconds,
+            preferred_microphone = hs.Microphone.Length > 0 ? hs.Microphone : s.PreferredMicrophone,
+            preferred_camera = s.PreferredCamera,
+            preferred_speaker = hs.Speaker.Length > 0 ? hs.Speaker : s.PreferredSpeaker, orientation = ScreenOrientation(),
+            exit_key = s.ExitKey, headset = hs.Connected ? hs.Name : "",
         }));
+    }
+
+    string _headsetKey = "";
+    /// <summary>The headset endpoints to use now ("" = none), from the service's status (ignored when stale).</summary>
+    HeadsetStatus HeadsetRoute()
+    {
+        var hs = Json.Read<HeadsetStatus>(Paths.HeadsetStatus);
+        if (hs is null || !hs.Connected || string.IsNullOrEmpty(_cfg.Settings.BluetoothHeadset)
+            || !string.Equals(hs.Address, _cfg.Settings.BluetoothHeadset, StringComparison.OrdinalIgnoreCase)) return new HeadsetStatus();
+        return hs;
+    }
+
+    /// <summary>Every few seconds: when the headset connects or drops, the page is told at once (bridge.js re-routes
+    /// the sound that is playing and the next recording).</summary>
+    void WatchHeadset()
+    {
+        var hs = HeadsetRoute();
+        var key = $"{hs.Connected}|{hs.Speaker}|{hs.Microphone}";
+        if (key == _headsetKey) return;
+        _headsetKey = key;
+        OpLog.Info(hs.Connected ? "headset.routed" : "headset.unrouted", hs.Connected ? $"{hs.Speaker} / {(hs.Microphone.Length > 0 ? hs.Microphone : "kiosk microphone")}" : "");
+        SendConfigToPage();
     }
 
     // ------------------------------------------------------------------------------------------ session reset
@@ -338,7 +365,7 @@ public sealed class KioskWindow : Window
             _adminHoldStart = DateTime.MinValue;
             OpenAdmin();
         }
-        if ((now - _lastStatus).TotalSeconds >= 3) { LoadConfig(); ReadControl(); WriteStatus(); _lastStatus = now; }
+        if ((now - _lastStatus).TotalSeconds >= 3) { LoadConfig(); ReadControl(); WriteStatus(); WatchHeadset(); _lastStatus = now; }
 
         // operating hours, maintenance, disabled
         if (Blocked())

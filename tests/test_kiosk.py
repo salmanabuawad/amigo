@@ -181,3 +181,15 @@ def test_autostart_script_is_an_admin_download(client, admin):
     body = r.content
     assert body.startswith(b"\xef\xbb\xbf") and b"AutoAdminLogon" in body       # BOM: Windows PowerShell 5.1 reads it as UTF-8
     assert all(b < 128 for b in body[3:])                                     # ASCII only
+
+
+def test_bluetooth_headset_setting(client, admin):
+    from mks import kiosk as K
+    reg = _register(client, _enroll(client, admin)).json()
+    kid = reg["kiosk_id"]
+    r = client.patch(f"/api/admin/kiosks/{kid}", headers=admin, json={"config": {"bluetooth_headset": "a4-c1-38-5f-22-9e", "headset_microphone": False}})
+    assert r.status_code == 200, r.text
+    cfg = client.get("/api/kiosk/config", headers=_auth(reg)).json()["config"]
+    assert cfg["bluetooth_headset"] == "A4:C1:38:5F:22:9E" and cfg["headset_microphone"] is False
+    assert client.patch(f"/api/admin/kiosks/{kid}", headers=admin, json={"config": {"bluetooth_headset": "not-a-mac"}}).status_code == 422
+    assert K.bluetooth_address("") == ""

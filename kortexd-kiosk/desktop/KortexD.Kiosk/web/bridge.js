@@ -33,7 +33,11 @@
   // host → page
   window.chrome.webview.addEventListener('message', (ev) => {
     const m = ev.data || {};
-    if (m.type === 'config') cfg = m;
+    if (m.type === 'config') {
+      const changed = cfg.preferred_speaker !== m.preferred_speaker;
+      cfg = m;
+      if (changed) reroute();          // a headset connected or dropped: move the sound that is set up now
+    }
     window.dispatchEvent(new CustomEvent('kortexd:' + m.type, { detail: m }));
   });
 
@@ -67,14 +71,31 @@
       return original(c);
     };
   }
+  // the speaker: media elements when they play, and Web Audio contexts (a page may route its sound through one, as
+  // AMIGO does) when they are made; both again when the preferred speaker changes (a Bluetooth headset connects or drops)
+  const sinkFor = async () => (cfg.preferred_speaker ? ((await find('audiooutput', cfg.preferred_speaker)) || {}).deviceId || '' : '');
+  const media = new Set(); const contexts = new Set();
+  const sink = async (target) => {
+    if (!target.setSinkId) return;
+    const id = await sinkFor();
+    if (target.__kortexdSinkId === id) return;
+    try { await target.setSinkId(id); target.__kortexdSinkId = id; } catch (e) { /* device gone: Windows default */ }
+  };
+  const reroute = () => { media.forEach((m) => { void sink(m); }); contexts.forEach((c) => { void sink(c); }); };
   const play = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function (...args) {
-    if (!cfg.preferred_speaker || !this.setSinkId || this.__kortexdSink) return play.apply(this, args);
-    this.__kortexdSink = true;
-    return find('audiooutput', cfg.preferred_speaker)
-      .then((d) => (d ? this.setSinkId(d.deviceId) : null)).catch(() => null)
-      .then(() => play.apply(this, args));
+    if (!this.setSinkId || (!cfg.preferred_speaker && !this.__kortexdSinkId)) return play.apply(this, args);
+    media.add(this);
+    return sink(this).catch(() => null).then(() => play.apply(this, args));
   };
+  for (const name of ['AudioContext', 'webkitAudioContext']) {
+    const Base = window[name];
+    if (typeof Base !== 'function') continue;
+    const Wrapped = class extends Base {
+      constructor(...a) { super(...a); contexts.add(this); if (cfg.preferred_speaker) void sink(this); }
+    };
+    try { Object.defineProperty(window, name, { value: Wrapped, configurable: true, writable: true }); } catch (e) { /* leave it */ }
+  }
 
   // device report: names only (empty names until the site has microphone/camera permission)
   const report = async () => {

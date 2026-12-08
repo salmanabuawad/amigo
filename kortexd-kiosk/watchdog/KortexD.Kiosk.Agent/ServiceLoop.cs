@@ -12,6 +12,7 @@ namespace KortexD.Kiosk.Agent;
 public sealed class ServiceLoop
 {
     readonly VersionManager _versions = new();
+    readonly Headset _headset = new();
     readonly DateTime _started = DateTime.UtcNow;
     DateTime _nextServer = DateTime.MinValue, _lastLauncherKick = DateTime.MinValue, _stagedAt = DateTime.MinValue;
     long _lastRequestSeq = -1;
@@ -23,6 +24,7 @@ public sealed class ServiceLoop
         OpLog.Component = "service";
         Paths.EnsureDataFolders();
         OpLog.Info("service.started", AppInfo.Version);
+        _ = Task.Run(() => _headset.Run(ct), ct);         // the Bluetooth headset on its own thread (Headset.cs)
         while (!ct.IsCancellationRequested)
         {
             try { await Step(ct); }
@@ -246,6 +248,7 @@ public sealed class ServiceLoop
                 ["update"] = _updateState, ["disk_free_gb"] = diskFreeGb,
                 ["bad_versions"] = string.Join(",", v.BadVersions), ["service_version"] = AppInfo.Version,
                 ["service_uptime_s"] = (long)(DateTime.UtcNow - _started).TotalSeconds,
+                ["headset"] = _headset.Summary(),
             },
             server_connectivity = _connectivity,
             last_error = lastError.Length > 500 ? lastError[..500] : lastError,
