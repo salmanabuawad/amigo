@@ -3006,9 +3006,10 @@ async function screenKiosks(root) {
   const rows = data.kiosks || [];
   const newCode = btn('New enrollment code', { variant: 'primary', onClick: () => kioskEnrollDialog() });
   root.append(pageHead('Kiosks', 'KortexD Kiosk computers: status, configuration, commands and software versions. '
-      + 'A new kiosk is installed from https://amigo.kortexd.com/kiosk/download with a one-time enrollment code.',
-      manage ? [newCode, linkBtn('#/kiosks/releases', 'Releases'), linkBtn('#/kiosks/enrollments', 'Enrollment codes')]
-        : [linkBtn('#/kiosks/releases', 'Releases')]),
+      + 'A new kiosk is installed from https://amigo.kortexd.com/kiosk/download with a one-time enrollment code. '
+      + 'To open AMIGO when the PC is switched on, run the auto-start script on it as Administrator.',
+      manage ? [newCode, linkBtn('#/kiosks/releases', 'Releases'), linkBtn('#/kiosks/enrollments', 'Enrollment codes'), autostartBtn()]
+        : [linkBtn('#/kiosks/releases', 'Releases'), autostartBtn()]),
     card({ title: `${rows.length} kiosks · latest release ${data.latest_version || '—'}` }, table([
       { label: 'Kiosk', render: (k) => h('span', null, link(`#/kiosks/${k.id}`, k.name || k.id), h('div', { class: 'small muted' }, k.id)) },
       { label: 'Location', render: (k) => auto(`${k.municipality || ''}${k.municipality && k.location ? ' · ' : ''}${k.location || ''}`) },
@@ -3023,6 +3024,19 @@ async function screenKiosks(root) {
     ], rows, { empty: 'No kiosk enrolled yet. Create an enrollment code, then run the installer on the kiosk computer.' })));
   const t = setInterval(async () => { if (location.hash === '#/kiosks') { clearInterval(t); render(); } }, 30000);
   onLeave(() => clearInterval(t));
+}
+
+/* the auto-start script (automatic sign-in, no sleep, Update active hours): an authenticated download */
+function autostartBtn() {
+  return btn('Auto-start script', { title: 'Enable-AmigoAutoStart.ps1: run on the kiosk PC in PowerShell as Administrator',
+    onClick: async () => {
+      try {
+        const url = await authedBlobUrl('/api/admin/kiosk-tools/Enable-AmigoAutoStart.ps1');
+        const a = h('a', { href: url, download: 'Enable-AmigoAutoStart.ps1' });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      } catch (e) { toast(`Download failed: ${e.message}`, 'error'); }
+    } });
 }
 
 async function kioskEnrollDialog() {

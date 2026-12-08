@@ -171,3 +171,13 @@ def test_decommissioned_kiosk_loses_access(client, admin):
     reg = _register(client, _enroll(client, admin)).json()
     assert client.delete(f"/api/admin/kiosks/{reg['kiosk_id']}", headers=admin).status_code == 200
     assert client.get("/api/kiosk/config", headers=_auth(reg)).status_code == 401
+
+
+def test_autostart_script_is_an_admin_download(client, admin):
+    path = "/api/admin/kiosk-tools/Enable-AmigoAutoStart.ps1"
+    assert client.get(path).status_code == 401
+    r = client.get(path, headers=admin)
+    assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
+    body = r.content
+    assert body.startswith(b"\xef\xbb\xbf") and b"AutoAdminLogon" in body       # BOM: Windows PowerShell 5.1 reads it as UTF-8
+    assert all(b < 128 for b in body[3:])                                     # ASCII only

@@ -3,9 +3,11 @@ administrators' Kiosk Management API. See mks/kiosk.py."""
 from __future__ import annotations
 
 import time
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
@@ -335,6 +337,17 @@ class EnrollIn(BaseModel):
     municipality: str = Field("", max_length=120)
     location: str = Field("", max_length=200)
     valid_hours: int = Field(48, ge=1, le=24 * 14)
+
+
+AUTOSTART_SCRIPT = Path(K.__file__).parent / "data" / "kiosk" / "Enable-AmigoAutoStart.ps1"
+
+
+@router.get("/api/admin/kiosk-tools/Enable-AmigoAutoStart.ps1")
+def admin_autostart_script(p: Principal = Depends(require("kiosks.read"))):
+    """The PowerShell script that makes a kiosk PC open AMIGO at power-on (automatic sign-in, no sleep, Windows Update
+    active hours); run on the kiosk PC as Administrator."""
+    return FileResponse(AUTOSTART_SCRIPT, media_type="text/plain; charset=utf-8", filename=AUTOSTART_SCRIPT.name,
+                        headers={"Cache-Control": "no-store"})
 
 
 @router.get("/api/admin/kiosk-enrollments")
