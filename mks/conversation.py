@@ -460,6 +460,18 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             # a record answer too long to be read aloud (all the tax months bands, both rent periods, every mortgage
             # group) is written by the model instead, within the answer's length (owner 2026-12-08: "English answers
             # are not good", "check tax discounts answers")
+            # form-like sentences ("Period: …", "Group: fact; fact") are rewritten one at a time as plain sentences,
+            # every number kept, else left as written; contact details and the resident's personal dates are never
+            # rewritten (QA 2026-12-08: an address and a personal period lost their meaning when rewritten)
+            if (text and llm.labelled(text) and not meta.get("exclusion") and "contact" not in SA.aspects(question)
+                    and language in llm.REPHRASE_LANGUAGES):
+                parts = re.split(r"(?<=\][.!?።])\s+(?=\S)", text)      # the record answer's own sentence ends
+                out = []
+                for part in parts:
+                    plain = llm.rephrase(part, language) if llm.labelled(part) else None
+                    out.append(plain or part)
+                    meta["rephrased"] = meta.get("rephrased", 0) + bool(plain)
+                text = " ".join(out)
             if text and len(_CITE.sub("", text)) > STRUCTURED_MAX_CHARS and not meta.get("exclusion"):
                 meta["structured_too_long"] = len(text)
                 text = None

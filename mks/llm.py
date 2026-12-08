@@ -547,6 +547,56 @@ _STANDALONE_EXAMPLES = [
 ]
 
 
+REPHRASE = ("You rewrite verified official facts for a resident, in {language}, as 1 to 4 short, natural sentences that "
+            "can be read aloud. Keep every number, date, amount, percentage, phone number, address and name exactly as "
+            "written. Do not add, drop or change any fact, condition or limit. No labels such as \"Period:\" or "
+            "\"Conditions:\", no lists, no semicolons, no greeting. Keep the mark [1] at the end of each sentence. "
+            "Output only the sentences.")
+# rewritten only where the local model keeps the meaning (measured 2026-12-08: Hebrew and Amharic rewrites changed a
+# personal period's meaning and broke an address; those keep the verified text)
+REPHRASE_LANGUAGES = {"en", "fr", "es", "ru"}
+_LABELLED = re.compile(r"(^|[.;።]\s*)[^.;:።\n]{2,90}:\s|;\s")
+
+
+def labelled(text: str) -> bool:
+    """A record answer that reads like a form ("Period: …", "Group: fact; fact")."""
+    return bool(_LABELLED.search(text or ""))
+
+
+def rephrase(text: str, language: str) -> str | None:
+    """A record answer as plain sentences (owner 2026-12-08: raw "Label: value" text was the most common QA defect),
+    or None when the rewrite cannot be trusted: every number of the original must be in it and no other number,
+    in the answer's script, and not much longer. The verified text is used then."""
+    import httpx
+    if not available() or not text.strip():
+        return None
+    s = get_settings()
+    lang = LANGUAGES.get(language, "the language of the text")
+    body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
+            "options": {"temperature": 0.0, "seed": 7, "num_predict": 320},
+            "messages": [{"role": "system", "content": REPHRASE.format(language=lang)},
+                         {"role": "user", "content": text[:1600]}]}
+    try:
+        r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=20)
+        out = ((r.json().get("message") or {}).get("content") or "").strip()
+    except Exception:  # noqa: BLE001
+        return None
+    if not out:
+        return None
+    from .rights_records import _atoms
+    cite = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
+    a, b = _atoms(cite.sub("", text)), _atoms(cite.sub("", out))
+    sents = [x for x in re.split(r"(?<=[.!?։።])\s+(?=\S)", out) if x.strip()]
+    fragment = any(len(cite.sub("", x).split()) < 5 or not cite.search(x) for x in sents)
+    if (a != b or not script_ok(out, language) or len(out) > 1.3 * len(text) + 40 or labelled(out) or fragment
+            or len(sents) > 4):
+        log.info("record answer kept as written (the rewrite changed numbers, script or form)")
+        return None
+    if not re.search(r"\[\d", out):
+        out = out.rstrip() + " [1]"
+    return " ".join(he_weekdays(x, language) for x in [out])
+
+
 COVERS = ("You check whether official references answer a resident's question. Answer only \"yes\" or \"no\". "
           "Say yes only when the references are about the same benefit, right or service the question asks about "
           "(the question may be in any language; the references are in Hebrew). A reference about a different "
