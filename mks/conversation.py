@@ -481,8 +481,10 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             # form-like sentences ("Period: …", "Group: fact; fact") are rewritten one at a time as plain sentences,
             # every number kept, else left as written; contact details and the resident's personal dates are never
             # rewritten (QA 2026-12-08: an address and a personal period lost their meaning when rewritten)
+            # (only a record answer that will be used — one too long to read aloud goes to the model anyway, so
+            # rewriting it first would be wasted model calls: measured 2–3 s per question)
             if (text and llm.labelled(text) and not meta.get("exclusion") and "contact" not in SA.aspects(question)
-                    and language in llm.REPHRASE_LANGUAGES):
+                    and language in llm.REPHRASE_LANGUAGES and len(_CITE.sub("", text)) <= STRUCTURED_MAX_CHARS):
                 parts = re.split(r"(?<=\][.!?።])\s+(?=\S)", text)      # the record answer's own sentence ends
                 out = []
                 for part in parts:
