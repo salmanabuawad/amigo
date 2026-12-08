@@ -67,6 +67,10 @@ DEFAULT_WELCOME = {"enabled": False, "show_photo": True, "spoken": "he"}
 # The ElevenLabs API key (stored Fernet-encrypted as "api_key_enc"; never returned: the API shows "api_key_set").
 DEFAULT_ELEVENLABS = {"api_key_enc": "", "voice_id": "", "voices": {}}   # voices: a voice per language
 
+# The RunPod API key (cloud GPU rental; stored Fernet-encrypted, never returned: the API shows "api_key_set"). Set by an
+# administrator in the portal (Settings -> Integrations); nothing is rented or charged by storing it.
+DEFAULT_RUNPOD = {"api_key_enc": ""}
+
 # The public text testing page (/test, /api/test/chat; mks/test_interface.py): on unless an administrator turns it off.
 DEFAULT_TEST_INTERFACE = {"enabled": True}
 
@@ -81,11 +85,11 @@ DEFAULT_VOICE_SESSION = {"detect_language": "first_question", "max_question_seco
 DEFAULT_ANSWERS = {"structured_deterministic": True}
 
 DEFAULTS = {"answers": DEFAULT_ANSWERS, "assistant.categories": {"categories": DEFAULT_CATEGORIES}, "welcome": DEFAULT_WELCOME,
-            "elevenlabs": DEFAULT_ELEVENLABS, "test_interface": DEFAULT_TEST_INTERFACE,
+            "elevenlabs": DEFAULT_ELEVENLABS, "runpod": DEFAULT_RUNPOD, "test_interface": DEFAULT_TEST_INTERFACE,
             "voice_session": DEFAULT_VOICE_SESSION,
             # the resident app's municipal knowledge graph (mks/knowledge_graph.py; generator deploy/tools/build_knowledge_graph.py)
             "knowledge_graph": _graph_seed()}
-SECRET_FIELDS: dict[str, tuple[str, ...]] = {"elevenlabs": ("api_key_enc",)}
+SECRET_FIELDS: dict[str, tuple[str, ...]] = {"elevenlabs": ("api_key_enc",), "runpod": ("api_key_enc",)}
 
 
 def public_view(key: str, value: dict) -> dict:
@@ -170,6 +174,16 @@ def validate(key: str, value: dict, previous: dict | None = None) -> dict:
         if len(new_key) < 20 or not re.fullmatch(r"[A-Za-z0-9_\-]+", new_key):
             raise ValueError("that does not look like an ElevenLabs API key (it usually starts with sk_)")
         return {**out, "api_key_enc": encrypt_text(new_key).decode()}
+    if key == "runpod":
+        from .security.crypto import encrypt_text
+        if value.get("clear_api_key"):
+            return {"api_key_enc": ""}
+        new_key = str(value.get("api_key") or "").strip()
+        if not new_key:
+            return {"api_key_enc": (previous or {}).get("api_key_enc", "")}
+        if not 20 <= len(new_key) <= 200 or not re.fullmatch(r"[A-Za-z0-9_\-]+", new_key):
+            raise ValueError("that does not look like a RunPod API key (RunPod -> Settings -> API Keys)")
+        return {"api_key_enc": encrypt_text(new_key).decode()}
     if key == "welcome":
         v = {**DEFAULT_WELCOME, **{k: (previous or {})[k] for k in DEFAULT_WELCOME if k in (previous or {})},
              **{k: value[k] for k in DEFAULT_WELCOME if k in value}}

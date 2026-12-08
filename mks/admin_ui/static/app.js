@@ -1975,7 +1975,8 @@ async function screenAudit(root, query) {
 
 async function screenSettings(root, query) {
   const items = [can('users.manage') && { id: 'users', label: 'Users' }, can('collections.manage') && { id: 'collections', label: 'Collections' },
-    can('clients.manage') && { id: 'clients', label: 'API clients' }].filter(Boolean);
+    can('clients.manage') && { id: 'clients', label: 'API clients' },
+    can('collections.manage') && { id: 'integrations', label: 'Integrations' }].filter(Boolean);
   let tab = items.some((i) => i.id === query.tab) ? query.tab : items[0].id;
   const panel = h('div');
   async function show() {
@@ -1985,13 +1986,42 @@ async function screenSettings(root, query) {
     try {
       if (tab === 'users') await usersPanel(box);
       else if (tab === 'collections') await collectionsPanel(box);
+      else if (tab === 'integrations') await integrationsPanel(box);
       else await clientsPanel(box);
       panel.replaceChildren(box);
     } catch (e) { panel.replaceChildren(errorBox(e)); }
   }
-  root.append(pageHead('Settings', 'Users, collections and the applications allowed to use the knowledge API.'),
+  root.append(pageHead('Settings', 'Users, collections, the applications allowed to use the knowledge API, and keys of outside services.'),
     tabs(items, tab, (t) => { tab = t; show(); }), panel);
   await show();
+}
+
+/* keys of outside services, stored encrypted; the portal only ever learns whether a key is set */
+async function integrationsPanel(box) {
+  const st = await api.get('/api/admin/settings/runpod');
+  const reload = async () => { const b = h('div'); await integrationsPanel(b); box.replaceChildren(...b.childNodes); };
+  const isSet = !!(st.value && st.value.api_key_set);
+  const keyIn = h('input', { type: 'password', autocomplete: 'off', spellcheck: 'false', dir: 'ltr', minlength: '20', maxlength: '200',
+    placeholder: isSet ? 'Enter a new key to replace the stored one' : 'Paste the RunPod API key', 'aria-label': 'RunPod API key' });
+  const save = btn(isSet ? 'Replace key' : 'Save key', { variant: 'primary', onClick: async (ev) => {
+    const k = keyIn.value.trim();
+    if (!k) { toast('Paste the key first.', 'error'); return; }
+    await withBusy(ev.currentTarget, async () => {
+      await api.put('/api/admin/settings/runpod', { api_key: k });
+      keyIn.value = ''; toast('RunPod API key saved (encrypted).'); await reload();
+    });
+  } });
+  const remove = isSet && btn('Remove key', { variant: 'danger', onClick: async () => {
+    const ok = await confirmDialog({ title: 'Remove the RunPod API key?', message: 'The stored key is deleted. Anything already running at RunPod is not stopped by this.', confirmLabel: 'Remove', danger: true });
+    if (!ok) return;
+    await api.put('/api/admin/settings/runpod', { clear_api_key: true }); toast('RunPod API key removed.'); await reload();
+  } });
+  box.append(card({ title: 'RunPod (cloud GPU)' },
+    h('p', { class: 'small muted' }, 'The API key of the RunPod account (runpod.io → Settings → API Keys). It is stored encrypted and never shown again; '
+      + 'saving it rents nothing and costs nothing.'),
+    h('p', null, isSet ? chip('key set', 'ok') : chip('no key', 'outline'),
+      st.updated_by ? h('span', { class: 'small muted' }, ` · changed by ${st.updated_by} `, timeEl(st.updated_at)) : ''),
+    field('API key', keyIn), h('div', { class: 'row' }, save, remove || '')));
 }
 
 const roleHelp = 'admin: everything · editor: sources, uploads, sync · reviewer: approvals, conflicts, restore · viewer: read-only';

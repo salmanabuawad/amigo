@@ -122,3 +122,20 @@ def test_elevenlabs_key_is_stored_encrypted_and_never_shown(client, admin, db):
     assert appsettings.secret("elevenlabs", "api_key") == key
     assert client.get("/api/admin/settings/elevenlabs", headers=admin).json()["value"]["api_key_set"] is True
     assert client.put("/api/admin/settings/elevenlabs", headers=admin, json={"api_key": "x"}).status_code == 422
+
+
+def test_runpod_key_is_stored_encrypted_and_never_shown(client, admin, db):
+    from mks import appsettings
+    from mks.appsettings import AppSetting
+    key = "rpa_" + "A1b2C3d4E5" * 4
+    r = client.put("/api/admin/settings/runpod", headers=admin, json={"api_key": key})
+    assert r.status_code == 200 and r.json()["value"] == {"api_key_set": True}
+    assert key not in str(db.get(AppSetting, "runpod").value)
+    got = client.get("/api/admin/settings/runpod", headers=admin).json()
+    assert key not in str(got) and got["value"]["api_key_set"] is True
+    appsettings._cache.pop("runpod", None)
+    assert appsettings.secret("runpod", "api_key") == key
+    assert client.put("/api/admin/settings/runpod", headers=admin, json={"api_key": "short"}).status_code == 422
+    assert client.put("/api/admin/settings/runpod", headers=admin, json={}).json()["value"]["api_key_set"] is True   # kept
+    assert client.put("/api/admin/settings/runpod", headers=admin, json={"clear_api_key": True}).json()["value"]["api_key_set"] is False
+    assert client.get("/api/admin/settings/runpod").status_code == 401
