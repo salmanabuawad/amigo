@@ -2,7 +2,7 @@
 # Install / update the Amigo app on the server (185.229.226.37): static admin portal + nginx site + TLS.
 # The knowledge service runs on the AI PC (deploy/pc/install_pc.sh) and reaches this host through its tunnel.
 #
-#   scp portal.tgz deploy/server/{install_server.sh,amigo.kortexd.com.conf} root@185.229.226.37:/tmp/amigo/
+#   scp portal.tgz deploy/server/{install_server.sh,amigo.kortexd.com.conf,amigo-node.sh} root@185.229.226.37:/tmp/amigo/
 #   ssh root@185.229.226.37 'bash /tmp/amigo/install_server.sh /tmp/amigo/portal.tgz'
 set -euo pipefail
 PORTAL=${1:?usage: install_server.sh portal.tgz}
@@ -33,6 +33,10 @@ NGINX
   nginx -t -q && systemctl reload nginx
   certbot certonly --webroot -w /var/www/html -d $DOMAIN --non-interactive --keep-until-expiring
 fi
+
+echo "== AMIGO node cluster (amigo-node: primary node and fallback)"
+install -m 755 $HERE/amigo-node.sh /usr/local/sbin/amigo-node
+amigo-node init
 
 echo "== nginx site"
 cp $HERE/$DOMAIN.conf $SITE

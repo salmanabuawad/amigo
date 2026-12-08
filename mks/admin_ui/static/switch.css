@@ -1,0 +1,30 @@
+:root { --bg: #f4f6f9; --card: #fff; --ink: #1b2430; --muted: #5b6573; --accent: #115293; --line: #e1e6ee;
+        --ok: #1a7f37; --off: #b42318; --sel: #e8f1fb; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #10161f; --card: #18212d; --ink: #e7edf5; --muted: #9aa7b7; --accent: #5aa2ea; --line: #283445;
+          --ok: #4ac26b; --off: #ff7b72; --sel: #1c2d44; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.choices button { text-align: start; font: inherit; color: inherit; background: var(--card); border: 2px solid var(--line);
+  border-radius: 12px; padding: 14px; cursor: pointer; }
+.choices button b { display: block; font-size: 17px; }
+.choices button span { color: var(--muted); font-size: 14px; }
+.choices button[aria-checked="true"] { border-color: var(--accent); background: var(--sel); }
+.choices button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.now { margin: 16px 0 4px; }
+.links { margin: 0; font-size: 14px; }
+a { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+th { width: 40%; font-weight: 600; }
+td.ok { color: var(--ok); font-weight: 600; }
+td.off { color: var(--off); font-weight: 600; }
+.meta { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+code { font-family: Consolas, ui-monospace, monospace; font-size: 13px; }
