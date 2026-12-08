@@ -233,6 +233,12 @@ def speakable(text: str, lang: str) -> str:
     t = re.sub(r"\+\s*(?=\d)|(?<=\d)\s*\+", " ", t)                        # "972-3-5117115+": the plus is not read
     if lang == "he":
         t = _hebrew(t)
+    elif lang in _ONES and re.search(r"[\u05D0-\u05EA]", t):
+        # another language's voice cannot read Hebrew: a Hebrew name with its reading in brackets is said by its
+        # reading ("יואל סולומון 4 (Yoel Solomon 4)" → "Yoel Solomon 4"); other Hebrew words are left out
+        t = re.sub(r"[\u05D0-\u05EA][\u05D0-\u05EA\d\s,.\"'׳״\-]*\(([^()\u05D0-\u05EA]+)\)", r"\1", t)
+        t = re.sub(r"[\u05D0-\u05EA][\u05D0-\u05EA\"'׳״\-]*", "", t)
+        t = re.sub(r"\s+(?=[,.;:])", "", re.sub(r"\(\s*\)", "", t))
     t = _MARKUP.sub(" ", t)
 
     def num(m: re.Match) -> str:

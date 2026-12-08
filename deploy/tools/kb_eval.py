@@ -57,6 +57,17 @@ CASES = [
     ("public-he", "מי יעזור לי מול משרדי הממשלה?", "manual:public-bodies", [r"משרדי ממשלה"], []),
     # ---------------------------------------------------------------- gov.il guide
     ("basket-he", "מה זה סל קליטה?", "manual:ch01", [r"ששת החודשים|6 חודשים|שישה חודשים"], []),
+    # tax (2026-12-08, owner: "check tax discounts answers"): the right record in every language and wording, the
+    # aliyah year choosing the rule, never the arnona income test or the 15-domain overview
+    ("tax-en-2023", "I made aliyah in 2023, how much less income tax do I pay?", "manual:ch10", [r"54|2022|242"],
+     [r"none of this right|arnona"]),
+    ("tax-en-discount", "What income tax discount do olim get?", "manual:ch10", [r"credit|42|54"], [r"deposit|arnona"]),
+    ("tax-he-2021", "עליתי ב-2021, כמה הנחה במס הכנסה מגיעה לי?", "manual:ch10", [r"42|726"], [r"ארנונה|מ\"ר"]),
+    ("tax-fr", "Quels avantages fiscaux pour les nouveaux immigrants ?", "manual:ch10", [r"101|42|54|3,5|4,5"],
+     [r"15 domaines"]),
+    ("tax-es", "¿Qué beneficios fiscales tienen los nuevos inmigrantes?", "manual:ch10", [r"101|42|54|3[.,]5|4[.,]5"],
+     [r"15 áreas"]),
+    ("tax-ru", "Какие налоговые льготы есть у репатриантов?", "manual:ch10", [r"101|42|54|3[.,]5|4[.,]5"], [r"арнон"]),
     ("license-en", "How do I convert my driving license?", "manual:ch15", [r"year|licen[cs]"], []),
     ("ulpan-he", "איך לומדים עברית באולפן?", "manual:ch06", [r"אולפן"], []),
     ("tax-he", "אילו הטבות מס יש לעולים?", "manual:ch10", [r"נקודות זיכוי|מס"], []),

@@ -295,6 +295,40 @@ def days_ok(sentence: str, sources_text: str) -> bool:
     return not (_MON.search(sentence) or _FRI.search(sentence))
 
 
+# A sentence that confirms eligibility is said with "may" instead of being dropped (2026-12-08: "As a lone soldier, you
+# are eligible for a monthly grant of 100%…" was dropped and the answer lost its main fact)
+_SOFTEN = [
+    (r"\byou are (entitled|eligible)\b", r"you may be \1"), (r"\byou're (entitled|eligible)\b", r"you may be \1"),
+    (r"\byou qualify\b", "you may qualify"), (r"\byou will (get|receive)\b", r"you may \1"),
+    (r"(?<![\u0590-\u05FF])אתה זכאי", "ייתכן שאתה זכאי"), (r"(?<![\u0590-\u05FF])את זכאית", "ייתכן שאת זכאית"),
+    (r"(?<![\u0590-\u05FF])אתם זכאים", "ייתכן שאתם זכאים"), (r"(?<![\u0590-\u05FF])הנך זכאי", "ייתכן שהנך זכאי"),
+    (r"\bvous avez droit\b", "vous pourriez avoir droit"), (r"\bvous êtes éligible", "vous pourriez être éligible"),
+    (r"\busted tiene derecho\b", "usted podría tener derecho"), (r"\btienes derecho\b", "podrías tener derecho"),
+    (r"\beres elegible\b", "podrías ser elegible"),
+    (r"\bвы имеете право\b", "вы можете иметь право"), (r"\bвам положен\w*", "вам может полагаться"),
+]
+
+
+def soften(sentence: str) -> str:
+    s = _META.sub("", sentence)       # "The passages state that X" → "X" (the prompt forbids it; the model still writes it)
+    if s != sentence and s:
+        s = s[0].upper() + s[1:]
+    if not confirms_eligibility(s):
+        return s
+    capital = s[:1].isupper()
+    for a, b in _SOFTEN:
+        s = re.sub(a, b, s, flags=re.I)
+    return s[0].upper() + s[1:] if capital and s else s
+
+
+_META = re.compile(
+    r"^\s*(?:(?:the|these) (?:passages?|documents?|references?|sources?)(?: provided)? (?:state|states|say|says|mention|"
+    r"mentions|indicate|indicates|show|shows|explain|explains)(?: that)?|according to the (?:passages?|documents?|"
+    r"references?|sources?),?|(?:לפי|על פי) (?:המסמכים|המקורות|הקטעים),?|(?:המסמכים|המקורות|הקטעים) (?:מציינים|מציין|"
+    r"אומרים) (?:ש|כי)|selon les (?:passages|documents|sources),?|seg[uú]n los (?:pasajes|documentos|textos),?|"
+    r"согласно (?:документам|источникам|отрывкам),?)\s*", re.I)
+
+
 def confirms_eligibility(sentence: str) -> bool:
     """A sentence telling the resident, without any condition, that they are entitled (only the office decides)."""
     return bool(_CONFIRMED.search(sentence)) and not _CONDITIONAL.search(sentence)
@@ -362,7 +396,7 @@ def sentences(pieces: Iterator[str], sources_text: str, language: str | None = N
         buf += p
         parts = _SENT_END.split(buf)
         for s in parts[:-1]:
-            s = _full_stop(he_weekdays(strip_bad_citations(_citations(s), (info or {}).get("refs")), language), language)
+            s = soften(_full_stop(he_weekdays(strip_bad_citations(_citations(s), (info or {}).get("refs")), language), language))
             if ok(s):
                 first = first or time.perf_counter()
                 yield s
@@ -370,6 +404,7 @@ def sentences(pieces: Iterator[str], sources_text: str, language: str | None = N
     last = he_weekdays(strip_bad_citations(_citations(buf), (info or {}).get("refs")), language)
     if last and re.search(r"\]\s*$", last):        # ends with its citation: complete, only the full stop is missing
         last = _full_stop(last, language)
+    last = soften(last) if last else last
     # the end of the stream: an unfinished fragment (token limit, timeout) is never shown or spoken
     if last and not complete_sentence(last):
         log.info("unfinished last sentence dropped (%s)", (info or {}).get("done_reason"))

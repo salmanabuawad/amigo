@@ -92,7 +92,12 @@ def classify(db, question: str, history: list[dict] | None = None) -> Intent:
     routed = router.route(question)
     domains = list(routed.get("domains") or [])
     if routed.get("kind") == "general" and not domains:
-        return Intent("overview", [], followup)
+        # "quels avantages fiscaux pour les nouveaux immigrants?" reads as general, but its Hebrew terms name a domain
+        from .glossary import hebrew_terms
+        named = router.route(f"{question} {hebrew_terms(question)}").get("domains") or []
+        if not named:
+            return Intent("overview", [], followup)
+        domains = list(named)
     # "what do new olim get in Netanya / in Israel?": a general question; the city's name alone is not a domain
     if _GENERAL.search(question):
         from .glossary import hebrew_terms

@@ -88,7 +88,9 @@ _TERMS += [
     (r"фонд\w* здоровья|fondo de salud|fonds? de sant[ée]|ጤና ፈንድ", "קופת חולים"),
     (r"медстрахов|страховк|ኢንሹራንስ", "ביטוח"),
     (r"ብሔራዊ ኢንሹራንስ|national insurance", "ביטוח לאומי"),
-    (r"የግብር ክሬዲት|ክሬዲት ነጥብ|beneficio fiscal|avantage fiscal|налогов\w* льгот|tax benefit", "נקודות זיכוי מס הכנסה"),
+    (r"የግብር ክሬዲት|ክሬዲት ነጥብ|beneficios? fiscal(es)?|avantages? fisca(l|ux)|r[ée]duction d.imp[ôo]t|"
+     r"imp[ôo]ts? sur le revenu|impuestos? sobre la renta|descuento(s)? (en|de) impuestos?|налогов\w* льгот|"
+     r"подоходн\w* налог|tax (benefits?|breaks?|discounts?|reliefs?)|income tax|ግብር", "נקודות זיכוי מס הכנסה"),
     (r"መንጃ", "רישיון נהיגה"),
     (r"sheltered housing|assisted living|r[ée]sidence (pour )?(personnes )?[âa]g[ée]|residencia de ancianos|"
      r"жиль\w* под крыш|дом\w* престарел|መጠለያ ቤት", "דיור מוגן"),

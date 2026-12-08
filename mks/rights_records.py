@@ -873,7 +873,7 @@ _TIME_ANY = (r"שנ|חודש|ימים|יום|שבוע|year|month|day|week|an(s|n
 _MONEY_ANY = r"₪|%|ש\"?ח|shekel|nis|ils|шек|шекел|ሰቅል|por ?ciento|pour ?cent|процент"
 
 
-def _unit_bound(own: str, answer: str) -> bool:
+def _unit_bound(own: str, answer: str, first_only: bool = False) -> bool:
     """A duration's number must be in an answer sentence with a time word; an amount's or rate's with ₪ / % — "3
     shipments" does not state "within 3 years"."""
     sents = [x for x in re.split(r"(?<=[.!?։።])\s+|\n+", answer) if x.strip()]
@@ -884,6 +884,8 @@ def _unit_bound(own: str, answer: str) -> bool:
         unit = _MONEY_ANY if money else _TIME_ANY
         if not any(n in re.sub(r"(?<=\d),(?=\d{3})", "", x) and re.search(unit, x, re.I) for x in sents):
             return False
+        if first_only:                 # the main figure is stated with its unit ("42 months"; "3.5 years" restates it)
+            return True
     return True
 
 
@@ -895,8 +897,13 @@ def missing_facts(facts: list[tuple[str, str]], answer: str, question: str = "")
     for text, own in facts:
         need = _atoms(own)
         days = bool(re.search(r"א['׳]\s*[-–]\s*[ד-ה]['׳]", own)) and bool(_DAYS_Q.search(question))
-        if (need and len(need & have) < 0.75 * len(need)) or (days and not _SUNDAY.search(answer)) \
-                or not _unit_bound(own, answer):
+        # stated: three quarters of its numbers, or its main (first) number and half of them ("42 months" for
+        # "42 months (3.5 years)") — 2026-12-08: a raw copy of the period was appended after the answer gave it
+        main = _atoms((_NUMS.findall(own) or [""])[0])
+        full = len(need & have) >= 0.75 * len(need)
+        said = full or bool(main and main <= have and len(need & have) >= 0.5 * len(need))
+        if (need and not said) or (days and not _SUNDAY.search(answer)) \
+                or not _unit_bound(own, answer, first_only=not full):
             out.append(text)
     return out
 
@@ -1046,7 +1053,8 @@ _TRANSLIT = {"נתניה": ("Netanya", "Нетания"), "יואל": ("Yoel", "
              "הרצל": ("Herzl", "Герцль"), "רחוב": ("St.", "ул."), "טשרניחובסקי": ("Tchernichovsky", "Черниховски"),
              "שמעון": ("Shimon", "Шимон"), "ברכה": ("Bracha", "Браха"), "הרב": ("HaRav", "ха-Рав"), "קוק": ("Kook", "Кук"),
              "הצורן": ("HaTzoran", "ха-Цоран"), "יהודה": ("Yehuda", "Иегуда"), "הנשיא": ("HaNasi", "ха-Наси"),
-             "מעלית": ("elevator", "лифт"), "מתנ\"ס": ("community center", "матнас"), "נאות": ("Neot", "Неот")}
+             "מעלית": ("elevator", "лифт"), "מתנ\"ס": ("community center", "матнас"), "נאות": ("Neot", "Неот"),
+             "אצטדיון": ("Stadium", "стадион"), "מרים": ("Miriam", "Мириам")}
 _HE_SPAN = re.compile(r"(?<![\u05d0-\u05ea(])((?:[\u05d0-\u05ea\"']+\s*,?\s*\d*\s*,?\s*){2,})")
 
 

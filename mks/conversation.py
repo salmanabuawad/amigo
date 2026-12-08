@@ -29,6 +29,7 @@ log = logging.getLogger("mks.conversation")
 # only as whole sentences: a fact that does not fit is left out (the follow-up offer covers the rest), never cut.
 ANSWER_MAX_CHARS = 450
 ANSWER_MAX_SENTENCES = 4
+STRUCTURED_MAX_CHARS = 450     # a record answer longer than this goes to the model (written in 2–4 sentences)
 COMPLETION_MAX_CHARS = 250       # a completed fact longer than this is a table, not a sentence to read aloud
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
 
@@ -338,6 +339,12 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     from . import answer_builder as AB
     local = get_settings().local_jurisdiction
     # the search's relevance order stands (it already favours the city's own record when the city is named)
+    # the stated aliyah date fits none of the first right's rules but another right found does (2026-12-08: "I made
+    # aliyah in 2023, how much less income tax?" — the 2026–2030 exemption first, the credit points fit 2023)
+    if recs and recs[0].get("_date_no_match"):
+        fits = next((i for i, r in enumerate(recs) if not r.get("_date_no_match")), None)
+        if fits:
+            recs.insert(0, recs.pop(fits))
     if recs:
         primary = recs[0]
         if primary.get("_date_no_match"):          # the stated aliyah date falls in none of the right's rule windows
@@ -386,6 +393,13 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             from . import structured_answer as SA
             text = SA.compose(primary, f"{question} {resolved}", it.kind, language, told_texts,
                               search=f"{question} {resolved} {query}", aliyah=aliyah)
+            # a record answer too long to be read aloud (all the tax months bands, both rent periods, every mortgage
+            # group) is written by the model instead, within the answer's length (owner 2026-12-08: "English answers
+            # are not good", "check tax discounts answers")
+            if text and len(_CITE.sub("", text)) > STRUCTURED_MAX_CHARS and not meta.get("exclusion"):
+                meta["structured_too_long"] = len(text)
+                text = None
+                recs = [primary]          # the model writes THIS right's answer, not another record's (rent ≠ arnona)
             if text:
                 t.mark("context_ms")
                 ask = RR.clarification(recs, told_texts, language) if it.kind == "personal" else None
