@@ -222,7 +222,8 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
         for v in shown:
             # the applicable rule's own name once rules were filtered for the resident (the right's name may list
             # kinds that do not apply, e.g. "home and business")
-            lead = _tr(v.get("group_he"), lang) if len(shown) > 1 or rec.get("_filtered") else name
+            # (and the resident's own group's rule, by its group: "olim from Ethiopia, Yemen and Bnei Menashe")
+            lead = _tr(v.get("group_he"), lang) if len(shown) > 1 or rec.get("_filtered") or mine else name
             sents: list[str] = []          # one fact per sentence: no unrelated facts joined (external QA d10-08)
             if v.get("benefit_he") and (not asked & {"duration", "eligibility", "date"} or "amount" in asked):
                 sents.append(_tr(v["benefit_he"], lang))
@@ -249,6 +250,13 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
             # a condition capping the benefit by an amount is stated with the benefit, always (external QA d10-08)
             if str(v.get("benefit_he")) in used:
                 conds += [m for m in RR.mandatory_conditions(v) if m not in conds]
+            if conds and aliyah and v is shown[0] and not personal:
+                # a deadline condition ("start studies within 36 months of receiving status") with the resident's own
+                # aliyah date: when it ends for them (deterministic eligibility)
+                for c in conds:
+                    if (p := personal_until(str(c), aliyah, lang)):
+                        personal.append(_sentence(p, lang))
+                        break
             if conds:
                 sents.append(f"{L['conditions'][lang]}: {_tr(conds, lang)}")
                 used |= set(map(str, conds))
@@ -295,7 +303,7 @@ ENDED = {
     "en": "No longer — with the aliyah date you gave (about {aliyah}), your period ended around {end}, unless periods the rule does not count extend it",
     "fr": "Plus maintenant — avec la date d'alyah indiquée (vers {aliyah}), votre période s'est terminée vers {end}, sauf si des périodes non comptées la prolongent",
     "es": "Ya no — con la fecha de aliá indicada (alrededor de {aliyah}), su período terminó hacia {end}, salvo que períodos no contados lo prolonguen",
-    "ru": "Уже нет — по указанной вами дате репатриации (примерно {aliyah}) ваш срок закончился примерно в {end}, если его не продлевают незасчитываемые периоды",
+    "ru": "Уже нет — по указанной вами дате репатриации (примерно: {aliyah}) ваш срок закончился (примерно: {end}), если его не продлевают незасчитываемые периоды",
     "am": "አሁን አይደለም — በገለጹት የስደት ቀን (በግምት {aliyah}) መሠረት፣ የእርስዎ ጊዜ በግምት በ{end} አብቅቷል፤ ደንቡ የማይቆጥራቸው ጊዜያት ካላራዘሙት በስተቀር",
 }
 UNTIL = {
@@ -303,7 +311,7 @@ UNTIL = {
     "en": "With the aliyah date you gave (about {aliyah}), the period ends around {end}; {left}, if you meet the conditions (periods the rule does not count extend it)",
     "fr": "Avec la date d'alyah indiquée (vers {aliyah}), la période se termine vers {end} ; {left}, si vous remplissez les conditions (les périodes non comptées la prolongent)",
     "es": "Con la fecha de aliá indicada (alrededor de {aliyah}), el período termina hacia {end}; {left}, si cumple las condiciones (los períodos no contados lo prolongan)",
-    "ru": "По указанной дате репатриации (примерно {aliyah}) срок заканчивается примерно в {end}; {left}, если вы соответствуете условиям (не засчитываемые периоды его продлевают)",
+    "ru": "По указанной вами дате репатриации (примерно: {aliyah}) срок заканчивается (примерно: {end}); {left}, если вы соответствуете условиям (незасчитываемые периоды его продлевают)",
     "am": "በገለጹት የስደት ቀን (በግምት {aliyah}) መሠረት፣ ጊዜው በግምት በ{end} ያበቃል፤ {left}፣ ሁኔታዎቹን ካሟሉ (ደንቡ የማይቆጥራቸው ጊዜያት ያራዝሙታል)",
 }
 LEFT = {
@@ -373,7 +381,7 @@ PERSONAL = {
     "en": "With the aliyah month you gave ({aliyah}), that is from {start} to {end}, if you meet the eligibility conditions",
     "fr": "Avec le mois d'alyah indiqué ({aliyah}), cela va de {start} à {end}, si vous remplissez les conditions",
     "es": "Con el mes de aliá que indicó ({aliyah}), es de {start} a {end}, si cumple las condiciones",
-    "ru": "По указанному месяцу репатриации ({aliyah}) это с {start} по {end}, если вы соответствуете условиям",
+    "ru": "По указанному вами месяцу репатриации ({aliyah}) это период: {start} – {end}, если вы соответствуете условиям",
     "am": "በገለጹት የስደት ወር ({aliyah}) መሠረት፣ ከ{start} እስከ {end} ነው፣ የብቁነት ሁኔታዎችን ካሟሉ",
 }
 _ORD = {"הראשון": 1, "השני": 2, "השלישי": 3, "הרביעי": 4, "החמישי": 5, "השישי": 6, "השביעי": 7, "השמיני": 8,

@@ -161,6 +161,19 @@ def _number(text: str, n: int) -> str:
     return text.replace("[1]", f"[{n}]")
 
 
+def _one_sentence(text: str) -> str:
+    """A part's sentences joined into one ("…[1]; …[1]."): the person or right named at its start stays in the same
+    sentence as each of its facts."""
+    return re.sub(r"(\[\d+(?:,\s*\d+)*\])[.።]\s+(?=\S)", r"\1; ", text.strip())
+
+
+def _name(rec: dict, lang: str) -> str | None:
+    try:
+        return SA._tr(rec.get("name_he"), lang)
+    except SA._Missing:
+        return None
+
+
 def _prepare(rec: dict, told: list[str], aliyah) -> dict:
     from . import applicability as APP
     if RR._RETURNING.search(" ".join(told)):
@@ -186,6 +199,9 @@ def answer_people(question: str, primary: dict, query: str, lang: str, domains: 
     if not split:
         return None
     persons, shared = split
+    # the record as published: the conversation's copy was already narrowed for the whole question (one aliyah date,
+    # one group), not for each person
+    primary = next((r for r in RR.records() if r["id"] == primary.get("id")), primary)
     # the subject's records: the olim one and, when there is one, the returning residents' one (same domain)
     cands = [r for r in RR.find(f"{query} תושב חוזר", domains, k=6) + [primary]
              if str(r.get("domain")) == str(primary.get("domain"))]
@@ -212,7 +228,7 @@ def answer_people(question: str, primary: dict, query: str, lang: str, domains: 
         parts.append((key, _number(text, n)))
     if len({t for _, t in parts}) == 1:
         return None                                        # the same rule for everyone: the normal answer
-    return "\n\n".join(f"{LABEL[k][lang]}: {t}" for k, t in parts), recs
+    return "\n\n".join(f"{LABEL[k][lang]}: {_one_sentence(t)}" for k, t in parts), recs
 
 
 def answer_rights(question: str, lang: str, domains: list[str], told: list[str], aliyah, to_hebrew,
@@ -242,5 +258,10 @@ def answer_rights(question: str, lang: str, domains: list[str], told: list[str],
         if not text:
             return None
         recs.append(rec)
-        texts.append(_number(text, len(recs)))
-    return " ".join(texts), recs
+        name = _name(rec, lang)
+        body = _one_sentence(_number(text, len(recs)))
+        if name:
+            body = body.replace(f"{name}: ", "", 1) if f"{name}: " in body else body
+            body = f"{name}: {body}"
+        texts.append(body)
+    return "\n\n".join(texts), recs
