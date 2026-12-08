@@ -230,6 +230,18 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             yield {"type": "done", "status": "smalltalk", "answer": text, "language": language, "smalltalk": kind}
             return
 
+    # the resident describes their situation without asking ("I arrived from France two months ago with my wife and
+    # three children"): a personal checklist of the rights to check, most urgent first (mks/profile.py)
+    from . import profile as PR
+    prof = PR.build([m["content"] for m in hist if m["role"] == "user"] + [question])
+    if PR.describes_situation(question, PR.build([question])):     # this message itself tells the situation
+        text = PR.checklist(prof, language)
+        if text:
+            yield {"type": "delta", "text": text}
+            yield {"type": "done", "status": "answered", "answer": text, "language": language, "answer_path": "discovery",
+                   "intent": "rights_discovery", "profile": PR.describe(prof), "timings": timer.done()}
+            return
+
     # Reviewed answers: written and approved by staff, returned exactly as approved
     from . import reviewed_answers
     try:
@@ -265,15 +277,19 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     # 1. conversation context: a follow-up ("and how long do I get it?") is rewritten by the model as a question that
     # stands on its own; a bare number after the overview picks that rights domain
     resolved = question
-    picked = I.picked_domain(question, hist)
+    from_list = PR.picked(question, hist)
+    picked = None if from_list else I.picked_domain(question, hist)
+    if from_list:
+        resolved = from_list
     if picked:
         names = dict(RR.domain_labels(db, "he"))
         resolved = names.get(picked, question)
-    elif hist and llm.available():
+    elif hist and llm.available() and not from_list:
         resolved = llm.standalone(question, hist)
     t.mark("context_ms")
     # 2. intent and rights domains (deterministic: the registry's keywords and word patterns)
     it = I.Intent("specific", [picked], True) if picked else I.classify(db, resolved, hist)
+    named_subject = bool(it.domains)            # the question itself names a rights subject (before records add one)
     t.mark("intent_ms")
     meta = {"intent": it.kind, "domains": it.domains, "followup": it.followup or bool(hist)}
 
@@ -422,6 +438,18 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
         # its first word is the yes or no (QA 2026-12-08: record answers never said it)
         record_question = ((sure or meta.get("exclusion")) and classified in ("specific", "procedure", "personal", "municipal")
                            and not picked and _structured_answers_on(db))
+        # answer validation for a record answer too: a question that names no rights subject is answered from this
+        # record only if the record is about what it asks (QA 2026-12-08: free public transport → the welfare record)
+        if (record_question and not named_subject and not meta.get("carried_subject") and _BENEFIT_Q.search(question)
+                and llm.available() and not llm.covers(question, RR.text_for_grounding([primary]))):
+            text = NOT_COVERED.get(language, NOT_COVERED["en"])
+            meta["not_covered"] = [primary["id"]]
+            yield {"type": "sources", "verified": True, "sources": [], "under_review": False, "query": query,
+                   "language": language}
+            yield {"type": "delta", "text": text}
+            yield {"type": "done", "status": "no_knowledge", "answer": text, "language": language,
+                   "answer_path": "not_covered", "outcome": "missing_information", **meta, "timings": t.done()}
+            return
         claim_check = bool(_YES_NO.search(question) and _CLAIM.search(question))
         if record_question and claim_check:
             recs = [primary]          # the model checks the claim about THIS right only (rent ≠ arnona)
@@ -441,7 +469,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
                 ask = RR.clarification(recs, told_texts, language) if it.kind == "personal" else None
                 asked = SA.aspects(question)
                 covered = {k for k in ("documents", "procedure", "contact") if k in asked or (k == "procedure" and it.kind == "procedure")}
-                more = None if ask else RR.more_offer(recs, it.kind, language, covered)
+                more = None if ask else (PR.offer(prof, language, [primary["id"]], [m["content"] for m in hist])
+                                         or RR.more_offer(recs, it.kind, language, covered))
                 notice = AB.conflict_notice(primary, language)
                 conflict = notice is not None
                 yield {"type": "sources", "verified": True, "sources": RR.sources([primary]), "under_review":
@@ -494,6 +523,20 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             routed = router.route(h.title or "").get("domains") or []
             return not routed or bool(doms & {str(x) for x in routed})
         shown = [h for h in shown if same_topic(h)][:2]
+    # answer validation (owner 2026-12-08): a question that names no rights subject is answered only if the chosen
+    # references are about what it asks — an unknown or made-up benefit gets an honest "no information", not the
+    # nearest right's text (QA: "free public transport for olim?" was answered with the welfare services)
+    if not named_subject and not meta.get("carried_subject") and _BENEFIT_Q.search(question) and llm.available():
+        ref_text = "\n".join([RR.text_for_grounding(recs)] + [f"{h.title}\n{h.text[:700]}" for h in shown])
+        if not llm.covers(f"{question} {resolved if resolved != question else ''}".strip(), ref_text):
+            text = NOT_COVERED.get(language, NOT_COVERED["en"])
+            meta["not_covered"] = [r["id"] for r in recs][:3]
+            yield {"type": "sources", "verified": True, "sources": [], "under_review": False, "query": query,
+                   "language": language}
+            yield {"type": "delta", "text": text}
+            yield {"type": "done", "status": "no_knowledge", "answer": text, "language": language,
+                   "answer_path": "not_covered", "outcome": "missing_information", **meta, "timings": t.done()}
+            return
     refs = RR.sources(recs) + [{**s, "n": s["n"] + len(recs)} for s in _sources(shown)]
     # a disputed core fact (amount, period, eligibility) makes the answer partial; a disputed phone number does not
     conflict = bool(recs) and AB.conflict_notice(recs[0], language) is not None
@@ -502,7 +545,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     partial = conflict or any(getattr(h, "verification_status", None) == "partial" for h in shown)
     told = [question] + [m["content"] for m in hist if m["role"] == "user"]
     ask = RR.clarification(recs, told, language) if it.kind == "personal" and not meta.get("exclusion") else None
-    more = None if ask else RR.more_offer(recs, it.kind, language)
+    more = None if ask else (PR.offer(prof, language, [r["id"] for r in recs], [m["content"] for m in hist])
+                             or RR.more_offer(recs, it.kind, language))
     notice = AB.conflict_notice(recs[0], language) if recs else None      # the uncertainty, said by the code
     extra = [x for x in (notice, ask, more) if x]
     meta.update(records=[r["id"] for r in recs], conflict=conflict, clarification=bool(ask))
@@ -714,6 +758,26 @@ YES_NO_HINT = ("\n(This is a yes/no question or it checks a figure: the answer's
 _CLAIM = re.compile(r"\d|%|\b(right|true|correct|heard|friday|saturday|sunday|weekend)\b|נכון|שמעתי|שישי|שבת|"
                     r"vrai|entendu|vendredi|samedi|verdad|o[ií]do|viernes|s[aá]bado|правда|верно|слышал|пятниц|суббот|"
                     r"እውነት|ሰማሁ|ዓርብ|ቅዳሜ", re.I)
+# a question that asks whether a benefit exists ("free…", "a grant…", "a discount…", "am I entitled…"): the kind of
+# question a made-up benefit comes in, checked by answer validation when it names no known rights subject
+_BENEFIT_Q = re.compile(r"\b(free|grant|discount|subsid\w*|benefit|entitled|allowance|voucher|exempt\w*|reimburs\w*)\b|"
+                        r"(?<![א-ת])(חינם|בחינם|מענק|הנחה|הנחות|הטבה|הטבות|זכאי|זכאית|מגיע|מגיעה|סבסוד|פטור|החזר|שובר)(?![א-ת])|"
+                        r"\b(gratuit\w*|subvention|réduction|aide financière|droit à|exonér\w*|gratis|gratuit[oa]s?|"
+                        r"subsidio|descuento|beneficio|derecho a|exenci[oó]n)\b|"
+                        r"бесплатн\w*|грант|скидк\w*|льгот\w*|пособи\w*|полага\w*|субсиди\w*|"
+                        r"ነጻ|ቅናሽ|ድጎማ|ጥቅማጥቅም", re.I)
+NOT_COVERED = {
+    "he": "אין לי מידע רשמי על כך. לבירור זכויות עולים אפשר לפנות לאגף הקליטה בעיריית נתניה, טלפון 09-9678142.",
+    "en": "I don't have official information about that. For questions about immigrants' rights you can contact "
+          "Netanya municipality's Klita department, phone 09-9678142.",
+    "fr": "Je n'ai pas d'information officielle à ce sujet. Pour vos droits d'immigrant, contactez le département "
+          "Klita de la mairie de Netanya, téléphone 09-9678142.",
+    "es": "No tengo información oficial sobre eso. Para consultas sobre derechos de inmigrantes puede contactar al "
+          "departamento Klita de la municipalidad de Netanya, teléfono 09-9678142.",
+    "ru": "У меня нет официальной информации об этом. По вопросам прав репатриантов обращайтесь в отдел абсорбции "
+          "муниципалитета Нетании, телефон 09-9678142.",
+    "am": "ስለዚህ ኦፊሴላዊ መረጃ የለኝም። ስለ ስደተኞች መብቶች ለመጠየቅ የናታንያ ማዘጋጃ ቤት የክሊታ ክፍልን በስልክ 09-9678142 ማግኘት ይችላሉ።",
+}
 _YES_NO = re.compile(
     r"^\s*(is|are|do|does|did|can|could|will|would|should|may|am)\b|\b(is (that|it|this) (right|true|correct))\b|"
     r"(?<![א-ת])האם(?![א-ת])|נכון ש|זה נכון|"

@@ -87,6 +87,14 @@ CASES = [
      [r"^No\b", "81"], []),
     ("yesno-basket-en", "Is the absorption basket paid for 12 months?", "manual:ch01", [r"^No\b", r"6|six"], []),
     ("ulpan-netanya-he", "איפה לומדים עברית בנתניה?", "manual:ulpan", [r"שמעון ברכה|נאות הרצל|הרב קוק"], [r"גני ילדים|גן ילדים"]),
+    # rights realization (owner 2026-12-08): a made-up benefit gets an honest "no information"; a resident who
+    # describes their situation gets a checklist of the rights that fit, most urgent first
+    ("madeup-transport-en", "Does Netanya give new immigrants free public transport?", "", [r"don't have official information"],
+     [r"welfare|Prevention"]),
+    ("madeup-parking-he", "האם העירייה נותנת לעולים חניה בחינם?", "", [r"אין לי מידע רשמי"], []),
+    ("discovery-en", "I arrived from France two months ago with my wife and three children", "",
+     [r"absorption basket", r"[Aa]rnona", r"health fund", r"school"], []),
+    ("discovery-ru", "Мы приехали из России 3 месяца назад, у нас двое детей", "", [r"корзин", r"арнон"], []),
     ("license-en", "How do I convert my driving license?", "manual:ch15", [r"year|licen[cs]"], []),
     ("ulpan-he", "איך לומדים עברית באולפן?", "manual:ch06", [r"אולפן"], []),
     ("tax-he", "אילו הטבות מס יש לעולים?", "manual:ch10", [r"נקודות זיכוי|מס"], []),
@@ -161,7 +169,7 @@ def run(only: str | None) -> int:
                     ("record-netanya:" if "נתניה" in str(x.get("authority") or "") else "record:") + str(x.get("record_id"))
                     for x in d.get("sources") or []]
             probs = []
-            if d.get("status") not in ("answered", "partial"):
+            if d.get("status") not in ("answered", "partial") and not (first == "" and d.get("status") == "no_knowledge"):
                 probs.append(f"status {d.get('status')}")
             firsts = first if isinstance(first, tuple) else (first,)
             first = firsts[0]

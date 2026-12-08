@@ -547,6 +547,34 @@ _STANDALONE_EXAMPLES = [
 ]
 
 
+COVERS = ("You check whether official references answer a resident's question. Answer only \"yes\" or \"no\". "
+          "Say yes only when the references are about the same benefit, right or service the question asks about "
+          "(the question may be in any language; the references are in Hebrew). A reference about a different "
+          "benefit or service, or general information, is no.")
+
+
+def covers(question: str, references: str) -> bool:
+    """Answer validation before writing (owner 2026-12-08): do the chosen references answer THIS question? For a
+    question that names no known rights subject ("free public transport for olim?") the nearest record or passage is
+    often about something else; a "no" here gives the resident an honest "I have no information" instead. True when
+    the model is unavailable (the ordinary path decides)."""
+    import httpx
+    if not available() or not references.strip():
+        return True
+    s = get_settings()
+    body = {"model": s.llm_model, "stream": False, "think": False, "keep_alive": "24h",
+            "options": {"temperature": 0.0, "num_predict": 3},
+            "messages": [{"role": "system", "content": COVERS},
+                         {"role": "user", "content": f"References:\n{references[:3500]}\n\nQuestion: {question[:500]}\n\n"
+                                                     "Do the references answer this question? yes or no"}]}
+    try:
+        r = httpx.post(f"{s.llm_base_url.rstrip('/').removesuffix('/v1')}/api/chat", json=body, timeout=15)
+        said = ((r.json().get("message") or {}).get("content") or "").strip().lower()
+    except Exception:  # noqa: BLE001
+        return True
+    return not said.startswith(("no", "לא"))
+
+
 def standalone(question: str, history: list[dict]) -> str:
     """A follow-up as a question that stands on its own ("וכמה זמן מקבלים אותו?" after "מה זה סל קליטה?" → "כמה זמן
     מקבלים את סל הקליטה?"), for the search and for the model. The question itself when there is no earlier question,
