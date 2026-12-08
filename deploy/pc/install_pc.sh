@@ -62,6 +62,16 @@ elif [ ! -s $HOME_DIR/pgdata/PG_VERSION ]; then
   NEW_CLUSTER=$DBPW
 fi
 
+# the kiosk release key (kiosks accept only updates signed with it): restored when the backup has it, never overwritten
+if [ -n "$RESTORE" ] && [ -s "$RESTORE/kiosk-release-key.pem" ]; then
+  if [ -e $CFG/kiosk-release-key.pem ]; then
+    cmp -s "$RESTORE/kiosk-release-key.pem" $CFG/kiosk-release-key.pem \
+      || echo "   WARNING: $CFG/kiosk-release-key.pem differs from the backup's; kept as it is (kiosks trust the backup's key)"
+  else
+    install -m 600 "$RESTORE/kiosk-release-key.pem" $CFG/kiosk-release-key.pem
+    echo "== kiosk release signing key restored"
+  fi
+fi
 echo "== systemd user units"
 cp $HOME_DIR/app/deploy/pc/systemd/amigo-kms-*.service $UNITS/
 systemctl --user daemon-reload

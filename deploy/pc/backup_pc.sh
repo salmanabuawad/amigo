@@ -4,7 +4,7 @@
 #   bash deploy/pc/backup_pc.sh [target-dir]        # default: ~/amigo-backup-<date>
 #
 # The backup contains SECRETS (kms.env: database password, JWT secret, the Fernet key that decrypts confidential
-# content) and personal data (administrators; recordings and consent kept from the removed mayor's welcome). Keep it off
+# content; kiosk-release-key.pem: the key every installed kiosk requires on its updates) and personal data (administrators; recordings and consent kept from the removed mayor's welcome). Keep it off
 # git and off shared drives; copy it to the new PC directly (scp / USB) and delete it afterwards.
 set -euo pipefail
 umask 077   # the backup holds secrets and personal data
@@ -20,6 +20,13 @@ echo "== database -> $OUT/db.dump"
 echo "== configuration (secrets) -> $OUT/kms.env"
 install -m 600 "$CFG/kms.env" "$OUT/kms.env"
 [ -f "$CFG/initial-admin.txt" ] && install -m 600 "$CFG/initial-admin.txt" "$OUT/" || true
+# the kiosk release key: installed kiosks accept only updates signed with it; without it they can never be updated again
+if [ -f "$CFG/kiosk-release-key.pem" ]; then
+  echo "== kiosk release signing key -> $OUT/kiosk-release-key.pem"
+  install -m 600 "$CFG/kiosk-release-key.pem" "$OUT/"
+else
+  echo "   no kiosk release key on this PC (no kiosk releases published from here)"
+fi
 
 echo "== uploaded files -> $OUT/storage"
 mkdir -p "$OUT/storage"; cp -a "$H/storage/." "$OUT/storage/"
