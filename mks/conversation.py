@@ -327,7 +327,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             meta["carried_subject"] = True
     # a general municipal service request that names no immigrant right (a streetlight, garbage, parking fines…):
     # AMIGO's purpose and the municipal hotline, briefly — not the nearest immigrant passage (mks/scope.py)
-    if not recs and not it.domains and scope.municipal_service(question):
+    if scope.municipal_service(question) and (not named_subject or (set(map(str, it.domains)) <= {"15"} and not recs)):
         text = scope.reply(scope.OUT_OF_SCOPE_REPLY, language)
         yield {"type": "delta", "text": text}
         yield {"type": "done", "status": "answered", "answer": text, "language": language, "answer_path": "out_of_scope",

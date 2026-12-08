@@ -131,6 +131,10 @@ SUBTOPICS = {
     "public_housing": (r"דיור ציבורי", r"דיור ציבורי|עמידר|public housing|logement social|vivienda pública|социальн\w* жиль"),
     "purchase": (r"מס רכישה", r"רכישה|לקנות|קונ(ה|ים)|purchase|buy|achat|acheter|compra|comprar|покупк|купи"),
     "voucher": (r"שובר|פרטי", r"שובר|וואוצ|פרטי|voucher|private|privé|privado|ваучер|частн"),
+    # a right's rule for going abroad (the basket while travelling) answers only a question about going abroad
+    # (rights suite 2026-12-09: "how many months is the basket paid?" got the travel-abroad procedure)
+    "abroad": (r"יציאה לחו\"?ל|לחו\"?ל וחזרה", r"חו\"?ל|abroad|travel|leave (the )?(country|israel)|étranger|voyag|"
+               r"extranjero|viaj|за границ|выезж|выезд|ውጭ አገር"),
 }
 SUBTOPIC_PENALTY, SUBTOPIC_BOOST = 0.45, 1.3
 DEFAULT_SUBTOPICS = {"household"}      # what "customs exemption" means unless a car is named

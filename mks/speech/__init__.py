@@ -35,7 +35,8 @@ __all__ = ["LANGUAGES", "SUPPORTED_LANGUAGES", "SpeechError", "languages_info", 
 log = logging.getLogger("mks.speech")
 
 LANGUAGES = ("he", "en", "fr", "am", "es", "ru")
-SUPPORTED_LANGUAGES = {"he-IL": "Hebrew", "am-ET": "Amharic", "en-US": "English", "fr-FR": "French"}
+SUPPORTED_LANGUAGES = {"he-IL": "Hebrew", "am-ET": "Amharic", "en-US": "English", "fr-FR": "French", "es-ES": "Spanish",
+                       "ru-RU": "Russian"}
 _WHISPER = FasterWhisperSTT()
 _ELEVEN_STT = ElevenLabsSTT()
 STT = {"elevenlabs": _ELEVEN_STT, "faster_whisper": _WHISPER, "azure": AzureSTT(), "mms": MMSAmharicSTT()}
