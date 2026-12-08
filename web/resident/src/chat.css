@@ -1122,3 +1122,10 @@ body.typing-mode .tabbar { display: none; }
 .switch-dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa7b7; display: inline-block; }
 .switch-dot.up { background: #2EC27E; } .switch-dot.down { background: #E5484D; }
 .switch-now { opacity: .9; font-weight: 500; } .switch-now b { font-weight: 700; }
+
+/* the AI server answering now (components/NodeBadge.tsx): a small label in the top corner, never tappable */
+.node-badge { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 8px; z-index: 60; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  background: rgb(11 37 69 / .78); color: #fff; font: 600 12px/1.4 var(--font); letter-spacing: .2px; }
+.node-badge i { width: 7px; height: 7px; border-radius: 50%; background: #2EC27E; }
+.node-badge.node-pod i { background: #F5A623; }

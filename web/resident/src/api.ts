@@ -82,7 +82,7 @@ export async function transcribe(blob: Blob, language: string): Promise<{ text?:
   const fd = new FormData();
   fd.append('audio', blob, 'speech' + (String(blob.type).includes('mp4') ? '.m4a' : '.webm'));
   fd.append('language', language);
-  const r = await fetch('/api/public/voice/transcribe', { method: 'POST', body: fd });
+  const r = await retrying(() => fetch('/api/public/voice/transcribe', { method: 'POST', body: fd }));
   if (!r.ok) throw new Error(String(r.status));
   return r.json();
 }
@@ -105,6 +105,17 @@ export const lastNode = (() => {
   };
 })();
 
+/** One more try, 0.8 s later, when the web server had no node for this request (the AI server was switching to the
+ *  other node: 502/503/504) or the connection failed; nothing has been answered in that case, so it is safe. */
+async function retrying(send: () => Promise<Response>): Promise<Response> {
+  try {
+    const r = await send();
+    if (r.status !== 502 && r.status !== 503 && r.status !== 504) return r;
+  } catch { /* the network or the web server: try once more */ }
+  await new Promise((ok) => setTimeout(ok, 800));
+  return send();
+}
+
 export const waitingUrl = (lang: Lang, fmt: string) => `/api/public/voice/waiting?lang=${lang}&fmt=${fmt}`;
 
 /** POST /api/public/chat/stream and hand each SSE event (`sources`, `delta`, `done`) to onEvent. Resolves with the
@@ -113,9 +124,9 @@ export async function streamChat(
   body: { question: string; language: Lang | null; language_locked?: boolean; history: HistoryTurn[]; mode: 'voice' | 'chat' },
   onEvent: (ev: StreamEvent) => void,
 ): Promise<{ ok: boolean; status: number }> {
-  const r = await fetch('/api/public/chat/stream', {
+  const r = await retrying(() => fetch('/api/public/chat/stream', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-  });
+  }));
   lastNode.set(r.headers.get('X-Amigo-Node'));
   if (!r.ok || !r.body) return { ok: false, status: r.status };
   const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = '';
