@@ -108,7 +108,7 @@ def aspects(question: str) -> set[str]:
     return a
 
 
-EXTRA_BUDGET = 650       # characters: optional related facts are added only while the answer stays within this
+EXTRA_BUDGET = 450       # characters: optional related facts are added only while the answer stays within this
 _URL = re.compile(r"\s*(?:https?://|www\.)\S+")
 
 
@@ -119,6 +119,48 @@ def _sentence(text: str, lang: str, label: str | None = None) -> str:
     text = re.sub(r"[\s.;:,።]+$", "", text)
     body = f"{L[label][lang]}: {text}" if label else text
     return f"{body} [1]{_END.get(lang, '.')}"
+
+
+# Only the contact details asked about (owner 2026-12-08: "answers too long"): "what is their phone?" gets the phone, not
+# the fax, the address, the manager's mobile and the reception hours. Each part of a contact text ("…; …. …") is a
+# phone, an address, hours or an e-mail (in any of the six languages: the verified translations keep the parts).
+_C_ASK = {
+    "phone": r"טלפון|מספר|להתקשר|phone|number|call|téléphone|numéro|appeler|tel[ée]fono|n[uú]mero|llamar|телефон|номер|позвонить|ስልክ|ቁጥር",
+    "address": r"איפה|כתובת|היכן|נמצא|where|address|located|o[uù]\b|adresse|se trouve|d[oó]nde|direcci[oó]n|где|адрес|находится|расположен|የት|አድራሻ",
+    "hours": r"מתי|שעות|ימים|פתוח|קבלת קהל|when|hours|days|open|quand|horaires|jours|ouvert|cu[aá]ndo|horario|d[ií]as|abiert|когда|час|дни|открыт|принима|መቼ|ሰዓት|ቀናት|ክፍት",
+    "email": r"מייל|דוא|אימייל|e-?mail|courriel|correo|почт|ኢሜይል",
+}
+_C_PART = {
+    "email": r"@",
+    "hours": r"\d{1,2}:\d{2}|קבלת קהל|שעות|ימים|א['׳]\s*[-–]|reception|hours|Sun|accueil|horaires|dimanche|atenci[oó]n|horario|domingo|при[её]м|часы|воскрес|የሥራ|ሰዓት|እሁድ",
+    "phone": r"טלפון|פקס|\*\d{3,5}|\d{3,5}\*|\d{2,3}-?\d{7}|phone|fax|t[ée]l[ée]phone|tel[ée]fono|телефон|факс|ስልክ|ፋክስ",
+    "address": r"קומה|רחוב|רח['׳]|שד['׳]|כתובת|floor|street|[ée]tage|rue|piso|calle|этаж|улиц|ፎቅ|መንገድ|\b\d{1,3},\s",
+}
+
+
+def contact_parts(text: str, question: str) -> str:
+    asked = [k for k, rx in _C_ASK.items() if re.search(rx, question, re.I)]
+    if not asked or len(asked) == len(_C_ASK):
+        return text
+    parts = [p for p in re.split(r";\s*|፤\s*|(?<=[.።])\s+(?=[^\d\s(])", text) if p.strip()]
+    if len(parts) < 2:
+        return text
+
+    def kind(p: str) -> str:
+        for k in ("email", "hours", "phone", "address"):
+            if re.search(_C_PART[k], p, re.I):
+                return k
+        return ""
+    keep = [p for p in parts if kind(p) in asked]
+    if "phone" in asked:              # a fax number is not what a resident who asks for the phone wants to hear
+        keep = [re.sub(r",?\s*(פקס|fax|t[ée]l[ée]copie|факс|ፋክስ)\s*:?\s*[\d\-]+", "", p, flags=re.I) for p in keep]
+    # the office's own name (the first part names it) stays when its phone is not what was asked
+    if keep and keep[0] != parts[0] and ":" in parts[0]:
+        keep.insert(0, parts[0].split(":", 1)[0])
+    if not keep:
+        return text
+    sep = "፤ " if re.search(r"[\u1200-\u137F]", text) else "; "
+    return sep.join(re.sub(r"[\s.;:,።]+$", "", p) for p in keep)
 
 
 def compose(rec: dict, question: str, intent: str, lang: str, told: list[str] | None = None, search: str = "",
@@ -199,7 +241,9 @@ def _compose(rec: dict, question: str, intent: str, lang: str, told: list[str], 
     if "contact" in asked and not asked & {"amount", "duration", "eligibility", "documents", "date", "procedure"}:
         if not rec.get("contact_he"):
             return None
-        return _sentence(f"{name} — {_tr(rec['contact_he'], lang)}", lang)
+        said = contact_parts(_tr(rec['contact_he'], lang), question)
+        # the contact text names its office ("אגף הקליטה, עיריית נתניה: …"): the right's name is not said before it too
+        return _sentence(said if re.match(r"[^:;\d]{4,80}:", said) else f"{name} — {said}", lang)
     if "documents" in asked:
         if not rec.get("documents_he"):
             return None

@@ -27,8 +27,8 @@ log = logging.getLogger("mks.conversation")
 # The written answer's length (owner 2026-12-08: "correct and not too long", "do not cut answers in the middle"):
 # facts completed after the model's answer are added only while it stays within these, citations not counted, and
 # only as whole sentences: a fact that does not fit is left out (the follow-up offer covers the rest), never cut.
-ANSWER_MAX_CHARS = 650
-ANSWER_MAX_SENTENCES = 6
+ANSWER_MAX_CHARS = 450
+ANSWER_MAX_SENTENCES = 4
 COMPLETION_MAX_CHARS = 250       # a completed fact longer than this is a table, not a sentence to read aloud
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
 

@@ -138,6 +138,8 @@ DEFAULT_SUBTOPICS = {"household"}      # what "customs exemption" means unless a
 MIN_COVER = 0.3        # the record must contain this share of the question's (rarity-weighted) words
 MIN_SCORE = 8.0        # and match strongly enough (measured 2026-12-05: every right record ≥ 8.5; "capital of France" 1.4)
 DOMAIN_BOOST = 1.35    # the registry's keywords named the record's domain
+INCOME_TEST_PENALTY = 0.7   # an income-tested record, when the question does not mention income
+_INCOME_Q = re.compile(r"הכנס|משכורת|שכר|מבחן|income|salary|earn|revenu|salaire|ingreso|salario|доход|зарплат|ገቢ|ደመወዝ", re.I)
 CITY_BOOST = 1.2       # the question names Netanya and the record is the city's own
 
 
@@ -208,6 +210,15 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
         city = lambda r: str(r.get("geography", "")).endswith("netanya")   # noqa: E731
         national = {str(r.get("domain")) for _, _, r in scored if not city(r)}
         scored = [(sc * CITY_BOOST if city(r) and str(r.get("domain")) in national else sc, cv, r)
+                  for sc, cv, r in scored]
+    # an income-tested benefit leads only when the question is about income (2026-12-08: "what arnona discount for my
+    # 120 m²?" was answered with the income-test table's 90% as if everyone got it): when a record of the same domain
+    # that is not income-tested also matched, it comes first
+    if not _INCOME_Q.search(query):
+        tested = lambda r: bool(re.search(r"מבחן הכנסה|הכנסה חודשית", " ".join(   # noqa: E731
+            [str(r.get("name_he") or "")] + [str(e) for v in r.get("variants") or [] for e in v.get("eligibility_he") or []])))
+        plain = {str(r.get("domain")) for _, _, r in scored if not tested(r)}
+        scored = [(sc * INCOME_TEST_PENALTY if tested(r) and str(r.get("domain")) in plain else sc, cv, r)
                   for sc, cv, r in scored]
     scored.sort(key=lambda x: -x[0])
     if not scored:
@@ -752,7 +763,8 @@ def for_aliyah_date(r: dict, when) -> dict:
 
 # ------------------------------------------------------------------------------------------------ completeness
 # whole words only: "час" is inside "частный" (private), "የት" begins "የትምህርት" (education), "ימים" ends "קיימים"
-_CONTACT_Q = re.compile(r"(?<![א-ת])[הבלומשכ]{0,2}(טלפון|מספר(?! ה?(נפשות|ילדים|חודשים|שנים))|כתובת|איפה|שעות|ימים|מתי פתוח)|"
+_CONTACT_Q = re.compile(r"(?<![א-ת])[הבלומשכ]{0,2}(טלפון|מספר(?! ה?(נפשות|ילדים|חודשים|שנים))|כתובת|איפה|שעות|ימים|מתי פתוח|"
+                        r"קבלת קהל|פתוחים|פתוחה|דוא\W{0,2}ל|מייל)|"
                         r"\b(phone|number|address|where|hours|days|open|téléphone|adresse|horaires|jours|teléfono|"
                         r"dirección|horario|días|d[oó]nde|телефон\w*|адрес\w*|час(ы|ов|ам)?|дни|дней|где|находится|расположен\w*)\b|"
                         r"(?<!\w)où(?!\w)|se trouve|"

@@ -129,7 +129,9 @@ _HE_ABBR = {"מ״ר": "מטר רבוע", "ש״ח": "שקלים", "ת״ז": "תע
             "מלש״ב": "מיועד לשירות ביטחון", "מלש״בים": "מיועדים לשירות ביטחון", "נעל״ה": "נעלה",
             "שכ״ד": "שכר דירה", "ב״ל": "ביטוח לאומי", "קופ״ח": "קופת חולים", "משה״ב": "משרד הביטחון",
             "חו״ד": "חוות דעת", "אח״כ": "אחר כך", "בע״מ": "בעמ", "סה״כ": "סך הכול", "מס״ב": "מסב",
-            "עמ׳": "עמוד", "ד׳": "דקות", "ת״ד": "תא דואר"}
+            "עמ׳": "עמוד", "ת״ד": "תא דואר",
+            # 2026-12-08 (owner: "דוא״ל is not pronounced right")
+            "דוא״ל": "דואר אלקטרוני", "רח׳": "רחוב", "שד׳": "שדרות", "מתנ״ס": "מתנס", "טל׳": "טלפון"}
 _HE_ABBR_RE = re.compile("|".join(re.escape(k).replace("״", "(?:״|''|\"|”)").replace("׳", "(?:׳|'|’)")
                                   for k in sorted(_HE_ABBR, key=len, reverse=True)))
 _HE_ABBR_KEY = {re.sub(r"[״׳'\"”’]", "", k): v for k, v in _HE_ABBR.items()}
@@ -151,6 +153,28 @@ def _time(m: re.Match) -> str:
     return f"{h}" if mi == 0 else (f"{h} וחצי" if mi == 30 else f"{h} ו{mi}")
 
 
+# Spoken contact details (owner 2026-12-08: "e-mail and reception hours are not pronounced right"): an e-mail address
+# is not read letter by letter (it is on the screen); a star code ("*8583", "2994*") is "star" and its digits one by
+# one; "24/7" is said in words.
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_EMAIL_SAID = {"he": "(הכתובת מופיעה על המסך)", "en": "(the address is on the screen)", "fr": "(l'adresse est à l'écran)",
+               "es": "(la dirección está en la pantalla)", "ru": "(адрес на экране)", "am": "(አድራሻው በማያ ገጹ ላይ ነው)"}
+_STAR = re.compile(r"\*\s*(\d{3,5})\b|\b(\d{3,5})\s*\*")
+_STAR_SAID = {"he": "כוכבית", "en": "star", "fr": "étoile", "es": "asterisco", "ru": "звёздочка", "am": "ኮከብ"}
+_ALWAYS = re.compile(r"\b24\s*/\s*7\b")
+_ALWAYS_SAID = {"he": "עשרים וארבע שעות ביממה, שבעה ימים בשבוע", "en": "twenty-four hours a day, seven days a week",
+                "fr": "vingt-quatre heures sur vingt-quatre, sept jours sur sept", "es": "las veinticuatro horas, los siete días",
+                "ru": "круглосуточно, без выходных", "am": "በቀን ሃያ አራት ሰዓት፣ በሳምንት ሰባት ቀን"}
+# Hebrew day letters: a list ("א',ב',ד',ה'") or one day before hours or "סגור" ("ד' 16:30", "ג' סגור") are day names
+_DAY_LIST_HE = re.compile(r"(?<![\u0590-\u05FF\d])([א-ו])['׳](?:\s*,\s*([א-ו])['׳])+")
+_DAY_BEFORE_HE = re.compile(r"(?<![\u0590-\u05FF\d])(?<!\d\s)([א-ו])['׳](?=\s*(?:\d|סגור|,|;|\)|$))")
+
+
+def _day_list(m: re.Match) -> str:
+    names = [_HE_DAY[x] for x in re.findall(r"([א-ו])['׳]", m.group(0))]
+    return ", ".join(names[:-1]) + " ו" + names[-1]
+
+
 _CONSTRUCT_NEXT = r"(?!\s+ה?(ספר|חולים|כנסת|משפט|אבות|תמחוי|קפה|מרקחת|דין|עלמין|מלאכה|ספרות|כלא|הארחה|מגורים|עסק)(?![\u0590-\u05FF]))"
 
 
@@ -159,9 +183,14 @@ def _hebrew(t: str) -> str:
     times ("10:00" -> עשר), day ranges ("א'–ה'" -> ראשון עד חמישי), no source references ("[1]")."""
     t = _CITE.sub("", t)
     t = _DAY_RANGE_HE.sub(lambda m: f"{_HE_DAY[m.group(1)]} עד {_HE_DAY[m.group(2)]}", t)
+    t = _DAY_LIST_HE.sub(_day_list, t)
     t = _DAY_ONE_HE.sub(lambda m: _HE_DAY[m.group(1) or m.group(2)], t)
-    t = re.sub(r"\b([01]?\d|2[0-3]):([0-5]\d)\s*[–\-]\s*([01]?\d|2[0-3]):([0-5]\d)\b",
-               lambda m: f"{_time(re.match(_TIME, m.group(1) + ':' + m.group(2)))} עד {_time(re.match(_TIME, m.group(3) + ':' + m.group(4)))}", t)
+    t = re.sub(r"(\d)\s*ד['׳](?![\u0590-\u05FF])", r"\1 דקות", t)       # "10 ד'" = minutes
+    t = _DAY_BEFORE_HE.sub(lambda m: "יום " + _HE_DAY[m.group(1)], t)
+    # "בין השעות 8:30-13:00" is "between … and …" ("ל"), otherwise a range is "… עד …"
+    t = re.sub(r"(בין(?:\s+השעות)?\s+)?\b([01]?\d|2[0-3]):([0-5]\d)\s*[–\-]\s*([01]?\d|2[0-3]):([0-5]\d)\b",
+               lambda m: f"{m.group(1) or ''}{_time(re.match(_TIME, m.group(2) + ':' + m.group(3)))} "
+                         f"{'ל' if m.group(1) else 'עד '}{_time(re.match(_TIME, m.group(4) + ':' + m.group(5)))}", t)
     t = _TIME.sub(_time, t)
     def date(m: re.Match) -> str:
         d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
@@ -196,6 +225,12 @@ _BAYIT = re.compile(r"(?<![\u0590-\u05FF])(מה|וב|בה|לה|וה|[בכלהו]
 def speakable(text: str, lang: str) -> str:
     """What the voice says: no links or markup; numbers in words, phone and reference numbers digit by digit."""
     t = _CITE.sub("", _URL.sub(" ", text or ""))
+    t = re.sub(r"(דוא[״\"”']{1,2}ל|e-?mail|courriel|correo(?: electrónico)?|почт\w*)\s*:\s*(?=[\w.+-]+@)", r"\1 ", t, flags=re.I)
+    t = _EMAIL.sub(_EMAIL_SAID.get(lang, _EMAIL_SAID["en"]), t)
+    t = _ALWAYS.sub(_ALWAYS_SAID.get(lang, _ALWAYS_SAID["en"]), t)
+    if lang in _ONES:
+        t = _STAR.sub(lambda m: f"{_STAR_SAID.get(lang, 'star')} " + " ".join(_ONES[lang][int(d)] for d in (m.group(1) or m.group(2))), t)
+    t = re.sub(r"\+\s*(?=\d)|(?<=\d)\s*\+", " ", t)                        # "972-3-5117115+": the plus is not read
     if lang == "he":
         t = _hebrew(t)
     t = _MARKUP.sub(" ", t)
