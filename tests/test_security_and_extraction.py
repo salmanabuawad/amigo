@@ -139,3 +139,15 @@ def test_runpod_key_is_stored_encrypted_and_never_shown(client, admin, db):
     assert client.put("/api/admin/settings/runpod", headers=admin, json={}).json()["value"]["api_key_set"] is True   # kept
     assert client.put("/api/admin/settings/runpod", headers=admin, json={"clear_api_key": True}).json()["value"]["api_key_set"] is False
     assert client.get("/api/admin/settings/runpod").status_code == 401
+
+
+def test_runpod_key_from_the_command_line(db):
+    from mks import appsettings, cli
+    key = "rpa_" + "Z9y8X7w6V5" * 4
+    assert cli.set_runpod_key(key="  ") == "No key entered: nothing changed."
+    assert "saved" in cli.set_runpod_key(key=key)
+    appsettings._cache.pop("runpod", None)
+    assert appsettings.secret("runpod", "api_key") == key
+    assert "removed" in cli.set_runpod_key(clear=True)
+    appsettings._cache.pop("runpod", None)
+    assert appsettings.secret("runpod", "api_key") == ""

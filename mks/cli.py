@@ -9,6 +9,7 @@
     python -m mks.cli wipe-knowledge                      # reviewed answers, rights registry, graph, answer cache
     python -m mks.cli voice-prewarm                       # the fixed phrases, spoken once and kept on disk
     python -m mks.cli set-elevenlabs-key                  # the ElevenLabs API key, stored encrypted
+    python -m mks.cli set-runpod-key [--clear]            # the RunPod API key, stored encrypted (deploy/pc/set_runpod_key.sh)
     python -m mks.cli purge-knowledge                     # everything above plus all sources and their history
 """
 from __future__ import annotations
@@ -85,6 +86,8 @@ def main(argv: list[str] | None = None) -> None:
     w.add_argument("--yes", action="store_true", help="delete without asking")
     sub.add_parser("voice-prewarm", help="speak every fixed phrase once in advance (stored on disk; no ElevenLabs call later)")
     sub.add_parser("set-elevenlabs-key", help="store the ElevenLabs API key in the database (encrypted; asked for, never shown)")
+    rp = sub.add_parser("set-runpod-key", help="store the RunPod API key in the database (encrypted; asked for, never shown)")
+    rp.add_argument("--clear", action="store_true", help="remove the stored key")
     pg = sub.add_parser("purge-knowledge", help="permanently delete all sources, documents and their history")
     pg.add_argument("--yes", action="store_true", help="delete without asking")
     a = ap.parse_args(argv)
@@ -182,6 +185,8 @@ def main(argv: list[str] | None = None) -> None:
             v = appsettings.put(db, "elevenlabs", {"api_key": k} if k else {"clear_api_key": True}, "cli")
             audit.record(db, "cli", "settings.updated", "setting", "elevenlabs", value=appsettings.public_view("elevenlabs", v))
         print("ElevenLabs key saved (encrypted)." if k else "ElevenLabs key cleared.")
+    elif a.cmd == "set-runpod-key":
+        print(set_runpod_key(a.clear))
     elif a.cmd == "purge-knowledge":
         print(purge_knowledge(a.yes))
 
@@ -286,5 +291,26 @@ def wipe_knowledge(yes: bool) -> dict:
     return {"deleted": counts}
 
 
+def set_runpod_key(clear: bool = False, key: str | None = None) -> str:
+    """Store (or with clear=True remove) the RunPod API key: asked for without echo, kept Fernet-encrypted in the
+    database (the same setting as the portal's Settings -> Integrations), never printed."""
+    from . import appsettings
+    if clear:
+        body = {"clear_api_key": True}
+    else:
+        if key is None:
+            import getpass
+            key = getpass.getpass("RunPod API key (input hidden): ")
+        key = key.strip()
+        if not key:
+            return "No key entered: nothing changed."
+        body = {"api_key": key}
+    with session_scope() as db:
+        v = appsettings.put(db, "runpod", body, "cli")
+        audit.record(db, "cli", "settings.updated", "setting", "runpod", value=appsettings.public_view("runpod", v))
+    return "RunPod key removed." if clear else "RunPod key saved (encrypted)."
+
+
 if __name__ == "__main__":
     main()
+
