@@ -180,6 +180,9 @@ async def transcribe(request: Request, audio: UploadFile = File(...), language: 
     from ... import appsettings  # noqa: PLC0415
     vs = appsettings.get("voice_session")
     why = sp.unclear(res.get("quality"), vs.get("noise_sensitivity", "low")) if vs.get("ask_repeat_when_unclear", True) else None
+    # clear words that are no question to AMIGO: people talking near the kiosk, a sentence cut off mid-way
+    if not why and vs.get("ask_repeat_when_unclear", True):
+        why = sp.not_a_question(res.get("text") or "")
     # what was heard, without the words (privacy): enough to see why a resident is not understood
     q = res.get("quality") or {}
     log.warning("voice-heard lang_sent=%s detected=%s seconds=%s words=%s mean_logprob=%s low_share=%s lang_prob=%s "

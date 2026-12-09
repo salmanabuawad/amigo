@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import base64
 import logging
+import re
 
 from mks.speech.settings import get_settings
 from mks.speech.audio import RATE, decode
@@ -173,6 +174,49 @@ def unclear(quality: dict | None, sensitivity: str = "low") -> str | None:
     if (quality.get("low_share") is not None and quality["words"] >= MIN_WORDS_FOR_SHARE
             and quality["low_share"] >= share_max):
         return f"words uncertain ({int(quality['low_share'] * 100)} % of them)"
+    return None
+
+
+# ------------------------------------------------------------------ not a question to AMIGO (owner 2026-12-09)
+# Clear words can still be no question: people talking near a hands-free kiosk, or a sentence cut off mid-way. Those
+# were answered ("final", 2026-12-09: a conversation answered in French, "discount for my payment for the"); now the
+# resident is asked to repeat, like for noise. Text-only, no model call, no delay.
+_BG_TAG = re.compile(r"\[[^\]]{0,40}(רקע|רעש|מוזיק|צחוק|דיבור|background|noise|music|laugh|voices|bruit|musique|voix|ruido|m[úu]sica|voces|"
+                     r"шум|музык|смех|голос|фонов|ድምፅ|ሙዚቃ)[^\]]{0,40}\]", re.I)
+_ANY_TAG = re.compile(r"\[[^\]]{1,60}\]|\([^)]{0,40}(רקע|background|noise|bruit|ruido|шум)[^)]{0,40}\)", re.I)
+_DANGLING = re.compile(r"(?:^|\s)(the|a|an|for|of|to|my|your|and|or|with|in|on|at|about|"
+                       r"של|את|עם|על|אל|או|אה|אמ|אממ|ש|ל|ב|מ|ו|"
+                       r"le|la|les|de|du|des|pour|mon|ma|mes|et|un|une|"
+                       r"el|los|las|para|mi|mis|y|en|con|"
+                       r"на|в|во|для|и|мой|моя|с|о|об|по|к|это)\s*$", re.I)
+_TALK = re.compile(r"הבנת|בוא\b|בואי|כנס|תכנס|מה קורה|מה אתה|מה את\b|מה זה|תגיד|תגידי|שמע\b|שמעי|יאללה|רגע\b|"
+                   r"you know|come on|what are you doing|listen\b|hold on|wait\b|"
+                   r"tu sais|viens|attends|[ée]coute|sabes|ven\b|espera|oye|"
+                   r"слушай|подожди|иди сюда|понимаешь|знаешь", re.I)
+_QWORD = re.compile(r"\?|^(how|what|when|where|who|which|can|do|does|is|am|are|i want|i need|איך|מה|מתי|איפה|למי|האם|"
+                    r"כמה|אפשר|אני רוצה|אני צריך|מבקש|comment|quand|o[uù]|combien|est-ce|c[óo]mo|cu[áa]ndo|d[óo]nde|"
+                    r"cu[áa]nto|как|когда|где|сколько|можно)", re.I)
+
+
+def not_a_question(text: str) -> str | None:
+    """Why clearly heard words are not a question to AMIGO (background conversation, cut off), or None."""
+    t = (text or "").strip()
+    if not t:
+        return None
+    tagged = bool(_BG_TAG.search(t))
+    rest = " ".join(_ANY_TAG.sub(" ", t).split())
+    words = len(rest.split())
+    if tagged and not (rest.count("?") and words >= 3):
+        return "background speech"
+    # cut off at the end, unless a whole question was already said before it ("…скидку на арнону? Как я могу полу-")
+    if (re.search(r"(\.\.\.|…|--|—|-)\s*$", rest) or _DANGLING.search(rest)) and "?" not in rest:
+        return "cut off"
+    segments = [x for x in re.split(r"[.?!…]+|\s--\s|--", rest) if x.strip()]
+    talk = len(_TALK.findall(rest)) + rest.count("...") + rest.count("…")
+    if len(segments) >= 3 and talk >= 2:
+        return "conversation, not a question"
+    if tagged and not _QWORD.search(rest):
+        return "background speech"
     return None
 
 

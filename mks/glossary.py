@@ -35,7 +35,17 @@ _TERMS: list[tuple[str, str]] = [
     (r"\bid card|identity card|teudat zehut|carte d.identit|tarjeta de identidad|documento de identidad|удостоверени\w* личност|"
      r"теудат|паспорт гражданин|መታወቂያ", "תעודת זהות רשות האוכלוסין"),
     (r"klita m[ea]?itiva|klita metiva|клита ме\w*тив|ክሊታ መይቲቫ|ክሊታ", "קליטה מיטיבה"),
-    (r"doctor|physician|m[ée]decin|m[ée]dico|врач|ሐኪም|ዶክተር", "רופאים רישיון לעסוק ברפואה"),
+    # seeing a doctor is health care (a health fund); only a doctor's own licence/diploma is professional licensing
+    # (owner 2026-12-09: "how can I meet a doctor?" was answered with medical licensing)
+    (r"^(?!.*(licen|dipl|recogni|reconn|reconoc|лиценз|диплом|признан|ፈቃ|\bi am an? (doctor|physician)|\bi'?m an? "
+     r"(doctor|physician)|je suis m[ée]decin|soy m[ée]dico|я врач|work(ing)? as an? (doctor|physician))).*"
+     r"(doctor|physician|p(a)?ediatrician|m[ée]decin|m[ée]dico|pediatra|p[ée]diatre|врач|педиатр|ሐኪም|ዶክተር)",
+     "רופא רופא משפחה רופא ילדים קופת חולים"),
+    (r"(\bi am|\bi'?m|work(ing)? as|je suis|travailler comme|soy|trabajar como|я|работать)\W+(a\W+|un\W+|une\W+)?"
+     r"(doctor|physician|m[ée]decin|m[ée]dico|врач\w*)|"
+     r"(doctor|physician|m[ée]decin|m[ée]dico|врач\w*).{0,40}(licen|diploma|dipl[ôo]me|recogni|reconn|reconoc|лиценз|диплом|признан)|"
+     r"(licen|diploma|dipl[ôo]me|recogni|reconn|reconoc|лиценз|диплом|признан).{0,40}(doctor|physician|m[ée]decin|m[ée]dico|врач\w*)|ሐኪም.{0,20}ፈቃ",
+     "רופאים רישיון לעסוק ברפואה"),
     (r"medical licen[cs]e|licen[cs]e (to practi[cs]e|m[ée]dicale)|licencia m[ée]dica|лицензи\w* врач|የሕክምና ፈቃ|(?<!በጎ )ፈቃ[ድዴ]", "רישיון רישוי"),   # "በጎ ፈቃድ" is volunteering, not a license
     (r"permiso de conducir|licencia de conducir|carn[ée]t? de conducir|መንጃ ፈቃድ", "רישיון נהיגה"),
     (r"job seeker|demandeur d.emploi|demandante de empleo|соискател|ሥራ ፈላጊ", "דורשי עבודה רישום שירות התעסוקה"),
