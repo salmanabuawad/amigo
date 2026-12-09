@@ -65,6 +65,8 @@ def build(texts: list[str]) -> dict:
     """The resident's profile from their own messages (newest last). Only what they said; nothing guessed."""
     joined = " ".join(t for t in texts if t)
     p: dict = {}
+    if RR._RETURNING.search(joined):
+        p["returning"] = True
     when = RR.aliyah_date(texts)
     if when:
         p["aliyah"] = when
@@ -119,7 +121,7 @@ def describe(p: dict) -> str:
                      ("work", "work"), ("apartment_m2", "apartment m²")):
         if p.get(k) is not None:
             parts.append(f"{label}: {p[k]}")
-    for k in ("spouse", "single_parent", "income_support", "disability", "lone_soldier"):
+    for k in ("returning", "spouse", "single_parent", "income_support", "disability", "lone_soldier"):
         if p.get(k):
             parts.append(k.replace("_", " "))
     return "; ".join(parts)
@@ -127,9 +129,28 @@ def describe(p: dict) -> str:
 
 # ------------------------------------------------------------------------------------------------ discovery
 # (record id, why it fits): most urgent first — deadlines that run from aliyah, then value. Only registry rights.
+RETURNING_RIGHTS = ["tax-income-exemption-2026-2030-olim", "health-waiting-period-returning-residents",
+                    "customs-returning-resident-household-goods", "customs-personal-car-import",
+                    "emp-employment-center-olim", "emp-vocational-training-vouchers-olim", "biz-moia-business-info-center"]
+# "what am I entitled to?", "information for …": a general question about one's rights, not about one right
+_GENERAL = re.compile(r"מה מגיע לי|מה מגיע ל|אילו זכויות|מה הזכויות|זכויות של|מידע ל|what am i entitled|what (rights|benefits)|"
+                      r"which (rights|benefits)|information for|info for|my rights|quels? (sont mes )?droits|"
+                      r"informations? pour|qu[ée] derechos|informaci[óo]n para|mis derechos|какие (у меня )?права|"
+                      r"что мне (положено|полагается)|информаци\w* для|мои права|ምን መብት|መብቶቼ", re.I)
+
+
+def general_question(question: str) -> bool:
+    return bool(_GENERAL.search(question or ""))
+
+
 def candidates(p: dict) -> list[str]:
     recent = p.get("aliyah") is None or p.get("months_since_aliyah", 0) <= 24
     out: list[str] = []
+    # a returning resident (not an oleh): the rights written for returning residents (owner 2026-12-09: "information
+    # for returning residents, toshav chozer, not for olim" got only the business information centre)
+    if p.get("returning") and p.get("aliyah") is None:
+        out += RETURNING_RIGHTS
+        recent = False
     if recent:
         out += ["absorption-basket", "health-fund-registration-olim", "arnona-olim-netanya", "rent-assistance-olim",
                 "ulpan-government-olim"]
@@ -230,7 +251,8 @@ _QUESTION = re.compile(r"\?|^\s*(what|how|where|when|who|which|can|do|does|is|ar
 
 
 def describes_situation(question: str, p: dict) -> bool:
-    return not _QUESTION.search(question or "") and bool(p.get("aliyah") or p.get("children") or p.get("spouse"))
+    return not _QUESTION.search(question or "") and bool(p.get("aliyah") or p.get("children") or p.get("spouse")
+                                                         or p.get("returning"))
 
 
 def picked(question: str, history: list[dict]) -> str | None:

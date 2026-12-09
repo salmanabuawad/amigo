@@ -50,8 +50,9 @@ def _words(text: str) -> list[str]:
 _SYNONYMS = {"קצבה": ["גמל"], "קצבת": ["גמל"], "גמלה": ["קצב"], "גמלת": ["קצב"], "זקנה": ["ותיק", "אזרח"],
              "פנסיה": ["פרישה"], "קופח": ["קופת", "חולים"], "מכס": ["יבוא"], "יבוא": ["מכס"],
              "אולפן": ["עברית"], "חדש": [], "שכירות": ["דירה", "שכר"], "תואר": ["השכלה"]}
-_RETURNING = re.compile(r"תושב(ים)? חוזר|תושב(ת|ות) חוזר|toshav|returning resident|r[ée]sident de retour|residente (que regresa|retornante)|"
-                        r"возвращающ|second time|deuxième fois|segunda vez|בשנית|повторно", re.I)
+_RETURNING = re.compile(r"תושב(ים)? חוזר|תושב(ת|ות) חוזר|toshav|tochav|тошав|returning resident|r[ée]sident de retour|"
+                        r"residente (que regresa|retornante)|возвращающ|возвращенц|second time|deuxième fois|segunda vez|"
+                        r"בשנית|повторно", re.I)
 
 
 # field weights: the right's name says what it is; its description and conditions next; procedure details last
@@ -137,6 +138,7 @@ SUBTOPICS = {
                r"extranjero|viaj|за границ|выезж|выезд|ውጭ አገር"),
 }
 SUBTOPIC_PENALTY, SUBTOPIC_BOOST = 0.45, 1.3
+_PUBLIC_TOO = re.compile(r"ציבורי|ממשלתי|public|p[úu]blic|государствен|общественн", re.I)   # "privadas y públicas"
 DEFAULT_SUBTOPICS = {"household"}      # what "customs exemption" means unless a car is named
 
 MIN_COVER = 0.3        # the record must contain this share of the question's (rarity-weighted) words
@@ -218,6 +220,8 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
         # a right about one subtopic (vehicles, mortgage…) answers a question that names it, not a general one
         for key, (rec_pat, q_pat) in SUBTOPICS.items():
             if re.search(rec_pat, r.get("name_he") or ""):
+                if key == "voucher" and _PUBLIC_TOO.search(query):
+                    continue                  # "private and public schools": not only the private-school voucher
                 if re.search(q_pat, query, re.I):
                     score *= SUBTOPIC_BOOST
                 elif key not in DEFAULT_SUBTOPICS:     # the general right of its domain is not penalized
@@ -770,7 +774,11 @@ def _for_returning(r: dict) -> bool:
     groups = [str(v.get("group_he") or "") for v in r.get("variants") or []]
     # singular or plural ("תקופת המתנה … – תושבים חוזרים" was missed and answered an oleh's general health question)
     returning = re.compile(r"תושב(?:ים|ת|ות)? חוזר(?:ים|ת|ות)?")
-    return bool(returning.search(r.get("name_he") or "")) or (bool(groups) and all(returning.search(g) for g in groups))
+    name = r.get("name_he") or ""
+    # "… לעולים ולתושבים חוזרים" is for olim too (not "… – תושבים חוזרים (עולים פטורים)")
+    for_olim = re.compile(r"עולים(?! פטורים)|עולה חדש|לעולה|עולה(?= )")
+    return (bool(returning.search(name)) and not for_olim.search(name)) or (
+        bool(groups) and all(returning.search(g) and not for_olim.search(g) for g in groups))
 
 
 _CAP = re.compile(r"(?:לא\s+(?:עולה|יעלה|תעלה|עולים)\s+על|עד|מעל|יותר\s+מ-?|לא\s+יותר\s+מ-?)\s*(\d{1,3}(?:,\d{3})+|\d{4,})\s*(?:₪|ש\"ח|שקל)")

@@ -65,6 +65,13 @@
   "related": [
    "emp-vocational-training-vouchers-olim"
   ],
+  "aliases_he": [
+   "חיפוש עבודה",
+   "מחפש עבודה",
+   "מחפשת עבודה",
+   "למצוא עבודה",
+   "מרכז תעסוקה"
+  ],
   "evidence": [
    {
     "field": "name_he",

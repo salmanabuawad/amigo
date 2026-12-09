@@ -251,7 +251,9 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     # three children"): a personal checklist of the rights to check, most urgent first (mks/profile.py)
     from . import profile as PR
     prof = PR.build([m["content"] for m in hist if m["role"] == "user"] + [question])
-    if PR.describes_situation(question, PR.build([question])):     # this message itself tells the situation
+    # … or a returning resident asks generally what they are entitled to: the returning residents' rights
+    if PR.describes_situation(question, PR.build([question])) or (
+            PR.build([question]).get("returning") and PR.general_question(question)):
         text = PR.checklist(prof, language)
         if text:
             yield {"type": "delta", "text": text}

@@ -24,6 +24,13 @@ _TERMS: list[tuple[str, str]] = [
      "חפצי בית יבוא אישי מכס פטור"),
     (r"lone soldier|soldat (seul|isol)|soldado solitario|одинок\w* солдат|ብቸኛ ወታደር", "חייל בודד"),
     (r"mashkanta|mortgage|pr[êe]t immobilier|hipoteca|ипотек", "משכנתא"),
+    # buying a home (owner 2026-12-09: "subsidios … para compra de vivienda" got no answer on the kiosk)
+    (r"\b(buy(ing)?|purchas\w*)\W+(\w+\W+){0,3}(apartment|home|house|flat|property)|home ?buy|"
+     r"achat (d.un |du )?(appartement|logement|maison)|acheter (un |une )?(appartement|logement|maison)|"
+     r"compra (de |del |una )?(vivienda|casa|piso|departamento|apartamento)|comprar (una |un )?(vivienda|casa|piso|"
+     r"departamento|apartamento)|"
+     r"куп\w* (квартир|жиль|дом)|покупк\w* (квартир|жиль|дом)|приобрет\w* (квартир|жиль)|ቤት (መግዛት|ለመግዛት|ግዢ)",
+     "רכישת דירה משכנתא מס רכישה"),
     # added 2026-12-04 from the knowledge-base check (deploy/tools/kb_eval.py)
     (r"opening hours|office hours|\bhours\b|reception (hours|days)|when .{0,20}open|horaires?|heures d.ouverture|horario|"
      r"часы (работы|при[её]ма)|дни при[её]ма|когда принимает|принимает|የሥራ ሰዓት|ክፍት", "קבלת קהל שעות פתיחה ימים"),
@@ -49,6 +56,14 @@ _TERMS: list[tuple[str, str]] = [
     (r"medical licen[cs]e|licen[cs]e (to practi[cs]e|m[ée]dicale)|licencia m[ée]dica|лицензи\w* врач|የሕክምና ፈቃ|(?<!በጎ )ፈቃ[ድዴ]", "רישיון רישוי"),   # "በጎ ፈቃድ" is volunteering, not a license
     (r"permiso de conducir|licencia de conducir|carn[ée]t? de conducir|መንጃ ፈቃድ", "רישיון נהיגה"),
     (r"job seeker|demandeur d.emploi|demandante de empleo|соискател|ሥራ ፈላጊ", "דורשי עבודה רישום שירות התעסוקה"),
+    # looking for work (owner 2026-12-09: "trabajo en entidades educativas … bibliotecas" got no answer)
+    (r"(looking for|find|finding|search(ing)? for|need|want|get)\W+(a\W+|an\W+|some\W+)?(new\W+)?(job|work|employment)|"
+     r"job ?(search|hunt\w*)|work (in|at|as) |"
+     r"cherch\w* (un |du )?(emploi|travail)|trouver (un |du )?(emploi|travail)|travailler (dans|comme|à)|"
+     r"busc\w* (un )?(trabajo|empleo)|encontrar (un )?(trabajo|empleo)|trabajar (en|como)|trabajo en|"
+     r"ищу работу|найти работу|поиск\w* работ|устро\w* на работу|работать (в|кем)|"
+     r"ሥራ (እፈልጋለሁ|ፍለጋ|ማግኘት)|ስራ (እፈልጋለሁ|ፍለጋ)",
+     "חיפוש עבודה מרכז תעסוקה לעולים"),
     (r"የመቀበያ ድጋፍ|የመቀበያ ገንዘብ|የመቋቋሚያ", "סל קליטה"),
     (r"ማኅበራዊ አገልግሎት|ማህበራዊ አገልግሎት|ማኅበራዊ ጉዳይ", "רווחה לשכת הרווחה"),
     (r"ጤና ድርጅት|የጤና ድርጅት|የጤና መድን", "קופת חולים ביטוח בריאות"),

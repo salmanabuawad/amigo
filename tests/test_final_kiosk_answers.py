@@ -82,3 +82,38 @@ def test_senior_arnona_questions_find_netanyas_senior_discounts(q):
                                "אני בן 30, הנחה בארנונה"])
 def test_other_numbers_are_not_a_senior_age(q):
     assert "arnona-seniors-netanya" not in ids(q)
+
+
+def test_records_for_olim_and_returning_residents_answer_olim():
+    returning_only = [r["id"] for r in RR.records() if RR._for_returning(r)]
+    assert set(returning_only) == {"health-waiting-period-returning-residents", "customs-returning-resident-household-goods"}
+    assert ids("פטור ממס הכנסה לעולה חדש")[0] == "tax-income-exemption-2026-2030-olim"
+
+
+@pytest.mark.parametrize("q", ["I'm looking for a job in Netanya", "Ищу работу", "אני מחפש עבודה בנתניה",
+                               "Trabajo en entidades educativas en Netanya, trabajar en bibliotecas"])
+def test_job_search_finds_the_employment_centre(q):
+    from mks.glossary import hebrew_terms
+    assert RR.find(q + " " + hebrew_terms(q), [], k=2)[0]["id"] == "emp-employment-center-olim"
+
+
+@pytest.mark.parametrize("q", ["Los subsidios para compra de vivienda nueva a los nuevos migrantes",
+                               "I want to buy an apartment, is there help for olim?", "Хочу купить квартиру, есть льготы?"])
+def test_buying_a_home_finds_mortgage_and_purchase_tax(q):
+    from mks.glossary import hebrew_terms
+    got = {r["id"] for r in RR.find(q + " " + hebrew_terms(q), [], k=3)}
+    assert {"mortgage-olim", "tax-purchase-tax-olim"} <= got
+
+
+def test_returning_resident_general_question_gets_their_checklist():
+    from mks import profile as PR
+    p = PR.build(["Мне нужна информация для возвращенцев, тошав хозер, не для оле хадаш."])
+    assert p.get("returning") and PR.general_question("Мне нужна информация для возвращенцев")
+    assert PR.candidates(p)[0] == "tax-income-exemption-2026-2030-olim"
+
+
+@pytest.mark.parametrize("text, out", [("El pasaje menciona que el ministerio otorga cupones [1].", "El ministerio otorga cupones [1]."),
+                                       ("Le passage mentionne que la réduction est de 81% [1].", "La réduction est de 81% [1]."),
+                                       ("В отрывке говорится, что скидка 81% [1].", "Скидка 81% [1].")])
+def test_passage_openings_are_removed_in_other_languages(text, out):
+    assert soften(text) == out
