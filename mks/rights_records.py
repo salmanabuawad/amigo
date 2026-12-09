@@ -159,7 +159,18 @@ def _aspect_words() -> set[str]:
                       "פקס מייל דואר אלקטרוני מתי עד מתי כמה זמן מסמכים המסמכים "
                       # everyday words of a request ("אין לי כסף לשלם ארנונה" matched the health-insurance exemption on
                       # "אין … לשלם", not arnona; owner 2026-12-09)
-                      "אין כסף לשלם שלם"))
+                      "אין כסף לשלם שלם "
+                      # "the city" is Netanya, said in any question ("ראש העיר", "על העיר נתניה" matched the IDF-guidance
+                      # record, one of the few with the word)
+                      "העיר עיר"))
+
+
+# an age of 60 or more, or "retired / pensioner", says the resident is (nearly) a senior citizen: the senior records
+# answer ("à partir de 60 ans, une réduction de l'arnona" got no answer on the kiosk, owner 2026-12-09)
+_SENIOR = re.compile(r"(?:בן|בת|גיל|בגיל|age[d]?|âge|edad|возраст\w*)\s*(?:של\s*)?(?:6\d|[7-9]\d|1[01]\d)\b|"
+                     r"\b(?:6\d|[7-9]\d)\s*(?:ans|years?|años|лет|года|год|ዓመት|שנה|שנים)|"
+                     r"פנסיונר|גמלאי|קצבת זקנה|pension(?:er|ers|ner|nés?)?\b|retire[ed]|retrait[ée]|jubilad|пенси|пожил|ጡረ",
+                     re.I)
 
 
 def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -> list[dict]:
@@ -167,6 +178,8 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
     documents…), each word weighted by how rare it is among the records. The rights domains the registry's
     keywords found are a boost, not a filter; a record must cover a fair share of the question's words, so a
     question about something else gets none."""
+    if _SENIOR.search(query):
+        query = f"{query} אזרח ותיק"
     recs = records()
     idf = _state["idf"]
     if not _ASPECT_WORDS:

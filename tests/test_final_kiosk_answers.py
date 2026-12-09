@@ -53,3 +53,32 @@ def test_property_holder_is_not_translated_as_owner():
         d = json.loads((Path(RR.__file__).parent / "data" / "rights" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
         v = d["מחזיק בנכס ורשום בנתניה"]
         assert not any(w in v.lower() for w in ("owns", "possède", "posee", "poseedor", "владеет")), (lang, v)
+
+
+@pytest.mark.parametrize("text", ["Merci pour ces renseignements.", "Thank you for the information!", "תודה על המידע",
+                                  "Спасибо за информацию.", "Gracias por la información"])
+def test_thanks_for_the_information_is_a_thank_you(text):
+    assert _SMALLTALK["thanks"].match(text)
+
+
+def test_thanks_with_a_new_question_is_answered():
+    assert not _SMALLTALK["thanks"].match("תודה, ואיך נרשמים לאולפן?")
+
+
+def test_the_city_word_does_not_pick_the_idf_guidance():
+    assert "netanya-klita-idf-guidance" not in ids("אני רוצה קודם כל שתשמע את ראש העיר.")
+    assert ids('מה הכוונה לגיוס לצה"ל לעולים בנתניה?')[0] == "netanya-klita-idf-guidance"
+
+
+@pytest.mark.parametrize("q", ["הנחה בארנונה לאזרח ותיק", "אני בת 65, מגיעה לי הנחה בארנונה?",
+                               "réduction de l'arnona à partir de 60 ans", "Мне 68 лет, есть скидка на арнону?",
+                               "אני מקבל קצבת זקנה, יש הנחה בארנונה?"])
+def test_senior_arnona_questions_find_netanyas_senior_discounts(q):
+    from mks.glossary import hebrew_terms
+    assert [r["id"] for r in RR.find(q + " " + hebrew_terms(q), [], k=2)][0] == "arnona-seniors-netanya"
+
+
+@pytest.mark.parametrize("q", ["עליתי לפני 6 שנים, מגיעה לי הנחה בארנונה?", "יש לי 3 ילדים בני 6, הנחה בארנונה?",
+                               "אני בן 30, הנחה בארנונה"])
+def test_other_numbers_are_not_a_senior_age(q):
+    assert "arnona-seniors-netanya" not in ids(q)

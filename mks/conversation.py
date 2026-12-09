@@ -45,7 +45,13 @@ _SMALLTALK = {
     "greeting": re.compile(r"^\s*(שלום|היי|הי|בוקר טוב|ערב טוב|אהלן|hi|hello|hey|good (morning|evening)|bonjour|salut|"
                            r"hola|buenos d[ií]as|ሰላም|ጤና ይስጥልኝ|привет|здравствуйте|добрый день)[\s!.,]*$", re.I),
     "thanks": re.compile(r"^\s*(תודה( רבה)?|תנקס|thanks?( you)?( very much)?|thx|merci( beaucoup)?|gracias|"
-                         r"አመሰግናለሁ|спасибо( большое)?)[\s!.,]*$", re.I),
+                         r"አመሰግናለሁ|спасибо( большое)?)"
+                         # "Merci pour ces renseignements" was answered "no information" (the kiosk, 2026-12-09)
+                         r"([\s,]+(על|for|pour|por|за)\s+(ה?מידע|ה?עזרה|ה?הסבר|ה?תשובה|the |your |this |all )?\s*"
+                         r"(info\w*|help|answer|explanation|ces |les |vos |votre |cette |la |el |las |su |"
+                         r"renseignements?|informations?|aide|r[ée]ponse|informaci[óo]n|ayuda|respuesta|информаци\w*|"
+                         r"помощ\w*|ответ\w*)?\s*(renseignements?|informations?|r[ée]ponses?|informaci[óo]n|ayuda|respuesta)?)?"
+                         r"[\s!.,]*$", re.I),
     # declining AMIGO's offer ("לבדוק אותן איתכם?" → "לא, תודה"): a short reply, never the words echoed back
     # (owner 2026-12-09, the "final" kiosk)
     "no_thanks": re.compile(r"^\s*(לא[,.]?\s*(תודה( רבה)?|צריך|עכשיו|זהו)?|זהו( תודה)?|no[,.]?\s*(thanks?( you)?|thank you|"
