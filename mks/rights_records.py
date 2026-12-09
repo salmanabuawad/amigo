@@ -742,8 +742,9 @@ _NUMS = re.compile(r"\d[\d,.:/\-]*\d|\d")
 def _for_returning(r: dict) -> bool:
     """A record for returning residents: its name says so, or every eligibility variant is theirs."""
     groups = [str(v.get("group_he") or "") for v in r.get("variants") or []]
-    return "תושב חוזר" in (r.get("name_he") or "") or (bool(groups) and all(
-        "תושב חוזר" in g or "תושבים חוזרים" in g for g in groups))
+    # singular or plural ("תקופת המתנה … – תושבים חוזרים" was missed and answered an oleh's general health question)
+    returning = re.compile(r"תושב(?:ים|ת|ות)? חוזר(?:ים|ת|ות)?")
+    return bool(returning.search(r.get("name_he") or "")) or (bool(groups) and all(returning.search(g) for g in groups))
 
 
 _CAP = re.compile(r"(?:לא\s+(?:עולה|יעלה|תעלה|עולים)\s+על|עד|מעל|יותר\s+מ-?|לא\s+יותר\s+מ-?)\s*(\d{1,3}(?:,\d{3})+|\d{4,})\s*(?:₪|ש\"ח|שקל)")

@@ -61,6 +61,10 @@ _TERMS: list[tuple[str, str]] = [
     (r"absorption basket|sal klita|sal k'lita|panier d.int[ée]gration|panier d.absorption|canasta de absorci[óo]n|"
      r"корзин\w* абсорбции|корзин\w* абсорбци|сал клит|የመምጠጫ ቅርጫት|ሳል ክሊታ", "סל קליטה"),
     (r"\brent\b|renting|rental|loyer|alquiler|аренд|съ[её]м|квартплат|ኪራይ", "סיוע בשכר דירה שכר דירה"),
+    # a general health question: the health fund comes first (owner 2026-12-09, "שירותים רפואיים" on the kiosk)
+    (r"health ?care|health services|medical (services|care|treatment)|soins|services (de sant[ée]|m[ée]dicaux)|"
+     r"servicios (de salud|m[ée]dicos)|atenci[óo]n m[ée]dica|медицинск\w* (услуг|помощ|обслуживан)|медицин[аы]\b|"
+     r"የጤና አገልግሎት|ሕክምና", "שירותי בריאות קופת חולים"),
     (r"health fund|health insurance|kupat|caisse (de )?maladie|caja de salud|seguro m[ée]dico|больничн\w* касс|купат|"
      r"медицинск\w* страхов|ጤና ፈንድ|ጤና መድን|ኩፓት", "קופת חולים ביטוח בריאות"),
     (r"national insurance|bituach|assurance nationale|seguro nacional|битуах|национальн\w* страхов|ብሔራዊ መድን", "ביטוח לאומי"),
