@@ -68,6 +68,9 @@ Rules:
 - "אולפן א׳" / "אולפן א'" is Ulpan Aleph (the beginners' level), not a weekday. "אזרח עולה וקטין חוזר" = citizen-olim
   and returning minors (never "returning citizens"); "הורה עצמאי" = a single parent (not self-employed).
   "מחזיק בנכס" = the person who pays the arnona for the home, tenant or owner (never "owns property").
+  "רשות האוכלוסין (וההגירה)" = the Population and Immigration Authority, the Ministry of the Interior's office (משרד
+  הפנים, МВД, Ministerio del Interior, ministère de l'Intérieur) that issues ID cards: a question about the Ministry of
+  the Interior's office is answered with it.
 - Hebrew weekdays: יום א' = Sunday, ב' = Monday, ג' = Tuesday, ד' = Wednesday, ה' = Thursday, ו' = Friday, שבת =
   Saturday; "א'–ה'" means Sunday to Thursday.
 - Two different offices: "אגף הקליטה" (בעיריית נתניה) is the municipality's Klita (integration) department;

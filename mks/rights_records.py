@@ -333,6 +333,11 @@ def context(recs: list[dict], start: int = 1) -> str:
             lines.append(f"contact: {r['contact_he']}")
         if r.get("apply_url"):
             lines.append("an online application form exists (its link is shown with the sources)")
+        if "רשות האוכלוסין" in " ".join(lines):
+            # residents call it by its ministry ("МВД", "Ministerio del Interior"); the model must know they are one
+            lines.append("term: רשות האוכלוסין = the Population and Immigration Authority, the office of the Ministry of "
+                         "the Interior (משרד הפנים, МВД, Ministerio del Interior, ministère de l'Intérieur) that issues ID "
+                         "cards — a question about the Ministry of the Interior's office is about this office")
         for c in r.get("conflicts") or []:
             if c.get("resolved"):
                 continue          # the record holds the resolved value; the note names rejected values (*2310)

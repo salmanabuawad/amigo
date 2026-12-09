@@ -117,3 +117,14 @@ def test_returning_resident_general_question_gets_their_checklist():
                                        ("В отрывке говорится, что скидка 81% [1].", "Скидка 81% [1].")])
 def test_passage_openings_are_removed_in_other_languages(text, out):
     assert soften(text) == out
+
+
+@pytest.mark.parametrize("q", ["איפה רשות האוכלוסין בנתניה?", "Where is the population authority in Netanya?",
+                               "Где МВД в Нетании?", "¿Dónde está la oficina del Ministerio del Interior en Netanya?"])
+def test_population_authority_questions_find_the_netanya_branch(q):
+    from mks.glossary import hebrew_terms
+    assert RR.find(q + " " + hebrew_terms(q), [], k=2)[0]["id"] == "netanya-population-authority-id-card"
+
+
+def test_population_authority_record_text_names_the_ministry():
+    assert "МВД" in RR.context([RR.by_id("netanya-population-authority-id-card")])

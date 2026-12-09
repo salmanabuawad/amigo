@@ -1013,5 +1013,126 @@
     "snapshot": "govil-ch15"
    }
   ]
+ },
+ {
+  "id": "netanya-population-authority-id-card",
+  "domain": "15",
+  "name_he": "תעודת זהות ראשונה לעולה – רשות האוכלוסין, סניף נתניה",
+  "description_he": "עולה חדש שאין לו תעודת זהות מנפיק תעודת זהות ראשונה בסניף נתניה של רשות האוכלוסין (בן צבי 18, נתניה), בתור שנקבע במערכת MY VISIT.",
+  "variants": [
+   {
+    "group_he": "עולה חדש שאין לו תעודת זהות",
+    "eligibility_he": [
+     "עולה חדש",
+     "כל אזרח ישראלי חייב לשאת תעודת זהות מגיל 16"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "הנפקת תעודת זהות ראשונה לעולים חדשים",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": []
+   }
+  ],
+  "documents_he": [
+   "דרכון זר, תעודת עולה, תעודת לידה, מסמכים המעידים על זכאות לפי חוק השבות",
+   "תעודת נישואין, גירושין, התאלמנות, או הצהרה אישית המעידה על אחד מהמצבים האלה",
+   "ספח רישום אוכלוסין – במקרים שלא התקבלה תעודת זהות בנתב\"ג"
+  ],
+  "procedure_he": [
+   "קובעים תור במערכת זימון התורים MY VISIT בסניף נתניה של רשות האוכלוסין (בן צבי 18, נתניה)",
+   "מגיעים לתור עם המסמכים הנדרשים"
+  ],
+  "authority_he": "רשות האוכלוסין וההגירה – סניף נתניה",
+  "apply_url": "https://myvisit.com/#!/home/signin/",
+  "info_url": "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/step-4/",
+  "links": [
+   {
+    "label_he": "זימון תור – MY VISIT",
+    "url": "https://myvisit.com/#!/home/signin/",
+    "kind": "form"
+   },
+   {
+    "label_he": "Olim to Netanya – צעד 4",
+    "url": "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/step-4/",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "רשות האוכלוסין – סניף נתניה: בן צבי 18, נתניה; תור במערכת MY VISIT",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה (Olim to Netanya)",
+  "source_version": null,
+  "last_verified": "2026-12-09",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "netanya-olim-first-steps"
+  ],
+  "aliases_he": [
+   "רשות האוכלוסין",
+   "משרד הפנים",
+   "תעודת זהות ראשונה",
+   "אין לי תעודת זהות",
+   "להוציא תעודת זהות",
+   "לקבל תעודת זהות",
+   "להנפיק תעודת זהות",
+   "סניף רשות האוכלוסין"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "אם אין לכם תעודת זהות, עליכם להנפיק תעודת זהות ראשונה לעולים חדשים.",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "description_he",
+    "quote": "יש להיכנס למערכת זימון תורים MY VISIT [https://myvisit.com/#!/home/signin/] ולקבוע תור בסניף נתניה (בן צבי 18, נתניה).",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "כל אזרח ישראלי חייב לשאת עימו תעודת זהות עם הגיעו לגיל 16.",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "עליכם להנפיק תעודת זהות ראשונה לעולים חדשים",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "documents_he",
+    "quote": "דרכון זר, תעודת עולה, תעודת לידה, מסמכים המעידים על זכאות לפי חוק השבות",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "documents_he",
+    "quote": "תעודת נישואין, גירושין, התאלמנות, או הצהרה אישית המעידה על אחד מהמצבים האלה.",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "documents_he",
+    "quote": "ספח רישום אוכלוסין – במקרים שלא התקבלה תעודת זהות בנתב\"ג",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להיכנס למערכת זימון תורים MY VISIT [https://myvisit.com/#!/home/signin/] ולקבוע תור בסניף נתניה (בן צבי 18, נתניה).",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "יש להביא איתכם:",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "authority_he",
+    "quote": "לצורך קבלת תעודת זהות קבועה מרשות האוכלו",
+    "snapshot": "netanya-olim2netanya-step4"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ולקבוע תור בסניף נתניה (בן צבי 18, נתניה)",
+    "snapshot": "netanya-olim2netanya-step4"
+   }
+  ]
  }
 ]

@@ -1,5 +1,5 @@
 {
- "version": "b557dd88d217",
+ "version": "2589ce7ff930",
  "rights": [
   {
    "right_id": "absorption-basket",
@@ -4922,6 +4922,52 @@
    ],
    "effective_date": null,
    "last_verified_date": "2026-12-06",
+   "verification_status": "verified"
+  },
+  {
+   "right_id": "netanya-population-authority-id-card",
+   "name": "תעודת זהות ראשונה לעולה – רשות האוכלוסין, סניף נתניה",
+   "category": "15",
+   "description": "עולה חדש שאין לו תעודת זהות מנפיק תעודת זהות ראשונה בסניף נתניה של רשות האוכלוסין (בן צבי 18, נתניה), בתור שנקבע במערכת MY VISIT.",
+   "responsible_authority": "רשות האוכלוסין וההגירה – סניף נתניה",
+   "applicable_jurisdiction": "municipal:netanya",
+   "eligibility_rules": [
+    {
+     "group": "עולה חדש שאין לו תעודת זהות",
+     "conditions": [
+      "עולה חדש",
+      "כל אזרח ישראלי חייב לשאת תעודת זהות מגיל 16"
+     ]
+    }
+   ],
+   "exclusion_rules": null,
+   "required_information": null,
+   "benefit_amount_or_formula": [
+    "הנפקת תעודת זהות ראשונה לעולים חדשים"
+   ],
+   "validity_period": null,
+   "application_deadline": null,
+   "required_documents": [
+    "דרכון זר, תעודת עולה, תעודת לידה, מסמכים המעידים על זכאות לפי חוק השבות",
+    "תעודת נישואין, גירושין, התאלמנות, או הצהרה אישית המעידה על אחד מהמצבים האלה",
+    "ספח רישום אוכלוסין – במקרים שלא התקבלה תעודת זהות בנתב\"ג"
+   ],
+   "application_steps": [
+    "קובעים תור במערכת זימון התורים MY VISIT בסניף נתניה של רשות האוכלוסין (בן צבי 18, נתניה)",
+    "מגיעים לתור עם המסמכים הנדרשים"
+   ],
+   "official_application_url": "https://myvisit.com/#!/home/signin/",
+   "official_contact_details": "רשות האוכלוסין – סניף נתניה: בן צבי 18, נתניה; תור במערכת MY VISIT",
+   "related_rights": [
+    "netanya-olim-first-steps"
+   ],
+   "incompatible_rights": null,
+   "official_sources": [
+    "https://myvisit.com/#!/home/signin/",
+    "https://olim2netanya.co.il/mayor-hb/step-1/step-2/step-3/step-4/"
+   ],
+   "effective_date": null,
+   "last_verified_date": "2026-12-09",
    "verification_status": "verified"
   }
  ]

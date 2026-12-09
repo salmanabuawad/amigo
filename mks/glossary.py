@@ -39,6 +39,11 @@ _TERMS: list[tuple[str, str]] = [
     (r"\bfair\b|foire|salon des droits|feria|ярмарк|ዓውደ\s*ርዕ[ይዩዪያዬእዮ]|ኤግዚቢሽን", "יריד מיצוי זכויות"),
     (r"municipality|city hall|mairie|municipalit[ée]|ayuntamiento|municipio|муниципалитет|мэри|ማዘጋጃ", "עיריית נתניה"),
     # added 2026-12-03 from the Smart FAQ multilingual check (terms that left non-Hebrew questions without Hebrew keys)
+    # the Population Authority (where the ID card is issued; owner 2026-12-09: "I'm talking about the population
+    # authority" got the Ministry of Aliyah's office)
+    (r"population (and immigration )?authority|interior ministry|ministry of (the )?interior|misrad ha ?pnim|"
+     r"autorit[ée] de la population|minist[èe]re de l.int[ée]rieur|autoridad de poblaci[óo]n|ministerio del interior|"
+     r"мвд|министерств\w* внутренних дел|управлени\w* (по делам )?населени|የሕዝብ (ምዝገባ|ባለሥልጣን)", "רשות האוכלוסין משרד הפנים"),
     (r"\bid card|identity card|teudat zehut|carte d.identit|tarjeta de identidad|documento de identidad|удостоверени\w* личност|"
      r"теудат|паспорт гражданин|መታወቂያ", "תעודת זהות רשות האוכלוסין"),
     (r"klita m[ea]?itiva|klita metiva|клита ме\w*тив|ክሊታ መይቲቫ|ክሊታ", "קליטה מיטיבה"),

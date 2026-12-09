@@ -418,5 +418,10 @@
   "file": "15-netanya.json",
   "ok": true,
   "problems": []
+ },
+ "netanya-population-authority-id-card": {
+  "file": "15-netanya.json",
+  "ok": true,
+  "problems": []
  }
 }
