@@ -1222,5 +1222,271 @@
    "ארנונה למשפחה חד הורית",
    "הנחה בארנונה להורה יחיד"
   ]
+ },
+ {
+  "id": "arnona-seniors-netanya",
+  "domain": "3",
+  "name_he": "הנחות בארנונה לאזרחים ותיקים – עיריית נתניה",
+  "description_he": "עיריית נתניה נותנת הנחות בארנונה לאזרחים ותיקים – מגיל הפרישה: גיל 67 לגבר, גיל 62 לאישה – לגבי 100 מ\"ר משטח דירת המגורים: 25% למקבלי קצבת זקנה או שארים, 30% לפי מבחן הכנסות, 100% למקבלי קצבת זקנה עם השלמת הכנסה או קצבת זקנה לנכה, ו-63% למקבלי גמלת סיעוד.",
+  "variants": [
+   {
+    "group_he": "אזרח ותיק המקבל קצבת זקנה, קצבת שארים, קצבת תלויים או קצבת נכות בשל פגיעה בעבודה – ללא מבחן הכנסות",
+    "eligibility_he": [
+     "הגיע לגיל הפרישה: גיל 67 לגבר, גיל 62 לאישה",
+     "מקבל על פי חוק הביטוח אחת מהקצבאות: קצבת זקנה, קצבת שארים, קצבת תלויים או קצבת נכות בשל פגיעה בעבודה"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "25% לגבי 100 מ\"ר משטח דירת המגורים",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "אזרח ותיק – לפי מבחן הכנסות",
+    "eligibility_he": [
+     "הגיע לגיל הפרישה: גיל 67 לגבר, גיל 62 לאישה",
+     "סך כל הכנסותיו אינו עולה על 150% מהשכר הממוצע במשק"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "30% לגבי 100 מ\"ר משטח דירת המגורים",
+    "duration_he": "מגיל 70 ההנחה מתחדשת מדי שנה באופן אוטומטי; לפני גיל 70 – בקשה אחת ל-3 שנים",
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group",
+     "employment_status"
+    ]
+   },
+   {
+    "group_he": "אזרח ותיק המקבל קצבת זקנה עם השלמת הכנסה",
+    "eligibility_he": [
+     "מקבל קצבת זקנה והשלמה (השלמת הכנסה) מביטוח לאומי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "100% לגבי 100 מ\"ר משטח דירת המגורים",
+    "duration_he": "בקשה פעם אחת; לאחר הכרה בזכאות ההנחה מתחדשת מדי שנה באופן אוטומטי",
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group"
+    ]
+   },
+   {
+    "group_he": "אזרח ותיק המקבל קצבת זקנה לנכה",
+    "eligibility_he": [
+     "מקבל קצבת זקנה לנכה",
+     "עומד במבחן הכנסה לאזרח ותיק"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "100% לגבי 100 מ\"ר משטח דירת המגורים",
+    "duration_he": "בקשה פעם אחת; לאחר הכרה בזכאות ההנחה מתחדשת מדי שנה באופן אוטומטי",
+    "applicable_dates_he": null,
+    "clarify": [
+     "age_group",
+     "health_status"
+    ]
+   },
+   {
+    "group_he": "מקבלי גמלת סיעוד",
+    "eligibility_he": [
+     "זכאי לגמלת סיעוד לפי פרק ו' לחוק הביטוח הלאומי"
+    ],
+    "exclusions_he": [],
+    "benefit_he": "63%",
+    "duration_he": null,
+    "applicable_dates_he": null,
+    "clarify": [
+     "health_status"
+    ]
+   }
+  ],
+  "documents_he": [
+   "טופס בקשה למתן הנחה",
+   "מבחן הכנסות: אישורים מכל מקור הכנסה, לרבות תלושי שכר לחודשים ינואר עד דצמבר 2025",
+   "קצבת זקנה עם השלמה: אישור מביטוח לאומי על קבלת קצבת זקנה עם השלמת הכנסה"
+  ],
+  "procedure_he": [
+   "למלא את טופס הבקשה למתן הנחה באתר העירייה",
+   "אזרח ותיק הזכאי ליותר מהנחה אחת מקבל רק את ההנחה הגבוהה ביותר, בעד דירת מגורים אחת שבה הוא מתגורר",
+   "כשאזרח ותיק גר עם משפחתו, ההנחה ניתנת לפי השטח היחסי בהתאם למספר הנפשות בדירה",
+   "חובה לדווח לעירייה בכתב כשתנאי הזכאות מפסיקים להתקיים"
+  ],
+  "authority_he": "עיריית נתניה – מחלקת הנחות ותשלומי ארנונה",
+  "apply_url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=52",
+  "info_url": "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/SeniorCitizensDiscounts.aspx",
+  "links": [
+   {
+    "label_he": "בקשה – 25% לאזרח ותיק ללא מבחן הכנסות",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=52",
+    "kind": "form"
+   },
+   {
+    "label_he": "בקשה – 100% לאזרח ותיק המקבל קצבת זקנה לנכה",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=54",
+    "kind": "form"
+   },
+   {
+    "label_he": "בקשה – מקבלי גמלת סיעוד",
+    "url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=55",
+    "kind": "form"
+   },
+   {
+    "label_he": "הנחות לאזרחים ותיקים – עיריית נתניה",
+    "url": "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/SeniorCitizensDiscounts.aspx",
+    "kind": "info"
+   }
+  ],
+  "contact_he": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה: טלפון 076-5300943, פקס 09-8649000, הצורן 4, קומה 2 מעלית 7, נתניה; קבלת קהל א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00, ג' סגור; מענה טלפוני א'-ה' 8:00-20:00, ו' 8:00-12:00",
+  "geography": "municipal:netanya",
+  "source_authority": "עיריית נתניה",
+  "source_version": "תאריך בעמוד: 08/07/2026",
+  "last_verified": "2026-12-09",
+  "verification_status": "verified",
+  "conflicts": [],
+  "related": [
+   "arnona-income-test-netanya",
+   "arnona-disability-nursing-netanya",
+   "arnona-olim-netanya"
+  ],
+  "aliases_he": [
+   "אזרח ותיק",
+   "אזרחים ותיקים",
+   "גמלאי",
+   "פנסיונר",
+   "קצבת זקנה",
+   "גיל הפרישה"
+  ],
+  "evidence": [
+   {
+    "field": "name_he",
+    "quote": "סוגי הנחות לאזרחים ותיקים",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "description_he",
+    "quote": "אזרח ותיק זכאי להנחה בהתאם לזכאותו לגבי 100 מ''ר משטח דירת מגוריו",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "description_he",
+    "quote": "גיל 67 לגבר ובאישה חל גם על תושבת ישראל שהגיעה לגיל 62",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[0].benefit_he",
+    "quote": "אזרח ותיק זכאי להנחה בשיעור של 25% לגבי 100 מ''ר משטח דירת מגוריו, בתנאי שהוא מקבל על פי חוק הביטוח אחת מקצבאות אלה: קצבת זקנה, קצבת שארים, קצבת תלויים או קצבת נכות בשל פגיעה בעבודה.",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[0].eligibility_he",
+    "quote": "גיל 67 לגבר ובאישה חל גם על תושבת ישראל שהגיעה לגיל 62",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[1].benefit_he",
+    "quote": "אזרח ותיק זכאי להנחה בשיעור של 30% לגבי 100 מ''ר משטח דירת מגוריו, אם סך כל הכנסותיו אינו עולה על סך של 150% מהשכר הממוצע במשק.",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "אזרח ותיק שמלאו לו 70 בשנה בגינה מבוקשת ההנחה יגיש בקשה/הודעה למתן הנחה פעם אחת בלבד, ולאחריה ההנחה תחודש לו מדי שנה באופן אוטומטי",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[1].duration_he",
+    "quote": "אזרח ותיק שטרם מלאו לו 70 שנה יגיש בקשה/הודעה למתן הנחה אחת ל- 3 שנים",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[2].benefit_he",
+    "quote": "הנחה בשיעור של 100% לגבי 100 מ''ר משטח דירת מגוריו של אזרח ותיק, המקבל קצבת זקנה והשלמה.",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[2].duration_he",
+    "quote": "יידרשו להגיש פעם אחת בלבד את בקשתם הראשונה להנחה ומעת שתוכר זכאותם להנחה- ההנחה תחודש מדי שנה באופן אוטומטי",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[3].benefit_he",
+    "quote": "הנחה בשיעור של 100% לגבי 100 מ''ר משטח דירת מגוריו של אזרח ותיק, המקבל קצבת זקנה לנכה. מותנה בעמידה במבחן הכנסה לאזרח ותיק.",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[3].duration_he",
+    "quote": "יידרשו להגיש פעם אחת בלבד את בקשתם הראשונה להנחה ומעת שתוכר זכאותם להנחה- ההנחה תחודש מדי שנה באופן אוטומטי",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "variants[4].benefit_he",
+    "quote": "הנחה בשיעור של 63% לזכאי לגמלת סיעוד לפי פרק ו' לחוק הביטוח הלאומי.",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "documents_he",
+    "quote": "ההנחה תינתן לאזרח ותיק שימלא את טופס הבקשה למתן הנחה ויצרף לו אישורים מכל מקור הכנסה, לרבות תלושי שכר לחודשים : ינואר עד דצמבר שנת 2025",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "documents_he",
+    "quote": "אישור מביטוח לאומי על קבלת קצבת זקנה עם השלמת הכנסה.",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אזרח ותיק הזכאי ליותר מהנחה אחת, ייהנה מהנחה אחת בלבד בסכום הגבוה ביותר",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "ההנחה תינתן לאותו אזרח ותיק בעד דירת מגורים אחת בלבד, שבה הוא מתגורר",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "אם האזרח הוותיק מתגורר עם משפחתו, תינתן ההנחה לפי השטח היחסי בלבד בהתאם למספר הנפשות המתגוררות בדירה",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "procedure_he",
+    "quote": "התיקון מטיל על האזרח הוותיק חובת דיווח בכתב לרשות המקומית בעת חדילת התקיימות תנאי הזכאות.",
+    "snapshot": "netanya-arnona-seniors"
+   },
+   {
+    "field": "authority_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שם המחלקה: מחלקת הנחות ותשלומי ארנונה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "טלפון: 076-5300943",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "פקס: 09-8649000",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "כתובת: הצורן 4 , קומה 2 מעלית 7, נתניה",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "ימי קבלה: ימים א',ב',ד',ה': 8:30-13:00, יום ד': 16:30-18:00, יום ג': סגור לקבלת קהל",
+    "snapshot": "netanya-contact-arnona-discounts"
+   },
+   {
+    "field": "contact_he",
+    "quote": "שעות קבלה: מענה טלפוני: בימים א' -ה' בין השעות 8:00-20:00 יום ו' בין השעות 8:00-12:00",
+    "snapshot": "netanya-contact-arnona-discounts"
+   }
+  ]
  }
 ]

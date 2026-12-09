@@ -59,6 +59,11 @@
   "ok": true,
   "problems": []
  },
+ "arnona-seniors-netanya": {
+  "file": "03-arnona.json",
+  "ok": true,
+  "problems": []
+ },
  "emp-employment-center-olim": {
   "file": "04-employment.json",
   "ok": true,

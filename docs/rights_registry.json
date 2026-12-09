@@ -1,5 +1,5 @@
 {
- "version": "80b86590444a",
+ "version": "b557dd88d217",
  "rights": [
   {
    "right_id": "absorption-basket",
@@ -815,6 +815,96 @@
    ],
    "effective_date": null,
    "last_verified_date": "2026-12-05",
+   "verification_status": "verified"
+  },
+  {
+   "right_id": "arnona-seniors-netanya",
+   "name": "הנחות בארנונה לאזרחים ותיקים – עיריית נתניה",
+   "category": "3",
+   "description": "עיריית נתניה נותנת הנחות בארנונה לאזרחים ותיקים – מגיל הפרישה: גיל 67 לגבר, גיל 62 לאישה – לגבי 100 מ\"ר משטח דירת המגורים: 25% למקבלי קצבת זקנה או שארים, 30% לפי מבחן הכנסות, 100% למקבלי קצבת זקנה עם השלמת הכנסה או קצבת זקנה לנכה, ו-63% למקבלי גמלת סיעוד.",
+   "responsible_authority": "עיריית נתניה – מחלקת הנחות ותשלומי ארנונה",
+   "applicable_jurisdiction": "municipal:netanya",
+   "eligibility_rules": [
+    {
+     "group": "אזרח ותיק המקבל קצבת זקנה, קצבת שארים, קצבת תלויים או קצבת נכות בשל פגיעה בעבודה – ללא מבחן הכנסות",
+     "conditions": [
+      "הגיע לגיל הפרישה: גיל 67 לגבר, גיל 62 לאישה",
+      "מקבל על פי חוק הביטוח אחת מהקצבאות: קצבת זקנה, קצבת שארים, קצבת תלויים או קצבת נכות בשל פגיעה בעבודה"
+     ]
+    },
+    {
+     "group": "אזרח ותיק – לפי מבחן הכנסות",
+     "conditions": [
+      "הגיע לגיל הפרישה: גיל 67 לגבר, גיל 62 לאישה",
+      "סך כל הכנסותיו אינו עולה על 150% מהשכר הממוצע במשק"
+     ]
+    },
+    {
+     "group": "אזרח ותיק המקבל קצבת זקנה עם השלמת הכנסה",
+     "conditions": [
+      "מקבל קצבת זקנה והשלמה (השלמת הכנסה) מביטוח לאומי"
+     ]
+    },
+    {
+     "group": "אזרח ותיק המקבל קצבת זקנה לנכה",
+     "conditions": [
+      "מקבל קצבת זקנה לנכה",
+      "עומד במבחן הכנסה לאזרח ותיק"
+     ]
+    },
+    {
+     "group": "מקבלי גמלת סיעוד",
+     "conditions": [
+      "זכאי לגמלת סיעוד לפי פרק ו' לחוק הביטוח הלאומי"
+     ]
+    }
+   ],
+   "exclusion_rules": null,
+   "required_information": [
+    "age_group",
+    "employment_status",
+    "health_status"
+   ],
+   "benefit_amount_or_formula": [
+    "25% לגבי 100 מ\"ר משטח דירת המגורים",
+    "30% לגבי 100 מ\"ר משטח דירת המגורים",
+    "100% לגבי 100 מ\"ר משטח דירת המגורים",
+    "100% לגבי 100 מ\"ר משטח דירת המגורים",
+    "63%"
+   ],
+   "validity_period": [
+    "מגיל 70 ההנחה מתחדשת מדי שנה באופן אוטומטי; לפני גיל 70 – בקשה אחת ל-3 שנים",
+    "בקשה פעם אחת; לאחר הכרה בזכאות ההנחה מתחדשת מדי שנה באופן אוטומטי",
+    "בקשה פעם אחת; לאחר הכרה בזכאות ההנחה מתחדשת מדי שנה באופן אוטומטי"
+   ],
+   "application_deadline": null,
+   "required_documents": [
+    "טופס בקשה למתן הנחה",
+    "מבחן הכנסות: אישורים מכל מקור הכנסה, לרבות תלושי שכר לחודשים ינואר עד דצמבר 2025",
+    "קצבת זקנה עם השלמה: אישור מביטוח לאומי על קבלת קצבת זקנה עם השלמת הכנסה"
+   ],
+   "application_steps": [
+    "למלא את טופס הבקשה למתן הנחה באתר העירייה",
+    "אזרח ותיק הזכאי ליותר מהנחה אחת מקבל רק את ההנחה הגבוהה ביותר, בעד דירת מגורים אחת שבה הוא מתגורר",
+    "כשאזרח ותיק גר עם משפחתו, ההנחה ניתנת לפי השטח היחסי בהתאם למספר הנפשות בדירה",
+    "חובה לדווח לעירייה בכתב כשתנאי הזכאות מפסיקים להתקיים"
+   ],
+   "official_application_url": "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=52",
+   "official_contact_details": "מחלקת הנחות ותשלומי ארנונה, עיריית נתניה: טלפון 076-5300943, פקס 09-8649000, הצורן 4, קומה 2 מעלית 7, נתניה; קבלת קהל א',ב',ד',ה' 8:30-13:00, ד' 16:30-18:00, ג' סגור; מענה טלפוני א'-ה' 8:00-20:00, ו' 8:00-12:00",
+   "related_rights": [
+    "arnona-income-test-netanya",
+    "arnona-disability-nursing-netanya",
+    "arnona-olim-netanya"
+   ],
+   "incompatible_rights": null,
+   "official_sources": [
+    "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=52",
+    "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=54",
+    "https://por138.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=55",
+    "https://www.netanya.muni.il/Residents/Arnona/CSRC/RPTD/Pages/SeniorCitizensDiscounts.aspx"
+   ],
+   "effective_date": null,
+   "last_verified_date": "2026-12-09",
    "verification_status": "verified"
   },
   {
