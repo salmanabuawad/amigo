@@ -125,6 +125,26 @@ public class UpdaterTests : KioskFolderTest
     }
 
     [Fact]
+    public void The_service_updates_itself_only_from_a_healthy_package_that_carries_it()
+    {
+        Install("1.0.0"); Install("1.0.1");
+        Vm().InitialInstall("1.0.0");
+        Assert.Null(SelfUpdate.Candidate(Vm().State, "1.0.0"));      // no agent\ in the package
+        Vm().Activate("1.0.1");
+        var agent = Path.Combine(Paths.Versions, "1.0.1", "agent");
+        Directory.CreateDirectory(agent);
+        File.WriteAllBytes(Path.Combine(agent, "KortexD.Kiosk.Agent.exe"), new byte[2_000_000]);
+        Assert.Null(SelfUpdate.Candidate(Vm().State, "1.0.0"));      // health check pending
+        Directory.CreateDirectory(Paths.Bin);
+        File.WriteAllText(Path.Combine(Paths.Bin, "KortexD.Kiosk.Agent.exe"), "running");
+        SelfUpdate.Apply(Path.Combine(agent, "KortexD.Kiosk.Agent.exe"));
+        Assert.Equal(2_000_000, new FileInfo(Path.Combine(Paths.Bin, "KortexD.Kiosk.Agent.exe")).Length);
+        Assert.Equal("running", File.ReadAllText(Path.Combine(Paths.Bin, "KortexD.Kiosk.Agent.exe.old")));
+        SelfUpdate.Cleanup();
+        Assert.False(File.Exists(Path.Combine(Paths.Bin, "KortexD.Kiosk.Agent.exe.old")));
+    }
+
+    [Fact]
     public void Failed_health_check_rolls_back_and_never_retries_the_bad_version()
     {
         Install("1.0.0"); Install("1.0.1");

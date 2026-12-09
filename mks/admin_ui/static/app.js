@@ -3279,7 +3279,7 @@ async function screenKioskDetail(root, kid) {
       field('Local administrator PIN (6–12 digits)', pinIn, 'Opens the hidden administrator mode on the kiosk (long press in the top-left corner). Stored only as a hash.')),
     card({ title: 'Display and devices' }, field('Screen orientation', orient), field('Audio volume (0–100)', vol),
       field('Preferred microphone (part of the device name; empty = Windows default)', mic), field('Preferred camera', cam), field('Preferred speaker', spk),
-      field('Bluetooth headset address (MAC)', bt, 'Pair the headset with this computer once in Windows Bluetooth settings; the kiosk then keeps it connected and plays AMIGO through it. Empty = no headset. Needs KortexD Kiosk 1.2.0 or later.'), btMic.el),
+      field('Bluetooth headset address (MAC)', bt, 'To find the address: leave this empty, put the headset in pairing mode next to the kiosk, and within a minute Application health shows "headset: none — nearby in pairing mode: Name AA:BB:CC:DD:EE:FF" (needs the kiosk service 1.2.3 or later). Enter it here; the kiosk then pairs exactly that headset (keep it in pairing mode), keeps it connected and plays AMIGO through it. Empty = no headset. The headset needs the kiosk service 1.2.0 or later (installed with setup.exe).'), btMic.el),
     card({ title: 'Sessions and hours' }, field('Reset the visitor session after this many seconds without touch or sound', idle), presence.el,
       ohOn.el, h('div', { class: 'row' }, field('Opens', ohOpen), field('Closes', ohClose)), h('div', { class: 'row' }, ...days.map((d) => d.el))),
     card({ title: 'Software updates' }, field('Channel', channel), field('Version', pin, 'Pinning to an earlier version rolls the kiosk back to it.'),

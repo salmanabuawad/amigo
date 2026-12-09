@@ -88,6 +88,8 @@ public sealed class HeadsetStatus
     [JsonPropertyName("speaker")] public string Speaker { get; set; } = "";
     [JsonPropertyName("microphone")] public string Microphone { get; set; } = "";
     [JsonPropertyName("detail")] public string Detail { get; set; } = "";
+    /// <summary>With no headset configured: the Bluetooth devices in pairing mode near the kiosk ("Name AA:BB:…; …").</summary>
+    [JsonPropertyName("nearby")] public string Nearby { get; set; } = "";
     [JsonPropertyName("ts")] public DateTime Ts { get; set; }
 }
 

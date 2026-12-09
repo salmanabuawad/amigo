@@ -27,6 +27,7 @@ cp "$STAGE/agent/KortexD.Kiosk.Agent.exe" "$STAGE/bin/"
 cp "$ROOT/desktop/KortexD.Kiosk/kiosk.ico" "$STAGE/bin/amigo.ico"     # the desktop / Start menu icon (outside the version folders)
 cp "$ROOT"/docs/*.md "$STAGE/docs/" 2>/dev/null || true
 
+mkdir -p "$STAGE/app/agent"; cp "$STAGE/agent/KortexD.Kiosk.Agent.exe" "$STAGE/app/agent/"   # the service updates itself from the package (SelfUpdate.cs)
 echo "== packages"
 (cd "$STAGE/app" && zip -q -r -X "$OUT/package.zip" .)
 (cd "$STAGE" && zip -q -r -X "$ROOT/build/payload.zip" app bin scripts docs)

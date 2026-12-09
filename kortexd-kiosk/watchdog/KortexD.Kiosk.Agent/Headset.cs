@@ -18,7 +18,8 @@ namespace KortexD.Kiosk.Agent;
 public sealed class Headset
 {
     HeadsetStatus _status = new();
-    DateTime _nextPairAttempt = DateTime.MinValue, _nextReconnect = DateTime.MinValue;
+    DateTime _nextPairAttempt = DateTime.MinValue, _nextReconnect = DateTime.MinValue, _nextScan = DateTime.MinValue;
+    string _nearby = "";
 
     public HeadsetStatus Status => _status;
 
@@ -41,9 +42,19 @@ public sealed class Headset
         var addr = BluetoothAddress.Parse(wanted);
         if (addr is null)
         {
-            Publish(new HeadsetStatus { State = "none", Detail = wanted.Length > 0 ? "invalid address" : "" });
+            // no headset chosen yet: list the Bluetooth devices in pairing mode near the kiosk (every minute, ~5 s),
+            // so the administrator can read the headset's address in the portal and set it
+            if (DateTime.UtcNow >= _nextScan)
+            {
+                _nextScan = DateTime.UtcNow.AddSeconds(60);
+                var r = Bt.OpenRadio();
+                if (r == IntPtr.Zero) _nearby = "no Bluetooth radio";
+                else try { _nearby = Bt.Nearby(r); } finally { Bt.CloseHandle(r); }
+            }
+            Publish(new HeadsetStatus { State = "none", Detail = wanted.Length > 0 ? "invalid address" : "", Nearby = _nearby });
             return;
         }
+        _nextScan = DateTime.MinValue; _nearby = "";
         var address = BluetoothAddress.Format(addr.Value);
         var radio = Bt.OpenRadio();
         if (radio == IntPtr.Zero) { Publish(new HeadsetStatus { Address = address, State = "error", Detail = "no Bluetooth radio" }); return; }
@@ -89,6 +100,7 @@ public sealed class Headset
     {
         s.Ts = DateTime.UtcNow;
         var changed = s.State != _status.State || s.Speaker != _status.Speaker || s.Microphone != _status.Microphone
+                      || s.Nearby != _status.Nearby
                       || s.Address != _status.Address || s.Name != _status.Name || s.Detail != _status.Detail;
         _status = s;
         if (changed || !File.Exists(Paths.HeadsetStatus)) Json.WriteAtomic(Paths.HeadsetStatus, s);
@@ -97,7 +109,7 @@ public sealed class Headset
     /// <summary>The text shown in the portal (heartbeat health).</summary>
     public string Summary() => _status.State switch
     {
-        "none" => "none",
+        "none" => _status.Nearby.Length > 0 ? $"none — nearby in pairing mode: {_status.Nearby}" : "none",
         "connected" => $"connected: {_status.Name}",
         _ => $"{_status.State}{(_status.Name.Length > 0 ? $": {_status.Name}" : "")}{(_status.Detail.Length > 0 ? $" ({_status.Detail})" : "")}",
     };
@@ -187,6 +199,33 @@ public sealed class Headset
         {
             var info = New(address);
             return BluetoothGetDeviceInfo(radio, ref info) == 0 ? info : null;
+        }
+
+        /// <summary>The devices in pairing mode near the kiosk (about 5 s), audio devices first: "Name AA:BB:CC:DD:EE:FF"
+        /// joined by "; " (at most 6), or "nothing found". Nothing is paired.</summary>
+        public static string Nearby(IntPtr radio)
+        {
+            var sp = new BLUETOOTH_DEVICE_SEARCH_PARAMS
+            {
+                dwSize = (uint)Marshal.SizeOf<BLUETOOTH_DEVICE_SEARCH_PARAMS>(), fReturnAuthenticated = false, fReturnRemembered = false,
+                fReturnUnknown = true, fReturnConnected = false, fIssueInquiry = true, cTimeoutMultiplier = 4, hRadio = radio,
+            };
+            var found = new List<(bool Audio, string Text)>();
+            var info = New(0);
+            var find = BluetoothFindFirstDevice(ref sp, ref info);
+            if (find != IntPtr.Zero)
+            {
+                do
+                {
+                    var audio = ((info.ulClassofDevice >> 8) & 0x1F) == 0x04;      // major device class: audio/video
+                    var name = string.IsNullOrWhiteSpace(info.szName) ? "(no name)" : info.szName.Trim();
+                    found.Add((audio, $"{name} {BluetoothAddress.Format(info.Address)}"));
+                    info = New(0);
+                } while (BluetoothFindNextDevice(find, ref info));
+                BluetoothFindDeviceClose(find);
+            }
+            return found.Count == 0 ? "nothing found"
+                : string.Join("; ", found.OrderByDescending(f => f.Audio).Select(f => f.Text).Distinct().Take(6));
         }
 
         /// <summary>Look for the headset (about 5 s) and pair it if it is in pairing mode. Only this address.</summary>

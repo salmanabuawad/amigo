@@ -24,6 +24,7 @@ public sealed class ServiceLoop
         OpLog.Component = "service";
         Paths.EnsureDataFolders();
         OpLog.Info("service.started", AppInfo.Version);
+        SelfUpdate.Cleanup();
         _ = Task.Run(() => _headset.Run(ct), ct);         // the Bluetooth headset on its own thread (Headset.cs)
         while (!ct.IsCancellationRequested)
         {
@@ -48,6 +49,7 @@ public sealed class ServiceLoop
             _lastError = "update failed its health check; rolled back";
             Control("restart_app");
         }
+        TrySelfUpdate();
         WatchLauncher(app);
         if (DateTime.UtcNow < _nextServer && !_forceUpdate) return;
 
@@ -103,6 +105,28 @@ public sealed class ServiceLoop
     }
 
     // ------------------------------------------------------------------------------------------ updates
+    DateTime _nextSelfCheck = DateTime.MinValue;
+
+    /// <summary>A healthy package with a newer service: install it and exit, Windows restarts the service on it.</summary>
+    void TrySelfUpdate()
+    {
+        if (DateTime.UtcNow < _nextSelfCheck) return;
+        _nextSelfCheck = DateTime.UtcNow.AddMinutes(1);
+        try
+        {
+            var src = SelfUpdate.Candidate(_versions.State, AppInfo.Version);
+            if (src is null) return;
+            var to = SelfUpdate.Apply(src);
+            OpLog.Info("service.self_update", $"{AppInfo.Version} → {to}", new { from = AppInfo.Version, to });
+            Environment.Exit(1);                 // not "stopped": Windows' failure action restarts the service
+        }
+        catch (Exception ex)
+        {
+            _nextSelfCheck = DateTime.UtcNow.AddHours(1);
+            OpLog.Error("service.self_update_failed", $"{ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
     async Task Update(KioskConfig cfg, ServerClient server, AppStatus? app, CancellationToken ct)
     {
         var target = cfg.TargetVersion!;
