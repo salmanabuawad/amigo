@@ -113,13 +113,23 @@ public sealed class VersionManager(Func<DateTime>? clock = null)
         Save(new ActiveVersions { Active = version, LastGood = version, Previous = "", SwitchedAt = _now() });
     }
 
-    /// <summary>Check the application's report after a switch; roll back when it did not start healthy in time.</summary>
-    public HealthResult CheckHealth(AppStatus? app)
+    /// <summary>Check the application's report after a switch; roll back when it did not start healthy in time.
+    /// <paramref name="appCannotRun"/>: the application is not supposed to be running now (closed by a person, or no
+    /// one signed in to Windows). Then the new version has had no chance to start, so the health window does not run:
+    /// it starts again when the application can run, and the version is never marked bad for it.</summary>
+    public HealthResult CheckHealth(AppStatus? app, bool appCannotRun = false)
     {
         var s = State;
         if (!s.PendingHealthCheck) return HealthResult.NotPending;
         var since = s.SwitchedAt ?? _now();
-        if (app is not null && app.Version == s.Active && app.Ts > since && app.WebView == "ok" && app.PageLoaded)
+        var started = app is not null && app.Version == s.Active && app.Ts > since;
+        if (appCannotRun && !started)
+        {
+            s.SwitchedAt = _now();                    // the window counts from when the application can start
+            Save(s);
+            return HealthResult.Waiting;
+        }
+        if (started && app!.WebView == "ok" && app.PageLoaded)
         {
             s.PendingHealthCheck = false;
             s.LastGood = s.Active;

@@ -40,7 +40,7 @@ export interface Strings {
 export const T: Record<Lang, Strings> = {
   he: {
     dir: 'rtl', name: 'עברית', mic: 'שאלה בקול', micStop: 'סיום הקלטה', newChat: 'שיחה חדשה',
-    noSpeech: 'לא שמעתי כלום. נסו שוב.', unclear: 'לא שמעתי את השאלה בבירור. אפשר לחזור עליה, במקום שקט יותר?', listening: 'מקשיבה… דברו עכשיו', transcribing: 'מתמללת…', micDenied: 'אין גישה למיקרופון. אפשרו אותה בהגדרות הדפדפן.',
+    noSpeech: 'לא שמעתי כלום. נסו שוב.', unclear: 'לא שמעתי את השאלה בבירור. אפשר לחזור עליה?', listening: 'מקשיבה… דברו עכשיו', transcribing: 'מתמללת…', micDenied: 'אין גישה למיקרופון. אפשרו אותה בהגדרות הדפדפן.',
     voiceErr: 'לא הצלחתי להבין את ההקלטה. נסו שוב.',
     none: 'לא מצאתי תשובה מדויקת. תוכלו לחדד את השאלה? למשל, באיזה תחום מדובר ומה המצב שלכם.',
     noneProviders: "לא מצאתי תשובה מדויקת, אבל הנושא הזה בטיפול {orgs}. תוכלו לחדד את השאלה?", and: " ו",
@@ -54,7 +54,7 @@ export const T: Record<Lang, Strings> = {
   },
   en: {
     dir: 'ltr', name: 'English', mic: 'Ask by voice', micStop: 'Stop recording', newChat: 'New chat',
-    noSpeech: "I didn't hear anything. Please try again.", unclear: "I didn't hear the question clearly. Could you repeat it, somewhere quieter?", listening: 'Listening… speak now', transcribing: 'Transcribing…', micDenied: 'No microphone access. Allow it in your browser settings.',
+    noSpeech: "I didn't hear anything. Please try again.", unclear: "I didn't hear the question clearly. Could you repeat it?", listening: 'Listening… speak now', transcribing: 'Transcribing…', micDenied: 'No microphone access. Allow it in your browser settings.',
     voiceErr: "I couldn't understand the recording. Please try again.",
     none: "I couldn't find an exact answer. Could you make your question more specific? For example, which topic it is about and what your situation is.",
     noneProviders: "I couldn't find an exact answer, but this is handled by {orgs}. Could you make your question more specific?", and: " and ",
@@ -68,7 +68,7 @@ export const T: Record<Lang, Strings> = {
   },
   fr: {
     dir: 'ltr', name: 'Français', mic: 'Question à voix haute', micStop: 'Arrêter', newChat: 'Nouvelle conversation',
-    noSpeech: 'Je n’ai rien entendu. Réessayez.', unclear: 'Je n’ai pas bien entendu la question. Pouvez-vous la répéter, dans un endroit plus calme ?', listening: 'Je vous écoute…', transcribing: 'Transcription…', micDenied: 'Pas d’accès au micro. Autorisez-le dans le navigateur.',
+    noSpeech: 'Je n’ai rien entendu. Réessayez.', unclear: 'Je n’ai pas bien entendu la question. Pouvez-vous la répéter ?', listening: 'Je vous écoute…', transcribing: 'Transcription…', micDenied: 'Pas d’accès au micro. Autorisez-le dans le navigateur.',
     voiceErr: 'Je n’ai pas compris l’enregistrement. Réessayez.',
     none: 'Je n’ai pas trouvé de réponse précise. Pouvez-vous préciser votre question ? Par exemple, le domaine concerné et votre situation.',
     noneProviders: "Je n’ai pas trouvé de réponse précise, mais ce sujet relève de {orgs}. Pouvez-vous préciser votre question ?", and: " et ",
@@ -82,7 +82,7 @@ export const T: Record<Lang, Strings> = {
   },
   es: {
     dir: 'ltr', name: 'Español', mic: 'Preguntar con la voz', micStop: 'Detener', newChat: 'Nueva conversación',
-    noSpeech: 'No escuché nada. Inténtalo de nuevo.', unclear: 'No escuché bien la pregunta. ¿Puede repetirla en un lugar más tranquilo?', listening: 'Te escucho…', transcribing: 'Transcribiendo…', micDenied: 'Sin acceso al micrófono. Permítelo en el navegador.',
+    noSpeech: 'No escuché nada. Inténtalo de nuevo.', unclear: 'No escuché bien la pregunta. ¿Puede repetirla?', listening: 'Te escucho…', transcribing: 'Transcribiendo…', micDenied: 'Sin acceso al micrófono. Permítelo en el navegador.',
     voiceErr: 'No entendí la grabación. Inténtalo de nuevo.',
     none: 'No encontré una respuesta precisa. ¿Puede precisar su pregunta? Por ejemplo, de qué tema se trata y cuál es su situación.',
     noneProviders: "No encontré una respuesta precisa, pero de este tema se ocupa {orgs}. ¿Puede precisar su pregunta?", and: " y ",
@@ -96,7 +96,7 @@ export const T: Record<Lang, Strings> = {
   },
   am: {
     dir: 'ltr', name: 'አማርኛ', mic: 'በድምፅ ይጠይቁ', micStop: 'መቅዳት አቁም', newChat: 'አዲስ ውይይት',
-    noSpeech: 'ምንም አልሰማሁም። እንደገና ይሞክሩ።', unclear: 'ጥያቄውን በግልጽ አልሰማሁም። በጸጥታ ቦታ ሊደግሙት ይችላሉ?', listening: 'እያዳመጥኩ ነው… ይናገሩ', transcribing: 'በመገልበጥ ላይ…', micDenied: 'የማይክሮፎን ፈቃድ የለም። በአሳሹ ቅንብሮች ይፍቀዱ።',
+    noSpeech: 'ምንም አልሰማሁም። እንደገና ይሞክሩ።', unclear: 'ጥያቄውን በግልጽ አልሰማሁም። ሊደግሙት ይችላሉ?', listening: 'እያዳመጥኩ ነው… ይናገሩ', transcribing: 'በመገልበጥ ላይ…', micDenied: 'የማይክሮፎን ፈቃድ የለም። በአሳሹ ቅንብሮች ይፍቀዱ።',
     voiceErr: 'ቀረጻውን መረዳት አልቻልኩም። እንደገና ይሞክሩ።',
     none: 'ትክክለኛ መልስ አላገኘሁም። ጥያቄዎን ትንሽ ማብራራት ይችላሉ? ለምሳሌ ስለ የትኛው ጉዳይ እንደሆነና ሁኔታዎ ምን እንደሆነ።',
     noneProviders: "ትክክለኛ መልስ አላገኘሁም፤ ይህን ጉዳይ የሚመለከተው {orgs} ነው። ጥያቄዎን ማብራራት ይችላሉ?", and: " እና ",
@@ -110,7 +110,7 @@ export const T: Record<Lang, Strings> = {
   },
   ru: {
     dir: 'ltr', name: 'Русский', mic: 'Спросить голосом', micStop: 'Остановить запись', newChat: 'Новый чат',
-    noSpeech: 'Я ничего не услышал. Попробуйте ещё раз.', unclear: 'Я не расслышала вопрос. Повторите его, пожалуйста, в более тихом месте.', listening: 'Слушаю… говорите', transcribing: 'Распознаю…', micDenied: 'Нет доступа к микрофону. Разрешите его в настройках браузера.',
+    noSpeech: 'Я ничего не услышал. Попробуйте ещё раз.', unclear: 'Я не расслышала вопрос. Повторите его, пожалуйста.', listening: 'Слушаю… говорите', transcribing: 'Распознаю…', micDenied: 'Нет доступа к микрофону. Разрешите его в настройках браузера.',
     voiceErr: 'Не удалось распознать запись. Попробуйте ещё раз.',
     none: 'Я не нашла точного ответа. Можете уточнить вопрос? Например, о какой теме речь и какова ваша ситуация.',
     noneProviders: "Я не нашла точного ответа, но этим занимается {orgs}. Можете уточнить вопрос?", and: " и ",

@@ -142,6 +142,35 @@ public class UpdaterTests : KioskFolderTest
     }
 
     [Fact]
+    public void An_update_while_the_app_is_closed_waits_instead_of_marking_the_version_bad()
+    {
+        Install("1.0.0"); Install("1.0.1");
+        Vm().InitialInstall("1.0.0");
+        Vm().Activate("1.0.1");
+        _now = _now.AddHours(10);                        // closed by a person for hours: no rollback, no bad mark
+        Assert.Equal(HealthResult.Waiting, Vm().CheckHealth(null, appCannotRun: true));
+        Assert.Equal("1.0.1", Vm().State.Active);
+        Assert.Empty(Vm().State.BadVersions);
+        _now = _now.AddMinutes(2);                       // reopened: the window counts from now
+        Assert.Equal(HealthResult.Waiting, Vm().CheckHealth(null));
+        _now = _now.AddSeconds(30);
+        Assert.Equal(HealthResult.Healthy, Vm().CheckHealth(new AppStatus { Version = "1.0.1", Ts = _now, WebView = "ok", PageLoaded = true }));
+    }
+
+    [Fact]
+    public void After_the_app_is_reopened_a_failed_start_still_rolls_back()
+    {
+        Install("1.0.0"); Install("1.0.1");
+        Vm().InitialInstall("1.0.0");
+        Vm().Activate("1.0.1");
+        _now = _now.AddHours(1);
+        Vm().CheckHealth(null, appCannotRun: true);
+        _now = _now.AddMinutes(4);
+        Assert.Equal(HealthResult.RolledBack, Vm().CheckHealth(null));
+        Assert.Contains("1.0.1", Vm().State.BadVersions);
+    }
+
+    [Fact]
     public void A_status_from_before_the_switch_does_not_count_as_healthy()
     {
         Install("1.0.0"); Install("1.0.1");

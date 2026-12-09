@@ -43,7 +43,7 @@ public sealed class ServiceLoop
     {
         var app = Json.Read<AppStatus>(Paths.AppStatus);
         HandleLocalRequest();
-        if (_versions.CheckHealth(app) == HealthResult.RolledBack)
+        if (_versions.CheckHealth(app, AppCannotRun()) == HealthResult.RolledBack)
         {
             _lastError = "update failed its health check; rolled back";
             Control("restart_app");
@@ -228,6 +228,9 @@ public sealed class ServiceLoop
         }
         catch (Exception ex) { OpLog.Error("watchdog.kick_failed", ex.Message); }
     }
+
+    /// <summary>AMIGO is not supposed to be running: a person closed it, or no one is signed in to Windows.</summary>
+    static bool AppCannotRun() => ClosedByUser() || Process.GetProcessesByName("sihost").Length == 0;
 
     static bool ClosedByUser()
     {

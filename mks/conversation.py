@@ -499,10 +499,8 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
             if text:
                 t.mark("context_ms")
                 ask = RR.clarification(recs, told_texts, language) if it.kind == "personal" else None
-                asked = SA.aspects(question)
-                covered = {k for k in ("documents", "procedure", "contact") if k in asked or (k == "procedure" and it.kind == "procedure")}
-                more = None if ask else (PR.offer(prof, language, [primary["id"]], [m["content"] for m in hist])
-                                         or RR.more_offer(recs, it.kind, language, covered))
+                # owner 2026-12-09: no closing "you can also ask me about the documents / whom to contact" (redundant)
+                more = None if ask else PR.offer(prof, language, [primary["id"]], [m["content"] for m in hist])
                 notice = AB.conflict_notice(primary, language)
                 conflict = notice is not None
                 yield {"type": "sources", "verified": True, "sources": RR.sources([primary]), "under_review":
@@ -577,8 +575,7 @@ def _chat_events(db: Session, question: str, *, language: str | None, history: l
     partial = conflict or any(getattr(h, "verification_status", None) == "partial" for h in shown)
     told = [question] + [m["content"] for m in hist if m["role"] == "user"]
     ask = RR.clarification(recs, told, language) if it.kind == "personal" and not meta.get("exclusion") else None
-    more = None if ask else (PR.offer(prof, language, [r["id"] for r in recs], [m["content"] for m in hist])
-                             or RR.more_offer(recs, it.kind, language))
+    more = None if ask else PR.offer(prof, language, [r["id"] for r in recs], [m["content"] for m in hist])
     notice = AB.conflict_notice(recs[0], language) if recs else None      # the uncertainty, said by the code
     extra = [x for x in (notice, ask, more) if x]
     meta.update(records=[r["id"] for r in recs], conflict=conflict, clarification=bool(ask))

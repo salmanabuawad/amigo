@@ -613,43 +613,6 @@ _GROUP_DIM = {
 }
 
 
-MORE = {
-    "documents": {"he": "המסמכים הנדרשים", "en": "the documents you need", "fr": "les documents nécessaires",
-                  "es": "los documentos necesarios", "ru": "нужные документы", "am": "የሚያስፈልጉ ሰነዶች"},
-    "procedure": {"he": "איך מגישים בקשה", "en": "how to apply", "fr": "comment faire la demande",
-                  "es": "cómo solicitarlo", "ru": "как подать заявление", "am": "እንዴት እንደሚያመለክቱ"},
-    "contact": {"he": "למי פונים", "en": "whom to contact", "fr": "qui contacter", "es": "a quién contactar",
-                "ru": "куда обращаться", "am": "ማንን እንደሚያነጋግሩ"},
-}
-MORE_LEAD = {"he": "אפשר לשאול אותי גם על {x}.", "en": "You can also ask me about {x}.",
-             "fr": "Vous pouvez aussi me demander {x}.", "es": "También puede preguntarme {x}.",
-             "ru": "Можете также спросить меня: {x}.", "am": "ስለ {x} ደግሞ ሊጠይቁኝ ይችላሉ።"}
-_AND = {"he": " ו", "en": " and ", "fr": " et ", "es": " y ", "ru": " и ", "am": " እና "}
-
-
-def more_offer(recs: list[dict], intent: str, lang: str, covered: set[str] | frozenset = frozenset()) -> str | None:
-    """Progressive disclosure: the details the record has that this answer did not cover, offered in one sentence
-    (never one the answer already gave: `covered` = documents / procedure / contact)."""
-    if not recs:
-        return None
-    r = recs[0]
-    kinds = []
-    if r.get("documents_he") and intent != "procedure":
-        kinds.append("documents")
-    if r.get("procedure_he") and intent != "procedure":
-        kinds.append("procedure")
-    if r.get("contact_he") and intent not in ("procedure", "municipal"):
-        kinds.append("contact")
-    kinds = [k for k in kinds if k not in covered]
-    if not kinds:
-        return None
-    names = [MORE[k].get(lang, MORE[k]["en"]) for k in kinds]
-    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + _AND.get(lang, " and ") + names[-1]
-    if lang == "he" and len(names) > 1:
-        joined = ", ".join(names[:-1]) + " ו" + names[-1]
-    return MORE_LEAD.get(lang, MORE_LEAD["en"]).format(x=joined)
-
-
 # ------------------------------------------------------------------------------------------------ aliyah date
 _MONTHS = {
     1: r"ינואר|january|jan\b|janvier|enero|январ|ጥር", 2: r"פברואר|february|feb\b|février|fevrier|febrero|феврал|የካቲት",

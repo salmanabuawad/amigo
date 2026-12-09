@@ -21,30 +21,18 @@ _ONES = {
 
 
 def _words(n: int, lang: str) -> str:
-    """A cardinal number in words (0..999,999): MMS voices read letters only, a digit would be silent."""
+    """A cardinal number in words (0..999,999,999): MMS voices read letters only, a digit would be silent."""
     o = _ONES[lang]
     if lang == "he":
-        teens = "עשר אחת-עשרה שתים-עשרה שלוש-עשרה ארבע-עשרה חמש-עשרה שש-עשרה שבע-עשרה שמונה-עשרה תשע-עשרה".split()
-        tens = ["", "", "עשרים", "שלושים", "ארבעים", "חמישים", "שישים", "שבעים", "שמונים", "תשעים"]
-        hundreds = ["", "מאה", "מאתיים"] + [f"{o[i]} מאות" for i in range(3, 10)]
-        thousands = ["", "אלף", "אלפיים"] + [f"{w}ת אלפים" for w in
-                                            ("שלוש", "ארבע", "חמש", "שש", "שבע", "שמונ", "תשע")] + ["עשרת אלפים"]
-        parts = []
-        if n >= 1000:
-            parts.append(thousands[n // 1000] if n // 1000 <= 10 else f"{_words(n // 1000, lang)} אלף")
-            n %= 1000
-        if n >= 100:
-            parts.append(hundreds[n // 100])
-            n %= 100
-        if n >= 20:
-            parts.append(tens[n // 10] + (f" ו{o[n % 10]}" if n % 10 else ""))
-        elif n >= 10:
-            parts.append(teens[n - 10].replace("-", " "))
-        elif n or not parts:
-            parts.append(o[n])
-        if len(parts) > 1 and " ו" not in parts[-1]:
-            parts[-1] = "ו" + parts[-1]
-        return " ".join(parts)
+        return _he_words(n)
+    if n >= 1_000_000:
+        m, rest = n // 1_000_000, n % 1_000_000
+        head = {"en": f"{_words(m, lang)} million",
+                "fr": "un million" if m == 1 else f"{_words(m, lang)} millions",
+                "es": "un millón" if m == 1 else f"{_words(m, lang)} millones",
+                "ru": f"{_words(m, lang)} {_ru_plural(m, 'миллион', 'миллиона', 'миллионов')}",
+                "am": f"{_words(m, lang)} ሚሊዮን"}[lang]
+        return head + (f" {_words(rest, lang)}" if rest else "")
     if lang == "es":
         if n >= 1000:
             th = "mil" if n // 1000 == 1 else f"{_words(n // 1000, lang)} mil"
@@ -113,9 +101,243 @@ def _words(n: int, lang: str) -> str:
         return f"{_words(n // 1000, lang)} ሺህ" + (f" {_words(n % 1000, lang)}" if n % 1000 else "")
     if n >= 100:
         return f"{o[n // 100]} መቶ" + (f" {_words(n % 100, lang)}" if n % 100 else "")
+    if 11 <= n <= 19:
+        return f"አስራ {o[n % 10]}"                     # 15 = አስራ አምስት (not አስር አምስት)
     if n >= 10:
         return tens[n // 10] + (f" {o[n % 10]}" if n % 10 else "")
     return o[n]
+
+
+_HE_M_ONES = "אפס אחד שניים שלושה ארבעה חמישה שישה שבעה שמונה תשעה".split()
+_HE_F_TEENS = "עשר אחת-עשרה שתים-עשרה שלוש-עשרה ארבע-עשרה חמש-עשרה שש-עשרה שבע-עשרה שמונה-עשרה תשע-עשרה".split()
+_HE_M_TEENS = "עשרה אחד-עשר שנים-עשר שלושה-עשר ארבעה-עשר חמישה-עשר שישה-עשר שבעה-עשר שמונה-עשר תשעה-עשר".split()
+
+
+def _he_words(n: int, masc: bool = False) -> str:
+    """A Hebrew cardinal: feminine (the counting form) or masculine (before a masculine noun: "שישה חודשים",
+    "שמונים ואחד אחוז", a day of the month "עשרה בינואר"). Thousands and millions are counted in the masculine."""
+    o = _HE_M_ONES if masc else _ONES["he"]
+    teens = _HE_M_TEENS if masc else _HE_F_TEENS
+    tens = ["", "", "עשרים", "שלושים", "ארבעים", "חמישים", "שישים", "שבעים", "שמונים", "תשעים"]
+    hundreds = ["", "מאה", "מאתיים"] + [f"{_ONES['he'][i]} מאות" for i in range(3, 10)]
+    thousands = ["", "אלף", "אלפיים"] + [f"{w}ת אלפים" for w in
+                                        ("שלוש", "ארבע", "חמש", "שש", "שבע", "שמונ", "תשע")] + ["עשרת אלפים"]
+    parts = []
+    if n >= 1_000_000:
+        m = n // 1_000_000
+        parts.append("מיליון" if m == 1 else "שני מיליון" if m == 2 else f"{_he_words(m, True)} מיליון")
+        n %= 1_000_000
+    if n >= 1000:
+        k = n // 1000
+        parts.append(thousands[k] if k <= 10 else f"{_he_words(k, True)} אלף")
+        n %= 1000
+    if n >= 100:
+        parts.append(hundreds[n // 100])
+        n %= 100
+    if n >= 20:
+        parts.append(tens[n // 10] + (f" ו{o[n % 10]}" if n % 10 else ""))
+    elif n >= 10:
+        parts.append(teens[n - 10].replace("-", " "))
+    elif n or not parts:
+        parts.append(o[n])
+    if len(parts) > 1 and " ו" not in parts[-1]:
+        parts[-1] = "ו" + parts[-1]
+    return " ".join(parts)
+
+
+def _ru_plural(n: int, one: str, few: str, many: str) -> str:
+    n100, n10 = n % 100, n % 10
+    return many if 11 <= n100 <= 14 else one if n10 == 1 else few if 2 <= n10 <= 4 else many
+
+
+# ------------------------------------------------------------------ dates, amounts and times in en / fr / es / ru / am
+_MONTH_NAMES = {
+    "en": "January February March April May June July August September October November December".split(),
+    "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+    "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
+    "am": "ጃንዋሪ ፌብሩዋሪ ማርች ኤፕሪል ሜይ ጁን ጁላይ ኦገስት ሴፕቴምበር ኦክቶበር ኖቬምበር ዲሴምበር".split(),
+}
+_EN_ORD = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth "
+           "fifteenth sixteenth seventeenth eighteenth nineteenth twentieth").split()
+_RU_ORD_N = ("первое второе третье четвёртое пятое шестое седьмое восьмое девятое десятое одиннадцатое двенадцатое "
+             "тринадцатое четырнадцатое пятнадцатое шестнадцатое семнадцатое восемнадцатое девятнадцатое").split()
+_RU_ORD_G = ("первого второго третьего четвёртого пятого шестого седьмого восьмого девятого десятого одиннадцатого "
+             "двенадцатого тринадцатого четырнадцатого пятнадцатого шестнадцатого семнадцатого восемнадцатого "
+             "девятнадцатого").split()
+_RU_TENS_ORD = {2: ("двадцатое", "двадцатого"), 3: ("тридцатое", "тридцатого"), 4: ("сороковое", "сорокового"),
+                5: ("пятидесятое", "пятидесятого"), 6: ("шестидесятое", "шестидесятого"),
+                7: ("семидесятое", "семидесятого"), 8: ("восьмидесятое", "восьмидесятого"),
+                9: ("девяностое", "девяностого")}
+
+
+def _en_ordinal(n: int) -> str:
+    if n <= 20:
+        return _EN_ORD[n - 1]
+    tens = {2: "twenty", 3: "thirty"}[n // 10]
+    return f"{tens}-{_EN_ORD[n % 10 - 1]}" if n % 10 else tens[:-1] + "ieth"
+
+
+def _ru_ordinal(n: int, genitive: bool) -> str:
+    """1..99 as a Russian ordinal: neuter nominative (a day: "первое") or genitive (a year's end: "четвёртого")."""
+    k = 1 if genitive else 0
+    if n < 20:
+        return (_RU_ORD_G if genitive else _RU_ORD_N)[n - 1]
+    if n % 10 == 0:
+        return _RU_TENS_ORD[n // 10][k]
+    return f"{_words(n // 10 * 10, 'ru')} {(_RU_ORD_G if genitive else _RU_ORD_N)[n % 10 - 1]}"
+
+
+def _ru_year(y: int) -> str:
+    """2024 → "две тысячи двадцать четвёртого года"."""
+    last = y % 100
+    if last == 0:
+        head = {2000: "двухтысячного", 1900: "тысяча девятисотого"}.get(y)
+        return f"{head or _words(y, 'ru')} года"
+    return f"{_words(y - last, 'ru').removeprefix('одна ')} {_ru_ordinal(last, True)} года"
+
+
+def _ru_year_word(y: int, case: str) -> str:
+    """A year before "год / года / году": "две тысячи двадцать шестой год", "в … шестом году"."""
+    g = _ru_year(y)[:-len(" года")]
+    last = g.split()[-1]
+    if case == "года":
+        return g
+    if case == "году":
+        new = last[:-3] + "ем" if last.endswith("его") else last[:-3] + "ом"
+    else:
+        new = (last[:-3] + "ий" if last.endswith("его")
+               else last[:-3] + "ой" if re.search(r"(втор|шест|седьм|восьм|сороков)ого$", last) else last[:-3] + "ый")
+    return g[:-len(last)] + new
+
+
+_RU_GEN_ONES = "ноля одного двух трёх четырёх пяти шести семи восьми девяти".split()
+_RU_GEN_TEENS = ("десяти одиннадцати двенадцати тринадцати четырнадцати пятнадцати шестнадцати семнадцати "
+                 "восемнадцати девятнадцати").split()
+_RU_GEN_TENS = {2: "двадцати", 3: "тридцати", 4: "сорока", 5: "пятидесяти"}
+_RU_GEN_BEFORE = re.compile(r"(?:^|\s)(?:[сС]|[дД]о|[оО]т|[пП]осле|[нН]ачиная с)\s*$")
+
+
+def _ru_gen(n: int) -> str:
+    """0..59 in the genitive ("с восьми тридцати до тринадцати")."""
+    if n < 10:
+        return _RU_GEN_ONES[n]
+    if n < 20:
+        return _RU_GEN_TEENS[n - 10]
+    return _RU_GEN_TENS[n // 10] + (f" {_RU_GEN_ONES[n % 10]}" if n % 10 else "")
+
+
+def _date_words(d: int, mo: int, y: int, lang: str, genitive: bool = False) -> str:
+    month = _MONTH_NAMES[lang][mo - 1]
+    if lang == "en":
+        return f"{month} {_en_ordinal(d)}, {_words(y, lang)}"
+    if lang == "fr":
+        return f"{'premier' if d == 1 else _words(d, lang)} {month} {_words(y, lang)}"
+    if lang == "es":
+        return f"{_words(d, lang)} de {month} de {_words(y, lang)}"
+    if lang == "ru":
+        return f"{_ru_ordinal(d, genitive)} {month} {_ru_year(y)}"
+    return f"{month} {_words(d, lang)} ቀን {_words(y, lang)}"
+
+
+_GROUP_SEP = {"en": ",", "am": ",", "fr": r"[   ]", "ru": r"[   ]", "es": r"\."}
+_DEC_SEP = {"en": r"\.", "am": r"\.", "fr": ",", "ru": ",", "es": ","}
+_CURRENCY = r"₪|NIS\b|ILS\b|ש[״\"”']{1,2}ח|shekels?\b|шекел\w*|séquel\w*|shéquel\w*|siclos?\b|ሼቀል|ሰቅል"
+_PERCENT_SAID = {"en": "percent", "fr": "pour cent", "es": "por ciento", "am": "በመቶ"}
+_POINT = {"en": "point", "fr": "virgule", "es": "coma", "ru": "запятая", "am": "ነጥብ"}
+_HALF = {"en": "and a half", "fr": "et demi", "es": "y medio", "ru": "с половиной", "am": "ተኩል"}
+
+
+def _shekels(n: int, lang: str) -> str:
+    if lang == "ru":
+        return _ru_plural(n, "шекель", "шекеля", "шекелей")
+    return {"en": "shekel" if n == 1 else "shekels", "fr": "shekel" if n == 1 else "shekels",
+            "es": "séquel" if n == 1 else "séqueles", "am": "ሼቀል"}[lang]
+
+
+def _numbers_said(t: str, lang: str) -> str:
+    """Dates, amounts, percentages and clock times as the voice of `lang` says them (other numbers: the general
+    pass in speakable — phone numbers digit by digit, counts in words)."""
+    def date(m: re.Match) -> str:
+        d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
+        if not (1 <= d <= 31 and 1 <= mo <= 12):
+            return m.group(0)
+        gen = lang == "ru" and bool(_RU_GEN_BEFORE.search(m.string[:m.start()]))
+        return _date_words(d, mo, int(("20" + y) if len(y) == 2 else y), lang, gen)
+    t = re.sub(r"(?<![\d.])(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})(?!\d|\.\d)", date, t)
+    if lang == "ru":
+        t = re.sub(r"(?<![\d.,])(1[89]\d\d|20\d\d)\s+(году|года|год)\b",
+                   lambda m: f"{_ru_year_word(int(m.group(1)), m.group(2))} {m.group(2)}", t)
+    if lang in ("en", "am"):
+        t = re.sub(r"(?<![\d.])(\d{4})-(\d{2})-(\d{2})(?!\d)", lambda m: date(re.match(
+            r"(\d+)\.(\d+)\.(\d+)", f"{m.group(3)}.{m.group(2)}.{m.group(1)}")), t)
+
+    # a clock time ("8:30", "8 h 30") and a range of them
+    def clock(h: int, mi: int, gen: bool = False) -> str:
+        if lang == "en":
+            h12, pm = (h - 12, " p.m.") if h > 12 else (h, "")
+            return _words(h12, lang) + ("" if mi == 0 and pm else " o'clock" if mi == 0
+                                        else f" oh {_words(mi, lang)}" if mi < 10 else f" {_words(mi, lang)}") + pm
+        if lang == "fr":
+            return ("une heure" if h == 1 else f"{_words(h, lang)} heures") + (f" {_words(mi, lang)}" if mi else "")
+        if lang == "es":
+            return ("la una" if h == 1 else f"las {_words(h, lang)}") + (" y media" if mi == 30 else f" y {_words(mi, lang)}" if mi else "")
+        if lang == "ru":
+            if gen:
+                return _ru_gen(h) + (f" {_ru_gen(mi)}" if mi else "")
+            return _words(h, lang) + (f" {_words(mi, lang)}" if mi else f" {_ru_plural(h, 'час', 'часа', 'часов')}")
+        return _words(h, lang) + (f" ከ{_words(mi, lang)}" if mi else "")
+    tm = r"\b([01]?\d|2[0-3])(?::|\s?h\s?)([0-5]\d)\b"
+    to = {"en": "to", "fr": "à", "es": "a", "ru": "до", "am": "እስከ"}[lang]
+    def span(m: re.Match) -> str:
+        ru = lang == "ru"
+        lead = "с " if ru and not re.search(r"(?:^|\s)(?:[сС]|[оО]т)\s*$", m.string[:m.start()]) else ""
+        return (f"{lead}{clock(int(m.group(1)), int(m.group(2)), ru)} {to} "
+                f"{clock(int(m.group(3)), int(m.group(4)), ru)}")
+    t = re.sub(tm + r"\s*[–\-]\s*" + tm, span, t)
+    t = re.sub(tm, lambda m: clock(int(m.group(1)), int(m.group(2)),
+                                   lang == "ru" and bool(_RU_GEN_BEFORE.search(m.string[:m.start()]))), t)
+
+    # amounts: a number with thousands separators and/or decimals, then shekels or a percent sign
+    sep, dec = _GROUP_SEP[lang], _DEC_SEP[lang]
+    num = rf"(?<![\d.,])([1-9]\d{{0,2}}(?:{sep}\d{{3}})+|\d+)(?:{dec}(\d{{1,2}}))?(?![\d])"
+
+    def amount(m: re.Match) -> str:
+        whole = int(re.sub(r"\D", "", m.group(1)))
+        frac, unit = m.group(2), m.group(3) or ""
+        if not unit and not frac and m.group(1).isdigit():
+            return m.group(0)                          # a plain number: the general pass (phone numbers digit by digit)
+        if unit and re.match(_CURRENCY, unit, re.I):
+            said = f"{_words(whole, lang)} {_shekels(whole, lang)}"
+            if frac and int(frac):
+                ag = int(frac) * (10 if len(frac) == 1 else 1)
+                said += {"en": " and ", "fr": " et ", "es": " con ", "ru": " ", "am": " ከ"}[lang] + f"{_words(ag, lang)} " + {"ru": "агорот", "am": "አጎሮት"}.get(lang, "agorot")
+            return said
+        if frac:
+            if frac.rstrip("0") == "5":
+                n = "" if whole == 0 else _words(whole, lang)
+                head = ({"en": "half a", "fr": "un demi", "es": "medio", "ru": "половина", "am": "ግማሽ"}[lang]
+                        if whole == 0 else f"{n} {_HALF[lang]}")
+            else:
+                head = f"{_words(whole, lang)} {_POINT[lang]} " + " ".join(_ONES[lang][int(c)] for c in frac)
+        else:
+            head = _words(whole, lang)
+        if unit == "%":
+            if lang == "ru":
+                return f"{head} " + ("процента" if frac else _ru_plural(whole, "процент", "процента", "процентов"))
+            return f"{head} {_PERCENT_SAID[lang]}"
+        return head + (f" {unit}" if unit else "")
+    def sqm(m: re.Match) -> str:
+        n = int(re.sub(r"\D", "", m.group(1)))
+        unit = {"en": "square metres" if n != 1 else "square metre", "fr": "mètres carrés",
+                "es": "metros cuadrados", "am": "ካሬ ሜትር",
+                "ru": _ru_plural(n, "квадратный метр", "квадратных метра", "квадратных метров")}[lang]
+        return f"{_words(n, lang)} {unit}"
+    t = re.sub(rf"(?<![\d.,])([1-9]\d{{0,2}}(?:{sep}\d{{3}})+|\d+)\s*(?:m²|м²|m2\b|sq\.?\s?m\b|кв\.\s?м\b|ካሬ ሜትር)",
+               sqm, t)
+    t = re.sub(rf"(?:₪|NIS)\s*{num}", lambda m: f"{m.group(0)[m.start(1) - m.start(0):]} ₪", t)   # ₪500 → 500 ₪
+    t = re.sub(num + rf"(?:\s*(%|{_CURRENCY}))?", amount, t, flags=re.I)
+    return t
 
 
 _HE_MONTHS = ["", "בינואר", "בפברואר", "במרץ", "באפריל", "במאי", "ביוני", "ביולי", "באוגוסט", "בספטמבר", "באוקטובר",
@@ -135,7 +357,7 @@ _HE_ABBR = {"מ״ר": "מטר רבוע", "ש״ח": "שקלים", "ת״ז": "תע
 _HE_ABBR_RE = re.compile("|".join(re.escape(k).replace("״", "(?:״|''|\"|”)").replace("׳", "(?:׳|'|’)")
                                   for k in sorted(_HE_ABBR, key=len, reverse=True)))
 _HE_ABBR_KEY = {re.sub(r"[״׳'\"”’]", "", k): v for k, v in _HE_ABBR.items()}
-_DATE = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b")
+_DATE = re.compile(r"(?<![\d.])(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})(?!\d|\.\d)")
 _RANGE = re.compile(r"\b(\d{1,4})\s*[-–]\s*(\d{1,4})\b(?![-/.]\d)")
 _DECIMAL = re.compile(r"\b(\d+)\.(\d+)\b")
 
@@ -178,6 +400,43 @@ def _day_list(m: re.Match) -> str:
 _CONSTRUCT_NEXT = r"(?!\s+ה?(ספר|חולים|כנסת|משפט|אבות|תמחוי|קפה|מרקחת|דין|עלמין|מלאכה|ספרות|כלא|הארחה|מגורים|עסק)(?![\u0590-\u05FF]))"
 
 
+# masculine nouns counted after a number: the number is said in the masculine ("שישה חודשים", "חמישה עשר תחומים")
+_HE_MASC = (r"אחוז(?:ים)?|מטר(?:ים)?|קילומטר(?:ים)?|סנטימטר(?:ים)?|חודש(?:ים)?|ימים|יום|שקל(?:ים)?|דולר(?:ים)?|אירו|"
+            r"תחומים|ילדים|אנשים|הורים|נכדים|בנים|שבועות|תשלומים|מקרים|מוקדים|סניפים|גנים|שלבים|מסמכים|טפסים|"
+            r"מקומות|חדרים|שירותים|מענקים|זוגות|"
+            r"ב(?:ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)")   # a day of the month
+_HE_DUAL = {"חודשים": "חודשיים", "ימים": "יומיים", "שנים": "שנתיים", "שבועות": "שבועיים", "שעות": "שעתיים"}
+_HE_COUNTED = re.compile(r"(?<![\d.:/])(\d+)(?:\.(\d+))?(?![\d.:/])(\s+)(ה?)(" + _HE_MASC + r"|שנים|שעות|" +
+                         r"[\u05D0-\u05EA]+)(?![\u0590-\u05FF])")
+
+
+def _he_counted(t: str) -> str:
+    """A number before a noun: masculine before a masculine noun, the dual form for two of a period ("2 חודשים" →
+    "חודשיים"), "וחצי" for .5 ("0.5 אחוז" → "חצי אחוז")."""
+    def say(m: re.Match) -> str:
+        whole, frac, sp, the, noun = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+        masc = re.fullmatch(_HE_MASC, noun) is not None
+        if len(whole) > 9 or (len(whole) > 1 and whole.startswith("0")):
+            return m.group(0)
+        n = int(whole)
+        if frac is None and n == 2 and not the and noun in _HE_DUAL:
+            return _HE_DUAL[noun]
+        if frac is not None:
+            if noun in ("שקלים", "שקל") and len(frac) == 2:      # 2,145.50 ₪: shekels and agorot
+                ag = int(frac)
+                return (f"{_he_words(n, True)}{sp}שקלים" + (f" ו{_he_words(ag)} אגורות" if ag else ""))
+            if frac.rstrip("0") != "5":
+                return m.group(0)                      # other decimals: "נקודה" in the general pass
+            head = "חצי" if n == 0 else f"{_he_words(n, masc)} וחצי"
+            return f"{head}{sp}{the}{noun}"
+        if not masc:
+            return m.group(0)
+        if n == 2 and not noun.startswith("ב"):
+            return f"שני{sp}{the}{noun}"               # "שני ילדים" (construct), not "שניים ילדים"
+        return f"{_he_words(n, True)}{sp}{the}{noun}"
+    return _HE_COUNTED.sub(say, t)
+
+
 def _hebrew(t: str) -> str:
     """Hebrew a voice reads well: dates with month names, ranges with "עד", "אחוז", decimals and abbreviations in words,
     times ("10:00" -> עשר), day ranges ("א'–ה'" -> ראשון עד חמישי), no source references ("[1]")."""
@@ -196,15 +455,18 @@ def _hebrew(t: str) -> str:
         d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
         if not (1 <= d <= 31 and 1 <= mo <= 12):
             return m.group(0)
-        return f"{d} {_HE_MONTHS[mo]} {('20' + y) if len(y) == 2 else y}"
+        return f"{_he_words(d, True)} {_HE_MONTHS[mo]} {_he_words(int(('20' + y) if len(y) == 2 else y))}"
     t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", t)                 # 1,500 → 1500
+    t = re.sub(r"₪\s*(\d+(?:\.\d+)?)", r"\1 ₪", t)                 # ₪500 → 500 ₪
     t = re.sub(r"(?<![\u0590-\u05FF])([לבמשוכ])[-־](?=\d)", r"\1", t)   # ל-63 → ל63 (read "לשישים ושלוש")
     t = re.sub(r"(?<![\u0590-\u05FF])ה[-־](?=\d)", "", t)          # ה-7 (an ordinal) → 7
     t = _DATE.sub(date, t)
     t = _RANGE.sub(lambda m: f"{m.group(1)} עד {m.group(2)}", t)
-    t = _DECIMAL.sub(lambda m: f"{m.group(1)} נקודה {m.group(2)}", t)
+    t = re.sub(r"(\d)\s*(?:₪|ש[״\"”']{1,2}ח|שקלים חדשים)(?![\u0590-\u05FF])", r"\1 שקלים", t)
     t = re.sub(r"(\d)\s*%", r"\1 אחוז", t)
     t = _HE_ABBR_RE.sub(lambda m: _HE_ABBR_KEY.get(re.sub(r"[״׳'\"”’]", "", m.group(0)), m.group(0)), t)
+    t = _he_counted(t)
+    t = _DECIMAL.sub(lambda m: f"{m.group(1)} נקודה {m.group(2)}", t)
     # "עולה" without vowels is read "olah" (a woman, or "rises"): an immigrant is "oleh" (עוֹלֶה); "עולה חדשה" is a
     # woman (עוֹלָה חֲדָשָׁה). Vowel marks only in what the voice says; the screen keeps the plain text.
     t = re.sub(r"(?<![\u0590-\u05FF])([והבלמשכ]{0,2})עולה(?=\s+חדשה)", r"\1עוֹלָה", t)
@@ -233,7 +495,9 @@ def speakable(text: str, lang: str) -> str:
     t = re.sub(r"\+\s*(?=\d)|(?<=\d)\s*\+", " ", t)                        # "972-3-5117115+": the plus is not read
     if lang == "he":
         t = _hebrew(t)
-    elif lang in _ONES and re.search(r"[\u05D0-\u05EA]", t):
+    elif lang in _MONTH_NAMES:
+        t = _numbers_said(t, lang)
+    if lang != "he" and lang in _ONES and re.search(r"[\u05D0-\u05EA]", t):
         # another language's voice cannot read Hebrew: a Hebrew name with its reading in brackets is said by its
         # reading ("יואל סולומון 4 (Yoel Solomon 4)" → "Yoel Solomon 4"); other Hebrew words are left out
         t = re.sub(r"[\u05D0-\u05EA][\u05D0-\u05EA\d\s,.\"'׳״\-]*\(([^()\u05D0-\u05EA]+)\)", r"\1", t)
