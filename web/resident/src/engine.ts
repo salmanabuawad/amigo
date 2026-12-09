@@ -272,10 +272,15 @@ async function listen() {
       if (canSpeak()) speakText(msg); else if (handsFree) setTimeout(() => { if (!busy && !player.busy) void listen(); }, 1500);
       paintTalk(); return;
     }
-    if (detectNow && language && isLang(language) && language !== lang) switchTo(language);
+    // a few words ("No, no, no", "כן", "OK") cannot tell the language: they neither switch nor lock it, and the next
+    // utterance is detected again — the first real question decides (owner 2026-12-09: "No, no" locked English on
+    // the "final" kiosk and a French visitor was answered in English)
+    const distinct = new Set((text || '').toLowerCase().split(/[\s.,!?;:…"'()\-]+/u).filter((w) => /\p{L}/u.test(w))).size;
+    const decides = distinct >= 3;
+    if (decides && detectNow && language && isLang(language) && language !== lang) switchTo(language);
     // the first question after the opening decides the language: kept for the rest of the session (or, if the
     // administrators chose so, detected again on every question)
-    if (detectNow && language && isLang(language) && vs().detect_language === 'first_question') lockLang();
+    if (decides && detectNow && language && isLang(language) && vs().detect_language === 'first_question') lockLang();
     lastActivityAt = Date.now();
     if (text && text.trim()) { void presence.start(); presence.seen(); void ask(text.trim(), { via: 'voice' }); }
     else { setStatus(t().noSpeech); setAmigo('welcoming'); paintTalk(); if (handsFree) setHands(false); }   // not left on "thinking"
