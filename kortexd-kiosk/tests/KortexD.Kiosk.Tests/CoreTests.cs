@@ -355,3 +355,19 @@ public class BluetoothHeadsetTests
         Assert.False(t.HeadsetMicrophone);
     }
 }
+
+
+public class BluetoothHardwareTests
+{
+    [Fact]
+    public void Report_names_the_adapter_and_devices_without_a_driver()
+    {
+        var json = @"[{""Class"":""Bluetooth"",""FriendlyName"":""Intel(R) Wireless Bluetooth(R)"",""Status"":""OK"",""Problem"":0,""InstanceId"":""USB\\VID_8087&PID_0029\\5&1""},
+                     {""Class"":null,""FriendlyName"":null,""Status"":""Error"",""Problem"":28,""InstanceId"":""USB\\VID_0BDA&PID_8771\\00E04C""}]";
+        var s = BluetoothHardware.Summary(BluetoothHardware.Parse(json));
+        Assert.Contains("Intel(R) Wireless Bluetooth(R) [OK]", s);
+        Assert.Contains("Error 28 VID_0BDA&PID_8771", s);
+        var none = @"{""Class"":""Net"",""FriendlyName"":""Ethernet"",""Status"":""OK"",""Problem"":0,""InstanceId"":""PCI\\VEN_10EC&DEV_8168""}";
+        Assert.Equal("no Bluetooth devices | no device problems", BluetoothHardware.Summary(BluetoothHardware.Parse(none)));
+    }
+}

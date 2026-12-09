@@ -50,6 +50,7 @@ public sealed class ServiceLoop
             Control("restart_app");
         }
         TrySelfUpdate();
+        ReadBluetoothHardware();
         WatchLauncher(app);
         if (DateTime.UtcNow < _nextServer && !_forceUpdate) return;
 
@@ -105,7 +106,26 @@ public sealed class ServiceLoop
     }
 
     // ------------------------------------------------------------------------------------------ updates
-    DateTime _nextSelfCheck = DateTime.MinValue;
+    DateTime _nextSelfCheck = DateTime.MinValue, _nextBtRead = DateTime.MinValue;
+    string _btHardware = "";
+
+    /// <summary>The PC's Bluetooth hardware and device problems (BluetoothHardware.cs): at start, then every 30 minutes.</summary>
+    void ReadBluetoothHardware()
+    {
+        if (DateTime.UtcNow < _nextBtRead) return;
+        _nextBtRead = DateTime.UtcNow.AddMinutes(30);
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                var devices = BluetoothHardware.Read();
+                var summary = BluetoothHardware.Summary(devices);
+                if (summary != _btHardware) OpLog.Info("bluetooth.hardware", summary, new { devices });
+                _btHardware = summary;
+            }
+            catch (Exception ex) { _btHardware = $"error: {ex.GetType().Name}: {ex.Message}"; }
+        });
+    }
 
     /// <summary>A healthy package with a newer service: install it and exit, Windows restarts the service on it.</summary>
     void TrySelfUpdate()
@@ -294,6 +314,7 @@ public sealed class ServiceLoop
                 ["bad_versions"] = string.Join(",", v.BadVersions), ["service_version"] = AppInfo.Version,
                 ["service_uptime_s"] = (long)(DateTime.UtcNow - _started).TotalSeconds,
                 ["headset"] = _headset.Summary(),
+                ["bluetooth_hw"] = _btHardware,
             },
             server_connectivity = _connectivity,
             last_error = lastError.Length > 500 ? lastError[..500] : lastError,
