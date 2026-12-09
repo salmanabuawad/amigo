@@ -198,6 +198,14 @@ _QWORD = re.compile(r"\?|^(how|what|when|where|who|which|can|do|does|is|am|are|i
                     r"cu[áa]nto|как|когда|где|сколько|можно)", re.I)
 
 
+# a loudspeaker announcement in the building, heard by the kiosk ("Все заинтересованные, пройдите в кабинет номер девять")
+_ANNOUNCE = re.compile(r"כל המעוניינים|מתבקשים לגשת|מתבקש(ת)? לגשת|תשומת לבכם|בחדר מספר|לחדר מספר|הרצאה בנושא|"
+                       r"all (those )?interested|please proceed to|attention,? please|ladies and gentlemen|in room (number )?\w+|"
+                       r"toutes les personnes int[ée]ress[ée]es|veuillez vous rendre|salle num[ée]ro|"
+                       r"todos los interesados|por favor,? pasen|sala n[úu]mero|"
+                       r"все желающие|все заинтересованные|пройдите в|кабинет(е)? номер|состоится лекция|уважаемые посетители", re.I)
+
+
 def not_a_question(text: str) -> str | None:
     """Why clearly heard words are not a question to AMIGO (background conversation, cut off), or None."""
     t = (text or "").strip()
@@ -211,6 +219,8 @@ def not_a_question(text: str) -> str | None:
     # cut off at the end, unless a whole question was already said before it ("…скидку на арнону? Как я могу полу-")
     if (re.search(r"(\.\.\.|…|--|—|-)\s*$", rest) or _DANGLING.search(rest)) and "?" not in rest:
         return "cut off"
+    if len(_ANNOUNCE.findall(rest)) >= 1 and "?" not in rest and len(rest.split()) >= 8:
+        return "announcement"
     segments = [x for x in re.split(r"[.?!…]+|\s--\s|--", rest) if x.strip()]
     talk = len(_TALK.findall(rest)) + rest.count("...") + rest.count("…")
     if len(segments) >= 3 and talk >= 2:

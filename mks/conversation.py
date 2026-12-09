@@ -46,6 +46,11 @@ _SMALLTALK = {
                            r"hola|buenos d[ií]as|ሰላም|ጤና ይስጥልኝ|привет|здравствуйте|добрый день)[\s!.,]*$", re.I),
     "thanks": re.compile(r"^\s*(תודה( רבה)?|תנקס|thanks?( you)?( very much)?|thx|merci( beaucoup)?|gracias|"
                          r"አመሰግናለሁ|спасибо( большое)?)[\s!.,]*$", re.I),
+    # declining AMIGO's offer ("לבדוק אותן איתכם?" → "לא, תודה"): a short reply, never the words echoed back
+    # (owner 2026-12-09, the "final" kiosk)
+    "no_thanks": re.compile(r"^\s*(לא[,.]?\s*(תודה( רבה)?|צריך|עכשיו|זהו)?|זהו( תודה)?|no[,.]?\s*(thanks?( you)?|thank you|"
+                            r"that'?s (all|it)|not now)?|non[,.]?\s*(merci|c'est tout)?|no[,.]?\s*(gracias|es todo)?|"
+                            r"нет[,.]?\s*(спасибо|не надо)?|አይ[,.]?\s*(አመሰግናለሁ)?|አያስፈልግም)[\s!.,]*$", re.I),
 }
 _REPLY = {
     "greeting": {"he": "שלום! אני אמיגו נתניה, העוזרת של עיריית נתניה. על מה תרצו לשאול?",
@@ -59,6 +64,12 @@ _REPLY = {
                "es": "¡Con gusto! Aquí estoy si tienes otra pregunta.",
                "am": "ምንም አይደለም! ሌላ ጥያቄ ካለዎት እዚህ ነኝ።",
                "ru": "Пожалуйста! Если будут ещё вопросы, я здесь."},
+    "no_thanks": {"he": "בסדר גמור. אם תרצו לשאול על זכות אחרת, אני כאן.",
+                  "en": "All right. If you'd like to ask about another right, I'm here.",
+                  "fr": "Très bien. Si vous voulez poser une question sur un autre droit, je suis là.",
+                  "es": "De acuerdo. Si quiere preguntar por otro derecho, aquí estoy.",
+                  "am": "እሺ። ስለ ሌላ መብት መጠየቅ ከፈለጉ እዚህ ነኝ።",
+                  "ru": "Хорошо. Если захотите спросить о другом праве, я здесь."},
 }
 
 

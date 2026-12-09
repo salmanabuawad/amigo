@@ -143,6 +143,10 @@ MIN_COVER = 0.3        # the record must contain this share of the question's (r
 MIN_SCORE = 8.0        # and match strongly enough (measured 2026-12-05: every right record ≥ 8.5; "capital of France" 1.4)
 DOMAIN_BOOST = 1.35    # the registry's keywords named the record's domain
 INCOME_TEST_PENALTY = 0.7   # an income-tested record, when the question does not mention income
+MONEY_SHORT_BOOST = 1.3     # … and first when the resident says money is short (then both rights are given)
+_MONEY_SHORT = re.compile(r"אין לי כסף|אין כסף|לא יכול(ה)? לשלם|קשה לי לשלם|מצב כלכלי|הכנסה נמוכה|אין לי הכנס|"
+                          r"no money|can'?t (afford|pay)|cannot (afford|pay)|low income|no income|pas d'argent|pas les moyens|"
+                          r"sin dinero|no puedo pagar|нет денег|не могу (за)?платить|низк\w* доход|ገንዘብ የለኝ", re.I)
 _INCOME_Q = re.compile(r"הכנס|משכורת|שכר|מבחן|income|salary|earn|revenu|salaire|ingreso|salario|доход|зарплат|ገቢ|ደመወዝ", re.I)
 CITY_BOOST = 1.2       # the question names Netanya and the record is the city's own
 
@@ -152,7 +156,10 @@ _ASPECT_WORDS: set[str] = set()
 
 def _aspect_words() -> set[str]:
     return set(_words("כתובת הכתובת טלפון הטלפון מספר מספרים שעות שעה ימים יום קבלת קהל פתוח פתוחה איפה היכן מיקום "
-                      "פקס מייל דואר אלקטרוני מתי עד מתי כמה זמן מסמכים המסמכים"))
+                      "פקס מייל דואר אלקטרוני מתי עד מתי כמה זמן מסמכים המסמכים "
+                      # everyday words of a request ("אין לי כסף לשלם ארנונה" matched the health-insurance exemption on
+                      # "אין … לשלם", not arnona; owner 2026-12-09)
+                      "אין כסף לשלם שלם"))
 
 
 def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -> list[dict]:
@@ -218,11 +225,17 @@ def find(query: str, domains: list[str], k: int = 2, city_named: bool = False) -
     # an income-tested benefit leads only when the question is about income (2026-12-08: "what arnona discount for my
     # 120 m²?" was answered with the income-test table's 90% as if everyone got it): when a record of the same domain
     # that is not income-tested also matched, it comes first
-    if not _INCOME_Q.search(query):
+    if not _INCOME_Q.search(query) and not _MONEY_SHORT.search(query):
         tested = lambda r: bool(re.search(r"מבחן הכנסה|הכנסה חודשית", " ".join(   # noqa: E731
             [str(r.get("name_he") or "")] + [str(e) for v in r.get("variants") or [] for e in v.get("eligibility_he") or []])))
         plain = {str(r.get("domain")) for _, _, r in scored if not tested(r)}
         scored = [(sc * INCOME_TEST_PENALTY if tested(r) and str(r.get("domain")) in plain else sc, cv, r)
+                  for sc, cv, r in scored]
+    if _MONEY_SHORT.search(query):
+        tested_r = lambda r: bool(re.search(r"מבחן הכנסה|הכנסה חודשית", " ".join(   # noqa: E731
+            [str(r.get("name_he") or "")] + [str(e) for v in r.get("variants") or [] for e in v.get("eligibility_he") or []])))
+        plain_domains = {str(r.get("domain")) for _, _, r in scored if not tested_r(r)}   # the question's subject
+        scored = [(sc * MONEY_SHORT_BOOST if tested_r(r) and str(r.get("domain")) in plain_domains else sc, cv, r)
                   for sc, cv, r in scored]
     scored.sort(key=lambda x: -x[0])
     if not scored:

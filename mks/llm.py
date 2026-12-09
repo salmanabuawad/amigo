@@ -67,6 +67,7 @@ Rules:
   Нетания (в Нетании, муниципалитет Нетании), lone soldier = одинокий солдат, Garin Tzabar = Гарин Цабар.
 - "אולפן א׳" / "אולפן א'" is Ulpan Aleph (the beginners' level), not a weekday. "אזרח עולה וקטין חוזר" = citizen-olim
   and returning minors (never "returning citizens"); "הורה עצמאי" = a single parent (not self-employed).
+  "מחזיק בנכס" = the person who pays the arnona for the home, tenant or owner (never "owns property").
 - Hebrew weekdays: יום א' = Sunday, ב' = Monday, ג' = Tuesday, ד' = Wednesday, ה' = Thursday, ו' = Friday, שבת =
   Saturday; "א'–ה'" means Sunday to Thursday.
 - Two different offices: "אגף הקליטה" (בעיריית נתניה) is the municipality's Klita (integration) department;
@@ -332,7 +333,9 @@ _SOFTEN = [
 
 
 def soften(sentence: str) -> str:
-    s = _META.sub("", sentence)       # "The passages state that X" → "X" (the prompt forbids it; the model still writes it)
+    # "The passage describes an 81% discount …" → "There is an 81% discount …" (the kiosk, 2026-12-09)
+    s = _DESCRIBES.sub(lambda m: "There is " + m.group(1) + " ", sentence)
+    s = _META.sub("", s)              # "The passages state that X" → "X" (the prompt forbids it; the model still writes it)
     if s != sentence and s:
         s = s[0].upper() + s[1:]
     if not confirms_eligibility(s):
@@ -343,6 +346,8 @@ def soften(sentence: str) -> str:
     return s[0].upper() + s[1:] if capital and s else s
 
 
+_DESCRIBES = re.compile(r"^\s*(?:the|these|this) (?:provided )?(?:passages?|documents?|references?|sources?) (?:describes?|"
+                        r"discuss(?:es)?|outlines?|refers? to|mentions?|presents?) (an?|the)\s+", re.I)
 _META = re.compile(
     r"^\s*(?:(?:the|these) (?:provided )?(?:passages?|documents?|references?|sources?)(?: provided)? (?:states|state|says|say|mentions|"
     r"mention|indicates|indicate|shows|show|explains|explain)\b(?: that)?|according to the (?:passages?|documents?|"
