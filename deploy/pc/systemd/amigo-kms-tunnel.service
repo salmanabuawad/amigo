@@ -1,5 +1,6 @@
 # Reverse SSH tunnel: the app server (185.229.226.37) reaches this PC's knowledge service on its own loopback
-# 127.0.0.1:18125 only. Outbound from this PC; nothing connects in.
+# 127.0.0.1:18125 only. Outbound from this PC; nothing connects in. Also this PC's database on the server's
+# 127.0.0.1:15435: the RunPod node's live copy replicates from it (docs/NODE_SYNC.md); password-protected, server-local.
 [Unit]
 StartLimitIntervalSec=0
 Description=Amigo KMS tunnel (server 127.0.0.1:18125 -> local knowledge service 127.0.0.1:8125)
@@ -9,7 +10,7 @@ After=network-online.target amigo-kms-api.service
 Type=exec
 # a tunnel that died uncleanly can leave the server's end listening on 18125 (the server's sshd does not time out dead
 # sessions): free that port first, it only ever belongs to this tunnel
-ExecStartPre=-/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=10 root@185.229.226.37 "fuser -k -n tcp 18125 >/dev/null 2>&1; true"
+ExecStartPre=-/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=10 root@185.229.226.37 "fuser -k -n tcp 18125 15435 >/dev/null 2>&1; true"
 ExecStart=/usr/bin/ssh -N -T \
     -o BatchMode=yes \
     -o ExitOnForwardFailure=yes \
@@ -17,6 +18,7 @@ ExecStart=/usr/bin/ssh -N -T \
     -o ServerAliveCountMax=3 \
     -o TCPKeepAlive=yes \
     -R 127.0.0.1:18125:127.0.0.1:8125 \
+    -R 127.0.0.1:15435:127.0.0.1:5435 \
     root@185.229.226.37
 Restart=always
 RestartSec=2

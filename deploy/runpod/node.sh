@@ -5,6 +5,15 @@
 #   bash node.sh setup <backup-dir> <app.tgz>   # once: Python env, database restored from the backup, Ollama + model
 #   bash node.sh start                          # database, Ollama, API, worker (+ tunnel with TUNNEL=on), watched
 #   bash node.sh stop | status
+#   bash node.sh replica-init                   # make this node a live copy of the AI PC (setup does it when the
+#                                               # backup holds replica.env; needs the tunnel: TUNNEL=on)
+#
+# Live copy (docs/NODE_SYNC.md): with ~/.config/amigo-kms/replica.env this node's database follows the AI PC's through
+# PostgreSQL logical replication (subscription amigo_sub, over the tunnel: this pod's 127.0.0.1:15435 -> the web
+# server's 127.0.0.1:15435 -> the AI PC's database). The admin portal and the kiosks always use the AI PC (nginx), so
+# nothing here changes the copied data; this node runs no worker. Its own rows (conversation log, answer cache, gaps)
+# get ids from 1,000,000,000 up, never colliding with the AI PC's, and its conversation log is sent to the AI PC every
+# 5 minutes.
 #
 # <backup-dir> is made on the AI PC by deploy/pc/backup_pc.sh (database, kms.env with the secrets, files, kiosk key);
 # <app.tgz> is the AI PC's installed application folder (~/.local/share/amigo-kms/app). The container disk is erased
@@ -34,6 +43,7 @@ setup() {
   sed -e "s#${OLD_HOME:-__none__}#$HOME#g" "$RESTORE/kms.env" > $CFG/kms.env; chmod 600 $CFG/kms.env
   [ -s "$RESTORE/kiosk-release-key.pem" ] && install -m 600 "$RESTORE/kiosk-release-key.pem" $CFG/ || true
   cp -a "$RESTORE/storage/." $H/storage/
+  [ -s "$RESTORE/replica.env" ] && install -m 600 "$RESTORE/replica.env" $CFG/ || true
   echo "== database"
   if [ ! -s $H/pgdata/PG_VERSION ]; then
     # postgres refuses to run as root: a dedicated system user owns the cluster
@@ -68,10 +78,51 @@ setup() {
   [ "$t" -gt 16 ] && t=16; [ "$t" -lt 2 ] && t=2
   printf 'FROM %s\nPARAMETER num_thread %s\n' "$MODEL" "$t" > /tmp/amigo.Modelfile
   ollama create "$MODEL" -f /tmp/amigo.Modelfile >/dev/null && echo "   $MODEL: $t CPU threads"
+  if replica && [ "$TUNNEL" = on ]; then replica_init; elif replica; then echo "   live copy: run 'TUNNEL=on bash $0 replica-init'"; fi
   echo "setup done: bash $0 start"
 }
 
 alive() { [ -s "$H/run/$1.pid" ] && kill -0 "$(cat "$H/run/$1.pid")" 2>/dev/null; }
+replica() { [ -s $CFG/replica.env ]; }
+PSQL_SU="$H/pgbin/psql -h $H/run -p 5435 -U postgres -d amigo_kms -v ON_ERROR_STOP=1 -q -At"
+OWN_FROM=1000000000          # this node's own rows: ids from here (the AI PC's stay below)
+
+replica_init() {
+  # once: empty the copy, start this node's own ids at OWN_FROM, subscribe to the AI PC (it sends everything first)
+  . $CFG/replica.env
+  start_db
+  $PSQL_SU -c "SELECT 1 FROM pg_subscription WHERE subname='amigo_sub'" | grep -q 1 && { echo "   live copy: already subscribed"; return; }
+  start_tunnel
+  for _ in $(seq 1 30); do (exec 3<>/dev/tcp/127.0.0.1/15435) 2>/dev/null && break; sleep 1; done
+  push_chats || true        # conversations asked on this node before it became a copy
+  # a pod that vanished (stopped, out of credit) leaves its replication slot on the AI PC: a new pod takes it over
+  PGPASSWORD=$REPL_PASSWORD $H/pgbin/psql "host=127.0.0.1 port=15435 dbname=amigo_kms user=amigo_repl sslmode=disable" -qAt \
+    -c "SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots WHERE slot_name='amigo_sub' AND NOT active" >/dev/null
+  local tables; tables=$($PSQL_SU -c "SELECT string_agg(format('%I', tablename), ',') FROM pg_tables WHERE schemaname='public'")
+  $PSQL_SU -c "TRUNCATE $tables CASCADE"
+  $PSQL_SU -c "SELECT setval(format('%I.%I', schemaname, sequencename), $OWN_FROM, false) FROM pg_sequences WHERE schemaname='public'" >/dev/null
+  $PSQL_SU -c "CREATE SUBSCRIPTION amigo_sub CONNECTION 'host=127.0.0.1 port=15435 dbname=amigo_kms user=amigo_repl password=$REPL_PASSWORD sslmode=disable' PUBLICATION amigo_pub"
+  echo $((OWN_FROM - 1)) > $CFG/chat_pushed_id
+  echo "   live copy: subscribed (the first copy takes a minute)"
+}
+
+push_chats() {
+  # this node's conversation log to the AI PC (new ids there); the AI PC's copy then comes back through replication
+  . $CFG/replica.env
+  local last cols n; last=$(cat $CFG/chat_pushed_id 2>/dev/null || echo 0)
+  cols="at, records, ms, mode, language, question, previous, answer, status, answer_path, intent, node, session, caller"
+  if [ "$last" = 0 ]; then         # before the first replica-init: the rows this node wrote itself
+    n=$($PSQL_SU -c "SELECT coalesce(max(id), 0) FROM chat_log WHERE node = '$(hostname | cut -c1-40)'")
+    where="node = '$(hostname | cut -c1-40)'"
+  else
+    n=$($PSQL_SU -c "SELECT coalesce(max(id), 0) FROM chat_log WHERE id > $last AND id >= $OWN_FROM")
+    where="id > $last AND id >= $OWN_FROM"
+  fi
+  [ "$n" -gt 0 ] 2>/dev/null || return 0
+  $PSQL_SU -c "\\copy (SELECT $cols FROM chat_log WHERE $where AND id <= $n ORDER BY id) TO STDOUT" |
+    PGPASSWORD=$CHATSYNC_PASSWORD $H/pgbin/psql "host=127.0.0.1 port=15435 dbname=amigo_kms user=amigo_chatsync sslmode=disable" \
+      -v ON_ERROR_STOP=1 -q -c "\\copy chat_log ($cols) FROM STDIN" && echo "$n" > $CFG/chat_pushed_id
+}
 
 start_db() {
   alive db && return
@@ -107,8 +158,9 @@ start_tunnel() {
   # a reverse tunnel like the AI PC's (amigo-kms-tunnel), to this node's own port on the web server: the AI PC holds
   # 18125, this node 18126 (deploy/server/amigo-node.sh picks the primary). Its key there may only hold that port.
   alive tunnel && return
+  local copy=(); replica && copy=(-L 127.0.0.1:15435:127.0.0.1:15435)     # the AI PC's database, for the live copy
   nohup ssh -N -T -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=5 -o ServerAliveCountMax=3 \
-    -R 127.0.0.1:${TUNNEL_PORT}:127.0.0.1:8125 root@185.229.226.37 >>$LOG/tunnel.log 2>&1 &
+    -R 127.0.0.1:${TUNNEL_PORT}:127.0.0.1:8125 "${copy[@]}" root@185.229.226.37 >>$LOG/tunnel.log 2>&1 &
   echo $! > $H/run/tunnel.pid
 }
 
@@ -120,9 +172,14 @@ start() {
     echo $! > $H/run/watch.pid
     sleep 8; status; return
   fi
+  local pushed=0
   while true; do      # the watchdog: restarts whatever stopped (systemd's Restart= on the AI PC)
-    start_db; start_ollama; start_api; start_worker
+    start_db; start_ollama; start_api
+    if replica; then    # a live copy runs no worker: the AI PC's worker changes the data, the copy follows
+      alive worker && { kill "$(cat $H/run/worker.pid)"; rm -f $H/run/worker.pid; }
+    else start_worker; fi
     [ "$TUNNEL" = on ] && start_tunnel
+    if replica && [ $(( $(date +%s) - pushed )) -ge 300 ]; then push_chats >>$LOG/chat_push.log 2>&1 || true; pushed=$(date +%s); fi
     sleep 10
   done
 }
@@ -138,12 +195,16 @@ stop() {
 
 status() {
   for p in watch db ollama api worker tunnel; do printf "%-7s %s\n" $p "$(alive $p && echo running || echo -)"; done
+  replica && $PSQL_SU -c "SELECT 'live copy: ' || CASE WHEN pid IS NULL THEN 'NOT receiving' ELSE 'receiving, last change '
+    || coalesce(to_char(latest_end_time, 'HH24:MI:SS'), '?') END FROM pg_stat_subscription WHERE subname='amigo_sub' AND relid IS NULL" 2>/dev/null
   curl -fsS -m 3 127.0.0.1:8125/api/health && echo || echo "api: not answering"
   ollama list 2>/dev/null | grep "^$MODEL " || echo "model $MODEL: missing"
 }
 
 case "${1:-}" in
   setup) shift; setup "$@" ;;
+  replica-init) replica_init ;;
+  push-chats) push_chats ;;
   start) shift; start "$@" ;;
   stop) stop ;;
   status) status ;;

@@ -27,7 +27,8 @@ existing pipeline (same React apps, same local model, same knowledge base, no cl
 
 * **AI PC** (primary node): `~/.local/share/amigo-kms` — systemd user services `amigo-kms-api`, `amigo-kms-worker`,
   `amigo-kms-db` (PostgreSQL on 5435), `ollama`, `amigo-kms-tunnel` (to .37 port 18125).
-* **RunPod** (fallback node, own database copy): `/root/node.sh start|stop|status`, tunnel to .37 port 18126.
+* **RunPod** (fallback node, a live copy of the AI PC's database — docs/NODE_SYNC.md): `/root/node.sh start|stop|status`,
+  tunnel to .37 port 18126 (and the AI PC's database at .37 127.0.0.1:15435).
 * **Web server .37**: nginx `amigo.kortexd.com` (cluster: PC primary, pod backup; `amigo-node status|use pc|use pod`),
   the static resident app and portal in `/var/www/amigo-kms/static`, the QA gateway `amigo-qa-tunnel` (localhost only).
 
@@ -43,7 +44,7 @@ existing pipeline (same React apps, same local model, same knowledge base, no cl
    ```
    Only the known variable cases may fail.
 3. Install on the AI PC: `bash deploy/pc/install_pc.sh` (restarts the API; the site falls back to the pod meanwhile).
-4. Install on the pod: copy `~/.local/share/amigo-kms/app` as `app.tgz` to `/root`, unpack to
+4. Install on the pod (a change that adds a table or column: the pod FIRST, then the AI PC — docs/NODE_SYNC.md): copy `~/.local/share/amigo-kms/app` as `app.tgz` to `/root`, unpack to
    `~/.local/share/amigo-kms/app`, `uv pip install` it into the venv, then `bash node.sh stop`, **wait until PostgreSQL
    has stopped**, and start detached: `TUNNEL=on TUNNEL_PORT=18126 setsid nohup bash node.sh start &`. (Starting while
    the database is still shutting down leaves the node down.)

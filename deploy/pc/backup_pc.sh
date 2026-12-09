@@ -21,6 +21,8 @@ echo "== configuration (secrets) -> $OUT/kms.env"
 install -m 600 "$CFG/kms.env" "$OUT/kms.env"
 [ -f "$CFG/initial-admin.txt" ] && install -m 600 "$CFG/initial-admin.txt" "$OUT/" || true
 # the kiosk release key: installed kiosks accept only updates signed with it; without it they can never be updated again
+# the live-copy passwords (docs/NODE_SYNC.md): a RunPod node built from this backup subscribes to this PC's database
+[ -f "$CFG/replica.env" ] && { echo "== live-copy passwords -> $OUT/replica.env"; install -m 600 "$CFG/replica.env" "$OUT/"; }
 if [ -f "$CFG/kiosk-release-key.pem" ]; then
   echo "== kiosk release signing key -> $OUT/kiosk-release-key.pem"
   install -m 600 "$CFG/kiosk-release-key.pem" "$OUT/"
